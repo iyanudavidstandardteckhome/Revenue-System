@@ -2471,7 +2471,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="tick">✓</span><span>Free Revenue Audit included<small>Tell us about your business and Iyanu reviews where customers slip away.</small></span></li>
 <li><span class="tick">✓</span><span>You're in safe hands<small>Your information stays private. No spam, ever.</small></span></li>
 <li><span class="tick">✓</span><span>Iyanu personally reviews every submission<small>One clear next step, replied on WhatsApp or email.</small></span></li>
-<li><span class="tick">✓</span><span>Your Value Vault opens immediately<small>Hundreds of insights, demos, templates, tools and proof — counted honestly, matched to your challenge, with a first win for today.</small></span></li>
+<li><span class="tick">✓</span><span>Your Value Vault opens immediately — 1,000+ values<small>Thousands of values: scripts, checklists, prompts, playbooks, worksheets, hooks, insights, demos and proof — counted honestly, matched to your challenge, with a first win for today.</small></span></li>
 <li><span class="tick">✓</span><span>Members save 30% on every project<small>Websites, email, automation, AI video, chatbots and more.</small></span></li>
 </ul>
 <div class="gate-proof" aria-label="Proof from real work">
@@ -11463,10 +11463,15 @@ Thank you for choosing us before. We'd love to look after you again.
 <p class="eyebrow">Search the whole Vault</p>
 <h2 id="vv-search-h" style="font-size:clamp(26px,3.8vw,40px)">Find anything in seconds.</h2>
 <label for="vvSearch" style="position:absolute;left:-9999px">Search the Value Vault</label>
-<input class="faq-search" id="vvSearch" type="search" placeholder="Search insights, demos, services, templates… try “win-back”, “clinic”, “WhatsApp”" autocomplete="off" enterkeyhint="search" style="margin-top:18px">
+<input class="faq-search" id="vvSearch" type="search" placeholder="Search 1,000+ values — scripts, checklists, prompts, playbooks… try “win-back”, “clinic”, “WhatsApp”" autocomplete="off" enterkeyhint="search" style="margin-top:18px">
 <div class="faq-cats" id="vvFilters" role="group" aria-label="Filter Value Vault by bundle" style="margin-top:14px"></div>
+<div class="vv-selects">
+<label>Shelf <select id="vvShelf" aria-label="Filter Value Vault by shelf"><option value="all">All shelves</option></select></label>
+<label>Industry <select id="vvIndustry" aria-label="Filter Value Vault by industry"><option value="all">All industries</option></select></label>
+</div>
 <p id="vvItemCount" role="status" aria-live="polite" style="color:var(--muted);margin-top:12px"></p>
 <div class="vv-grid" id="vvItems" style="margin-top:16px"></div>
+<div style="text-align:center;margin-top:22px"><button type="button" class="btn btn-ghost" id="vvMore" hidden>Show more</button></div>
 </section>
 
 <section aria-labelledby="vv-tools-h" style="padding:44px 0 64px">
@@ -11481,6 +11486,13 @@ Thank you for choosing us before. We'd love to look after you again.
 <a class="btn btn-ghost" href="#community" data-nav="community" data-scroll="welcome-circle">Join the free Welcome Circle</a>
 </div>
 </section>
+</div>
+</div>
+
+<div class="vv-modal" id="vvModal" hidden role="dialog" aria-modal="true" aria-labelledby="vvModalTitle">
+<div class="vv-modal-card">
+<button type="button" class="vv-modal-close" id="vvModalClose" aria-label="Close">×</button>
+<div id="vvModalBody"></div>
 </div>
 </div>
 
@@ -12217,7 +12229,7 @@ integrations:"Integrations directory: GoHighLevel, Kajabi, n8n, Stripe, WhatsApp
 onboarding:"Client onboarding pack: what happens after yes, access/assets/brand/goals checklist, timeline, revisions and payment milestones.",
 "sample-proposal":"A labelled sample proposal with Starter, Growth and Scale options inside the $250–$5,000 anchor, timeline and milestones.",
 "share-testimonial":"Past clients share a testimonial with publishing permission; reviewed by Iyanu before anything is published.",
-"value-vault":"Your Value Vault: hundreds of value items counted live from the site — 200 Revenue Intelligence insights, 70 labelled demos, 182 listed services, 17 proof projects, templates, tools and videos — matched to your challenge with a first win today and a 7-day starter plan. Free insight only; paid work from $250, members save 30%.",
+"value-vault":"Your Value Vault: 1,000+ value items counted live from the site — 90 revenue scripts, 80 checklists, 80 AI prompts, 70 industry playbooks, 70 worksheets, 60 hooks, 200 insights, 70 labelled demos, 182 listed services and 17 proof projects — matched to your challenge with a first win today and a 7-day starter plan. Free insight only; paid work from $250, members save 30%.",
 "recommended-tools":"Recommended Tools explained honestly: GoHighLevel, Systeme.io, Shopify, n8n, Webflow, Hostinger and Kajabi — who each fits, what it earns, the caution before you buy, and a clear affiliate disclosure. Ask Iyanu before paying for anything.",
 "welcome-home":"Welcome home. Grow calmly. A new world of trust and values: Iyanu David, cool calm intelligent, the Values Charter, free Scorecard and one community with two doors.",
 "digital-products":"Digital products ladder: free Bring-Customers-Back Scorecard, $47 founding Reactivation Toolkit, industry kits $67-97, Bring Customers Back cohort $197 founding, community and done-for-you from $250.",
@@ -13701,7 +13713,7 @@ add(scoreOf(text,["physio","physiotherapy","rehab","clinic","patients","sports p
    [{label:"Media / Press Kit",nav:"press-kit",solid:true},{label:"Chat on WhatsApp",href:"https://wa.me/2347040542213"}],
    ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
  add(scoreOf(text,["value vault","my vault","after i sign up","after signing up","what do i get","welcome dashboard","first win","7 day plan","seven day plan"]),10,function(){
-  botSay("Your Value Vault opens immediately after the welcome form — and you can reopen it any time from the menu.\n\nInside: hundreds of value items counted honestly from the site itself — 200 Revenue Intelligence insights, 70 labelled demo projects, 182 listed services, 17 proof-by-service projects, templates, tools, videos and answers — organised into nine bundles, matched first to your biggest challenge, with a first win for today and a 7-day starter plan.\n\nFree means insight and resources; building is paid work from $250, members save 30%.",
+  botSay("Your Value Vault opens immediately after the welcome form — and you can reopen it any time from the menu.\n\nInside: 1,000+ value items counted honestly from the site itself — 90 revenue scripts, 80 checklists, 80 AI/business prompts, 70 industry playbooks, 70 offer/pricing worksheets, 60 content hooks, 200 Revenue Intelligence insights, 70 labelled demo projects, 182 listed services, 17 proof-by-service projects, templates, tools, videos and answers — organised into nine bundles, matched first to your biggest challenge, with a first win for today and a 7-day starter plan.\n\nFree means insight and resources; building is paid work from $250, members save 30%.",
    [{label:"Open my Value Vault",nav:"value-vault",solid:true},{label:"Free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
    ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
  add(scoreOf(text,["affiliate","recommended tools","which tool should i buy","tool recommendation","systeme","hostinger","webflow","commission link","referral link"]),10,function(){
@@ -19315,6 +19327,32 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .aff-table th{background:var(--chip)}
 .aff-table input,.aff-table select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:9px 11px;font-size:14.5px}
 @media(max-width:820px){.aff-table thead{display:none}.aff-table tr{display:block;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;padding:8px}.aff-table td{display:block;border:0;padding:7px 6px}.aff-table td::before{content:attr(data-label);display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}}
+.vv-selects{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.vv-selects label{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.vv-selects select{min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:8px 14px;font-size:15px;max-width:100%}
+.vv-modal{position:fixed;inset:0;z-index:120;background:rgba(8,30,58,.62);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.vv-modal[hidden]{display:none}
+@media(min-width:700px){.vv-modal{align-items:center;padding:24px}}
+.vv-modal-card{background:var(--card);color:var(--ink);width:100%;max-width:680px;max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:26px 22px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));position:relative;box-shadow:var(--shadow)}
+@media(min-width:700px){.vv-modal-card{border-radius:22px}}
+.vv-modal-card h3{font-size:23px;font-weight:900;line-height:1.25;margin:6px 40px 8px 0}
+.vv-modal-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:22px;line-height:1}
+.vv-modal-sub{color:var(--muted);margin:0 0 14px}
+.vv-copytext{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:16px;line-height:1.55;background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.vv-copied{color:var(--accent-text);font-weight:700;align-self:center}
+.vv-checks{display:grid;gap:8px}
+.vv-check{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.vv-check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--emerald)}
+.vv-check:has(input:checked) span{color:var(--muted)}
+.vv-check-count{font-weight:800;margin-top:12px}
+.vv-steps{margin:4px 0 0;padding-left:20px;color:var(--muted)}
+.vv-steps li{margin:6px 0}
+.vv-fields{display:grid;gap:10px;margin-bottom:14px}
+.vv-field{display:grid;gap:5px;font-weight:700;font-size:14.5px}
+.vv-field input{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 12px;font-size:16px;width:100%}
+.vv-modal-card .rt-row{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.vv-modal-card .rt-row b{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:3px}
+.vv-modal-card .rt-row p{margin:0;color:var(--muted)}
 </style>
 <script id="value-vault-js">
 /* ============================================================
@@ -19458,8 +19496,492 @@ if((window.__RS_DATA||{}).CHECKLIST)((window.__RS_DATA||{}).CHECKLIST||[]).forEa
  ["Founder Letter","Iyanu, in his own words: Don't Take My Simplicity For Stupidity.","founder-letter",null]
 ].forEach(function(t){add("Product preview / letter",t[0],t[1],t[2],t[3],"learn","preview sample");});
 
-var SHELVES=["Revenue Intelligence insight","Labelled demo project","Listed service","Proof project","Portfolio piece","Video","Blog article","Ask Anything answer","Free tool / template","Copy-ready template","Retention checklist point","Tool / quiz","Industry door","Product preview / letter"];
-var SHELF_LABEL={"Revenue Intelligence insight":"Revenue Intelligence insights","Labelled demo project":"labelled demo projects","Listed service":"listed services","Proof project":"proof-by-service projects","Portfolio piece":"portfolio pieces","Video":"real videos","Blog article":"blog articles","Ask Anything answer":"Ask Anything answers","Free tool / template":"free tools & magnets","Copy-ready template":"copy-ready templates","Retention checklist point":"retention checklist points","Tool / quiz":"tools & quizzes","Industry door":"industry doors","Product preview / letter":"product previews & founder letter"};
+/* ===== NEW SHELVES: 450 distinct, openable resources =====
+   Every item below carries its own usable content: copy-ready
+   script/prompt text, checklist steps, playbook actions,
+   worksheet fields/formulas, or a hook with angle + CTA. */
+var VV_SCRIPTS=[
+["Win-back: the friendly check-in","WhatsApp","back","All businesses","Hi [Name], it's [Your name] from [Business]. You last visited us in [month] for [service/product] and I just wanted to check how you're getting on. If you'd like, I can hold a [day] slot for you before the diary fills — no pressure either way."],
+["Win-back: we noticed you've been away","Email","back","All businesses","Subject: We've missed you, [Name]\n\nHi [Name], it's been a little while since your last [visit/order] with [Business], and regulars like you are exactly who we built this for. Come back this [week/month] and we'll include [small bonus] with your [service/order]. Reply to this email or book here: [link]. We'd love to see you again. — [Your name]"],
+["Win-back: the honest reason to return","WhatsApp","back","Clinics & health","Hi [Name], [Your name] from [Clinic] here. Last time we worked on your [shoulder/back/knee] and you were making real progress. Bodies usually need a top-up around now to keep that progress — shall I book your review for [day] at [time]?"],
+["Win-back: lapsed member restart","Email","back","Fitness & coaching","Subject: Your restart plan is ready, [Name]\n\nHi [Name], no guilt and no lecture — life gets busy. We've kept your [program/measurements] on file, so restarting is easy: one session to re-test, then a plan built around your schedule now. Reply 'restart' and I'll send two times that work. — [Coach name]"],
+["Win-back: past buyer, new arrival","WhatsApp","back","E-commerce & retail","Hi [Name], you bought [product] from [Store] in [month] — hope it's serving you well. We've just restocked [related product] and past customers get first access this week with code [CODE]. Want me to reserve one in [size/colour]?"],
+["Win-back: seasonal return invite","Email","back","Local services","Subject: [Season] is coming — your [service] slot\n\nHi [Name], [season] is when [problem the service prevents] usually bites. Because you've used [Business] before, I'm offering returning customers [priority booking / a small saving] until [date]. Reply with a day that suits and I'll confirm. — [Your name]"],
+["Win-back: the two-choice close","WhatsApp","back","All businesses","Hi [Name], quick one from [Business]: would [Tuesday morning] or [Thursday afternoon] suit you better for your next [appointment/order review]? I'll hold whichever you pick until tomorrow."],
+["Win-back: feedback first, offer second","Email","back","All businesses","Subject: Quick question, [Name]\n\nHi [Name], you haven't been back to [Business] in a while and I'd rather ask than guess: was there something we could have done better? Reply honestly — it helps us improve. And if you're ready to return, your next [service] includes [bonus] on us. — [Your name]"],
+["Win-back: anniversary of first purchase","WhatsApp","back","All businesses","Hi [Name], happy one year since your first [visit/order] with [Business]! To say thanks, here's [bonus/discount] valid until [date]. Shall I book you in / set one aside?"],
+["Win-back: quiet-period invitation","Email","back","Clinics & health","Subject: A quieter diary this week, [Name]\n\nHi [Name], our [weekday] diary is unusually quiet this week, so returning patients can book [treatment] at [reduced rate / with extra time included]. If your [condition] has been nagging again, this is a good week to sort it. Book here: [link]. — [Clinic]"],
+["Win-back: product running low","WhatsApp","back","E-commerce & retail","Hi [Name], based on when you ordered [product], you're probably running low about now. Want me to send another [size] with [free delivery / subscriber saving]? Just reply YES and I'll sort it."],
+["Win-back: course student re-engage","Email","back","Creators & courses","Subject: You left something valuable unfinished, [Name]\n\nHi [Name], you're [x]% through [Course] — the next module, [module name], is where most students get their first result. I've reopened your access and added [new resource]. Pick up where you left off: [link]. — [Your name]"],
+["Win-back: dormant quote revival","WhatsApp","back","Local services","Hi [Name], [Your name] from [Business]. We quoted [job] for you back in [month] at [price]. Prices/materials have moved since, but if you're still thinking about it I can re-check the numbers this week and hold a start date. Worth a fresh look?"],
+["Win-back: VIP early access","Email","back","All businesses","Subject: Before anyone else, [Name]\n\nHi [Name], you're one of our best customers, so you hear first: [new offer/product] opens to the public on [date], but your early access starts now — [link/code]. Thank you for backing [Business]. — [Your name]"],
+["Win-back: last chance, kindly","WhatsApp","back","All businesses","Hi [Name], I'll keep this short: your [bonus/held slot/returning-customer rate] at [Business] expires [day]. If now isn't right, no problem at all — just tell me a better month and I'll check in then instead."],
+["Follow-up: instant enquiry confirmation","WhatsApp","automate","All businesses","Hi [Name], thanks for contacting [Business] — your enquiry is with us and [Your name] will reply personally within [timeframe]. While you wait: is [day/time] or [day/time] better for a quick call?"],
+["Follow-up: quote sent, next step","Email","convert","Local services","Subject: Your [job] quote from [Business]\n\nHi [Name], attached is your quote: [price], covering [scope], valid until [date]. The next step is simple — reply 'go ahead' and I'll book your start date, or ask me anything that's unclear. No pressure, but [month] slots are filling. — [Your name]"],
+["Follow-up: quote nudge day 3","WhatsApp","convert","Local services","Hi [Name], just checking the [job] quote landed okay. Happy to walk through any line of it on a 5-minute call — would [time] today or [time] tomorrow suit?"],
+["Follow-up: quote nudge day 7 with proof","Email","convert","All businesses","Subject: Still deciding, [Name]? This may help\n\nHi [Name], most customers who choose [Business] for [service] tell us [common result/experience]. Your quote of [price] is held until [date]. If budget is the sticking point, tell me — we can often phase the work. — [Your name]"],
+["Follow-up: missed call recovery","WhatsApp","automate","All businesses","Hi, this is [Business] — sorry we missed your call just now. How can we help? Reply here and we'll sort it, or tell us a good time to call back."],
+["Follow-up: form enquiry, no reply yet","Email","automate","All businesses","Subject: We got your enquiry, [Name]\n\nHi [Name], thanks for reaching out about [topic]. To give you an accurate answer I need one detail: [single question]. Reply here and I'll come back with [price/options/times] the same day. — [Your name], [Business]"],
+["Follow-up: consultation no-show, kindly","WhatsApp","automate","Clinics & health","Hi [Name], we missed you at [Clinic] today — hope everything's okay. Life happens; shall we rebook your [appointment] for [day] at [time] instead? No charge for this one."],
+["Follow-up: abandoned checkout","Email","convert","E-commerce & retail","Subject: You left [product] behind, [Name]\n\nHi [Name], your [product] is still in your basket at [Store]. Checkout takes a minute here: [link]. Questions about sizing/delivery? Reply and a human will answer. — [Store team]"],
+["Follow-up: trial ending soon","Email","convert","SaaS & software","Subject: Your trial ends [day] — keep your setup\n\nHi [Name], your [Product] trial ends on [date]. Everything you've built — [saved items/settings] — stays if you upgrade, and [plan] is [price]. Want a 10-minute walkthrough of the features you haven't tried? Book here: [link]."],
+["Follow-up: proposal decision helper","Email","convert","All businesses","Subject: The short version, [Name]\n\nHi [Name], to make deciding easy: Option A [scope/price] gets you [result]; Option B [scope/price] adds [extra]. Most businesses like yours start with [A/B] because [reason]. Reply with A or B and I'll handle the rest. — [Your name]"],
+["Follow-up: price objection, value reframe","WhatsApp","convert","All businesses","Hi [Name], I understand — [price] is a real decision. What it covers is [outcome], not just [deliverable], and most clients recover it through [repeat business/time saved]. If it helps, we can split it into [phases/payments]. Shall I show you how?"],
+["Follow-up: 'let me think about it'","WhatsApp","convert","All businesses","Of course, [Name] — take the time you need. So I check back at the right moment: is it the price, the timing, or something about the plan itself you're weighing up?"],
+["Follow-up: dormant lead, new angle","Email","enquiries","All businesses","Subject: Something changed since we last spoke\n\nHi [Name], when we spoke in [month], [obstacle] was the blocker. Since then we've [new offer/result/capacity], which changes the maths. Worth a fresh 10-minute look? — [Your name], [Business]"],
+["Follow-up: event enquiry to booking","Email","convert","Events & venues","Subject: Holding [date] for you, [Name]\n\nHi [Name], good news — [date] is still available for your [event]. I can hold it until [day] with no deposit while you decide. Shall I send the menu/packages for [guest count] guests? — [Venue]"],
+["Follow-up: after first meeting recap","Email","convert","All businesses","Subject: Recap + next step, [Name]\n\nHi [Name], thanks for today. As discussed: your goal is [goal], the leak is [problem], and the first fix is [step]. I've attached [proposal/notes]. If you're happy, reply 'proceed' and I'll book [start date]. — [Your name]"],
+["Reviews: ask at the happy moment","WhatsApp","back","All businesses","Hi [Name], so glad you're happy with [result/service]! Would you mind leaving us a quick Google review? It genuinely helps other [customers/patients] find us: [review link]. Thank you — [Your name]"],
+["Reviews: email ask with prompt","Email","back","All businesses","Subject: Would you say that publicly, [Name]?\n\nHi [Name], you told us [their kind words]. If you're willing, pasting that into a Google review takes 60 seconds and helps us enormously: [link]. Either way, thank you for choosing [Business]. — [Your name]"],
+["Reviews: recover an unhappy customer","WhatsApp","back","All businesses","Hi [Name], I'm sorry [experience] fell short — that's not our standard. I'd like to put it right personally: [specific remedy]. Can I call you at [time] to sort it? — [Owner name], [Business]"],
+["Referrals: the simple ask","WhatsApp","back","All businesses","Hi [Name], quick favour: who do you know who's dealing with [problem you solve]? If you introduce us, I'll look after them properly — and thank you with [reward]. Just forward this message if that's easiest."],
+["Referrals: give-to-get introduction","Email","back","All businesses","Subject: A gift for a friend of yours, [Name]\n\nHi [Name], because you're a valued customer, here's [free audit/consultation/bonus] you can pass to one friend who needs [outcome]. No catch — good customers know good people. Forward this email and we'll take it from there. — [Your name]"],
+["Referrals: partner cross-promotion","Email","enquiries","Local services","Subject: Sending customers each other's way?\n\nHi [Partner name], we serve the same [area/audience] without competing: you do [their service], we do [yours]. I'd like to recommend you to our customers — would you be open to a simple referral arrangement? Coffee this week? — [Your name], [Business]"],
+["Reviews: photo/video testimonial ask","WhatsApp","content","All businesses","Hi [Name], your [result] is exactly the story future customers need to hear. Would you record a 30-second phone video saying what changed? I'll send three easy questions — and [thank-you gift] for your time."],
+["Referrals: after a great result","WhatsApp","back","Clinics & health","Hi [Name], brilliant progress today. If anyone you know is struggling with [condition], send them our way and mention your name — they'll get [priority assessment], and you'll get [thank-you]."],
+["Reviews: platform-specific ask","Email","back","E-commerce & retail","Subject: How was [product], [Name]?\n\nHi [Name], your [product] should have arrived by now. A star rating + one honest line on [platform] helps other buyers choose well: [link]. Problem with the order? Reply here first and we'll fix it fast. — [Store]"],
+["Referrals: loyalty member invite","Email","back","All businesses","Subject: Your member guest pass, [Name]\n\nHi [Name], as a [loyalty/membership] member you can bring a guest to [experience] free this [month]. Bring someone who'd love [outcome] — book both places here: [link]. — [Business]"],
+["Reviews: respond to a 5-star review","Public reply","back","All businesses","Thank you, [Name]! Hearing that [specific thing they praised] meant a lot to the team. We're glad [result], and we'll be here whenever you need us next. — [Your name], [Business]"],
+["Reviews: respond to a negative review","Public reply","back","All businesses","[Name], thank you for the honest feedback and I'm sorry we let you down on [issue]. That's not the standard we hold ourselves to. Please contact me directly at [email/phone] so I can put it right. — [Owner name], [Business]"],
+["Booking: reminder that reduces no-shows","WhatsApp","automate","Clinics & health","Hi [Name], reminder: your [appointment] at [Clinic] is [day] at [time] with [practitioner]. Reply C to confirm, or R to reschedule. Please arrive 5 minutes early and bring [item]."],
+["Booking: deposit request, politely","WhatsApp","convert","All businesses","Hi [Name], to secure [date/time] we take a [amount] deposit, deducted from your final bill. You can pay here: [link]. Once it's in, your slot is locked and I'll confirm straight away."],
+["Booking: waitlist fill message","WhatsApp","automate","Clinics & health","Hi [Name], good news — a [treatment] slot has opened up [day] at [time], and you're top of our waitlist. Reply YES in the next [2 hours] and it's yours."],
+["Booking: reschedule without losing them","WhatsApp","automate","All businesses","No problem at all, [Name] — life happens. I can move your [appointment] to [option 1] or [option 2]. Which suits you better? Your [deposit/plan] carries over."],
+["Booking: pre-visit preparation","Email","automate","Clinics & health","Subject: Before your visit on [day], [Name]\n\nHi [Name], to get the most from your [appointment]: [preparation step 1], [step 2], and bring [item]. We're at [address] with parking at [detail]. Need to move it? Reply here. See you [day]. — [Clinic]"],
+["Booking: post-visit next appointment","WhatsApp","back","Clinics & health","Hi [Name], great session today. Based on your progress, your next [treatment] should be in about [timeframe] to hold the gains. Shall I book [day] at [time] now so you don't lose momentum?"],
+["Booking: class/session reminder","WhatsApp","automate","Fitness & coaching","Hi [Name], you're booked for [class/session] [day] at [time]. Bring [item], arrive [minutes] early. Can't make it? Reply here so someone on the waitlist can take your spot."],
+["Booking: consultation confirmation + value","Email","convert","All businesses","Subject: You're booked, [Name] — here's how to prepare\n\nHi [Name], your [consultation/audit call] is [day] at [time] ([link/location]). To make it count, have ready: [item 1] and [item 2]. You'll leave with [clear outcome], whether we work together or not. — [Your name]"],
+["Booking: fill tomorrow's gap","WhatsApp","back","Local services","Hi [Name], a gap has opened in tomorrow's diary at [Business]. As a returning customer you can have [service] at [time] with [small bonus]. Want me to pencil you in?"],
+["Booking: group/team session invite","Email","enquiries","Fitness & coaching","Subject: Bring your team, [Name]\n\nHi [Name], we're opening [group session/workshop] on [date] for teams of [size]. Your group gets [benefit] and you attend free as organiser. Interested? I'll send details. — [Your name]"],
+["Booking: annual check-up recall","WhatsApp","back","Automotive","Hi [Name], your [car] is due its [service/MOT/check] around [date] based on your last visit with [Garage]. Shall I book you in [day] and arrange [courtesy car/collection]?"],
+["Booking: subscription delivery heads-up","Email","automate","E-commerce & retail","Subject: Your [product] ships [day], [Name]\n\nHi [Name], your next [subscription order] ships on [date]. Need to skip, swap or add anything? Manage it here before [day]: [link]. Thanks for being a subscriber — [Store]."],
+["Upsell: the natural next step","WhatsApp","convert","All businesses","Hi [Name], now that [first result] is sorted, the next thing most customers add is [next offer] — it [benefit] and takes [time]. Want me to add it to your [plan/order] at [price]?"],
+["Upsell: bundle saving","Email","convert","E-commerce & retail","Subject: Complete the set and save, [Name]\n\nHi [Name], [product A] works even better with [product B] — together they're [bundle price] instead of [separate price]. Add it to your order here: [link]. — [Store]"],
+["Upsell: upgrade at renewal","Email","back","All businesses","Subject: Renewal options, [Name] — one may save you money\n\nHi [Name], your [plan/membership] renews on [date]. Staying on [current] is [price]; moving to [upgrade] adds [benefits] for [difference]. Reply with your choice and I'll apply it before renewal. — [Your name]"],
+["Renewal: membership ending","WhatsApp","back","Fitness & coaching","Hi [Name], your membership ends [date] and you've made [specific progress]. Renew before [date] and I'll lock your current rate plus [bonus]. Shall I send the link?"],
+["Renewal: maintenance plan","Email","back","Local services","Subject: Keep [system/property] covered, [Name]\n\nHi [Name], your [maintenance cover] ends [date]. Renewing keeps [priority callouts/checks/discount] in place for [price]. Reply 'renew' and I'll set it up — no forms. — [Business]"],
+["Upsell: premium version framing","WhatsApp","convert","All businesses","Hi [Name], two ways we can do [project]: Standard at [price] covers [scope]; Premium at [price] adds [extras] and most clients choose it for [reason]. Which fits your goals better?"],
+["Cross-sell: service to product","WhatsApp","convert","Clinics & health","Hi [Name], to keep your [condition] improving between visits, I recommend [product] — it's what we use in clinic. I can set one aside for your next appointment at [price]. Want me to?"],
+["Upsell: course to coaching","Email","convert","Creators & courses","Subject: Ready for personal feedback, [Name]?\n\nHi [Name], you've finished [Course] — the students who get results fastest add [coaching/community] for feedback on their actual work. Enrolment for [month] is open: [link]. — [Your name]"],
+["Renewal: price increase notice","Email","back","All businesses","Subject: A small change to your [plan], [Name]\n\nHi [Name], from [date], [plan] moves from [old price] to [new price] — our first increase in [period], reflecting [reason]. Everything you value stays, plus [improvement]. Questions? Reply here. Thank you for staying with us. — [Your name]"],
+["Upsell: limited capacity offer","WhatsApp","convert","All businesses","Hi [Name], I'm opening [number] places for [offer] in [month] and past customers hear first. It's [price], includes [scope], and closes [date]. Want the details before it goes public?"],
+["Cross-sell: event to membership","Email","back","Events & venues","Subject: Enjoyed [event]? Come back monthly\n\nHi [Name], thanks for joining us at [event]. Members get [benefits] for [price/month] — most recover it in [one visit/two events]. Join here: [link]. — [Venue]"],
+["Upsell: done-for-you add-on","WhatsApp","convert","All businesses","Hi [Name], you can set up [system] yourself with the guide, or I can do it for you this week for [price] and hand it over working. Which would you prefer?"],
+["Price: anchor with scope, not discount","WhatsApp","convert","All businesses","Hi [Name], the full system is [price] because it includes [scope items]. If budget is tight, we can start with [phase 1] at [price] and add the rest later — same quality, staged spend. Shall I outline phase 1?"],
+["Price: discount request response","WhatsApp","convert","All businesses","Hi [Name], I keep pricing fair for everyone, so I can't discount [offer] — but I can add [bonus] or split payment into [instalments] if that helps. Which works better for you?"],
+["Payment: gentle overdue reminder","Email","automate","All businesses","Subject: Friendly reminder: invoice [number]\n\nHi [Name], just a nudge that invoice [number] for [amount] was due on [date]. You can pay here: [link]. If something's wrong or you need more time, reply and we'll sort it out. — [Your name]"],
+["Payment: firmer overdue follow-up","Email","automate","All businesses","Subject: Invoice [number] now [x] days overdue\n\nHi [Name], invoice [number] ([amount]) is still outstanding. Please pay by [date] via [link], or contact me today to agree a plan so we can keep [work/service] moving. — [Your name], [Business]"],
+["Payment: failed card recovery","Email","automate","All businesses","Subject: Your payment didn't go through, [Name]\n\nHi [Name], your [plan] payment of [amount] failed — usually an expired card. Update it here in 30 seconds to keep [benefit] running: [link]. Need help? Reply here. — [Business]"],
+["Objection: 'I need to ask my partner'","WhatsApp","convert","All businesses","Of course, [Name]. To make that conversation easy, shall I send a one-page summary of [offer, price, what it returns]? Then you both have the full picture."],
+["Objection: 'We already have someone'","WhatsApp","enquiries","All businesses","That's good to hear, [Name] — keep them. Where I usually help is the part most [providers] skip: [specific gap, e.g. bringing past customers back]. Open to a free look at just that piece?"],
+["Objection: 'No budget right now'","Email","convert","All businesses","Subject: Understood, [Name] — here's a smaller start\n\nHi [Name], no problem at all. When budget frees up, [offer] will be here. Meanwhile, here's [free resource] that helps with [problem] at no cost. And if a smaller first step at [price] ever makes sense, just reply. — [Your name]"],
+["Objection: 'Send me information'","Email","enquiries","All businesses","Subject: The information you asked for, [Name]\n\nHi [Name], attached is [one-pager] covering [offer], pricing from [price], and how it works. The honest summary: [one line]. Happy to answer questions on a quick call [day]? — [Your name]"],
+["Objection: bad past experience","WhatsApp","convert","All businesses","I'm sorry you had that experience, [Name] — it's exactly why we [specific safeguard, e.g. agree scope and price in writing before starting]. Start small with [first step] and judge us on that. Fair?"],
+["Price: quote expiry with dignity","Email","convert","All businesses","Subject: Your quote expires [day], [Name]\n\nHi [Name], your quote for [scope] at [price] is valid until [date], after which I'll need to re-price. If timing is the issue, a [deposit] secures the price and we start when you're ready. — [Your name]"],
+["Payment: deposit + balance clarity","Email","convert","All businesses","Subject: How payment works, [Name]\n\nHi [Name], simple and transparent: [deposit] to book your start date, [balance] only when [milestone] is delivered. No card details by email — you'll get a secure invoice link. Any questions, reply here. — [Your name]"],
+["Welcome: new customer first message","WhatsApp","back","All businesses","Welcome to [Business], [Name] — I'm [Your name] and you're in safe hands. Here's what happens next: [step 1], then [step 2]. Save this number; reply here any time you need us."],
+["Welcome: post-purchase reassurance","Email","back","E-commerce & retail","Subject: Order confirmed — here's what happens next\n\nHi [Name], thanks for ordering [product]. It ships [day] and tracking lands in your inbox. Meanwhile, [quick-start tip] will help you get the best from it. Questions? Just reply. — [Store]"],
+["Welcome: onboarding checklist invite","Email","automate","All businesses","Subject: Let's get you set up, [Name]\n\nHi [Name], welcome aboard. Three quick things from you: [item 1], [item 2], [item 3] — reply with them here and I'll handle everything else. Your first [session/delivery] is [date]. — [Your name]"],
+["Welcome: first-week check-in","WhatsApp","back","Fitness & coaching","Hi [Name], how did your first week on [program] feel? Any soreness, questions or schedule clashes, tell me now and I'll adjust week two around you."],
+["Welcome: new patient preparation","Email","automate","Clinics & health","Subject: Welcome to [Clinic], [Name]\n\nHi [Name], your first appointment is [day] at [time] with [practitioner]. Please complete [intake form] beforehand and bring [item]. We assess first, explain clearly, and only recommend what you need. — [Clinic]"],
+["Welcome: community introduction prompt","WhatsApp","learn","Creators & courses","Welcome, [Name]! Introduce yourself in [community]: your name, what you're building, and your one goal for this month. You'll get [resource] pinned at the top — start there."],
+["Welcome: VIP first order thanks","Email","back","E-commerce & retail","Subject: A personal thank-you, [Name]\n\nHi [Name], your first order with [Store] means a lot to a small team. Here's [bonus] toward your next one, and my direct email if anything isn't perfect. — [Founder name]"],
+["Welcome: service kickoff expectations","Email","convert","All businesses","Subject: Kickoff: what to expect, [Name]\n\nHi [Name], we're underway. Timeline: [milestone 1] by [date], [milestone 2] by [date]. You'll hear from me every [frequency], and you can reach me at [channel]. First thing I need: [item]. — [Your name]"],
+["Welcome: reactivation after complaint resolved","WhatsApp","back","All businesses","Hi [Name], thanks for giving us the chance to put [issue] right. Your [remedy] is arranged for [date]. We value you as a customer and I'll personally check in afterwards. — [Owner name]"],
+["Welcome: gift recipient introduction","Email","back","All businesses","Subject: Someone thought you'd love this, [Name]\n\nHi [Name], [Gifter] has given you [gift/experience] at [Business]. Book your visit here: [link] — no payment needed. We look forward to looking after you. — [Your name]"],
+["Welcome: waitlist joined confirmation","WhatsApp","automate","All businesses","Hi [Name], you're on the [Business] waitlist for [offer]. When a place opens, you'll hear before anyone else. Meanwhile, here's [free resource] to get started."],
+["Welcome: returning after long gap","WhatsApp","back","All businesses","Welcome back, [Name] — great to see you again at [Business]. A few things have improved since [year]: [improvement]. Anything you'd like us to do differently this time?"]
+];
+
+var VV_CHECKLISTS=[
+["Homepage first-screen conversion check","convert","All businesses","One clear offer a stranger understands in 5 seconds|One piece of proof (review, result, logo) above the fold|One primary call to action, repeated after each section|Tap-to-call or WhatsApp visible on mobile|Loads fast on mobile data — test it yourself"],
+["Contact page that actually converts","convert","All businesses","Phone, WhatsApp and email all clickable|Short form: name, contact, one question|Response-time promise you can keep|Address/map if customers visit you|Instant confirmation message switched on"],
+["Service page completeness check","convert","All businesses","Who it's for, in their words|Problem → outcome, not just features|What's included, listed plainly|Price or 'from' anchor shown|Proof or labelled example linked|One clear next step"],
+["Mobile booking journey test","convert","All businesses","Book a real slot on your phone end-to-end|Count the taps — aim under six|Forms autofill name/email/phone|Payment works with Apple/Google Pay|Confirmation arrives within a minute"],
+["Offer clarity audit","convert","All businesses","Name the outcome, not the process|State who it is NOT for|List deliverables with quantities|Show price anchor and payment options|Add a risk-reducer (guarantee, phase 1, audit first)"],
+["Trust signals sweep","convert","All businesses","Real reviews with names and dates|Real photos of team/premises|Clear address and contact details|Honest labels on demos and samples|Privacy and terms pages linked"],
+["Speed and basics health check","tools","All businesses","Homepage loads under 3 seconds on mobile|Images compressed, no giant files|SSL padlock working on every page|Broken links fixed (test footer too)|Forms tested monthly with a real submission"],
+["Landing page for one campaign","enquiries","All businesses","Headline matches the ad/post that sent them|One offer, one action, no menu distractions|Proof block beside the form|Form asks only what you need|Thank-you page with a next step"],
+["Follow-up speed setup","automate","All businesses","Instant auto-reply on every form|WhatsApp greeting message switched on|Missed-call text-back enabled|Enquiries land in one inbox/CRM|Reply target set: under 5 minutes in hours"],
+["Enquiry pipeline tidy-up","automate","All businesses","Stages named: new, quoted, booked, done, lost|Every enquiry has an owner|Stale quotes flagged after 3 days|Lost reasons recorded honestly|Weekly 15-minute pipeline review booked"],
+["Quote follow-up rhythm","convert","All businesses","Day 0: quote + clear next step|Day 3: friendly nudge, offer a call|Day 7: proof or phased option|Day 14: kind close-the-loop message|Record outcome and reason either way"],
+["Reminder system setup","automate","Clinics & health","Confirmation at booking|Reminder 48 hours before|Reminder on the morning|One-tap reschedule option|No-show message that rebooks kindly"],
+["Review request system","back","All businesses","Ask at the happy moment, every time|Direct review link saved in phone|Script ready for WhatsApp and email|Reply to every review within 48 hours|Best reviews reused on website/social"],
+["Referral system setup","back","All businesses","Decide the thank-you reward|Create a forwardable message|Ask after great results, not randomly|Track who referred whom|Thank referrers publicly (with permission)"],
+["Past-customer list clean-up","back","All businesses","Export buyers from every system|Remove opt-outs and duplicates|Tag by last purchase date|Tag by what they bought|Note consent basis for each segment"],
+["Win-back campaign launch","back","All businesses","Segment: 30, 90, 180+ days lapsed|One genuine reason to return|Personal opening line, not bulk blast|Two-choice close (times or options)|Track replies, bookings, opt-outs"],
+["Loyalty basics that work","back","All businesses","Reward repeat behaviour, not discounts|Simple rules customers can repeat back|Progress visible to the customer|Expiry dates stated kindly|VIP tier for your best 10%"],
+["Reactivation offer design","back","All businesses","Bonus beats discount for margin|Deadline real, not fake|Only for lapsed segment|Easy redemption, no codes to hunt|Measure return rate, not just opens"],
+["Post-purchase experience map","back","E-commerce & retail","Order confirmation with next steps|Shipping update before they ask|Quick-start tip on delivery day|Review ask after first use|Replenishment reminder timed to usage"],
+["Membership value check","back","All businesses","Benefits listed in money terms|Monthly reason to stay engaged|Renewal reminder before charge|Pause option instead of cancel|Member-only proof and community"],
+["Email welcome sequence (5 emails)","back","All businesses","Email 1: deliver the promised resource|Email 2: your story and values|Email 3: best customer story|Email 4: teach one quick win|Email 5: clear offer with next step"],
+["WhatsApp broadcast done right","back","All businesses","Only opted-in contacts|One useful message, not a flyer dump|Personal tone, signed by a human|One clear reply action|Respect opt-outs immediately"],
+["Subject lines that earn opens","back","All businesses","Specific beats clever|Name the benefit or curiosity gap|Under 45 characters where possible|No fake Re:/Fwd: tricks|Test two versions on big sends"],
+["List growth without buying leads","enquiries","All businesses","Lead magnet solving one small problem|Opt-in on homepage, blog, checkout|Ask at point of sale, every time|QR code where customers wait|Welcome email delivers instantly"],
+["Segmentation starter kit","back","All businesses","Recent buyers (0–30 days)|Lapsed 90+ days|High value top 10%|Interested but never bought|Opted out — never mail again"],
+["Google Business Profile tune-up","enquiries","Local services","Correct category, hours, phone|10+ real photos, refreshed monthly|Services listed with prices where possible|Review link shared everywhere|Posts updated weekly with offers"],
+["Local SEO basics","enquiries","Local services","City + service in page titles|One page per main service|Address consistent everywhere online|Local reviews mentioning services|Embedded map and directions"],
+["AI search (GEO) readiness","enquiries","All businesses","Answer real questions in plain text|Clear who/what/where on homepage|Structured FAQs on key pages|Consistent business facts everywhere|Original proof AI can cite"],
+["Content pillars setup","content","All businesses","Proof: results and stories|Teach: one useful tip|Offer: clear invitation|Behind the scenes: trust|One pillar per post, rotated weekly"],
+["Faceless video workflow","content","Creators & courses","Hook written before filming|One idea per video|Captions burned in|Proof or demo in the middle|CTA: one action only"],
+["Hook-first short video check","content","Creators & courses","First 2 seconds name the problem|Pattern interrupt: number, mistake, contrast|Show, don't just tell|Loop or payoff at the end|Pin a comment with the next step"],
+["Social profile conversion check","content","All businesses","Bio states who you help + outcome|Link goes to one clear page|Pinned post = best proof + offer|Highlights cover services, reviews, FAQ|DM greeting/auto-reply switched on"],
+["Pricing page honesty check","convert","All businesses","Anchors shown, no 'contact us' hiding|What's included per tier|Members/returning savings stated|Payment options explained|FAQ answers the awkward questions"],
+["Discount discipline check","convert","All businesses","Discount only with a reason|Bonus preferred over price cut|Expiry dates honoured|Margin checked before offering|Never train customers to wait"],
+["Offer ladder sketch","convert","All businesses","Free insight entry point|Small paid first step|Core offer with clear outcome|Premium done-for-you tier|Ongoing membership/retainer"],
+["Bundle design check","convert","E-commerce & retail","Items genuinely used together|Bundle price beats separate total|Margin still healthy|Named for the outcome|Easy add at checkout"],
+["Guarantee wording check","convert","All businesses","Specific, not vague|Conditions stated plainly|Easy to claim|Timeframe realistic|Only promise what you control"],
+["Proposal structure check","convert","All businesses","Their goal restated first|Problem and cost of inaction|Options: good / better / best|Price anchored to outcome|One clear reply action"],
+["Analytics essentials setup","tools","All businesses","Visits, enquiries, bookings tracked|Source of each enquiry recorded|Monthly one-page numbers review|Decisions tied to a metric|No vanity-only dashboards"],
+["CRM hygiene weekly","tools","All businesses","New contacts added same day|Duplicates merged|Next action on every open deal|Opt-outs honoured everywhere|Backup/export monthly"],
+["Automation safety check","automate","All businesses","Test with real cases before launch|Human approves customer-facing sends|Failure alerts go to a person|Opt-out stops all sequences|Logs reviewed monthly"],
+["Chatbot conversation design","automate","All businesses","Greets and states it's automated|Answers top 10 questions|Captures name + contact|Hands to human gracefully|Never invents prices or promises"],
+["Booking calendar setup","automate","Clinics & health","Real availability only|Buffer time between appointments|Confirmation + reminders on|Reschedule link included|No-show policy stated kindly"],
+["Payment flow check","tools","All businesses","Secure invoice/payment links only|Deposit and balance clearly split|Receipts sent automatically|Failed payment recovery message ready|Never collect card details by email"],
+["Tool stack audit","tools","All businesses","List every subscription and cost|Cancel overlaps and unused seats|One source of truth for customers|Free tier used where it suffices|Renewal dates in calendar"],
+["Data and privacy basics","tools","All businesses","Collect only what you need|Consent recorded for marketing|Access limited to who needs it|Backups tested, not just made|Privacy policy matches reality"],
+["Clinic: patient retention system","back","Clinics & health","Recall reminders by treatment cycle|Review ask after progress milestone|Rebook before patient leaves|Exercise/aftercare sent same day|Lapsed patient win-back monthly"],
+["Clinic: fill quiet diary slots","back","Clinics & health","Identify quietest weekday hours|Waitlist offered gaps first|Returning-patient quiet-week invite|Package pricing for off-peak|Track fill rate weekly"],
+["Fitness: member retention rhythm","back","Fitness & coaching","Week 1 check-in message|Progress test every 6–8 weeks|Milestone celebrated publicly|At-risk members contacted early|Renewal conversation before expiry"],
+["Fitness: program launch sequence","enquiries","Fitness & coaching","Waitlist with early access|Story: one client's journey|Clear tiers and pricing|Deadline with real capacity|Onboarding within 24 hours"],
+["E-commerce: repeat purchase engine","back","E-commerce & retail","Replenishment timing per product|Subscribe-and-save option|Post-purchase cross-sell|VIP early access drops|Win-back at 90 days lapsed"],
+["E-commerce: checkout recovery","convert","E-commerce & retail","Abandoned email within 1 hour|Second touch next day with help|SMS/WhatsApp only if opted in|Friction audit: guest checkout on|Trust badges near payment"],
+["Local services: booked-out diary","enquiries","Local services","Review engine running weekly|Quote follow-up rhythm live|Seasonal reminder campaigns|Referral partners in place|Waitlist for cancellations"],
+["Restaurant/café: regulars system","back","Local services","Loyalty stamp or points, simple|Quiet-night offer to regulars|Birthday treat programme|Review ask on the bill/table card|WhatsApp list for specials"],
+["Salon/beauty: rebooking system","back","Local services","Rebook before client leaves|Reminder at typical interval|Product recommendation recorded|Referral treat for both sides|Lapsed client gentle win-back"],
+["Automotive: service recall system","back","Automotive","Due-date tracking per vehicle|Reminder 30 days before due|Courtesy car/collection offered|Health-check report after visit|Review ask at pickup"],
+["Events: delegate retention","back","Events & venues","Early-bird list from last event|Speaker/content teasers monthly|Group booking incentive|Post-event survey + next date|Community between events"],
+["Creators: audience to income","content","Creators & courses","One clear offer per platform|Lead magnet linked everywhere|Weekly email to owned list|Product ladder: free → core → premium|Proof stories pinned"],
+["SaaS: trial-to-paid system","convert","SaaS & software","Onboarding email day 0, 2, 5|Activation milestone defined|In-app nudge at aha moment|Trial-end reminder with data saved|Win-back for churned trials"],
+["Photography: commission pipeline","enquiries","Photographers & creatives","Portfolio by niche, not everything|Enquiry form with date + budget|Reply within one business day|Past client anniversary touch|Referral thank-you ready"],
+["Course: student completion system","learn","Creators & courses","Welcome email with first win|Module reminders weekly|Community check-in rhythm|Certificate/milestone celebration|Next course offered at completion"],
+["Agency/freelancer: client retention","back","All businesses","Monthly results summary sent|Quarterly planning call booked|Upsell mapped to their goals|Testimonial asked at peak|Referral ask after wins"],
+["First 30 days: new business basics","leak","All businesses","One offer, one audience, one channel|Google profile + WhatsApp Business live|Simple website with clear CTA|Collect contacts from day one|Ask every customer for a review"],
+["Quarterly revenue review","leak","All businesses","Revenue by source compared|Repeat vs new customer split|Top leak named honestly|One system to fix this quarter|Prices reviewed against value"],
+["Weekly owner numbers ritual","tools","All businesses","Enquiries, bookings, revenue|Repeat customer share|Follow-ups outstanding|Reviews gained|One decision from the numbers"],
+["Launch week communications","enquiries","All businesses","Teaser to list 3 days before|Launch email + social post|Proof story mid-launch|Deadline reminder, honest|Thank-you + waitlist after"],
+["Seasonal campaign planner","enquiries","All businesses","Peak dates mapped for the year|Offer ready 4 weeks ahead|Past customers hear first|Quiet-season retention offer|Post-season review and notes"],
+["Testimonial collection system","proof","All businesses","Ask at peak happiness|Three prompt questions ready|Permission confirmed in writing|Video and text versions|Filed by service for reuse"],
+["Case study write-up check","proof","All businesses","Client, problem, starting point|What was built, plainly|Result stated honestly, no invention|Label: real, personal, demo, concept|CTA matched to reader's leak"],
+["Portfolio page check","proof","All businesses","Best work first, labelled honestly|Each piece: problem, build, outcome|Live links or video proof|Services linked from each piece|Enquiry CTA on every piece"],
+["Demo labelling honesty check","proof","All businesses","DEMO label visible before clicking|Fictional results never implied real|Starting price shown|What you'd build for them stated|Real work clearly separated"],
+["Affiliate recommendation ethics","tools","All businesses","Only tools you'd build with|Disclosure before the click|Sponsored rel attribute set|Free alternative mentioned|Ask-me-first invitation included"],
+["Membership launch readiness","back","All businesses","Value listed in money terms|Monthly rhythm planned|Founding terms honest|Payment + cancellation clear|Welcome sequence ready"],
+["Community welcome system","learn","All businesses","Greeting message with values|Introduction prompt pinned|Weekly rhythm posted|Rules kind and clear|First win resource at top"],
+["Webinar/workshop funnel check","enquiries","All businesses","Registration page: one promise|Reminder emails day before + hour before|Live value before any pitch|Replay with deadline|Follow-up sequence for no-shows"],
+["Lead magnet quality check","enquiries","All businesses","Solves one small, real problem|Usable in under 15 minutes|Branded, clean, mobile-readable|Delivered instantly|Next step offered inside"],
+["Email deliverability basics","tools","All businesses","Own domain sending set up|SPF/DKIM records in place|Only opted-in contacts mailed|Unsubscribe link works|Spam complaints monitored"],
+["Accessibility quick wins","convert","All businesses","Readable contrast everywhere|Buttons big enough to tap|Alt text on meaningful images|Headings in logical order|Forms labelled, not placeholder-only"],
+["Trust center content check","proof","All businesses","How pricing works, plainly|What free means here|Affiliate disclosure location|Privacy in plain language|How to complain and get help"],
+["First-win today planner","leak","All businesses","Pick the one leak costing most this week|Choose a fix doable in under an hour|Message 10 past customers personally|Ask one happy customer for a review|Write tomorrow's first step before closing"]
+];
+var VV_PROMPTS=[
+["Rewrite my homepage headline","convert","All businesses","Act as a conversion copywriter. My business: [what you sell] for [audience]. Their biggest problem: [problem]. Write 10 homepage headlines under 9 words each that name the outcome, plus a one-line subheading for the best three. Avoid hype and words like 'solutions' or 'synergy'."],
+["Turn reviews into ad copy","content","All businesses","Here are real customer reviews: [paste reviews]. Turn the strongest phrases into 5 short social posts and 3 headline options. Use only words customers actually said — invent nothing."],
+["Win-back email in my voice","back","All businesses","Write a win-back email for [business] to customers who haven't bought in [period]. Tone: [warm/direct/playful]. Include: personal opening, one genuine reason to return ([offer]), and a two-choice close. Under 120 words, subject line included."],
+["WhatsApp follow-up sequence","automate","All businesses","Create a 3-message WhatsApp follow-up sequence for enquiries about [service] that haven't replied. Message 1 at day 1, message 2 at day 3 with [proof point], message 3 at day 7 closing the loop kindly. Each under 60 words with [Name] placeholders."],
+["Objection handling scripts","convert","All businesses","List the 8 most common objections to buying [offer] at [price] from [audience]. For each, write a calm 2-sentence response that acknowledges, reframes with value, and offers a smaller next step. No pressure tactics."],
+["Offer naming and packaging","convert","All businesses","I sell [service] to [audience] for [price]. Package it into 3 tiers (starter, core, premium) with outcome-based names, what's included in each, and who each tier fits. Make the middle tier the obvious choice without hiding value."],
+["Pricing page FAQ writer","convert","All businesses","Write 8 pricing FAQs for [offer] answering: why this price, payment options, what's not included, guarantee, timeline, and what happens if it doesn't work. Honest, plain language, no fine-print tricks."],
+["Lead magnet outline","enquiries","All businesses","Design a lead magnet for [audience] struggling with [problem]. Title, promise, 5 sections, one worksheet page, and the call to action on the last page that leads naturally to [paid offer]. Usable in 15 minutes."],
+["30 days of content pillars","content","All businesses","Build a 30-day content plan for [business] using four pillars: Proof, Teach, Offer, Behind the Scenes. For each day: hook line, format (video/carousel/text), and CTA. Audience: [audience]. No generic motivational quotes."],
+["Faceless video script (45s)","content","Creators & courses","Write a 45-second faceless video script about [topic] for [audience]. Structure: hook (problem in 2 seconds), 3 quick points with on-screen text cues, proof/example, one CTA to [action]. Include visual suggestions per line."],
+["Customer story interview questions","proof","All businesses","Write 7 questions to ask a happy customer of [business] that produce a usable testimonial: before state, hesitation, what changed, specific result, who they'd recommend it to. Keep them easy to answer on video."],
+["Case study from raw notes","proof","All businesses","Turn these notes into a case study: [paste notes]. Structure: client, problem, what we built, honest result, label (real/personal/demo). Invent no numbers — flag any claim that needs evidence."],
+["Email welcome sequence draft","back","All businesses","Draft a 5-email welcome sequence for new subscribers of [business] who downloaded [lead magnet]. Each email: subject, 100–150 words, one idea, one soft CTA. Email 5 introduces [offer] with price anchor."],
+["Reactivation segment message","back","All businesses","Write three versions of a reactivation message for customers lapsed [90 days / 6 months / 1 year] from [business]: short WhatsApp, email with subject, and SMS-length version. Same offer: [offer]. Tone warm, zero guilt."],
+["Google review reply templates","back","All businesses","Write reply templates for: 5-star with detail, 5-star no text, 3-star mixed, 1-star unfair, 1-star justified. For [business]. Each under 50 words, personal, with [Name] and [detail] placeholders."],
+["Referral ask variations","back","All businesses","Write 5 ways to ask happy customers of [business] for referrals: WhatsApp, email, in-person script, post-service card text, and give-to-get gift version. Reward offered: [reward]. Keep each under 70 words."],
+["Landing page copy from scratch","convert","All businesses","Write landing page copy for [offer] aimed at [audience]: headline, subhead, 3 benefit bullets, how it works (3 steps), proof placeholder, price anchor, FAQ (4), final CTA. Voice: [tone]. One action only: [CTA]."],
+["Sales page objection pre-empt","convert","All businesses","Read this sales page draft: [paste]. List every reason a [audience] reader might hesitate, then rewrite the weakest sections to answer those hesitations honestly. Flag any claim needing proof."],
+["SEO service page outline","enquiries","Local services","Outline an SEO page for '[service] in [city]' for [business]: title, headings, sections answering real customer questions, local proof ideas, internal links, and CTA. Written for humans first, search second."],
+["AI-search FAQ generator","enquiries","All businesses","Generate 12 questions [audience] ask AI assistants about [topic/service], with concise factual answers (40–60 words) that mention [business], [location], and [differentiator] naturally. No keyword stuffing."],
+["Blog post from one insight","learn","All businesses","Turn this insight into a 700-word blog post for [audience]: [insight]. Structure: story opening, the mistake, the fix in 3 steps, honest caveat, CTA to [free resource]. Plain language, short paragraphs."],
+["Newsletter issue builder","learn","All businesses","Draft a weekly newsletter for [business]: one useful tip about [topic], one customer story prompt, one offer mention. Subject line options x3. Under 300 words, signed personally."],
+["Chatbot answer bank","automate","All businesses","Write chatbot answers for the 12 most common questions about [business]: prices from [price], hours, location, booking, delivery, guarantee. Each answer under 40 words, ends with a helpful next step or human handoff. State clearly it's an automated assistant."],
+["Automation workflow mapper","automate","All businesses","Map an automation for [process, e.g. new enquiry to booked call] at [business]: trigger, steps, messages at each stage, human approval points, failure alerts, and tools needed. Present as a numbered flow I can hand to a builder."],
+["CRM pipeline design","tools","All businesses","Design a simple CRM pipeline for [business] selling [offer]: stages, what moves a deal forward, follow-up timing per stage, and the 5 fields to capture on every contact. Keep it usable by a non-technical team."],
+["KPI dashboard spec","tools","All businesses","Define a one-page weekly dashboard for [business]: 7 metrics maximum covering enquiries, conversion, repeat revenue, and follow-up speed. For each: definition, where the number comes from, and what decision it drives."],
+["Competitor teardown (honest)","leak","All businesses","Compare [my business/website] with [competitor] on: offer clarity, proof, pricing transparency, follow-up, and retention. Give me 5 gaps I can close without copying them, ranked by effort vs impact."],
+["Revenue leak finder interview","leak","All businesses","Act as a consultant. Ask me 10 questions, one at a time, to find where [business] leaks revenue across enquiries, conversion, follow-up, and repeat business. After my answers, rank the top 3 leaks with a first fix for each."],
+["Price increase announcement","back","All businesses","Draft a price increase email for [business]: [plan] from [old] to [new] on [date], reason: [reason]. Acknowledge loyalty, state what improves, offer [lock-in option]. Warm and confident, no apologising excessively."],
+["Discount alternative generator","convert","All businesses","Customers keep asking for discounts on [offer]. Generate 8 value-adding alternatives to cutting price (bonuses, phasing, payment splits, guarantees) with the exact sentence to say for each."],
+["Bundle and upsell ideas","convert","E-commerce & retail","For [store/business] selling [products/services], propose 6 bundles or upsells customers would genuinely thank us for. For each: items, bundle price logic, margin note, and the one-line pitch."],
+["Membership benefits writer","back","All businesses","Design membership benefits for [business] at [price/month]: list benefits with their standalone value, monthly rhythm, and the renewal reason. Total value should honestly exceed price — flag anything that doesn't."],
+["Community welcome post","learn","All businesses","Write a welcome post for [community] run by [business]: values, weekly rhythm, introduction prompt, first resource to open, and house rules in kind language. Under 200 words."],
+["Webinar outline that sells softly","enquiries","All businesses","Outline a 45-minute webinar teaching [topic] to [audience]: hook, 3 teaching sections with one quick win each, story, soft introduction of [offer], Q&A prompts. Value first, pitch under 10 minutes."],
+["Course module outline","learn","Creators & courses","Outline a course teaching [skill] to [audience]: 6 modules, each with outcome, lessons, one worksheet, and a completion milestone. Final module leads to [next offer]."],
+["Digital product ladder plan","learn","Creators & courses","Design a product ladder for [expertise]: free resource, low-ticket product, core course/program, premium done-with-you. For each: promise, format, price range, and how it leads to the next."],
+["Clinic recall message set","back","Clinics & health","Write recall messages for [clinic] patients due for [treatment review]: WhatsApp, email, and SMS versions. Include why timing matters for [condition], two appointment options, and easy reschedule. Caring, not salesy."],
+["Fitness challenge launch copy","enquiries","Fitness & coaching","Write launch copy for a [21/30]-day [fitness challenge] by [coach]: landing headline, daily structure, what's included, price anchor, who it's not for, and 3 social posts. Honest expectations, no miracle claims."],
+["Restaurant quiet-night offer","back","Local services","Create a quiet-[weekday] offer for [restaurant] aimed at regulars: offer mechanics that protect margin, WhatsApp message, table-card text, and social post. Audience: past diners within [area]."],
+["Salon rebooking script set","back","Local services","Write scripts for [salon]: rebook-before-leaving ask, reminder at [interval], lapsed client win-back, and referral treat message. Warm, brief, with [Name]/[service] placeholders."],
+["Garage service reminder set","back","Automotive","Write service/MOT reminder messages for [garage]: 30-day heads-up, booking confirmation with courtesy options, completion + health-check summary, review ask. WhatsApp and email versions."],
+["Event early-bird sequence","enquiries","Events & venues","Draft a 3-email early-bird sequence for [event] to past attendees: save-the-date with one highlight, speaker/programme reveal, deadline reminder. Include group booking incentive wording."],
+["Photographer enquiry reply","enquiries","Photographers & creatives","Write enquiry reply templates for [photographer]: wedding, brand shoot, and 'just browsing' price shoppers. Each: warm opening, 2 qualifying questions, price anchor, next step call offer."],
+["SaaS onboarding emails","convert","SaaS & software","Draft trial onboarding emails for [product] (day 0, 2, 5, trial-end): one activation task each, benefit-led subject lines, help offer, upgrade CTA with data-saved reassurance."],
+["Store post-purchase sequence","back","E-commerce & retail","Draft post-purchase emails for [store]: confirmation with quick-start tip, delivery-day usage guide, review ask, replenishment reminder timed to [product] usage, VIP invite."],
+["Local partnership outreach","enquiries","Local services","Write outreach messages to 5 types of local partners for [business] (e.g. [partner types]): what we offer their customers, what we ask, and a low-effort first step. Short and specific."],
+["Seasonal campaign ideas","enquiries","All businesses","Give me 8 seasonal campaign ideas for [business] across the year: occasion, offer, audience segment, channel, and message angle. Protect margin — bonuses over deep discounts."],
+["Testimonial request system","proof","All businesses","Build a testimonial system for [business]: when to ask, WhatsApp/email scripts, 3 prompt questions, permission wording, and how to file testimonials by service for reuse."],
+["About page story draft","proof","All businesses","Draft an About page for [founder/business] using these facts: [paste facts]. Structure: who you help, why you started, values in action, proof, invitation. First person, calm confidence, invent nothing."],
+["Founder letter draft","learn","All businesses","Draft a founder letter from [name] of [business] to new customers: welcome, values, what to expect, one piece of free advice, how to reach a human. Personal, under 300 words."],
+["Values charter wording","learn","All businesses","Turn these values into a public charter for [business]: [list values]. For each: what it means in practice, what customers can expect, what we won't do. Plain, believable language."],
+["Audit report summary writer","leak","All businesses","Turn these audit notes into a client summary: [paste notes]. Structure: strengths, top 3 leaks with cost framing, recommended first fix, phased next steps, honest caveats. No invented figures."],
+["Proposal options writer","convert","All businesses","Write 3 proposal options for [project] for [client type]: starter, growth, scale. Each: scope, outcome, price anchor, timeline, who it fits. Make trade-offs explicit and honest."],
+["Scope and boundaries wording","convert","All businesses","Write scope/boundary clauses for [service]: what's included, revision limits, client responsibilities, timeline dependencies, and how extra work is priced. Firm but friendly."],
+["Onboarding pack contents","tools","All businesses","Create a client onboarding pack outline for [business]: welcome note, what we need from you, timeline, communication rhythm, payment clarity, FAQ. Draft the welcome note in full."],
+["Hiring/VA task brief","tools","All businesses","Write a task brief for a virtual assistant to handle [tasks] for [business]: step-by-step process, templates to use, quality checklist, escalation rules, daily report format."],
+["Standard operating procedure draft","tools","All businesses","Turn this process into an SOP: [describe process]. Include purpose, trigger, numbered steps, templates, quality checks, and common mistakes. Written so a new hire can follow it alone."],
+["Meeting agenda + follow-up","tools","All businesses","Create a 30-minute client meeting agenda for [purpose] and a follow-up email template capturing decisions, owners, deadlines, and next meeting. Include a polite nudge version for silent clients."],
+["Difficult client message","back","All businesses","Draft a calm message to a client who [situation: late payment / scope creep / unhappy]. Acknowledge, state facts, propose a fair path, set a clear next step and date. Professional, no threats."],
+["Apology and recovery message","back","All businesses","Write an apology + recovery message for [business] after [mistake]. Own it plainly, state the remedy, give a timeline, invite direct reply to [owner]. No excuses, no blame-shifting."],
+["Announcement: new service","enquiries","All businesses","Write launch announcements for new service [service] at [business]: email to past customers, WhatsApp broadcast, social post, website banner line. Past customers get [early benefit]."],
+["Announcement: new location/hours","enquiries","Local services","Write announcements for [change] at [business]: Google post, email, WhatsApp, in-store sign text. Include what stays the same and a welcome-back offer."],
+["Survey questions that get answers","learn","All businesses","Write a 6-question customer survey for [business] that people actually finish: mix of rating, one open question, and permission to follow up. Include the invitation message and thank-you."],
+["Feedback-to-fix prioritiser","leak","All businesses","Here is customer feedback: [paste]. Group it into themes, rank fixes by customer impact vs effort, and draft the 'you asked, we fixed' message for the top change."],
+["Content repurposing plan","content","All businesses","Take this [video/article]: [paste/link description]. Repurpose into: 3 short video hooks, 1 carousel outline, 1 email, 5 quote posts, 1 FAQ answer. Keep the core idea intact."],
+["Podcast/interview pitch","content","Creators & courses","Write a pitch to appear on [podcast/show] as [founder] of [business]: angle, 3 talking points with audience value, proof of expertise, one-line bio. Under 150 words."],
+["Press/media one-pager","proof","All businesses","Draft a media one-pager for [business]: what it does, founder bio, notable proof (only supplied facts: [facts]), story angles, contact. No invented statistics."],
+["Grant/award application helper","proof","All businesses","Help me answer this application question for [business]: [question]. Use only these facts: [facts]. Structure: challenge, action, evidence, community benefit. Flag gaps instead of filling them."],
+["Investor/partner summary","convert","All businesses","Draft a one-page partner summary for [business]: market, offer, traction (supplied facts only: [facts]), model, what partnership looks like, next step. Honest, no inflated projections."],
+["Franchise/licence enquiry reply","enquiries","All businesses","Write a reply to someone interested in [franchise/licence/white-label] of [business]: qualifying questions, honest requirements, next-step call, and what to read first."],
+["Wholesale enquiry reply","enquiries","E-commerce & retail","Write a wholesale enquiry reply for [brand]: minimums, pricing tiers placeholder, lead times, qualifying questions, sample policy, next step."],
+["Affiliate partner invitation","enquiries","All businesses","Write an invitation for partners to promote [offer] with [commission] commission: who it fits, assets provided, disclosure requirement, tracking, payout terms placeholder. Ethical promotion rules included."],
+["Tool recommendation explainer","tools","All businesses","Explain [tool] to a non-technical [audience]: what it does, who it fits, what it replaces, honest caution, and when NOT to buy it. Include affiliate disclosure line if a link is used."],
+["Migration/switching guide outline","tools","All businesses","Outline a guide for moving from [old tool/process] to [new]: what to export, order of steps, downtime risks, testing checklist, rollback plan. Written for a careful non-technical owner."],
+["Training manual chapter","learn","All businesses","Write a training chapter teaching staff to [task] at [business]: why it matters, step-by-step, examples of good vs poor, practice exercise, sign-off checklist."],
+["Quality check rubric","tools","All businesses","Create a quality rubric for [deliverable] at [business]: 8 criteria, what 'good' looks like for each, common failures, and a pass/fix decision rule."],
+["Weekly review facilitator","tools","All businesses","Act as my weekly business review facilitator. Ask me for: revenue, enquiries, bookings, repeat share, biggest win, biggest leak. Then summarise patterns and set one priority for next week."],
+["Quarterly planning session","leak","All businesses","Facilitate a quarterly plan for [business]: review last quarter's numbers I provide, name the top leak, choose 3 priorities, break each into monthly actions with owners and measures."],
+["Idea validator (honest)","leak","All businesses","Stress-test this business idea: [idea]. Who pays, why now, what it replaces, smallest testable version, cost to test, kill criteria. Be direct about weaknesses; end with a 7-day test plan."],
+["Elevator pitch in 30 seconds","enquiries","All businesses","Write 3 versions of a 30-second pitch for [business]: networking event, DM introduction, and website hero line. Each names audience, problem, outcome, proof. No jargon."]
+];
+
+var VV_INDUSTRIES=[
+["Physiotherapy & rehab clinics","clinic owners and lead physios","patients","treatment plan","weekday mornings","a patient progress story","WhatsApp"],
+["Dental practices","practice owners","patients","check-up and hygiene visit","midweek afternoons","a smile-result photo (with consent)","email and SMS"],
+["Fitness coaches & gyms","coaches and gym owners","members","coaching program","January drop-off and quiet class times","a member transformation story","WhatsApp and Instagram"],
+["E-commerce stores","store owners","customers","repeat order","post-holiday slumps","a bestseller review wall","email"],
+["Restaurants & cafés","owners and managers","diners","return visit","quiet weekday evenings","a regular's favourite-dish story","WhatsApp list"],
+["Salons & barbers","salon owners","clients","next appointment","early-week chairs","a before/after style photo","WhatsApp"],
+["Automotive garages","garage owners","drivers","service and MOT","seasonal quiet weeks","a health-check report example","SMS and WhatsApp"],
+["Local home services","trades and service owners","homeowners","next job","off-season weeks","a finished-job photo set","WhatsApp"],
+["SaaS & software brands","founders and marketers","trial users","paid plan","trial-end drop-off","an activation success story","in-app and email"],
+["Creators & course sellers","creators and educators","students","next course or community","between launches","a student win screenshot (with permission)","email"],
+["Events & venues","organisers and venue managers","attendees","next event ticket","off-peak dates","last event's highlight reel","email"],
+["Photographers & creatives","photographers and studios","clients","next commission","quiet booking months","a signature portfolio piece","Instagram DM and email"],
+["Coaches & consultants","business and life coaches","clients","next coaching package","summer slowdowns","a client breakthrough story","email"],
+["Clinics & wellness spas","wellness business owners","clients","treatment package","weekday daytime slots","a relaxation-result testimonial","WhatsApp"]
+];
+var VV_PLAYS=[
+["Win back past {c}","Past {c} drift away quietly, and replacing them costs far more than reactivating them.",
+ ["Export {c} who last bought 60+ days ago; remove opt-outs and tag by what they bought.",
+  "Send a personal {ch} message with one genuine reason to return — a check-in, a held slot, or a small bonus with their {o}.",
+  "Follow up once after 4 days with a two-choice close, then record replies and bookings."],
+ "Care, not discounting: 'We noticed, we kept your place.'","Reply with a day that suits — or book your {o} here."],
+["Fill {q}","Empty capacity in {q} is revenue that can never be recovered later.",
+ ["Map your quietest hours/dates from the last 8 weeks and count the empty slots.",
+  "Offer those slots first to a waitlist, then to lapsed {c}, with a quiet-period bonus that protects margin.",
+  "Post the remaining slots on {ch} 48 hours ahead and track fill rate weekly."],
+ "Insider access: regulars hear about quiet slots first.","Claim a quiet-period slot before they go."],
+["Turn enquiries into bookings","Enquiries cool within hours; slow follow-up quietly hands {c} to competitors.",
+ ["Switch on instant confirmation on every form, DM and missed call so no enquiry waits.",
+  "Reply personally within 5 minutes in working hours with two concrete options, not an open question.",
+  "Run the day-3 and day-7 follow-ups with proof ({proof}) until they book or decline."],
+ "Speed plus certainty: fast reply, clear next step.","Pick option one or two — we hold it until tomorrow."],
+["Earn reviews & referrals","Happy {c} rarely review or refer unless asked at exactly the right moment.",
+ ["Ask at the peak moment — right after the result — with a direct review link and a 3-question prompt.",
+  "Give every happy customer a forwardable referral message with a thank-you for both sides.",
+  "Reply to every review within 48 hours and reuse the best (with permission) on your website and {ch}."],
+ "Make it effortless and appreciated, never begged.","60 seconds here helps the next person find us: [review link]."],
+["Sell the next {o}","The cheapest sale is the next one to someone who already trusts you.",
+ ["List what {c} typically need next after their first purchase and when they need it.",
+  "Send a timed, helpful recommendation on {ch} — framed as care, with price stated plainly.",
+  "Bundle or package the next step so saying yes is one tap, and track repeat rate monthly."],
+ "Guidance, not pressure: 'Here's what most people do next.'","Add it to your plan here, or reply and we'll arrange it."]
+];
+var VV_WORKSHEET_TYPES=[
+["Lapsed customer value","See what your dormant list is actually worth before spending on ads.",
+ ["Number of past {c} (12 months)","Average spend per {c} ($)","Share lapsed 90+ days (%)","Realistic return rate (%)"],
+ "Recoverable revenue = past {c} × average spend × lapsed share × return rate.",
+ "If recoverable revenue beats your ad budget, run win-back first."],
+["Reactivation break-even","Know how few returning {c} pay for a win-back campaign.",
+ ["Campaign cost ($)","Average spend per return visit ($)","Margin per visit (%)"],
+ "Break-even returns = campaign cost ÷ (average spend × margin).",
+ "If break-even is under 5% of your lapsed list, proceed."],
+["Price rise impact","Test a price increase against realistic churn.",
+ ["Current price ($)","New price ($)","Monthly {c} volume","Expected churn (%)"],
+ "New monthly revenue = new price × volume × (1 − churn). Compare with current price × volume.",
+ "Proceed if revenue holds even at double your expected churn."],
+["True cost of a discount","See what a percentage off really does to profit.",
+ ["Normal price ($)","Discount (%)","Margin before discount (%)","Units sold"],
+ "Profit after = price × (1 − discount) − cost. A 20% discount at 40% margin halves profit per sale.",
+ "Prefer a bonus of equal perceived value if margin drops below your floor."],
+["Membership maths","Check whether membership pays for member and business.",
+ ["Membership price ($/month)","Value of included benefits ($)","Member usage rate (%)","Churn per month (%)"],
+ "Member value ratio = benefit value ÷ price. Business LTV = price ÷ monthly churn.",
+ "Aim for value ratio above 1.5 and churn under 5% monthly."],
+["No-show cost calculator","Put a number on empty slots so reminders justify themselves.",
+ ["Appointments per week","No-show rate (%)","Average appointment value ($)"],
+ "Weekly loss = appointments × no-show rate × value. Annual loss = weekly × 52.",
+ "If annual loss exceeds reminder/deposit system cost, implement both."],
+["Review value estimator","Estimate what more reviews could be worth in enquiries.",
+ ["Monthly profile views","Current enquiry rate (%)","Target rating/review count","Average customer value ($)"],
+ "Extra enquiries = views × (target rate − current rate). Value = extra enquiries × close rate × customer value.",
+ "Invest in a review system if value beats one hour of staff time weekly."],
+["Referral value planner","Size the referral channel hiding in your happy {c}.",
+ ["Happy {c} per month","Share who would refer if asked (%)","Referral close rate (%)","Average customer value ($)"],
+ "Monthly referral revenue = happy {c} × ask rate × close rate × value.",
+ "If asking lifts revenue meaningfully, build the ask into every delivery."],
+["Lead value & ad budget","Know what a lead is worth before buying traffic.",
+ ["Average customer value ($)","Lead-to-customer close rate (%)","Repeat purchases per year"],
+ "Value per lead = customer value × close rate × repeat factor. Max cost per lead = value × target margin share.",
+ "Never pay more per lead than this number; fix follow-up before raising bids."],
+["Follow-up speed audit","Measure how response time is costing bookings.",
+ ["Enquiries per week","Average first-response time","Close rate when fast (%)","Close rate when slow (%)"],
+ "Lost bookings = enquiries × (fast close rate − slow close rate) for slow-handled share.",
+ "If lost bookings exceed 2/month, automate instant confirmation today."],
+["Offer ladder planner","Design free → small → core → premium steps for {c}.",
+ ["Free insight offer","Small paid first step ($)","Core offer ($)","Premium offer ($)","Ongoing offer ($/month)"],
+ "Each step should cost roughly 3–10× the previous and solve the next problem.",
+ "If a step has no clear next problem, merge it with its neighbour."],
+["Bundle margin check","Price bundles that delight {c} without eroding margin.",
+ ["Item A price / cost ($)","Item B price / cost ($)","Bundle price ($)","Expected attach rate (%)"],
+ "Bundle margin = bundle price − (cost A + cost B). Compare with selling separately.",
+ "Keep bundle margin at or above your standard margin floor."],
+["Retention rate tracker","Track whether {c} stay longer this quarter than last.",
+ ["{c} at start of period","New {c} gained","{c} at end of period"],
+ "Retention rate = (end − new) ÷ start × 100.",
+ "A 5-point retention lift usually beats a 5% price rise — prioritise accordingly."],
+["Quiet-period fill planner","Turn empty capacity into a planned campaign.",
+ ["Quiet slots per week","Average slot value ($)","Fill target (%)","Bonus cost per fill ($)"],
+ "Recovered revenue = quiet slots × fill target × (slot value − bonus cost).",
+ "Run the campaign if recovered revenue beats staff time to run it."]
+];
+var VV_WORKSHEET_CONTEXTS=[
+["clinics & health","patients"],["fitness & coaching","members"],["e-commerce & retail","customers"],
+["local services","clients"],["creators & courses","students"]
+];
+var VV_HOOKS=[
+["Your past customers are worth more than your next ad. Here's the maths.","past-customer value","back","Mistake","Show the lapsed-list calculation on screen","Take the free Scorecard"],
+["Stop discounting. Do this instead and keep your margin.","discount trap","convert","Mistake","Compare discount vs bonus margin live","Get the Free Revenue Audit"],
+["The follow-up mistake costing you bookings every week.","slow follow-up","automate","Mistake","Screen-record an instant confirmation setup","See the automation demos"],
+["Your homepage is losing people in 5 seconds. Watch.","first-screen clarity","convert","Mistake","Phone screen-record of a vague homepage vs clear one","Open the website proof"],
+["You're sitting on a list you never message. That's the leak.","dormant list","back","Mistake","Show a tagged lapsed segment (blurred)","Copy a win-back script from the Vault"],
+["Reviews don't happen by accident. Here's the ask that works.","review system","back","Mistake","Show the exact WhatsApp ask and reply","Save the review checklist"],
+["No-shows aren't bad luck. They're a missing reminder.","no-shows","automate","Mistake","Show reminder + confirm flow","Try the chatbot demos"],
+["Your prices aren't too high. Your framing is too weak.","price framing","convert","Mistake","Rewrite one price line with scope and outcome","Open a pricing worksheet"],
+["Posting daily but no enquiries? The offer is missing.","content without offer","content","Mistake","Audit a profile live: bio, pinned post, CTA","Check the content playbooks"],
+["A chatbot that invents prices will cost you trust. Do this instead.","chatbot honesty","automate","Mistake","Demo a bot handing off to a human","See chatbot demos"],
+["3 numbers every clinic owner should know weekly.","clinic metrics","tools","Number","Show the one-page dashboard","Open the KPI prompt"],
+["5 messages that bring past customers back.","win-back messages","back","Number","Flash each script, pause on the close","Copy them from the Vault"],
+["The 2-minute quiz that finds your biggest revenue leak.","leak quiz","leak","Number","Take the quiz on camera, show result","Take the Upgrade Finder"],
+["7 days, 7 small fixes, one calmer business.","7-day plan","learn","Number","Day-by-day montage of each fix","Start your 7-day plan"],
+["4 emails that sell while you sleep — ethically.","welcome sequence","back","Number","Show subject lines and structure","Draft yours with the prompt"],
+["90 days lapsed is not lost. It's a segment.","lapsed segment","back","Number","Show segmentation by last purchase","Open the retention checklist"],
+["3 tiers, one obvious choice: pricing psychology that works.","pricing tiers","convert","Number","Compare flat price vs tiered page","Use the offer ladder worksheet"],
+["60 seconds: the review ask your customers actually answer.","review ask","back","Number","Timer on screen while sending the ask","Save the script"],
+["12 questions, one ranked roadmap. Watch me take it.","upgrade finder","leak","Number","Screen-record the quiz honestly","Take the 2-minute quiz"],
+["5 automations that save a clinic 5 hours a week.","clinic automation","automate","Number","Show each workflow trigger → result","See the automation gallery"],
+["She hadn't visited in 8 months. One message brought her back.","win-back story","back","Story","Tell the story with the exact message (anonymised)","Copy the win-back script"],
+["He thought he needed ads. He needed his old list.","ads vs list","back","Story","Show list size vs ad spend comparison","Run the lapsed-value worksheet"],
+["The diary was empty Tuesdays. Then we changed one thing.","quiet slots","back","Story","Show before/after diary (labelled example)","Open the fill-quiet-slots playbook"],
+["A coach filled her program without posting daily.","program launch","enquiries","Story","Walk the waitlist → launch sequence","See the fitness playbook"],
+["His store's best month came from old buyers, not new traffic.","repeat revenue","back","Story","Show repeat vs new revenue split","Open the repeat-purchase checklist"],
+["She raised prices 15% and kept her best clients.","price rise","convert","Story","Show the announcement email structure","Draft yours with the prompt"],
+["The enquiry that waited 2 days went to a competitor.","response speed","automate","Story","Timeline graphic: minute 1 vs day 2","Set up instant confirmation"],
+["One pinned post replaced a month of random content.","pinned proof","content","Story","Show profile before/after","Run the profile checklist"],
+["Members didn't churn when we added one monthly ritual.","membership retention","back","Story","Show the monthly rhythm calendar","Check membership maths"],
+["A garage filled its quiet week with one SMS list.","service recall","back","Story","Show due-date list → bookings flow","Open the automotive playbook"],
+["Ads rent attention. A customer list owns it.","owned audience","enquiries","Contrast","Rent vs own visual metaphor","Start your list with a lead magnet"],
+["Discounts train waiting. Bonuses train returning.","bonus vs discount","convert","Contrast","Margin maths side by side","Use the discount worksheet"],
+["A beautiful website that doesn't convert is a poster.","conversion design","convert","Contrast","Poster vs salesperson framing","See conversion proof"],
+["Followers are vanity. Enquiries are revenue.","vanity metrics","content","Contrast","Show both dashboards, circle enquiries","Open the KPI prompt"],
+["Free work devalues you. Free insight positions you.","free insight rule","learn","Contrast","Audit vs free build comparison","Get the Free Revenue Audit"],
+["Chasing new customers while old ones forget you?","retention first","back","Contrast","Leaky bucket visual","Take the Scorecard"],
+["A chatbot should hand off, not hallucinate.","chatbot trust","automate","Contrast","Good handoff vs invented price demo","See chatbot demos"],
+["Busy diary, empty bank? Check your repeat rate.","repeat rate","tools","Contrast","Show retention rate calculation","Use the retention tracker"],
+["Templates save time. Systems save businesses.","systems thinking","tools","Contrast","One-off template vs running system","Browse the demo library"],
+["Hope is not a follow-up strategy.","follow-up system","automate","Contrast","Show day 0/3/7 rhythm","Copy the follow-up scripts"],
+["What would 10 returning customers a month be worth?","returning value","back","Question","Do the maths live with placeholders","Run the worksheet"],
+["When did you last message the people who already paid you?","dormant list","back","Question","Pause, show segment sizes","Copy a win-back script"],
+["Is your website a salesperson or a brochure?","website role","convert","Question","5-second test on a real homepage","Get the Free Revenue Audit"],
+["How many enquiries died in your inbox this week?","missed enquiries","automate","Question","Count unread enquiries on screen","See follow-up automations"],
+["Would your best customer know how to refer you?","referral ease","back","Question","Show forwardable referral message","Save the referral scripts"],
+["What does one no-show actually cost you a year?","no-show cost","tools","Question","Annualise the number live","Use the no-show worksheet"],
+["Are you paying for tools you barely open?","tool audit","tools","Question","List subscriptions, cancel overlaps","Run the tool stack audit"],
+["Could a stranger explain your offer after 5 seconds?","offer clarity","convert","Question","Street-test style reactions","Rewrite with the headline prompt"],
+["When does your quiet season start — and what's the plan?","seasonal plan","enquiries","Question","Show seasonal campaign calendar","Open the seasonal checklist"],
+["What if your next sale is already in your contacts?","contacts goldmine","back","Question","Scroll a contacts list (blurred)","Start the win-back playbook"],
+["Watch a win-back message get written in 60 seconds.","script writing","back","Demo","Live-write with placeholders","Copy scripts from the Vault"],
+["Watch this homepage go from vague to bookable.","homepage fix","convert","Demo","Before/after first screen","See website proof"],
+["This automation replies before you've seen the enquiry.","instant reply","automate","Demo","Send a test enquiry, show instant reply","See automation gallery"],
+["Building a review system live: link, script, reply.","review system","back","Demo","Assemble all three pieces on screen","Save the checklist"],
+["Segmenting a customer list by last purchase — live.","segmentation","back","Demo","Tag 30/90/180-day groups","Open segmentation checklist"],
+["A faceless video, made without a camera. Watch.","faceless video","content","Demo","Hook → visuals → captions → CTA","See faceless UGC demos"],
+["Pricing page teardown: what makes people say yes.","pricing teardown","convert","Demo","Annotate anchors, tiers, FAQ","Use pricing worksheets"],
+["The chatbot demo clinics actually need.","clinic chatbot","automate","Demo","Book, remind, reschedule flow","Try chatbot demos"],
+["Turning one customer story into a week of content.","repurposing","content","Demo","Story → post, video, email, FAQ","Use the repurposing prompt"],
+["Scorecard results explained: where businesses leak most.","scorecard","leak","Demo","Walk a sample result honestly","Take the free Scorecard"]
+];
+
+function addDetail(type,title,desc,bundle,industry,detail){
+ items.push({key:type+"|"+title,type:type,title:title,desc:desc,nav:"value-vault",scroll:"vv-explore",bundle:bundle,industry:industry,detail:detail,
+  keys:(title+" "+desc+" "+type+" "+bundleTitle(bundle)+" "+industry+" "+(detail.search||"")).toLowerCase()});
+}
+VV_SCRIPTS.forEach(function(s){
+ addDetail("Revenue script",s[0],s[1]+" script — copy it, replace the [brackets], send it today.",s[2],s[3],
+  {kind:"script",channel:s[1],body:s[4],search:s[4]});
+});
+VV_CHECKLISTS.forEach(function(c){
+ var steps=c[3].split("|");
+ addDetail("Checklist",c[0],steps.length+" actionable steps — open it and tick them off as you go.",c[1],c[2],
+  {kind:"checklist",steps:steps,search:c[3]});
+});
+VV_PROMPTS.forEach(function(p){
+ addDetail("AI / business prompt",p[0],"Copy-ready prompt — paste into your AI tool, fill the [brackets], get usable output.",p[1],p[2],
+  {kind:"prompt",body:p[3],search:p[3]});
+});
+function vvFill(t,ind){
+ return t.replace(/\{c\}/g,ind[2]).replace(/\{o\}/g,ind[3]).replace(/\{q\}/g,ind[4])
+         .replace(/\{ch\}/g,ind[6]).replace(/\{proof\}/g,ind[5]);
+}
+VV_INDUSTRIES.forEach(function(ind){
+ VV_PLAYS.forEach(function(play){
+  var title=ind[0]+": "+vvFill(play[0],ind).toLowerCase();
+  title=title.charAt(0).toUpperCase()+title.slice(1);
+  var bundle=/Win back/.test(play[0])?"back":/Fill/.test(play[0])?"back":/enquiries/.test(play[0])?"automate":/reviews/.test(play[0])?"back":"convert";
+  addDetail("Industry playbook",title,"For "+ind[1]+" — audience, problem, 3-step play, message angle and CTA.",bundle,ind[0],
+   {kind:"playbook",audience:ind[1],problem:vvFill(play[1],ind),
+    steps:play[2].map(function(s){return vvFill(s,ind);}),
+    angle:vvFill(play[3],ind),cta:vvFill(play[4],ind),
+    search:ind[0]+" "+play[0]+" "+play[1]});
+ });
+});
+VV_WORKSHEET_TYPES.forEach(function(w){
+ VV_WORKSHEET_CONTEXTS.forEach(function(ctx){
+  var fill=function(t){return t.replace(/\{c\}/g,ctx[1]);};
+  var bundle=/Lapsed|Reactivation|Membership|Retention|Referral|Review/.test(w[0])?"back":
+             /Follow-up|No-show/.test(w[0])?"automate":/Lead value/.test(w[0])?"enquiries":"convert";
+  addDetail("Offer & pricing worksheet",w[0]+" — for "+ctx[0],fill(w[1])+" Fields, formula and decision rule inside.",bundle,ctx[0],
+   {kind:"worksheet",fields:w[2].map(fill),formula:fill(w[3]),decision:fill(w[4]),
+    search:w[0]+" "+ctx[0]+" "+w[3]});
+ });
+});
+var VV_HOOK_ANGLES={"Mistake":"Name the costly mistake in the first 2 seconds, show the fix, prove it on screen.",
+ "Number":"Promise a specific number, deliver each point fast, end on the strongest one.",
+ "Story":"Open mid-story with a real-feeling moment, reveal the system behind it, invite them to copy it.",
+ "Contrast":"Set up the old way vs the system way, make the cost of the old way obvious.",
+ "Question":"Ask the question they avoid, pause, then answer it with maths or a demo.",
+ "Demo":"Show, don't tell: screen-record the thing working, narrate the result."};
+VV_HOOKS.forEach(function(h){
+ addDetail("Content / video hook","Hook: "+h[0],h[3]+" formula · "+h[1]+" — opening line, angle, proof idea and CTA.",h[2],"Creators & courses",
+  {kind:"hook",line:h[0],formula:h[3],topic:h[1],angle:VV_HOOK_ANGLES[h[3]],proof:h[4],cta:h[5],search:h[0]+" "+h[1]+" "+h[3]});
+});
+
+var SHELVES=["Revenue Intelligence insight","Labelled demo project","Listed service","Proof project","Portfolio piece","Video","Blog article","Ask Anything answer","Free tool / template","Copy-ready template","Retention checklist point","Tool / quiz","Industry door","Product preview / letter","Revenue script","Checklist","AI / business prompt","Industry playbook","Offer & pricing worksheet","Content / video hook"];
+var SHELF_LABEL={"Revenue Intelligence insight":"Revenue Intelligence insights","Labelled demo project":"labelled demo projects","Listed service":"listed services","Proof project":"proof-by-service projects","Portfolio piece":"portfolio pieces","Video":"real videos","Blog article":"blog articles","Ask Anything answer":"Ask Anything answers","Free tool / template":"free tools & magnets","Copy-ready template":"copy-ready templates","Retention checklist point":"retention checklist points","Tool / quiz":"tools & quizzes","Industry door":"industry doors","Product preview / letter":"product previews & founder letter","Revenue script":"revenue scripts","Checklist":"checklists","AI / business prompt":"AI & business prompts","Industry playbook":"industry playbooks","Offer & pricing worksheet":"offer, pricing & retention worksheets","Content / video hook":"content & video hooks"};
 function shelfCounts(){
  return SHELVES.map(function(s){return {shelf:s,label:SHELF_LABEL[s],n:items.filter(function(i){return i.type===s;}).length};}).filter(function(x){return x.n>0;});
 }
@@ -19511,9 +20033,11 @@ var INDUSTRY_DOORS=[
 var HELP_PROOF={"Website Design & Development":"web","Website Maintenance & Support":"maint","Email Marketing":"email","Business Automation":"auto","SEO & Online Visibility":"seo","Lead Generation & Conversion":"lead","Analytics & Tracking":"analytics","Business Digital Consultation":"consult","Chatbots":"chatbots","Business Assistants":"assistants","Faceless UGC / Commercial AI Videos":"aivideo","Social Media Management & Automation":"social","GoHighLevel (GHL)":"ghl","Kajabi":"kajabi","Lead Magnets":"magnets","Digital Products":"digital","Hire Engineers App":"engineers"};
 
 function itemCard(it,cta){
- return '<article class="vv-card"><span class="vv-type">'+esc(it.type)+' · '+esc(bundleTitle(it.bundle))+'</span>'+
+ return '<article class="vv-card"><span class="vv-type">'+esc(it.type)+' · '+esc(bundleTitle(it.bundle))+(it.industry?' · '+esc(it.industry):"")+'</span>'+
   '<h3>'+esc(it.title)+'</h3><p>'+esc(it.desc)+'</p>'+
-  '<div class="vv-actions"><a class="btn btn-primary btn-sm" href="#'+esc(it.nav)+'" data-nav="'+esc(it.nav)+'"'+(it.scroll?' data-scroll="'+esc(it.scroll)+'"':"")+'>'+esc(cta||"Open →")+'</a>'+
+  '<div class="vv-actions">'+(it.detail?
+   '<button type="button" class="btn btn-primary btn-sm" data-vv-open="'+esc(it.key)+'">'+esc(cta||"Open →")+'</button>':
+   '<a class="btn btn-primary btn-sm" href="#'+esc(it.nav)+'" data-nav="'+esc(it.nav)+'"'+(it.scroll?' data-scroll="'+esc(it.scroll)+'"':"")+'>'+esc(cta||"Open →")+'</a>')+
   '<button type="button" class="btn btn-ghost btn-sm vv-save" data-vv-save="'+esc(it.key)+'" aria-pressed="'+(saved.indexOf(it.key)>-1?"true":"false")+'">'+(saved.indexOf(it.key)>-1?"Saved ✓":"Save for later")+'</button></div></article>';
 }
 var saved=read("rs_vault_saved_v1",[]);
@@ -19524,7 +20048,7 @@ function renderVault(){
  var first=(l.name||"").trim().split(/\s+/)[0]||"";
  if(el("vvTitle"))el("vvTitle").textContent="Your Value Vault is open"+(first?", "+first:"")+".";
  if(el("vvLead"))el("vvLead").textContent=(l.biz?("Built around "+l.biz+(l.industry?" ("+l.industry+")":"")+". "):"")+
-  "Everything below is already yours to use — free insight, tools, templates, proof and examples"+(l.challenge?(", matched first to your biggest challenge: “"+l.challenge+"”"):"")+
+  TOTAL.toLocaleString("en-US")+" value items — 1,000+ values, thousands of values organised around your business. Everything below is already yours to use — scripts, checklists, prompts, playbooks, worksheets, hooks, insight, tools, templates, proof and examples"+(l.challenge?(", matched first to your biggest challenge: “"+l.challenge+"”"):"")+
   ". Free means insight and resources; the building is paid work, done properly, from $250 (members save 30%).";
  if(el("vvTotal"))el("vvTotal").textContent=TOTAL.toLocaleString("en-US");
  if(el("vvTotalNote"))el("vvTotalNote").textContent="Counted live, shelf by shelf, from what is actually on this site — a favourite may sit on more than one shelf. No invented numbers.";
@@ -19548,6 +20072,13 @@ function renderVault(){
  var bundleItems=items.filter(function(i){return i.bundle===prof.bundle&&i.type==="Labelled demo project";});
  if(bundleItems.length)recs.push(Object.assign({},bundleItems[0],{type:"Start here · Demo for your leak"}));
  recs.push({type:"Start here · 2-minute tool",title:"Upgrade Finder — your next upgrades ranked",desc:"12 honest questions; leave with a 30/90/365-day roadmap. Free insight only.",nav:"upgrade-finder",scroll:null,bundle:"leak",key:"rec|upgrade"});
+ var matchedScript=items.filter(function(i){return i.type==="Revenue script"&&i.bundle===prof.bundle;})[0];
+ var matchedCheck=items.filter(function(i){return i.type==="Checklist"&&i.bundle===prof.bundle;})[0];
+ var matchedHook=items.filter(function(i){return i.type==="Content / video hook"&&i.bundle===prof.bundle;})[0];
+ var matchedSheet=items.filter(function(i){return i.type==="Offer & pricing worksheet"&&i.bundle===prof.bundle;})[0];
+ if(matchedCheck)recs.splice(2,0,Object.assign({},matchedCheck,{type:"Start here · Checklist"}));
+ if(matchedScript)recs.splice(2,0,Object.assign({},matchedScript,{type:"Start here · Script to send"}));
+ window.__vvMatched={script:matchedScript,check:matchedCheck,hook:matchedHook,sheet:matchedSheet};
  if(el("vvStart"))el("vvStart").innerHTML=recs.slice(0,6).map(function(r){return itemCard(r,"Start →");}).join("");
  if(el("vvMatchNote"))el("vvMatchNote").textContent=l.challenge?
   "Matched to your challenge (“"+l.challenge+"”)"+(l.industry?(", your industry ("+l.industry+")"):"")+(helpList.length?(" and what you asked for help with: "+helpList.join(", ")+".") :"."):
@@ -19559,9 +20090,14 @@ function renderVault(){
  }
 
  /* 7-day plan + progress */
- if(el("vvToday"))el("vvToday").textContent=prof.today;
+ if(el("vvToday"))el("vvToday").textContent=prof.today+((window.__vvMatched&&window.__vvMatched.script)?(" Your matched script is ready below: \u201C"+window.__vvMatched.script.title+"\u201D — open it, replace the brackets, send one today."):"");
  function renderPlan(){
-  if(el("vvPlan"))el("vvPlan").innerHTML=prof.plan.map(function(step,i){
+  var planSteps=prof.plan.slice();var mm=window.__vvMatched||{};
+  if(mm.script&&planSteps[1])planSteps[1]+=" Use your matched Vault script: \u201C"+mm.script.title+"\u201D.";
+  if(mm.check&&planSteps[3])planSteps[3]+=" Work the \u201C"+mm.check.title+"\u201D checklist in your Vault.";
+  if(mm.hook&&planSteps[4])planSteps[4]+=" Open a matched content hook from your Vault and film or brief it.";
+  else if(mm.sheet&&planSteps[4])planSteps[4]+=" Run your numbers through the \u201C"+mm.sheet.title+"\u201D worksheet in your Vault.";
+  if(el("vvPlan"))el("vvPlan").innerHTML=planSteps.map(function(step,i){
    var done=progress.indexOf(i)>-1;
    return '<li class="'+(done?"done":"")+'"><button type="button" class="vv-day-btn" data-vv-day="'+i+'" aria-pressed="'+(done?"true":"false")+'">Day '+(i+1)+(done?" ✓":"")+'</button><p>'+esc(step)+'</p></li>';
   }).join("");
@@ -19586,6 +20122,16 @@ function renderVault(){
 /* ---------- search / filter ---------- */
 var activeBundle="all",savedOnly=false;
 function renderFilters(){
+ var shelfSel=el("vvShelf"),indSel=el("vvIndustry");
+ if(shelfSel&&shelfSel.options.length<=1){
+  shelfSel.innerHTML='<option value="all">All shelves ('+TOTAL.toLocaleString("en-US")+' items)</option>'+
+   shelfCounts().map(function(x){return '<option value="'+esc(x.shelf)+'">'+esc(x.label)+' ('+x.n+')</option>';}).join("");
+ }
+ if(indSel&&indSel.options.length<=1){
+  var inds={};items.forEach(function(i){if(i.industry)inds[i.industry]=1;});
+  indSel.innerHTML='<option value="all">All industries</option>'+
+   Object.keys(inds).sort().map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join("");
+ }
  if(!el("vvFilters"))return;
  var chips=[{id:"all",title:"All bundles"}].concat(BUNDLES).concat([{id:"saved",title:"Saved for later"}]);
  el("vvFilters").innerHTML=chips.map(function(c){
@@ -19602,18 +20148,25 @@ function renderItems(){
  var hits=items.filter(function(i){
   if(savedOnly&&saved.indexOf(i.key)===-1)return false;
   if(!savedOnly&&activeBundle!=="all"&&i.bundle!==activeBundle)return false;
+  if(activeShelf!=="all"&&i.type!==activeShelf)return false;
+  if(activeIndustry!=="all"&&i.industry!==activeIndustry)return false;
   return terms.every(function(t){return i.keys.indexOf(t)>-1;});
  }).sort(function(a,b){
   var sa=(a.bundle===prof.bundle?2:0)+(saved.indexOf(a.key)>-1?1:0);
   var sb=(b.bundle===prof.bundle?2:0)+(saved.indexOf(b.key)>-1?1:0);
   return sb-sa;
  });
- var shown=hits.slice(0,60);
+ var shown=hits.slice(0,shownLimit);
  el("vvItems").innerHTML=shown.length?shown.map(function(i){return itemCard(i);}).join(""):
   '<article class="vv-card"><h3>Nothing matches — and that\'s fine.</h3><p>Try a shorter word, or ask Iyanu directly and your question gets a personal answer.</p><div class="vv-actions"><a class="btn btn-primary btn-sm" href="'+WA+encodeURIComponent("I searched my Value Vault and need help finding the right next step.")+'" target="_blank" rel="noopener">Ask Iyanu on WhatsApp →</a></div></article>';
  if(el("vvItemCount"))el("vvItemCount").textContent="Showing "+shown.length.toLocaleString("en-US")+" of "+hits.length.toLocaleString("en-US")+" matching items"+
-  (hits.length>shown.length?" — search or pick a bundle to narrow it down.":".")+
+  (hits.length>shown.length?" — showing in batches so the Vault stays fast; use Show more, search, or filters.":".")+
   (saved.length?" You have "+saved.length+" saved for later.":"");
+ var moreBtn=el("vvMore");
+ if(moreBtn){
+  moreBtn.hidden=hits.length<=shown.length;
+  moreBtn.textContent="Show more ("+(hits.length-shown.length).toLocaleString("en-US")+" remaining)";
+ }
 }
 
 /* ---------- gate mini-vault (immediately after signup) ---------- */
@@ -19626,7 +20179,7 @@ function renderGateVault(){
   '<div class="gv-total">'+TOTAL.toLocaleString("en-US")+' value items</div>'+
   '<p>'+top.map(function(x){return "<b>"+x.n.toLocaleString("en-US")+"</b> "+esc(x.label);}).join(" · ")+' — counted live from the site, matched first to '+(l.challenge?("your challenge: “"+esc(l.challenge)+"”"):"your business")+'.</p>'+
   '<ul><li><b>Today:</b> '+esc(prof.today)+'</li>'+
-  '<li><b>Then:</b> your 7-day starter plan, nine bundles, search and saved-for-later — all inside.</li>'+
+  '<li><b>Then:</b> your 7-day starter plan, nine bundles, shelf + industry filters, search and saved-for-later — all inside.</li>'+
   '<li><b>Free means insight:</b> audits, scores, templates and tools. Building is paid work from $250.</li></ul>';
 }
 window.__rsRenderGateVault=renderGateVault;
@@ -19655,7 +20208,7 @@ document.addEventListener("click",function(e){
  }
  var bundle=e.target.closest?e.target.closest("[data-vv-bundle]"):null;
  if(bundle){
-  activeBundle=bundle.dataset.vvBundle;savedOnly=false;renderItems();
+  activeBundle=bundle.dataset.vvBundle;savedOnly=false;shownLimit=36;renderItems();
   var ex=el("vv-explore");if(ex)ex.scrollIntoView({behavior:"smooth",block:"start"});
   return;
  }
@@ -19663,10 +20216,10 @@ document.addEventListener("click",function(e){
  if(filter){
   if(filter.dataset.vvFilter==="saved"){savedOnly=true;}
   else{savedOnly=false;activeBundle=filter.dataset.vvFilter;}
-  renderItems();
+  shownLimit=36;renderItems();
  }
 });
-if(el("vvSearch"))el("vvSearch").addEventListener("input",renderItems);
+if(el("vvSearch"))el("vvSearch").addEventListener("input",function(){shownLimit=36;renderItems();});
 
 /* ============================================================
    RECOMMENDED TOOLS — affiliate-ready data array.
@@ -19764,6 +20317,99 @@ function renderAffiliateManager(){
   });
  });
 }
+
+/* ---------- new shelves: detail modal, copy, pagination ---------- */
+var activeShelf="all",activeIndustry="all",shownLimit=36;
+var itemByKey={};items.forEach(function(i){itemByKey[i.key]=i;});
+var lastFocus=null;
+function detailHtml(it){
+ var d=it.detail,h="";
+ h+='<span class="vv-type">'+esc(it.type)+' · '+esc(bundleTitle(it.bundle))+(it.industry?' · '+esc(it.industry):"")+'</span>';
+ h+='<h3 id="vvModalTitle">'+esc(it.title)+'</h3>';
+ if(d.kind==="script"||d.kind==="prompt"){
+  h+='<p class="vv-modal-sub">'+(d.kind==="script"?esc(d.channel)+" script":"AI / business prompt")+' — replace every [bracket] with your details, then send or paste.</p>';
+  h+='<pre class="vv-copytext" id="vvCopyText">'+esc(d.body)+'</pre>';
+  h+='<div class="vv-actions"><button type="button" class="btn btn-primary btn-sm" data-vv-copy>Copy text</button><span class="vv-copied" role="status" aria-live="polite"></span></div>';
+ }else if(d.kind==="checklist"){
+  h+='<p class="vv-modal-sub">Work top to bottom. Ticks stay on this screen for your session — save the checklist to return to it.</p><div class="vv-checks">';
+  d.steps.forEach(function(s,i){
+   h+='<label class="vv-check"><input type="checkbox" data-vv-check="'+i+'"><span>'+esc(s)+'</span></label>';
+  });
+  h+='</div><p class="vv-check-count" role="status" aria-live="polite">0 of '+d.steps.length+' done</p>';
+ }else if(d.kind==="playbook"){
+  h+='<div class="rt-row"><b>Who it\'s for</b><p>'+esc(d.audience)+'</p></div>';
+  h+='<div class="rt-row"><b>The problem</b><p>'+esc(d.problem)+'</p></div>';
+  h+='<div class="rt-row"><b>The 3-step play</b><ol class="vv-steps">'+d.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join("")+'</ol></div>';
+  h+='<div class="rt-row"><b>Message angle</b><p>'+esc(d.angle)+'</p></div>';
+  h+='<div class="rt-row"><b>Call to action</b><p>'+esc(d.cta)+'</p></div>';
+ }else if(d.kind==="worksheet"){
+  h+='<p class="vv-modal-sub">Fill in your numbers, then apply the formula. Nothing you type here is sent or stored.</p><div class="vv-fields">';
+  d.fields.forEach(function(f){
+   h+='<label class="vv-field"><span>'+esc(f)+'</span><input type="text" inputmode="decimal" placeholder="Your number / note"></label>';
+  });
+  h+='</div><div class="rt-row"><b>Formula</b><p>'+esc(d.formula)+'</p></div>';
+  h+='<div class="rt-row"><b>Decision rule</b><p>'+esc(d.decision)+'</p></div>';
+ }else if(d.kind==="hook"){
+  h+='<p class="vv-modal-sub">'+esc(d.formula)+' formula · topic: '+esc(d.topic)+'</p>';
+  h+='<pre class="vv-copytext" id="vvCopyText">'+esc(d.line)+'</pre>';
+  h+='<div class="rt-row"><b>Angle</b><p>'+esc(d.angle)+'</p></div>';
+  h+='<div class="rt-row"><b>Proof / demo to show</b><p>'+esc(d.proof)+'</p></div>';
+  h+='<div class="rt-row"><b>Call to action</b><p>'+esc(d.cta)+'</p></div>';
+  h+='<div class="vv-actions"><button type="button" class="btn btn-primary btn-sm" data-vv-copy>Copy hook</button><span class="vv-copied" role="status" aria-live="polite"></span></div>';
+ }
+ h+='<div class="vv-actions" style="margin-top:16px">'+
+    '<button type="button" class="btn btn-ghost btn-sm vv-save" data-vv-save="'+esc(it.key)+'" aria-pressed="'+(saved.indexOf(it.key)>-1?"true":"false")+'">'+(saved.indexOf(it.key)>-1?"Saved ✓":"Save for later")+'</button>'+
+    '<a class="btn btn-primary btn-sm" href="#contact" data-nav="contact" data-scroll="audit-builder" data-vv-close-link>Get Your Free Revenue Audit →</a>'+
+    '<a class="btn btn-ghost btn-sm" href="'+WA+encodeURIComponent("I opened \""+it.title+"\" in my Value Vault and want help applying it to my business.")+'" target="_blank" rel="noopener">Ask Iyanu to apply this</a></div>';
+ return h;
+}
+function openDetail(key){
+ var it=itemByKey[key];if(!it||!it.detail)return;
+ var modal=el("vvModal");if(!modal)return;
+ lastFocus=document.activeElement;
+ el("vvModalBody").innerHTML=detailHtml(it);
+ modal.hidden=false;document.body.style.overflow="hidden";
+ var close=el("vvModalClose");if(close)close.focus();
+}
+function closeDetail(){
+ var modal=el("vvModal");if(!modal||modal.hidden)return;
+ modal.hidden=true;document.body.style.overflow="";
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+document.addEventListener("click",function(e){
+ var open=e.target.closest?e.target.closest("[data-vv-open]"):null;
+ if(open){openDetail(open.dataset.vvOpen);return;}
+ if(e.target.id==="vvModal"||(e.target.closest&&e.target.closest("#vvModalClose"))){closeDetail();return;}
+ if(e.target.closest&&e.target.closest("[data-vv-close-link]")){closeDetail();return;}
+ var copy=e.target.closest?e.target.closest("[data-vv-copy]"):null;
+ if(copy){
+  var pre=el("vvCopyText"),note=copy.parentNode.querySelector(".vv-copied");
+  var done=function(){if(note)note.textContent="Copied ✓ — now replace the [brackets].";};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(pre.textContent).then(done,function(){fallbackCopy(pre,done);});
+  }else fallbackCopy(pre,done);
+  return;
+ }
+ var more=e.target.closest?e.target.closest("#vvMore"):null;
+ if(more){shownLimit+=36;renderItems();return;}
+});
+function fallbackCopy(pre,done){
+ var ta=document.createElement("textarea");ta.value=pre.textContent;
+ ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+ ta.select();try{document.execCommand("copy");done();}catch(err){}
+ document.body.removeChild(ta);
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail();});
+document.addEventListener("change",function(e){
+ if(e.target.matches&&e.target.matches("[data-vv-check]")){
+  var boxes=document.querySelectorAll("[data-vv-check]"),done=0;
+  boxes.forEach(function(b){if(b.checked)done++;});
+  var label=document.querySelector(".vv-check-count");
+  if(label)label.textContent=done+" of "+boxes.length+" done"+(done===boxes.length?" — checklist complete. Save it and pick the next leak.":"");
+ }
+ if(e.target.id==="vvShelf"){activeShelf=e.target.value;shownLimit=36;renderItems();}
+ if(e.target.id==="vvIndustry"){activeIndustry=e.target.value;shownLimit=36;renderItems();}
+});
 
 /* ---------- search index additions ---------- */
 if(window.SEARCH_INDEX){
