@@ -2471,6 +2471,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="tick">✓</span><span>Free Revenue Audit included<small>Tell us about your business and Iyanu reviews where customers slip away.</small></span></li>
 <li><span class="tick">✓</span><span>You're in safe hands<small>Your information stays private. No spam, ever.</small></span></li>
 <li><span class="tick">✓</span><span>Iyanu personally reviews every submission<small>One clear next step, replied on WhatsApp or email.</small></span></li>
+<li><span class="tick">✓</span><span>Your Value Vault opens immediately<small>Hundreds of insights, demos, templates, tools and proof — counted honestly, matched to your challenge, with a first win for today.</small></span></li>
 <li><span class="tick">✓</span><span>Members save 30% on every project<small>Websites, email, automation, AI video, chatbots and more.</small></span></li>
 </ul>
 <div class="gate-proof" aria-label="Proof from real work">
@@ -2514,7 +2515,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <fieldset class="field"><legend>What do you want help with? *</legend>
 <div class="help-pills" id="gHelp"></div></fieldset>
 <p class="form-error" id="gError2" role="alert"></p>
-<button class="gate-btn" type="submit" id="gateSubmit">Enter The Revenue System</button>
+<button class="gate-btn" type="submit" id="gateSubmit">Sign up &amp; open my Value Vault</button>
 <button class="gate-back" id="gateBack" type="button">← Back</button>
 </div>
 </form>
@@ -2533,7 +2534,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <a class="btn btn-primary btn-sm" id="gFallbackWa" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website." target="_blank" rel="noopener">Send via WhatsApp →</a>
 <a class="btn btn-ghost btn-sm" id="gFallbackMail" href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Revenue%20System%20enquiry&body=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.">Send by email</a>
 </div></div>
-<button class="gate-btn" id="gateEnter" type="button" style="margin-top:18px">Enter The Revenue System →</button>
+<div class="gate-vault" id="gateVault" role="status"></div>
+<button class="gate-btn" id="gateEnter" type="button" style="margin-top:18px">Open my Value Vault →</button>
+<button class="gate-back" id="gateEnterHome" type="button">Enter the full site instead →</button>
 <a class="gate-wa" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20I%20just%20completed%20the%20welcome%20form%20on%20the%20Revenue%20System%20site." target="_blank" rel="noopener">Chat on WhatsApp →</a>
 <button class="gate-back" id="gateCommunity" type="button">Join the community — 30% off all projects</button>
 </div>
@@ -2572,7 +2575,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h2 id="wbTitle">Welcome back — you're in safe hands.</h2>
 <p id="wbText">Pick up where you left off: score your revenue leaks, grab a free tool, or book a call with Iyanu.</p></div>
 <div class="wb-actions">
-<a class="btn btn-emerald" href="#resources" data-nav="resources" data-scroll="leak-finder">Revenue Leak Audit quiz →</a>
+<a class="btn btn-emerald" href="#value-vault" data-nav="value-vault">Open my Value Vault →</a>
+<a class="btn btn-ghost-light" href="#resources" data-nav="resources" data-scroll="leak-finder">Revenue Leak Audit quiz</a>
 <a class="btn btn-ghost-light" href="#resources" data-nav="resources" data-scroll="lead-magnets">Free lead magnets</a>
 <a class="btn btn-ghost-light" href="#contact" data-nav="contact" data-scroll="book-a-call">Book a call</a>
 </div></div></div>
@@ -2601,7 +2605,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <span class="uf-go">Read today's insight →</span></a>
 <div class="pc-founder"><img src="data:image/webp;base64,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" alt="Iyanu David, founder of Revenue System" width="116" height="116" loading="lazy" decoding="async" data-asset-key="iyanu-headshot">
 <p><b>Iyanu David</b> — cool, calm, intelligent. “Don't Take My Simplicity For Stupidity.” Read our <a href="#welcome-home" data-nav="welcome-home" data-scroll="values-charter" style="color:var(--mint);font-weight:750">Values Charter</a> before you trust us with anything.</p></div>
-<p class="pc-skip">Prefer to look around first? <a href="#work" data-nav="work">Skip to the portfolio →</a> · <a href="#demos" data-nav="demos">Browse 70 Demo Projects →</a></p>
+<p class="pc-skip">Signed up already? <a href="#value-vault" data-nav="value-vault">Open your Value Vault →</a> · Prefer to look around first? <a href="#work" data-nav="work">Skip to the portfolio →</a> · <a href="#demos" data-nav="demos">Browse 70 Demo Projects →</a></p>
 </div></section>
 <div class="hero"><div class="wrap hero-in">
 <div class="hero-grid">
@@ -7253,8 +7257,26 @@ This static page stores <b>no passwords</b> and cannot enforce a login by itself
 <a class="btn btn-primary" href="#owner-hub" data-nav="owner-hub" data-scroll="demo-template">Demo Library Template ↓</a>
 <a class="btn btn-primary" href="#owner-hub" data-nav="owner-hub" data-scroll="launch-pack">Launch Pack — Manual Orders ↓</a>
 <a class="btn btn-primary" href="#owner-hub" data-nav="owner-hub" data-scroll="ri-automation">Revenue Intelligence Automation ↓</a>
+<a class="btn btn-primary" href="#owner-hub" data-nav="owner-hub" data-scroll="affiliate-manager">Affiliate Link Manager ↓</a>
 </div>
 
+
+<div class="tool-sec" id="affiliate-manager">
+<p class="eyebrow">Owner tools — Affiliate links</p>
+<h2 style="font-size:clamp(26px,3.6vw,40px)">Affiliate Link Manager: legitimate, disclosed, secure.</h2>
+<p style="color:var(--muted);max-width:860px">Track each program from application to live link. <b style="color:var(--ink)">Only paste a tracked URL after the program approves you</b> and it is your own link from the official dashboard. <b style="color:var(--ink)">Systeme.io is Active — tracked link live</b> on the public <a href="#recommended-tools" data-nav="recommended-tools" style="color:var(--accent-text);font-weight:750">Recommended Tools</a> page, marked as an affiliate link with <code>rel="sponsored noopener"</code>. GoHighLevel, Shopify, n8n, Webflow, Hostinger and Kajabi still link to their official sites and earn nothing until their own tracked URLs are issued — honestly labelled. Recommended order: <b style="color:var(--ink)">Systeme.io, GoHighLevel, Shopify</b> first; n8n, Webflow and Hostinger after payout-route checks; Kajabi last, only if it fits without pressuring you into a paid account.</p>
+<div class="placeholder"><b>Security rules — never break these</b>
+Apply only on each tool's official website. Use a unique password + two-factor authentication for every program. <b>Never</b> paste passwords, bank details, tax IDs, card details or one-time codes into this page, chat, or the website. Payout details belong only inside the program's official dashboard. This manager stores only status, your public tracked URL, payout method name, minimum payout and last-checked date — on this device only.</div>
+<div id="affManager"></div>
+<h3 style="font-size:22px;margin-top:30px">Activation checklist</h3>
+<ol class="lp-steps">
+<li><div><h4>Apply on the official site</h4><p>Use your business email, describe The Revenue System honestly (website, audience, how the tool is recommended), and accept the program terms. No bought traffic, no self-referrals, no income claims.</p></div></li>
+<li><div><h4>Wait for approval — then copy your tracked link</h4><p>Approval first, link second. A link copied from another creator earns them, not you, and can breach program terms.</p></div></li>
+<li><div><h4>Send the approved link to Jett for the website edit</h4><p>It is swapped into the <code>RS_RECOMMENDED_TOOLS</code> data array; the button then reads “affiliate link” and carries <code>rel="sponsored noopener"</code> with safe <code>target="_blank"</code> automatically. The disclosure is already live on Recommended Tools, the footer and the Trust Center.</p></div></li>
+<li><div><h4>UTM naming convention</h4><p>Where a program allows extra parameters, use: <code>utm_source=revenue-system&amp;utm_medium=affiliate&amp;utm_campaign=recommended-tools&amp;utm_content=TOOLNAME</code> (lowercase, hyphens). Never add parameters a program forbids.</p></div></li>
+<li><div><h4>Check monthly</h4><p>Open each official dashboard, confirm the link still tracks, note the last-checked date above, and remove any program whose terms or payout route no longer fit.</p></div></li>
+</ol>
+</div>
 
 <div class="tool-sec" id="ri-automation">
 <p class="eyebrow">Owner tools — Revenue Intelligence</p>
@@ -9073,6 +9095,12 @@ DM me "AUDIT" or tap the link in bio. Bring customers back. Earn more.
 <p style="margin-top:20px;color:var(--muted)">Read the full welcome: <a href="#welcome-home" data-nav="welcome-home" data-scroll="values-charter" style="font-weight:800;color:var(--accent-text)">Values Charter</a> · <a href="#founder-letter" data-nav="founder-letter" style="font-weight:800;color:var(--accent-text)">Founder Letter</a> · <a href="#ask-anything" data-nav="ask-anything" style="font-weight:800;color:var(--accent-text)">Ask Anything</a></p>
 </div></section>
 
+<section class="trust-sec" id="trust-affiliate" aria-labelledby="trust-affiliate-h"><div class="wrap" style="padding-inline:0">
+<p class="eyebrow">Affiliate &amp; referral links</p>
+<h2 id="trust-affiliate-h">Recommendations first. Commissions second, disclosed always.</h2>
+<p style="color:var(--muted);max-width:56em">Some links on this page may be affiliate links. If you buy through them, Iyanu David Digital Revenue System may earn a commission at no extra cost to you. We only recommend tools that fit the system we would build for you, and you can always ask us before buying.</p>
+<p style="color:var(--muted);max-width:56em">How it works here: a tool is recommended because it fits a real system we build — never because of its commission rate. Affiliate links, when live, are marked as affiliate links and use <code>rel="sponsored noopener"</code>. No discount, bonus or earnings are promised to you for using any link, prices are set by each tool, and free options are recommended first where they do the job. See <a href="#recommended-tools" data-nav="recommended-tools" style="color:var(--accent-text);font-weight:750">Recommended Tools</a> for the honest guide.</p>
+</div></section>
 <section class="trust-sec" id="trust-contact" aria-labelledby="trust-contact-h"><div class="wrap" style="padding-inline:0">
 <p class="eyebrow">Contact, escalation &amp; corrections</p>
 <h2 id="trust-contact-h">One voice. Personally.</h2>
@@ -9774,6 +9802,7 @@ Iyanu David Digital Revenue System, No. 59, Elesare, Akure South Local Governmen
 <p class="hero-proofline"><span><b>Already paying for a tool?</b></span><span>The audit checks what you have before recommending anything new — free options first where they do the job.</span></p>
 </div></div>
 <section aria-labelledby="int-h"><div class="wrap">
+<div class="svc-proof-banner" style="margin:0 0 34px"><div><b>Choosing a tool to buy?</b><p>Recommended Tools explains GoHighLevel, Systeme.io, Shopify, n8n, Webflow, Hostinger and Kajabi honestly — who each fits, the caution, and our affiliate disclosure.</p></div><a class="btn btn-emerald" href="#recommended-tools" data-nav="recommended-tools">See Recommended Tools →</a></div>
 <p class="eyebrow">Filter by category</p>
 <h2 id="int-h">What each tool connects — and what it earns.</h2>
 <div class="case-filters" role="group" aria-label="Filter integrations by category">
@@ -11389,6 +11418,103 @@ Thank you for choosing us before. We'd love to look after you again.
 </div></section>
 </div>
 
+<!-- ===== VALUE VAULT: immediate post-signup dashboard ===== -->
+<div class="page" data-page="value-vault">
+<div class="wrap" style="padding-top:34px">
+<div class="vv-hero">
+<p class="eyebrow" style="color:var(--mint)">Your Value Vault · Open now</p>
+<h1 id="vvTitle">Your Value Vault is open.</h1>
+<p class="lead" id="vvLead" style="color:#C7D6E8">Everything below is already yours to use — free insight, tools, templates, proof and examples, matched to your business. Free means insight and resources; the building is paid work, done properly, from $250 (members save 30%).</p>
+<div class="vv-total"><b id="vvTotal">—</b><span>value items open to you right now<br><small id="vvTotalNote">Counted live from the shelves below.</small></span></div>
+<div class="vv-chips" id="vvCounts" aria-label="Value Vault contents by shelf"></div>
+<div class="hero-ctas" style="margin-top:24px">
+<a class="btn btn-emerald" href="#contact" data-nav="contact" data-scroll="audit-builder">Get Your Free Revenue Audit →</a>
+<a class="btn btn-ghost-light" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20I%20just%20opened%20my%20Value%20Vault%20and%20want%20help%20choosing%20my%20first%20step." target="_blank" rel="noopener">Ask Iyanu on WhatsApp</a>
+</div>
+</div>
+
+<section aria-labelledby="vv-start-h" style="padding:44px 0 8px">
+<p class="eyebrow">Start here · Matched to you</p>
+<h2 id="vv-start-h" style="font-size:clamp(26px,3.8vw,40px)">Your first moves, in order.</h2>
+<p class="lead" id="vvMatchNote" style="margin-top:12px"></p>
+<div class="vv-grid" id="vvStart" style="margin-top:22px"></div>
+</section>
+
+<section aria-labelledby="vv-plan-h" style="padding:40px 0 8px">
+<div class="vv-plan">
+<div>
+<p class="eyebrow">First win today</p>
+<h2 id="vv-plan-h" style="font-size:clamp(24px,3.4vw,36px)">Do this one thing today.</h2>
+<p id="vvToday" style="color:var(--muted);margin-top:12px"></p>
+<p style="margin-top:14px"><b id="vvProgressLabel">0 of 7 done</b> <span style="color:var(--muted)">— tap a day when it's done. Progress is remembered on this device.</span></p>
+<div class="vv-progress" aria-hidden="true"><i id="vvProgressFill"></i></div>
+</div>
+<ol class="vv-days" id="vvPlan"></ol>
+</div>
+</section>
+
+<section aria-labelledby="vv-bundles-h" style="padding:44px 0 8px">
+<p class="eyebrow">Nine bundles · One system</p>
+<h2 id="vv-bundles-h" style="font-size:clamp(26px,3.8vw,40px)">Pick the leak. Open the bundle.</h2>
+<div class="vv-grid" id="vvBundles" style="margin-top:22px"></div>
+</section>
+
+<section aria-labelledby="vv-search-h" style="padding:44px 0 8px" id="vv-explore">
+<p class="eyebrow">Search the whole Vault</p>
+<h2 id="vv-search-h" style="font-size:clamp(26px,3.8vw,40px)">Find anything in seconds.</h2>
+<label for="vvSearch" style="position:absolute;left:-9999px">Search the Value Vault</label>
+<input class="faq-search" id="vvSearch" type="search" placeholder="Search insights, demos, services, templates… try “win-back”, “clinic”, “WhatsApp”" autocomplete="off" enterkeyhint="search" style="margin-top:18px">
+<div class="faq-cats" id="vvFilters" role="group" aria-label="Filter Value Vault by bundle" style="margin-top:14px"></div>
+<p id="vvItemCount" role="status" aria-live="polite" style="color:var(--muted);margin-top:12px"></p>
+<div class="vv-grid" id="vvItems" style="margin-top:16px"></div>
+</section>
+
+<section aria-labelledby="vv-tools-h" style="padding:44px 0 64px">
+<div class="svc-proof-banner">
+<div><b id="vv-tools-h">Recommended Tools — chosen for the system, not the commission.</b>
+<p>GoHighLevel, Systeme.io, Shopify, n8n, Webflow, Hostinger and Kajabi explained honestly: who each fits, what it earns, and the caution before you buy. Ask Iyanu before paying for anything.</p></div>
+<a class="btn btn-emerald" href="#recommended-tools" data-nav="recommended-tools">See Recommended Tools →</a>
+</div>
+<div class="hero-ctas" style="margin-top:26px">
+<a class="btn btn-primary" href="#contact" data-nav="contact" data-scroll="audit-builder">Get Your Free Revenue Audit →</a>
+<a class="btn btn-ghost" href="#path-chooser" data-nav="path-chooser">Path Chooser — 2 minutes</a>
+<a class="btn btn-ghost" href="#community" data-nav="community" data-scroll="welcome-circle">Join the free Welcome Circle</a>
+</div>
+</section>
+</div>
+</div>
+
+<!-- ===== RECOMMENDED TOOLS: affiliate-ready, honest until links are approved ===== -->
+<div class="page" data-page="recommended-tools">
+<div class="wrap" style="padding-top:34px">
+<p class="crumb">iyanu-david / <b>recommended-tools</b></p>
+<p class="eyebrow">Recommended Tools · Honest first</p>
+<h1 style="font-size:clamp(36px,5.4vw,60px);font-weight:900">Tools we'd build your system on — <span class="serif">explained before you buy.</span></h1>
+<p class="lead" style="margin-top:16px">Every tool below is one I build with or set up for clients. For each: who it fits, the problem it solves, how it earns or retains customers, and the honest caution. Free options first where they do the job — never buy a tool because a page told you to.</p>
+<div class="vv-disclosure" role="note">
+<b>Affiliate disclosure.</b> Some links on this page may be affiliate links. If you buy through them, Iyanu David Digital Revenue System may earn a commission at no extra cost to you. We only recommend tools that fit the system we would build for you, and you can always ask us before buying.
+<p id="rtStatus" style="margin:10px 0 0"></p>
+</div>
+<div class="vv-grid" id="rtGrid" style="margin-top:26px"></div>
+
+<section aria-labelledby="rt-choose-h" style="padding:48px 0 8px">
+<p class="eyebrow">Before you buy anything</p>
+<h2 id="rt-choose-h" style="font-size:clamp(26px,3.8vw,40px)">The calm way to choose a tool.</h2>
+<div class="vv-grid" style="margin-top:22px">
+<article class="vv-card"><span class="vv-type">Step 1</span><h3>Audit what you already pay for</h3><p>Most businesses already own half the system. The Free Revenue Audit checks your current tools before recommending anything new.</p><a class="btn btn-primary btn-sm" href="#contact" data-nav="contact" data-scroll="audit-builder">Audit my tools — free →</a></article>
+<article class="vv-card"><span class="vv-type">Step 2</span><h3>Match the tool to the leak</h3><p>Missed follow-ups need a CRM or automation. Repeat orders need email and loyalty. A course needs a course platform. Buy for the leak, not the logo.</p><a class="btn btn-ghost btn-sm" href="#value-vault" data-nav="value-vault">Open my Value Vault →</a></article>
+<article class="vv-card"><span class="vv-type">Step 3</span><h3>Ask before you pay</h3><p>Message Iyanu with your business and budget. If a free option does the job, he'll say so — that's the Values Charter in practice.</p><a class="btn btn-ghost btn-sm" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20Which%20tool%20fits%20my%20business%3F" target="_blank" rel="noopener">Ask Iyanu which tool fits me →</a></article>
+</div>
+<p style="color:var(--muted);margin-top:26px;max-width:56em">Honest labels: “Start with Systeme.io — affiliate link” is Iyanu's tracked Systeme.io affiliate link. “Visit official site” links go to the tool's own public website and earn nothing. No discount, bonus or commission is promised to you for using any link, and prices are set by each tool — always check the official page before paying. See also the <a href="#integrations" data-nav="integrations" style="color:var(--accent-text);font-weight:750">Integrations Directory</a> for what each tool connects, and the <a href="#trust-center" data-nav="trust-center" data-scroll="trust-affiliate" style="color:var(--accent-text);font-weight:750">Trust Center</a> for how recommendations work here.</p>
+<div class="hero-ctas" style="margin-top:22px">
+<a class="btn btn-primary" href="#contact" data-nav="contact" data-scroll="audit-builder">Get Your Free Revenue Audit →</a>
+<a class="btn btn-ghost" href="#value-vault" data-nav="value-vault">Back to my Value Vault</a>
+</div>
+</section>
+<div style="height:56px"></div>
+</div>
+</div>
+
 <div class="page" data-page="demo-detail">
 <div class="wrap" id="demoDetailWrap" style="padding-top:34px;padding-bottom:20px"></div>
 </div>
@@ -11397,12 +11523,12 @@ Thank you for choosing us before. We'd love to look after you again.
 <span class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJldmVudWUgU3lzdGVtIGxvZ28iPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMEIyNTQ1Ii8+CiAgPCEtLSBDaXJjdWxhciByZXR1cm4gYXJyb3cgLS0+CiAgPHBhdGggZD0iTSAzOTIgMTk2IEEgMTQ4IDE0OCAwIDEgMCA0MDQgMzAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM2RUU3QjciIHN0cm9rZS13aWR0aD0iMzAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0gNDA0IDIzOCBMIDQxOCAzMTggTCAzNDIgMjkyIFoiIGZpbGw9IiM2RUU3QjciLz4KICA8IS0tIFRocmVlIHJpc2luZyBiYXJzIC0tPgogIDxyZWN0IHg9IjE2OCIgeT0iMzAwIiB3aWR0aD0iNDQiIGhlaWdodD0iODQiIHJ4PSIxNCIgZmlsbD0iIzEwQjk4MSIvPgogIDxyZWN0IHg9IjIzNCIgeT0iMjUyIiB3aWR0aD0iNDQiIGhlaWdodD0iMTMyIiByeD0iMTQiIGZpbGw9IiMxMEI5ODEiLz4KICA8cmVjdCB4PSIzMDAiIHk9IjIwNCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE4MCIgcng9IjE0IiBmaWxsPSIjNkVFN0I3Ii8+Cjwvc3ZnPgo=" alt="Revenue System logo — three rising green bars inside a circular return arrow on a navy rounded square" width="512" height="512" loading="lazy" decoding="async"><span><span class="wm" style="font-size:18px"><span class="wm-a">Revenue</span> <span class="wm-b">System</span></span> · Iyanu David Digital Revenue System<br><span class="foot-tagline">Bring customers back. Earn more.</span><br><span style="font-size:14px">Reactivate. Retain. Repeat revenue.</span></span></span>
 <nav class="foot-links" aria-label="Footer">
 <a href="#clinics" data-nav="clinics">For Clinics</a><a href="#cliniques-fr" data-nav="cliniques-fr" lang="fr">Pour les cliniques (FR)</a><a href="#pricing" data-nav="pricing" data-scroll="roi-examples">ROI Examples</a><a href="#pricing" data-nav="pricing" data-scroll="scoped-examples">Scoped Pricing Examples</a><a href="#videos" data-nav="videos" data-scroll="reelverse-series">Reelverse Series</a><a href="#blog" data-nav="blog">Blog (10 Articles)</a><a href="#resources" data-nav="resources" data-scroll="lead-magnets">Free Tools</a><a href="#fitness" data-nav="fitness">For Fitness Coaches</a><a href="#saas" data-nav="saas">For SaaS &amp; AI Brands</a><a href="#blog" data-nav="blog">Blog / Insights</a><a href="#client-hub" data-nav="client-hub">Client Hub</a><a href="#services" data-nav="services">Services</a><a href="#systems" data-nav="systems">Systems in Action</a><a href="#demos" data-nav="demos">Demo Library (70 Demos)</a><a href="#systems" data-nav="systems" data-scroll="email-showcase">Email Sequences</a><a href="#systems" data-nav="systems" data-scroll="automation-gallery">Automation Gallery</a><a href="#systems" data-nav="systems" data-scroll="chatbot-demos">Chatbot Demos</a><a href="#systems" data-nav="systems" data-scroll="compare">Honest Comparison</a><a href="#work" data-nav="work">Work</a><a href="#videos" data-nav="videos">Videos</a><a href="#videos" data-nav="videos" data-scroll="video-packages">Video Packages</a><a href="#engineers" data-nav="engineers">Hire Engineers (Waitlist)</a><a href="#resources" data-nav="resources" data-scroll="digital-products">Digital Products</a><a href="#services" data-nav="services" data-scroll="ghl">GoHighLevel (GHL)</a><a href="#services" data-nav="services" data-scroll="kajabi">Kajabi</a><a href="#ecommerce" data-nav="ecommerce">For E-commerce Stores</a><a href="#local-services" data-nav="local-services">For Local Services</a><a href="#creators" data-nav="creators">For Creators &amp; Channels</a><a href="#automotive" data-nav="automotive">For Automotive Services</a><a href="#events" data-nav="events">For Events &amp; Conferences</a><a href="#photography" data-nav="photography">For Photographers &amp; Creatives</a><a href="#mobile-apps" data-nav="mobile-apps">Mobile App Development</a><a href="#saas-mvp" data-nav="saas-mvp">SaaS MVP Development</a><a href="#case-studies" data-nav="case-studies">Case Studies (All 19)</a><a href="#start-here" data-nav="start-here">Start Here</a><a href="#results" data-nav="results">Results &amp; Proof</a><a href="#proof-by-service" data-nav="proof-by-service">Proof by Service (17/17)</a><a href="#integrations" data-nav="integrations">Integrations Directory</a><a href="#press-kit" data-nav="press-kit">Media / Press Kit</a><a href="#maintenance" data-nav="maintenance">Maintenance &amp; Support</a><a href="#seo-geo" data-nav="seo-geo">SEO &amp; GEO</a><a href="#analytics" data-nav="analytics">Analytics &amp; Tracking</a><a href="#partner" data-nav="partner">Partner / Referral</a><a href="#branding-packaging" data-nav="branding-packaging">Branding &amp; Packaging</a><a href="#business-assistants" data-nav="business-assistants">Business Assistants</a><a href="#web-design-process" data-nav="web-design-process">Web Design Process</a><a href="#email-marketing" data-nav="email-marketing">Email Marketing</a><a href="#chatbots" data-nav="chatbots">Chatbots</a><a href="#social-media" data-nav="social-media">Social Media Management</a><a href="#consultation" data-nav="consultation">Business Digital Consultation</a><a href="#lead-generation" data-nav="lead-generation">Lead Generation &amp; Conversion</a><a href="#sample-audit" data-nav="sample-audit">Sample Audit Report</a><a href="#onboarding" data-nav="onboarding">Client Onboarding Pack</a><a href="#sample-proposal" data-nav="sample-proposal">Sample Proposal</a><a href="#share-testimonial" data-nav="share-testimonial">Share a Testimonial</a><a href="#privacy" data-nav="privacy">Privacy Policy</a><a href="#terms" data-nav="terms">Terms of Service</a><a href="#accessibility" data-nav="accessibility">Accessibility</a>
-<a href="#welcome-home" data-nav="welcome-home">Welcome Home</a><a href="#founder-letter" data-nav="founder-letter">Founder Letter</a><a href="#digital-products" data-nav="digital-products">Digital Products</a><a href="#reactivation-toolkit" data-nav="reactivation-toolkit">Reactivation Toolkit ($47)</a><a href="#industry-kits" data-nav="industry-kits">Industry Kits ($67–$97)</a><a href="#bring-customers-back-cohort" data-nav="bring-customers-back-cohort">Cohort ($197 founding)</a><a href="#community" data-nav="community" data-scroll="community-calendar">Community Calendar</a><a href="#community" data-nav="community" data-scroll="welcome-circle">Welcome Circle (Free)</a><a href="#digital-products" data-nav="digital-products" data-scroll="scorecard">Free Scorecard</a><a href="#upgrade-finder" data-nav="upgrade-finder">Upgrade Finder (2-min quiz)</a><a href="#revenue-intelligence" data-nav="revenue-intelligence">Revenue Intelligence — Daily Insight</a><a href="#ask-anything" data-nav="ask-anything">Ask Anything</a><a href="#trust-center" data-nav="trust-center">Trust Center</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#community" data-nav="community">Community</a><a href="#contact" data-nav="contact">Contact</a><a href="#contact" data-nav="contact" data-scroll="book-a-call">Book a Call</a>
+<a href="#value-vault" data-nav="value-vault">Value Vault</a><a href="#recommended-tools" data-nav="recommended-tools">Recommended Tools</a><a href="#welcome-home" data-nav="welcome-home">Welcome Home</a><a href="#founder-letter" data-nav="founder-letter">Founder Letter</a><a href="#digital-products" data-nav="digital-products">Digital Products</a><a href="#reactivation-toolkit" data-nav="reactivation-toolkit">Reactivation Toolkit ($47)</a><a href="#industry-kits" data-nav="industry-kits">Industry Kits ($67–$97)</a><a href="#bring-customers-back-cohort" data-nav="bring-customers-back-cohort">Cohort ($197 founding)</a><a href="#community" data-nav="community" data-scroll="community-calendar">Community Calendar</a><a href="#community" data-nav="community" data-scroll="welcome-circle">Welcome Circle (Free)</a><a href="#digital-products" data-nav="digital-products" data-scroll="scorecard">Free Scorecard</a><a href="#upgrade-finder" data-nav="upgrade-finder">Upgrade Finder (2-min quiz)</a><a href="#revenue-intelligence" data-nav="revenue-intelligence">Revenue Intelligence — Daily Insight</a><a href="#ask-anything" data-nav="ask-anything">Ask Anything</a><a href="#trust-center" data-nav="trust-center">Trust Center</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#community" data-nav="community">Community</a><a href="#contact" data-nav="contact">Contact</a><a href="#contact" data-nav="contact" data-scroll="book-a-call">Book a Call</a>
 <a href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Revenue%20System%20website%20enquiry&body=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.">iyanudaviddigitalrevenues@gmail.com</a>
 <a href="mailto:iyanustandardteckhome@gmail.com?subject=Revenue%20System%20website%20enquiry&body=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.">iyanustandardteckhome@gmail.com</a>
 <a href="mailto:adebowaleiyanuoluwa9@gmail.com?subject=Revenue%20System%20website%20enquiry&body=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.">adebowaleiyanuoluwa9@gmail.com</a>
 <a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website." target="_blank" rel="noopener">WhatsApp</a><a href="https://x.com/revenuesystemss" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/davideiyanuadebowale" target="_blank" rel="noopener">Facebook</a><a href="https://contra.com/iyanu_standard_teck_hom_55jlld3v" target="_blank" rel="noopener">Hire me on Contra</a><a href="https://www.tiktok.com/@revenuesystemsss" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@QuietSystemsExplains" target="_blank" rel="noopener">YouTube</a>
-</nav></div></footer>
+</nav><p style="color:#A9BED6;font-size:13.5px;max-width:62em;margin:18px 0 0">Affiliate disclosure: some links on the Recommended Tools page may be affiliate links. If you buy through them, Iyanu David Digital Revenue System may earn a commission at no extra cost to you. We only recommend tools that fit the system we would build for you, and you can always ask us before buying.</p></div></footer>
 </main></div>
 
 
@@ -11882,6 +12008,7 @@ var TEMPLATES = [
 {title:"Final friendly nudge",body:"Subject: Should we close your file, [Name]?\n\nHi [Name], we haven't heard from you in a while, so we'll assume you're all set.\n\nIf you'd like to return, reply “YES” and we'll send your returning-customer offer. Either way, thank you for choosing us before.\n\n— [Your name]"}
 ];
 
+window.__RS_DATA={SERVICES:SERVICES,SERVICE_PROOF:SERVICE_PROOF,PORTFOLIO:PORTFOLIO,VIDEOS:VIDEOS,BLOG_POSTS:BLOG_POSTS,TEMPLATES:TEMPLATES,CHECKLIST:CHECKLIST};
 /* ---------- helpers ---------- */
 var EMAIL = SITE_CONFIG.email;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -11891,6 +12018,7 @@ function moneyFmt(n){return "$"+Math.round(n).toLocaleString("en-US");}
 /* ---------- navigation + entry gate ---------- */
 var PAGES=[
 {id:"home",label:"Home",icon:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'},
+{id:"value-vault",label:"Value Vault — Start Here",icon:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/>'},
 {id:"path-chooser",label:"Path Chooser — Start",icon:'<path d="M12 21v-6m0 0-5-4V4m5 11 5-4V4"/><circle cx="7" cy="4" r="1.6"/><circle cx="17" cy="4" r="1.6"/>'},
 {id:"revenue-intelligence",label:"Revenue Intelligence — Daily Insight",icon:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/>'},
 {id:"upgrade-finder",label:"Upgrade Finder — Next Upgrades",icon:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="m14 6 4-3 3 3"/>'},
@@ -11931,6 +12059,7 @@ var PAGES=[
 {id:"saas-mvp",label:"SaaS MVP Development",icon:'<path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2M14 4c3-1.5 6-1.5 6-1.5S20 6.5 18.5 9.5L12 16l-4-4z"/><circle cx="15" cy="9" r="1.6"/>'},
 {id:"lead-generation",label:"Lead Generation & Conversion",icon:'<path d="M4 4h16l-6 7v6l-4 2v-8z"/>'},
 {id:"integrations",label:"Integrations Directory",icon:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'},
+{id:"recommended-tools",label:"Recommended Tools",icon:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>'},
 {id:"pricing",label:"Pricing",gated:true,icon:'<path d="M12 2v20M17 6.5c-.8-1.2-2.6-2-5-2-3 0-5 1.6-5 3.7 0 5 10 2.6 10 7.1 0 2.1-2 3.7-5 3.7-2.4 0-4.2-.8-5-2"/>'},
 {id:"community",label:"Community",icon:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.6.7 2.7 2.2 3.1 4.6"/>'},
 {id:"digital-products",label:"Digital Products",icon:'<path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/>'},
@@ -11969,7 +12098,7 @@ PAGES.forEach(function(p){
 var pageEls={}; document.querySelectorAll(".page").forEach(function(el){pageEls[el.dataset.page]=el;});
 if(unlocked)document.querySelectorAll("[data-lock]").forEach(function(l){l.textContent="✓";});
 var titles={}; PAGES.forEach(function(p){titles[p.id]=p.label+" — Revenue System | Iyanu David";});
-titles.home="Revenue System — Double Income From Customers Who Already Paid You | Iyanu David";
+titles.home="Revenue System — Bring Customers Back. Earn More. | Iyanu David";
 titles.clinics="For Physio & Rehab Clinics — Free Clinic Revenue Audit | Revenue System";
 titles["cliniques-fr"]="Pour les cliniques — Audit gratuit des revenus de votre clinique | Revenue System";
 titles.fitness="For Fitness Coaches — Premium Coaching Platforms & Free Fitness Revenue Audit | Revenue System";
@@ -12018,6 +12147,8 @@ titles.onboarding="Client Onboarding Pack — Checklist, Timeline, Revisions & P
 titles["sample-proposal"]="Sample Proposal — Starter, Growth & Scale Options, Labelled Sample | Revenue System";
 titles["share-testimonial"]="Share a Testimonial — Past Clients, Honest Moderation | Revenue System";
 
+titles["value-vault"]="Value Vault — Your Post-Signup Dashboard | Revenue System";
+titles["recommended-tools"]="Recommended Tools — Honest Tool Guide & Affiliate Disclosure | Revenue System";
 titles["welcome-home"]="Welcome Home — Grow Calmly | Revenue System | Iyanu David";
 titles["digital-products"]="Digital Products — Free Scorecard, $47 Reactivation Toolkit, Industry Kits & Cohort | Revenue System";
 titles["ask-anything"]="Ask Anything — Price, Refunds, AI, Trust & Every Question Answered | Revenue System";
@@ -12086,6 +12217,8 @@ integrations:"Integrations directory: GoHighLevel, Kajabi, n8n, Stripe, WhatsApp
 onboarding:"Client onboarding pack: what happens after yes, access/assets/brand/goals checklist, timeline, revisions and payment milestones.",
 "sample-proposal":"A labelled sample proposal with Starter, Growth and Scale options inside the $250–$5,000 anchor, timeline and milestones.",
 "share-testimonial":"Past clients share a testimonial with publishing permission; reviewed by Iyanu before anything is published.",
+"value-vault":"Your Value Vault: hundreds of value items counted live from the site — 200 Revenue Intelligence insights, 70 labelled demos, 182 listed services, 17 proof projects, templates, tools and videos — matched to your challenge with a first win today and a 7-day starter plan. Free insight only; paid work from $250, members save 30%.",
+"recommended-tools":"Recommended Tools explained honestly: GoHighLevel, Systeme.io, Shopify, n8n, Webflow, Hostinger and Kajabi — who each fits, what it earns, the caution before you buy, and a clear affiliate disclosure. Ask Iyanu before paying for anything.",
 "welcome-home":"Welcome home. Grow calmly. A new world of trust and values: Iyanu David, cool calm intelligent, the Values Charter, free Scorecard and one community with two doors.",
 "digital-products":"Digital products ladder: free Bring-Customers-Back Scorecard, $47 founding Reactivation Toolkit, industry kits $67-97, Bring Customers Back cohort $197 founding, community and done-for-you from $250.",
 "ask-anything":"Ask anything: price, refunds, guarantee, AI, where Iyanu is based, who it is not for, products, course and community — every question answered calmly.",
@@ -12501,7 +12634,7 @@ function markEntered(lead){
  document.querySelectorAll("[data-lock]").forEach(function(l){l.textContent="✓";});
  try{window.localStorage.setItem("rs_entered_v1",JSON.stringify({
   name:lead.name||"",email:lead.email||"",phone:lead.phone||"",biz:lead.biz||"",
-  challenge:lead.challenge||"",industry:lead.industry||"",revenue:lead.revenue||"",
+  challenge:lead.challenge||"",industry:lead.industry||"",revenue:lead.revenue||"",help:Array.isArray(lead.help)?lead.help:[],
   at:new Date().toISOString()}));}catch(e){}
  if(typeof refreshWelcomeBack==="function")refreshWelcomeBack();
 }
@@ -12631,12 +12764,14 @@ $("gateForm").addEventListener("submit",function(e){
   industry:$("gIndustry").value.trim(),challenge:challenge,revenue:revenue,help:help};
  markEntered(lead);
  $("gateFormWrap").hidden=true;$("gateThanks").hidden=false;$("gateClose").hidden=true;
+ if(window.__rsRenderVault)window.__rsRenderVault();
  renderWelcome($("gThanksTitle"),$("gThanksText"),lead.name,lead.biz,challenge,
   "The full site is open for you now — services, pricing, portfolio and free resources are all inside.");
  scrollGateCard();
  sendLead(lead,$("gSaveMsg"),$("gFallback"),$("gFallbackWa"),$("gFallbackMail"));
 });
-$("gateEnter").addEventListener("click",function(){closeGate();});
+$("gateEnter").addEventListener("click",function(){closeGate("value-vault");});
+$("gateEnterHome").addEventListener("click",function(){closeGate();});
 $("gateCommunity").addEventListener("click",function(){closeGate("community");});
 
 /* membership form — in-site, posts to the lead database in the background */
@@ -13564,6 +13699,14 @@ add(scoreOf(text,["physio","physiotherapy","rehab","clinic","patients","sports p
  add(scoreOf(text,["press kit","media kit","press","interview","podcast guest","speaking","speaker bio","founder bio","logo download","brand colours","brand colors"]),9,function(){
   botSay("The Media / Press Kit has copy-paste short and long founder bios, the logo and brand colours (Navy #0B2545, Emerald #10B981, Mint #6EE7B7, Cloud #F8FAFC), topics Iyanu can speak and write on — retention, clinic systems, faceless video, automation — plus every social and Contra link.\n\nFor interviews or features, WhatsApp is fastest and Iyanu replies personally.",
    [{label:"Media / Press Kit",nav:"press-kit",solid:true},{label:"Chat on WhatsApp",href:"https://wa.me/2347040542213"}],
+   ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
+ add(scoreOf(text,["value vault","my vault","after i sign up","after signing up","what do i get","welcome dashboard","first win","7 day plan","seven day plan"]),10,function(){
+  botSay("Your Value Vault opens immediately after the welcome form — and you can reopen it any time from the menu.\n\nInside: hundreds of value items counted honestly from the site itself — 200 Revenue Intelligence insights, 70 labelled demo projects, 182 listed services, 17 proof-by-service projects, templates, tools, videos and answers — organised into nine bundles, matched first to your biggest challenge, with a first win for today and a 7-day starter plan.\n\nFree means insight and resources; building is paid work from $250, members save 30%.",
+   [{label:"Open my Value Vault",nav:"value-vault",solid:true},{label:"Free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
+   ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
+ add(scoreOf(text,["affiliate","recommended tools","which tool should i buy","tool recommendation","systeme","hostinger","webflow","commission link","referral link"]),10,function(){
+  botSay("Recommended Tools explains GoHighLevel, Systeme.io, Shopify, n8n, Webflow, Hostinger and Kajabi honestly — who each fits, what it earns, and the caution before you buy.\n\nStraight disclosure: some links there may be affiliate links, and Iyanu may earn a commission at no extra cost to you. Systeme.io is live as a marked affiliate link; the other tool buttons still go to the official sites and earn nothing until their tracked links are issued. No discount or bonus is promised for using any link — and you can always ask Iyanu before buying.",
+   [{label:"See Recommended Tools",nav:"recommended-tools",solid:true},{label:"Integrations Directory",nav:"integrations"},{label:"Free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
    ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
  add(scoreOf(text,["proof by service","proof for each service","project for each service","proof project","show me a project","capable","capability","can you actually do","examples of each service"]),10,function(){
    botSay("Proof by Service maps every one of the 17 categories to its strongest proof project — 17 services, 17 proof projects.\n\nHonest mix: 1 Real client work (Apoclu website platform), 8 Personal projects (including the n8n order automation, this site's entry gate, chat assistant, Reelverse and Scorecard), 7 labelled DEMOs (maintenance report, email sequences, analytics dashboard, consultation roadmap, assistant desk, GHL pipeline and Kajabi funnel) and 1 Concept (Hire-Engineers marketplace).\n\nEach card shows what was built, visible deliverables, the income mechanism, the retention mechanism, and the from-$250 anchor with 30% member saving. Ask me about any service and I will name its proof project.",
@@ -14515,7 +14658,7 @@ refreshWelcomeBack();
  var routes=["#home","#services","#systems","#work","#clinics","#cliniques-fr","#fitness","#saas",
   "#start-here","#results","#integrations","#press-kit","#case-studies","#mobile-apps","#saas-mvp","#automotive","#events","#photography",
   "#ecommerce","#local-services","#creators","#videos","#engineers","#maintenance","#seo-geo",
-  "#analytics","#branding-packaging","#business-assistants","#web-design-process","#email-marketing","#chatbots","#social-media","#consultation","#lead-generation","#pricing","#community","#welcome-home","#founder-letter","#digital-products","#reactivation-toolkit","#industry-kits","#bring-customers-back-cohort","#ask-anything","#trust-center","#resources","#blog","#partner","#about","#contact","#client-hub","#privacy","#terms","#accessibility"];
+  "#analytics","#branding-packaging","#business-assistants","#web-design-process","#email-marketing","#chatbots","#social-media","#consultation","#lead-generation","#pricing","#community","#welcome-home","#founder-letter","#digital-products","#reactivation-toolkit","#industry-kits","#bring-customers-back-cohort","#ask-anything","#trust-center","#resources","#blog","#partner","#about","#contact","#client-hub","#privacy","#terms","#accessibility","#value-vault","#recommended-tools"];
  var sitemap='<?xml version="1.0" encoding="UTF-8"?>\n'+
   "<!-- Revenue System sitemap.\n"+
   "     Pre-filled with the live URL; upload beside index.html.\n"+
@@ -14645,6 +14788,8 @@ var PAGE_KEYWORDS={
  "industry-kits":"industry kits clinics salons restaurants ecommerce coaches templates 67 97 founding",
  "bring-customers-back-cohort":"bring customers back cohort course curriculum download print modules lessons schedule 197 founding sample lesson application apply source",
  "community":"community welcome circle calendar weekly rhythm office hours wins board industry pods membership",
+ "value-vault":"value vault dashboard signup welcome start here bundles saved first win seven day plan matched challenge",
+ "recommended-tools":"recommended tools affiliate gohighlevel systeme shopify n8n webflow hostinger kajabi disclosure commission tools guide",
  "trust-center":"trust center guarantees refunds privacy ai disclosure honesty policy values payments manual delivery whatsapp order"
 };
 PAGES.forEach(function(pg){
@@ -19122,6 +19267,517 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  }
  window.__rsContactOpening=OPENING;
  window.__rsNormalizeContactHref=normalizeHref;
+})();
+</script>
+<style id="value-vault-css">
+/* Value Vault + Recommended Tools (post-signup abundance, honest counts) */
+.vv-hero{background:radial-gradient(720px 420px at 88% -10%,rgba(110,231,183,.18),transparent 62%),linear-gradient(160deg,#0E2A4E,var(--navy) 55%,#081E3A);color:var(--cloud);border-radius:22px;padding:clamp(26px,4.5vw,48px)}
+.vv-hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:900}
+.vv-total{display:flex;align-items:center;gap:18px;margin-top:26px;flex-wrap:wrap}
+.vv-total b{font-size:clamp(52px,8vw,84px);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--mint)}
+.vv-total span{font-weight:700;font-size:18px;line-height:1.35}
+.vv-total small{color:#A9BED6;font-weight:500}
+.vv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.vv-chips span{border:1px solid #1E3A5F;background:#12325C;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:650}
+.vv-chips b{color:var(--mint)}
+.vv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.vv-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.vv-grid{grid-template-columns:1fr}}
+.vv-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow)}
+.vv-card h3{font-size:19px;font-weight:850;line-height:1.25}
+.vv-card p{margin:0;color:var(--muted);font-size:15px}
+.vv-card .vv-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}
+.vv-type{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-text);font-weight:600}
+.vv-bundle-count{font-size:34px;font-weight:900;letter-spacing:-.02em;line-height:1}
+.vv-save[aria-pressed="true"]{background:var(--chip);border-color:var(--emerald);color:var(--accent-text)}
+.vv-plan{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.5vw,36px);box-shadow:var(--shadow)}
+@media(max-width:820px){.vv-plan{grid-template-columns:1fr}}
+.vv-days{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vv-days li{display:flex;gap:12px;align-items:flex-start}
+.vv-day-btn{flex:none;min-width:74px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:800;font-size:14px;padding:8px 12px}
+.vv-day-btn[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:var(--navy)}
+.vv-days p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.vv-days li.done p{color:var(--ink)}
+.vv-progress{height:10px;border-radius:999px;background:var(--chip);overflow:hidden;margin-top:12px;max-width:420px}
+.vv-progress i{display:block;height:100%;width:0;background:var(--emerald);border-radius:999px;transition:width .3s ease}
+.vv-disclosure{margin-top:26px;border:1.5px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-ink);border-radius:16px;padding:18px 20px;max-width:62em}
+.vv-disclosure b{color:inherit}
+.gate-vault{margin-top:18px;border:1.5px solid var(--emerald);background:var(--chip);border-radius:16px;padding:18px}
+.gate-vault h3{font-size:20px;font-weight:900}
+.gate-vault .gv-total{font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--accent-text)}
+.gate-vault p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.gate-vault ul{margin:12px 0 0;padding-left:20px;color:var(--ink);font-size:15px}
+.gate-vault li{margin:5px 0}
+.rt-card .rt-row{border-top:1px solid var(--line);padding-top:9px}
+.rt-card .rt-row b{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:3px}
+.aff-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.aff-table th,.aff-table td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.aff-table th{background:var(--chip)}
+.aff-table input,.aff-table select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:9px 11px;font-size:14.5px}
+@media(max-width:820px){.aff-table thead{display:none}.aff-table tr{display:block;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;padding:8px}.aff-table td{display:block;border:0;padding:7px 6px}.aff-table td::before{content:attr(data-label);display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}}
+</style>
+<script id="value-vault-js">
+/* ============================================================
+   VALUE VAULT + RECOMMENDED TOOLS
+   Counts are computed live from the site's real shelves
+   (insights archive, demo grid, SERVICES, proof, portfolio,
+   videos, blog, Ask Anything, templates) — never invented.
+   Affiliate links: RS_RECOMMENDED_TOOLS.affiliateUrl stays
+   empty until Iyanu is approved by a program and supplies his
+   own tracked URL; then swap it in here in a future edit and
+   the button automatically becomes a sponsored affiliate link.
+   ============================================================ */
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var WA="https://wa.me/2347040542213?text="+encodeURIComponent("Hi Iyanu, I found you through the Revenue System website. ");
+function lead(){try{return JSON.parse(window.localStorage.getItem("rs_entered_v1")||"null");}catch(e){return null;}}
+function store(key,val){try{window.localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+function read(key,fb){try{var v=JSON.parse(window.localStorage.getItem(key)||"null");return v==null?fb:v;}catch(e){return fb;}}
+
+var BUNDLES=[
+ {id:"leak",title:"Fix My Biggest Leak",desc:"Audits, scores and quizzes that name where money slips away — start here when you don't know yet."},
+ {id:"back",title:"Bring Customers Back",desc:"Win-back, reactivation, loyalty and retention — revenue from people who already paid you."},
+ {id:"enquiries",title:"Get More Enquiries",desc:"SEO, GEO, lead magnets and landing pages so the right people find you and raise a hand."},
+ {id:"convert",title:"Convert More Visitors",desc:"Websites, sales pages and offers that turn the traffic you already have into bookings and sales."},
+ {id:"automate",title:"Automate Follow-Up",desc:"Instant replies, reminders, chatbots and workflows — no enquiry left waiting, no customer forgotten."},
+ {id:"content",title:"Content & Video",desc:"Faceless AI video, social systems and series formats that keep you in front of buyers daily."},
+ {id:"tools",title:"Tools & Systems",desc:"CRM, courses, analytics, maintenance and the platforms your system runs on."},
+ {id:"learn",title:"Learn & Grow",desc:"Insights, articles, answers, toolkit previews and community — calm growth, in plain language."},
+ {id:"proof",title:"Proof & Examples",desc:"Real client work, personal projects and labelled DEMOs — judge the capability yourself."}
+];
+function bundleTitle(id){var b=BUNDLES.filter(function(x){return x.id===id;})[0];return b?b.title:id;}
+function bundleFor(text,fallback){
+ var t=(text||"").toLowerCase();
+ if(/win-back|reactivat|retention|loyalty|bring.*back|lapsed|repeat|reorder|renewal|vip|gift card|prepaid/.test(t))return "back";
+ if(/automat|follow-up|follow up|reminder|chatbot|workflow|n8n|whatsapp|missed|no-show|cancellation|waitlist fill|failed.payment|dunning/.test(t))return "automate";
+ if(/video|ugc|social|content|youtube|tiktok|reelverse|unboxing|commercial/.test(t))return "content";
+ if(/seo|google|visibility|lead magnet|landing|enquir|leads|local search|geo/.test(t))return "enquiries";
+ if(/website|sales page|conversion|convert|checkout|booking page|redesign|portfolio site/.test(t))return "convert";
+ if(/audit|scorecard|leak|quiz|calculator|roadmap|consult/.test(t))return "leak";
+ return fallback||"learn";
+}
+
+/* ---------- build the catalog from real shelves ---------- */
+var items=[];
+function add(type,title,desc,nav,scroll,bundle,keys){
+ if(!title)return;
+ items.push({key:type+"|"+title+"|"+(scroll||nav),type:type,title:String(title).trim(),desc:String(desc||"").trim(),nav:nav,scroll:scroll||null,bundle:bundle,keys:(title+" "+desc+" "+type+" "+bundleTitle(bundle)+" "+(keys||"")).toLowerCase()});
+}
+/* Revenue Intelligence insights (rendered archive) */
+document.querySelectorAll("#riArchive .ri-card").forEach(function(card){
+ var h=card.querySelector("h3"),cat=card.querySelector(".ri-cat");
+ var catText=cat?cat.textContent:"";
+ var b=catText==="Bring Customers Back"?"back":catText==="Automation"?"automate":
+   catText==="Email and WhatsApp"?"back":catText==="SEO and AI Search"?"enquiries":
+   catText==="Video and Social"?"content":catText==="Websites and Conversion"?"convert":
+   catText==="Analytics"?"tools":catText==="Pricing and Offers"?"convert":"learn";
+ add("Revenue Intelligence insight",h?h.textContent:"",catText+" · sourced, labelled, with one action step.","revenue-intelligence",card.id,b,catText);
+});
+/* Demo Library */
+document.querySelectorAll("#demoGrid .demo-card").forEach(function(card){
+ var h=card.querySelector("h3"),badge=card.querySelector(".demo-badge");
+ var title=h?h.textContent:"";
+ add("Labelled demo project",title,(badge?badge.textContent+" · ":"")+"Labelled DEMO — problem, solution, included pieces and starting price.","demos",card.id,bundleFor(title,"proof"),"demo");
+});
+/* Listed services */
+var SVC_BUNDLE={web:"convert",maint:"tools",email:"back",auto:"automate",seo:"enquiries",lead:"enquiries",analytics:"tools",consult:"leak",chatbots:"automate",assistants:"automate",aivideo:"content",social:"content",ghl:"automate",kajabi:"tools",magnets:"enquiries",digital:"learn",engineers:"tools"};
+if((window.__RS_DATA||{}).SERVICES)((window.__RS_DATA||{}).SERVICES||[]).forEach(function(s){
+ (s.items||[]).forEach(function(it){
+  add("Listed service",it,s.title+" — "+(s.stage||"")+". From $250 by scope; members save 30%.","services","svcGrid",SVC_BUNDLE[s.id]||"tools",s.title);
+ });
+});
+/* Proof by service */
+if((window.__RS_DATA||{}).SERVICE_PROOF)((window.__RS_DATA||{}).SERVICE_PROOF||[]).forEach(function(p){
+ var svc=((window.__RS_DATA||{}).SERVICES||[]).filter(function(x){return x.id===p.id;})[0];
+ add("Proof project",(svc?svc.title+" proof — ":"")+p.title,p.label+" · "+String(p.built||"").slice(0,150),"proof-by-service","proof-"+p.id,"proof",p.label);
+});
+/* Portfolio */
+if((window.__RS_DATA||{}).PORTFOLIO)((window.__RS_DATA||{}).PORTFOLIO||[]).forEach(function(p){
+ if(!p||!p.title)return;
+ add("Portfolio piece",p.title,(p.cat||"")+" · "+String(p.result||p.desc||"").slice(0,140),"work",p.scroll||p.repo,"proof",p.cat);
+});
+/* Real videos only — sample slots are not counted */
+if((window.__RS_DATA||{}).VIDEOS)((window.__RS_DATA||{}).VIDEOS||[]).filter(function(v){return v.real;}).forEach(function(v){
+ add("Video",v.title,v.desc,"videos",null,"content",v.cat);
+});
+/* Blog */
+if((window.__RS_DATA||{}).BLOG_POSTS)((window.__RS_DATA||{}).BLOG_POSTS||[]).forEach(function(b){
+ add("Blog article",b.title,b.cat+" · "+b.desc,"blog","article-"+b.slug,bundleFor(b.title+" "+b.cat,"learn"),b.cat);
+});
+/* Ask Anything answers */
+document.querySelectorAll("#faqList details").forEach(function(d){
+ var s=d.querySelector("summary");
+ add("Ask Anything answer",s?s.textContent:"","Answered calmly, in plain language — no question too direct.","ask-anything",null,"learn","");
+});
+/* Free magnets, templates, checklist points */
+document.querySelectorAll("#magnetGrid h3").forEach(function(h){
+ add("Free tool / template",h.textContent,"Free insight you can copy, download and use this week.","resources","lead-magnets",bundleFor(h.textContent,"back"),"free template checklist");
+});
+if((window.__RS_DATA||{}).TEMPLATES)((window.__RS_DATA||{}).TEMPLATES||[]).forEach(function(t){
+ add("Copy-ready template",t.title,"Copy, adapt in minutes, send to past customers.","resources","lead-magnets","back","email template");
+});
+if((window.__RS_DATA||{}).CHECKLIST)((window.__RS_DATA||{}).CHECKLIST||[]).forEach(function(c){
+ add("Retention checklist point",c,"One of the 10 retention checklist points — tick it off or fix the leak.","resources","lead-magnets","back","checklist");
+});
+/* Tools & quizzes (real, live on this site) */
+[
+ ["Path Chooser — idea or explore","Two calm paths matched to your business in about two minutes.","path-chooser",null,"leak"],
+ ["Upgrade Finder — next upgrades quiz","12 questions, upgrades ranked by income impact, 30/90/365-day roadmap.","upgrade-finder",null,"leak"],
+ ["Bring-Customers-Back Scorecard","12 questions, score out of 24, weakest leaks named, downloadable report.","digital-products","scorecard","leak"],
+ ["Revenue Calculator","Past customers × order value × recovery rate — what you could recover.","home","calcBig","leak"],
+ ["Revenue Leak Audit quiz","Score your leaks in the 2-minute quiz.","resources","leak-finder","leak"],
+ ["Free Revenue Audit","Iyanu personally reviews where customers slip away — free insight, one clear next step.","contact","audit-builder","leak"],
+ ["Sample Audit Report","A complete labelled sample audit for a fictional clinic.","sample-audit",null,"leak"],
+ ["Sample Proposal","Starter, Growth and Scale options, labelled sample, honest anchors.","sample-proposal",null,"convert"],
+ ["Client Onboarding Pack","What happens after yes — checklist, timeline, milestones.","onboarding",null,"tools"],
+ ["Email Sequence Showcase","Four full sequences read the way your customer would.","systems","email-showcase","back"],
+ ["Automation Workflow Gallery","Four workflows drawn step by step — trigger to result.","systems","automation-gallery","automate"],
+ ["Chatbot Demos","Three scripted demos: clinic, coach and store.","systems","chatbot-demos","automate"]
+].forEach(function(t){add("Tool / quiz",t[0],t[1],t[2],t[3],t[4],"free tool");});
+/* Industry doors */
+[
+ ["For Clinics","Physio, rehab and sports clinics — follow-up that brings patients back.","clinics"],
+ ["For Fitness Coaches","Premium coaching platforms, program tiers, renewal systems.","fitness"],
+ ["For SaaS & AI Brands","Interactive heroes, onboarding, trial-to-paid conversion.","saas"],
+ ["For E-commerce Stores","Checkout recovery, post-purchase follow-up, repeat orders.","ecommerce"],
+ ["For Local Services","Reviews, reminders, reactivation, booked jobs.","local-services"],
+ ["For Automotive Services","Service reminders and recall systems for garages.","automotive"],
+ ["For Events & Conferences","Registration pages and delegate retention.","events"],
+ ["For Photographers & Creatives","Editorial portfolios that book commissions.","photography"],
+ ["For Creators & Channels","Faceless video systems that monetise attention.","creators"]
+].forEach(function(t){add("Industry door",t[0],t[1],t[2],null,"enquiries","industry");});
+/* Digital product previews */
+[
+ ["Reactivation Toolkit — free sample chapter","Chapter 1 in full: start with people who already said yes.","reactivation-toolkit","toolkit-sample-chapter"],
+ ["Toolkit workbook sample","Count past customers, estimate return value, permission check.","reactivation-toolkit","toolkit-workbook-sample"],
+ ["Cohort sample lesson","One full lesson from the Bring Customers Back cohort.","bring-customers-back-cohort","cohort-sample-lesson"],
+ ["Cohort curriculum","Six modules, outcomes and schedule — downloadable.","bring-customers-back-cohort","cohort-curriculum-doc"],
+ ["Industry Kits — template previews","Clinics, salons, restaurants, e-commerce and coaches kits previewed.","industry-kits",null],
+ ["Founder Letter","Iyanu, in his own words: Don't Take My Simplicity For Stupidity.","founder-letter",null]
+].forEach(function(t){add("Product preview / letter",t[0],t[1],t[2],t[3],"learn","preview sample");});
+
+var SHELVES=["Revenue Intelligence insight","Labelled demo project","Listed service","Proof project","Portfolio piece","Video","Blog article","Ask Anything answer","Free tool / template","Copy-ready template","Retention checklist point","Tool / quiz","Industry door","Product preview / letter"];
+var SHELF_LABEL={"Revenue Intelligence insight":"Revenue Intelligence insights","Labelled demo project":"labelled demo projects","Listed service":"listed services","Proof project":"proof-by-service projects","Portfolio piece":"portfolio pieces","Video":"real videos","Blog article":"blog articles","Ask Anything answer":"Ask Anything answers","Free tool / template":"free tools & magnets","Copy-ready template":"copy-ready templates","Retention checklist point":"retention checklist points","Tool / quiz":"tools & quizzes","Industry door":"industry doors","Product preview / letter":"product previews & founder letter"};
+function shelfCounts(){
+ return SHELVES.map(function(s){return {shelf:s,label:SHELF_LABEL[s],n:items.filter(function(i){return i.type===s;}).length};}).filter(function(x){return x.n>0;});
+}
+var TOTAL=items.length;
+
+/* ---------- personalisation ---------- */
+var PROFILES=[
+ {match:/never return|buy once/i,bundle:"back",proof:"email",
+  today:"List everyone who bought from you in the last 12 months. That list — not new ads — is your fastest revenue. Send the first 50 one friendly check-in today.",
+  plan:["Export your past-customer list and remove anyone who opted out.","Send a genuine “we miss you” check-in to your most recent 50 buyers.","Take the free Scorecard and note your weakest retention leak.","Read one Bring Customers Back insight and do its action step.","Copy a win-back template and adapt it in your voice.","Open the win-back demo project and picture it running for you.","Message Iyanu for your Free Revenue Audit — bring your list size."]},
+ {match:/not enough leads|enquiries/i,bundle:"enquiries",proof:"lead",
+  today:"Make one clear offer and one easy way to enquire — confused visitors don't enquire. Check your homepage first screen today.",
+  plan:["Write your strongest offer in one sentence a stranger understands.","Take the Revenue Leak quiz and note the top leak.","Read one SEO & AI Search insight and do its action step.","Open a lead-generation demo project that matches your industry.","Check your Google Business Profile basics — hours, photos, reviews.","Choose one lead magnet idea from the free tools shelf.","Message Iyanu for your Free Revenue Audit — bring your website link."]},
+ {match:/doesn't convert|convert visitors/i,bundle:"convert",proof:"web",
+  today:"Put your strongest offer, one piece of proof and one call to action in your first screen. Trust is decided in seconds.",
+  plan:["Screenshot your homepage on your phone — is the offer obvious in 5 seconds?","Take the Upgrade Finder quiz for your ranked next upgrades.","Read one Websites & Conversion insight and do its action step.","Open the Apoclu proof project — a platform built to convert.","Copy one clear call to action onto every service page.","Watch one demo commercial and note its hook structure.","Message Iyanu for your Free Revenue Audit — bring your best page."]},
+ {match:/follow-up|missed/i,bundle:"automate",proof:"auto",
+  today:"Count this week's missed enquiries and unanswered messages. That number is your leak — instant confirmation stops it.",
+  plan:["Count missed calls, DMs and form enquiries from the last 7 days.","Turn on an instant confirmation message everywhere enquiries land.","Try the chatbot demos — clinic, coach and store.","Read one Automation insight and do its action step.","Open a follow-up demo project and map it to your inbox.","Write your three reminder messages: before, day-of, after.","Message Iyanu for your Free Revenue Audit — bring your missed count."]},
+ {match:/slow or outdated|outdated/i,bundle:"convert",proof:"web",
+  today:"Open your website on your phone, on mobile data. Time how long trust takes. A fast, clear homepage protects every other effort.",
+  plan:["Test your site speed and every form on your phone.","Take the Upgrade Finder quiz — website questions first.","Read one Websites & Conversion insight and do its action step.","Open a website demo project in your industry.","List the three pages customers actually visit most.","Check that tap-to-call and WhatsApp work on every screen.","Message Iyanu for your Free Revenue Audit — bring your slowest page."]},
+ {match:/email marketing|retention system/i,bundle:"back",proof:"email",
+  today:"Collect every customer's email and WhatsApp at purchase from today. That list is an asset you own — start building it now.",
+  plan:["Add email/WhatsApp capture to your checkout, till and booking flow.","Send a welcome message to this week's new customers.","Copy the win-back templates and adapt one in your voice.","Read one Email & WhatsApp insight and do its action step.","Open the email sequence showcase and read all four sequences.","Segment past customers: recent, lapsed 90 days, lapsed a year.","Message Iyanu for your Free Revenue Audit — bring your list size."]},
+ {match:/content|video|social/i,bundle:"content",proof:"aivideo",
+  today:"One good customer story, reused everywhere, beats daily random posts. Write down your best customer story today.",
+  plan:["Write your best customer story in five honest lines.","Watch a Reelverse episode and note hook, rounds, verdict.","Read one Video & Social insight and do its action step.","Open a faceless UGC demo and picture your product in it.","Plan one week on four pillars: Proof, Teach, Offer, Behind the Scenes.","Film or brief one hook-first video — no camera needed.","Message Iyanu for your Free Revenue Audit — bring your best story."]}
+];
+var DEFAULT_PROFILE={bundle:"leak",proof:"consult",
+ today:"Your past customers are your fastest revenue. List everyone who has already bought from you and send one friendly message inviting them back.",
+ plan:["Take the free Scorecard — 3 minutes, weakest leaks named.","Read today's Revenue Intelligence insight and do its action step.","Open the demo project closest to your business.","Copy one free template and adapt it in your voice.","Browse the proof project for the service you need most.","Join the free Welcome Circle for the calm growth letter.","Message Iyanu for your Free Revenue Audit — one clear next step."]};
+function profileFor(l){
+ var c=(l&&l.challenge)||"";
+ for(var i=0;i<PROFILES.length;i++)if(PROFILES[i].match.test(c))return PROFILES[i];
+ return DEFAULT_PROFILE;
+}
+var INDUSTRY_DOORS=[
+ [/clinic|physio|rehab|patient|health|dental/i,"clinics","For Clinics"],
+ [/fitness|coach|gym|trainer/i,"fitness","For Fitness Coaches"],
+ [/saas|software|app|ai /i,"saas","For SaaS & AI Brands"],
+ [/shop|store|e-?commerce|retail/i,"ecommerce","For E-commerce Stores"],
+ [/garage|auto|mechanic|car /i,"automotive","For Automotive Services"],
+ [/event|conference|wedding/i,"events","For Events & Conferences"],
+ [/photo|creative|design studio/i,"photography","For Photographers & Creatives"],
+ [/creator|channel|youtube|tiktok/i,"creators","For Creators & Channels"],
+ [/salon|barber|beauty|restaurant|cafe|local|trade|plumb|electric|clean/i,"local-services","For Local Services"]
+];
+var HELP_PROOF={"Website Design & Development":"web","Website Maintenance & Support":"maint","Email Marketing":"email","Business Automation":"auto","SEO & Online Visibility":"seo","Lead Generation & Conversion":"lead","Analytics & Tracking":"analytics","Business Digital Consultation":"consult","Chatbots":"chatbots","Business Assistants":"assistants","Faceless UGC / Commercial AI Videos":"aivideo","Social Media Management & Automation":"social","GoHighLevel (GHL)":"ghl","Kajabi":"kajabi","Lead Magnets":"magnets","Digital Products":"digital","Hire Engineers App":"engineers"};
+
+function itemCard(it,cta){
+ return '<article class="vv-card"><span class="vv-type">'+esc(it.type)+' · '+esc(bundleTitle(it.bundle))+'</span>'+
+  '<h3>'+esc(it.title)+'</h3><p>'+esc(it.desc)+'</p>'+
+  '<div class="vv-actions"><a class="btn btn-primary btn-sm" href="#'+esc(it.nav)+'" data-nav="'+esc(it.nav)+'"'+(it.scroll?' data-scroll="'+esc(it.scroll)+'"':"")+'>'+esc(cta||"Open →")+'</a>'+
+  '<button type="button" class="btn btn-ghost btn-sm vv-save" data-vv-save="'+esc(it.key)+'" aria-pressed="'+(saved.indexOf(it.key)>-1?"true":"false")+'">'+(saved.indexOf(it.key)>-1?"Saved ✓":"Save for later")+'</button></div></article>';
+}
+var saved=read("rs_vault_saved_v1",[]);
+var progress=read("rs_vault_progress_v1",[]);
+
+function renderVault(){
+ var l=lead()||{},prof=profileFor(l);
+ var first=(l.name||"").trim().split(/\s+/)[0]||"";
+ if(el("vvTitle"))el("vvTitle").textContent="Your Value Vault is open"+(first?", "+first:"")+".";
+ if(el("vvLead"))el("vvLead").textContent=(l.biz?("Built around "+l.biz+(l.industry?" ("+l.industry+")":"")+". "):"")+
+  "Everything below is already yours to use — free insight, tools, templates, proof and examples"+(l.challenge?(", matched first to your biggest challenge: “"+l.challenge+"”"):"")+
+  ". Free means insight and resources; the building is paid work, done properly, from $250 (members save 30%).";
+ if(el("vvTotal"))el("vvTotal").textContent=TOTAL.toLocaleString("en-US");
+ if(el("vvTotalNote"))el("vvTotalNote").textContent="Counted live, shelf by shelf, from what is actually on this site — a favourite may sit on more than one shelf. No invented numbers.";
+ if(el("vvCounts"))el("vvCounts").innerHTML=shelfCounts().map(function(x){
+  return '<span><b>'+x.n.toLocaleString("en-US")+'</b> '+esc(x.label)+'</span>';}).join("");
+
+ /* Start here recommendations */
+ var recs=[];
+ recs.push({type:"Start here · Free insight",title:"Get Your Free Revenue Audit",desc:"Iyanu personally reviews your website, visibility, follow-up and retention, and replies with one clear next step. Free insight only.",nav:"contact",scroll:"audit-builder",bundle:"leak",key:"rec|audit"});
+ var door=INDUSTRY_DOORS.filter(function(d){return d[0].test(l.industry||"");})[0];
+ if(door)recs.push({type:"Start here · Your industry",title:door[2],desc:"The door built for businesses like yours — proof, systems and your free industry audit.",nav:door[1],scroll:null,bundle:"enquiries",key:"rec|door"});
+ var helpList=Array.isArray(l.help)?l.help:[];
+ var helpProof=null;
+ helpList.forEach(function(h){if(!helpProof&&HELP_PROOF[h])helpProof=HELP_PROOF[h];});
+ var proofId=helpProof||prof.proof;
+ var proof=((window.__RS_DATA||{}).SERVICE_PROOF||[]).filter(function(p){return p.id===proofId;})[0];
+ if(proof){
+  var svc=((window.__RS_DATA||{}).SERVICES||[]).filter(function(x){return x.id===proofId;})[0];
+  recs.push({type:"Start here · Proof for you",title:(svc?svc.title+" proof — ":"")+proof.title,desc:proof.label+" · "+String(proof.built||"").slice(0,150),nav:"proof-by-service",scroll:"proof-"+proofId,bundle:"proof",key:"rec|proof"});
+ }
+ var bundleItems=items.filter(function(i){return i.bundle===prof.bundle&&i.type==="Labelled demo project";});
+ if(bundleItems.length)recs.push(Object.assign({},bundleItems[0],{type:"Start here · Demo for your leak"}));
+ recs.push({type:"Start here · 2-minute tool",title:"Upgrade Finder — your next upgrades ranked",desc:"12 honest questions; leave with a 30/90/365-day roadmap. Free insight only.",nav:"upgrade-finder",scroll:null,bundle:"leak",key:"rec|upgrade"});
+ if(el("vvStart"))el("vvStart").innerHTML=recs.slice(0,6).map(function(r){return itemCard(r,"Start →");}).join("");
+ if(el("vvMatchNote"))el("vvMatchNote").textContent=l.challenge?
+  "Matched to your challenge (“"+l.challenge+"”)"+(l.industry?(", your industry ("+l.industry+")"):"")+(helpList.length?(" and what you asked for help with: "+helpList.join(", ")+".") :"."):
+  "Tell us about your business and this shelf re-orders itself around your challenge, industry and the help you asked for.";
+ if(l.revenue&&el("vvMatchNote")){
+  el("vvMatchNote").textContent+=" At "+l.revenue+" a month, "+
+   (/Under|Prefer/.test(l.revenue)?"start with the free shelf — Scorecard, templates, insights — and let the audit rank your first paid step.":
+    "the audit will also show whether membership's 30% saving already pays for itself at your volume.");
+ }
+
+ /* 7-day plan + progress */
+ if(el("vvToday"))el("vvToday").textContent=prof.today;
+ function renderPlan(){
+  if(el("vvPlan"))el("vvPlan").innerHTML=prof.plan.map(function(step,i){
+   var done=progress.indexOf(i)>-1;
+   return '<li class="'+(done?"done":"")+'"><button type="button" class="vv-day-btn" data-vv-day="'+i+'" aria-pressed="'+(done?"true":"false")+'">Day '+(i+1)+(done?" ✓":"")+'</button><p>'+esc(step)+'</p></li>';
+  }).join("");
+  var doneCount=progress.filter(function(i){return i<7;}).length;
+  if(el("vvProgressLabel"))el("vvProgressLabel").textContent=doneCount+" of 7 done";
+  if(el("vvProgressFill"))el("vvProgressFill").style.width=Math.round(doneCount/7*100)+"%";
+ }
+ renderPlan();
+ window.__rsRenderVaultPlan=renderPlan;
+
+ /* Bundles */
+ if(el("vvBundles"))el("vvBundles").innerHTML=BUNDLES.map(function(b){
+  var n=items.filter(function(i){return i.bundle===b.id;}).length;
+  return '<article class="vv-card"><span class="vv-type">Bundle</span><div class="vv-bundle-count">'+n.toLocaleString("en-US")+'</div>'+
+   '<h3>'+esc(b.title)+'</h3><p>'+esc(b.desc)+'</p>'+
+   '<div class="vv-actions"><button type="button" class="btn btn-primary btn-sm" data-vv-bundle="'+b.id+'">Open bundle →</button></div></article>';
+ }).join("");
+
+ renderItems();
+}
+
+/* ---------- search / filter ---------- */
+var activeBundle="all",savedOnly=false;
+function renderFilters(){
+ if(!el("vvFilters"))return;
+ var chips=[{id:"all",title:"All bundles"}].concat(BUNDLES).concat([{id:"saved",title:"Saved for later"}]);
+ el("vvFilters").innerHTML=chips.map(function(c){
+  var on=(c.id==="saved"&&savedOnly)||(c.id!=="saved"&&!savedOnly&&activeBundle===c.id);
+  return '<button type="button" data-vv-filter="'+c.id+'" aria-pressed="'+(on?"true":"false")+'">'+esc(c.title)+'</button>';
+ }).join("");
+}
+function renderItems(){
+ renderFilters();
+ if(!el("vvItems"))return;
+ var q=(el("vvSearch")?el("vvSearch").value:"").toLowerCase().trim();
+ var l=lead()||{},prof=profileFor(l);
+ var terms=q?q.split(/\s+/):[];
+ var hits=items.filter(function(i){
+  if(savedOnly&&saved.indexOf(i.key)===-1)return false;
+  if(!savedOnly&&activeBundle!=="all"&&i.bundle!==activeBundle)return false;
+  return terms.every(function(t){return i.keys.indexOf(t)>-1;});
+ }).sort(function(a,b){
+  var sa=(a.bundle===prof.bundle?2:0)+(saved.indexOf(a.key)>-1?1:0);
+  var sb=(b.bundle===prof.bundle?2:0)+(saved.indexOf(b.key)>-1?1:0);
+  return sb-sa;
+ });
+ var shown=hits.slice(0,60);
+ el("vvItems").innerHTML=shown.length?shown.map(function(i){return itemCard(i);}).join(""):
+  '<article class="vv-card"><h3>Nothing matches — and that\'s fine.</h3><p>Try a shorter word, or ask Iyanu directly and your question gets a personal answer.</p><div class="vv-actions"><a class="btn btn-primary btn-sm" href="'+WA+encodeURIComponent("I searched my Value Vault and need help finding the right next step.")+'" target="_blank" rel="noopener">Ask Iyanu on WhatsApp →</a></div></article>';
+ if(el("vvItemCount"))el("vvItemCount").textContent="Showing "+shown.length.toLocaleString("en-US")+" of "+hits.length.toLocaleString("en-US")+" matching items"+
+  (hits.length>shown.length?" — search or pick a bundle to narrow it down.":".")+
+  (saved.length?" You have "+saved.length+" saved for later.":"");
+}
+
+/* ---------- gate mini-vault (immediately after signup) ---------- */
+function renderGateVault(){
+ var box=el("gateVault");if(!box)return;
+ var l=lead()||{},prof=profileFor(l);
+ var first=(l.name||"").trim().split(/\s+/)[0]||"";
+ var top=shelfCounts();
+ box.innerHTML='<h3>Your Value Vault is open'+(first?", "+esc(first):"")+'.</h3>'+
+  '<div class="gv-total">'+TOTAL.toLocaleString("en-US")+' value items</div>'+
+  '<p>'+top.map(function(x){return "<b>"+x.n.toLocaleString("en-US")+"</b> "+esc(x.label);}).join(" · ")+' — counted live from the site, matched first to '+(l.challenge?("your challenge: “"+esc(l.challenge)+"”"):"your business")+'.</p>'+
+  '<ul><li><b>Today:</b> '+esc(prof.today)+'</li>'+
+  '<li><b>Then:</b> your 7-day starter plan, nine bundles, search and saved-for-later — all inside.</li>'+
+  '<li><b>Free means insight:</b> audits, scores, templates and tools. Building is paid work from $250.</li></ul>';
+}
+window.__rsRenderGateVault=renderGateVault;
+window.__rsRenderVault=function(){saved=read("rs_vault_saved_v1",[]);progress=read("rs_vault_progress_v1",[]);renderVault();renderGateVault();};
+
+/* ---------- events ---------- */
+document.addEventListener("click",function(e){
+ var save=e.target.closest?e.target.closest("[data-vv-save]"):null;
+ if(save){
+  var key=save.dataset.vvSave,idx=saved.indexOf(key);
+  if(idx>-1)saved.splice(idx,1);else saved.push(key);
+  store("rs_vault_saved_v1",saved);
+  document.querySelectorAll("[data-vv-save]").forEach(function(b){
+   if(b.dataset.vvSave===key){var on=saved.indexOf(key)>-1;b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"Saved ✓":"Save for later";}
+  });
+  if(savedOnly)renderItems();
+  return;
+ }
+ var day=e.target.closest?e.target.closest("[data-vv-day]"):null;
+ if(day){
+  var i=parseInt(day.dataset.vvDay,10),di=progress.indexOf(i);
+  if(di>-1)progress.splice(di,1);else progress.push(i);
+  store("rs_vault_progress_v1",progress);
+  if(window.__rsRenderVaultPlan)window.__rsRenderVaultPlan();
+  return;
+ }
+ var bundle=e.target.closest?e.target.closest("[data-vv-bundle]"):null;
+ if(bundle){
+  activeBundle=bundle.dataset.vvBundle;savedOnly=false;renderItems();
+  var ex=el("vv-explore");if(ex)ex.scrollIntoView({behavior:"smooth",block:"start"});
+  return;
+ }
+ var filter=e.target.closest?e.target.closest("[data-vv-filter]"):null;
+ if(filter){
+  if(filter.dataset.vvFilter==="saved"){savedOnly=true;}
+  else{savedOnly=false;activeBundle=filter.dataset.vvFilter;}
+  renderItems();
+ }
+});
+if(el("vvSearch"))el("vvSearch").addEventListener("input",renderItems);
+
+/* ============================================================
+   RECOMMENDED TOOLS — affiliate-ready data array.
+   affiliateUrl: leave "" until the program approves Iyanu and
+   he supplies his own tracked link. Never paste a link copied
+   from someone else, and never store passwords or payout
+   details in this file.
+   ============================================================ */
+var RS_RECOMMENDED_TOOLS=[
+ {id:"gohighlevel",name:"GoHighLevel",category:"CRM, funnels & follow-up",officialUrl:"https://www.gohighlevel.com/",affiliateUrl:"",
+  fits:"Clinics, local services, coaches and agencies that lose leads between apps.",
+  solves:"Pipelines, funnels, calendars, email/SMS follow-up, review requests and reactivation in one CRM.",
+  earns:"Income: no lead forgotten. Retention: past customers reactivated systematically, reviews requested at the happy moment.",
+  caution:"Powerful but broad — set up only the pipelines you will actually use, and budget for the monthly plan before migrating everything."},
+ {id:"systeme-io",name:"Systeme.io",category:"Funnels, email & courses on a budget",officialUrl:"https://systeme.io/",affiliateUrl:"https://systeme.io/?sa=sa0288813887138418876cd01d479b871a99569804",
+  fits:"Coaches, creators and small businesses starting lean who need funnels, email and a course in one place.",
+  solves:"Sales funnels, email marketing, online courses, memberships and automations without stitching five tools together.",
+  earns:"Income: one funnel from lead magnet to paid offer. Retention: email sequences keep past buyers warm between launches.",
+  caution:"Simpler than specialist tools — check limits on contacts, funnels and customisation before building your whole business on it."},
+ {id:"shopify",name:"Shopify",category:"E-commerce store",officialUrl:"https://www.shopify.com/",affiliateUrl:"",
+  fits:"Product businesses that want a reliable store with payments, apps and repeat-order systems.",
+  solves:"Storefront, checkout, payments, abandoned-checkout recovery and an app ecosystem for loyalty and subscriptions.",
+  earns:"Income: a checkout customers trust. Retention: post-purchase email, loyalty and replenishment reminders drive repeat orders.",
+  caution:"Monthly plan plus app costs add up — audit which apps earn their keep, and own your customer list outside the platform too."},
+ {id:"n8n",name:"n8n",category:"Workflow automation",officialUrl:"https://n8n.io/",affiliateUrl:"",
+  fits:"Businesses with orders, bookings or enquiries scattered across forms, sheets, email and chat.",
+  solves:"Connects orders, payments, email, sheets and AI agents into workflows that run themselves — the same engine behind our n8n order-automation proof.",
+  earns:"Income: instant follow-up on every order and enquiry. Retention: status updates and check-ins customers actually receive.",
+  caution:"Workflows need care: test with real cases, log failures, and keep a human approving anything customer-facing."},
+ {id:"webflow",name:"Webflow",category:"Premium websites",officialUrl:"https://webflow.com/",affiliateUrl:"",
+  fits:"Brands that want a premium, design-led website with a CMS they can update without code.",
+  solves:"Visual design freedom, hosting, CMS collections and clean structure for service and portfolio pages.",
+  earns:"Income: pages designed to convert, not decorate. Retention: a brand experience clients remember and return to.",
+  caution:"Design freedom can become design debt — agree the page system first, and check plan limits for CMS items and traffic."},
+ {id:"hostinger",name:"Hostinger",category:"Hosting & domains",officialUrl:"https://www.hostinger.com/",affiliateUrl:"",
+  fits:"Businesses that need affordable hosting and a domain for a WordPress or custom website.",
+  solves:"Hosting, domains, email and WordPress tooling in one dashboard at a lean starting price.",
+  earns:"Income: a fast site that stays up. Retention: reliable pages and email keep customers confident between purchases.",
+  caution:"Introductory prices renew higher — check the renewal price and term before committing, and keep backups outside the host."},
+ {id:"kajabi",name:"Kajabi",category:"Courses & memberships",officialUrl:"https://kajabi.com/",affiliateUrl:"",
+  fits:"Coaches and experts selling courses, coaching programs or a paid community.",
+  solves:"Sales pages, checkout, course modules, community, email and renewal/win-back sequences in one platform.",
+  earns:"Income: expertise becomes recurring course income. Retention: students renew inside the community instead of drifting away.",
+  caution:"A premium monthly cost — only worth it when course or membership revenue is real or clearly planned. Start lean elsewhere if not."}
+];
+window.RS_RECOMMENDED_TOOLS=RS_RECOMMENDED_TOOLS;
+function renderTools(){
+ var grid=el("rtGrid");if(!grid)return;
+ var live=RS_RECOMMENDED_TOOLS.filter(function(t){return t.affiliateUrl;}).length;
+ if(el("rtStatus"))el("rtStatus").textContent=live?
+  "Affiliate links are live on "+live+" of "+RS_RECOMMENDED_TOOLS.length+" tools below and are marked as affiliate links.":
+  "Right now, no affiliate links are live on this page: every button goes to the tool's official public site, and we earn nothing if you buy. When Iyanu is approved by a program and adds his own tracked link, that button will be marked as an affiliate link — the disclosure above already covers it.";
+ grid.innerHTML=RS_RECOMMENDED_TOOLS.map(function(t){
+  var isAff=!!t.affiliateUrl;
+  var href=isAff?t.affiliateUrl:t.officialUrl;
+  var rel=isAff?"sponsored noopener":"noopener";
+  var label=isAff?"Start with "+t.name+" — affiliate link ↗":"Visit official site ↗";
+  return '<article class="vv-card rt-card" id="rt-'+esc(t.id)+'"><span class="vv-type">'+esc(t.category)+(isAff?" · Affiliate link":"")+'</span>'+
+   '<h3>'+esc(t.name)+'</h3>'+
+   '<div class="rt-row"><b>Who it fits</b><p>'+esc(t.fits)+'</p></div>'+
+   '<div class="rt-row"><b>Problem it solves</b><p>'+esc(t.solves)+'</p></div>'+
+   '<div class="rt-row"><b>Income & retention</b><p>'+esc(t.earns)+'</p></div>'+
+   '<div class="rt-row"><b>Honest caution</b><p>'+esc(t.caution)+'</p></div>'+
+   '<div class="vv-actions"><a class="btn btn-primary btn-sm" href="'+esc(href)+'" target="_blank" rel="'+rel+'">'+esc(label)+'</a>'+
+   '<a class="btn btn-ghost btn-sm" href="'+WA+encodeURIComponent("Which tool fits my business? I'm looking at "+t.name+".")+'" target="_blank" rel="noopener">Ask Iyanu which tool fits me</a></div></article>';
+ }).join("");
+}
+
+/* ---------- Owner Hub: Affiliate Link Manager (localStorage only) ---------- */
+function renderAffiliateManager(){
+ var box=el("affManager");if(!box)return;
+ var data=read("rs_affiliate_manager_v1",{});
+ var statuses=["Not applied","Applied","Approved","Link live","Active — tracked link live"];
+ box.innerHTML='<div style="overflow-x:auto"><table class="aff-table"><thead><tr><th>Program</th><th>Status</th><th>Approved tracked URL (yours only)</th><th>Payout method</th><th>Minimum payout</th><th>Last checked</th></tr></thead><tbody>'+
+  RS_RECOMMENDED_TOOLS.map(function(t){
+   var d=data[t.id]||{};
+   var status=(t.affiliateUrl&&(!d.status||d.status==="Not applied"))?"Active — tracked link live":(d.status||"Not applied");
+   var urlVal=d.url||t.affiliateUrl||"";
+   return '<tr><td data-label="Program"><b>'+esc(t.name)+'</b><br><span style="color:var(--muted)">'+esc(t.category)+'</span></td>'+
+    '<td data-label="Status"><select data-aff="'+t.id+'" data-field="status" aria-label="'+esc(t.name)+' status">'+
+     statuses.map(function(s){return '<option'+(status===s?" selected":"")+'>'+s+'</option>';}).join("")+'</select></td>'+
+    '<td data-label="Approved tracked URL"><input data-aff="'+t.id+'" data-field="url" type="url" placeholder="Paste only after approval" value="'+esc(urlVal)+'"></td>'+
+    '<td data-label="Payout method"><input data-aff="'+t.id+'" data-field="payout" type="text" placeholder="e.g. PayPal / bank via program" value="'+esc(d.payout||"")+'"></td>'+
+    '<td data-label="Minimum payout"><input data-aff="'+t.id+'" data-field="minimum" type="text" placeholder="e.g. $50" value="'+esc(d.minimum||"")+'"></td>'+
+    '<td data-label="Last checked"><input data-aff="'+t.id+'" data-field="checked" type="date" value="'+esc(d.checked||"")+'"></td></tr>';
+  }).join("")+'</tbody></table></div>'+
+  '<p id="affSaveMsg" role="status" style="color:var(--muted);margin-top:12px">Saved on this device only, as you type. Pasting a URL here does <b>not</b> publish it — send approved links to Jett and they are swapped into the Recommended Tools data array in a website edit, with <code>rel="sponsored noopener"</code> applied automatically.</p>';
+ box.querySelectorAll("[data-aff]").forEach(function(input){
+  input.addEventListener("input",function(){
+   var all=read("rs_affiliate_manager_v1",{});
+   all[input.dataset.aff]=all[input.dataset.aff]||{};
+   all[input.dataset.aff][input.dataset.field]=input.value;
+   store("rs_affiliate_manager_v1",all);
+   var msg=el("affSaveMsg");if(msg)msg.textContent="Saved on this device at "+new Date().toLocaleTimeString()+". Nothing here is published or sent anywhere.";
+  });
+ });
+}
+
+/* ---------- search index additions ---------- */
+if(window.SEARCH_INDEX){
+ SEARCH_INDEX.push({group:"Pages",title:"Value Vault — your post-signup dashboard",desc:TOTAL.toLocaleString("en-US")+" value items: insights, demos, services, proof, templates and tools matched to your challenge",nav:"value-vault",keys:"value vault dashboard signup welcome start here bundles saved first win 7 day plan"});
+ SEARCH_INDEX.push({group:"Pages",title:"Recommended Tools — honest tool guide",desc:"GoHighLevel, Systeme.io, Shopify, n8n, Webflow, Hostinger, Kajabi — who each fits, caution, affiliate disclosure",nav:"recommended-tools",keys:"recommended tools affiliate gohighlevel systeme shopify n8n webflow hostinger kajabi disclosure commission"});
+ RS_RECOMMENDED_TOOLS.forEach(function(t){
+  SEARCH_INDEX.push({group:"Integrations",title:t.name+" — recommended tool guide",desc:t.category+" · "+t.fits,nav:"recommended-tools",scroll:"rt-"+t.id,keys:(t.name+" recommended tool affiliate "+t.category+" "+t.fits).toLowerCase()});
+ });
+}
+
+renderVault();
+renderGateVault();
+renderTools();
+renderAffiliateManager();
 })();
 </script>
 </body>
