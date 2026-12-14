@@ -16,3 +16,5 @@ Bring customers back. Earn more.
 - WhatsApp: https://wa.me/2347040542213
 
 Want a website like this for your business? Message me and let's build it — full builds from $250, members save 30%. Start with a Free Revenue Audit.
+
+Original published demo: https://northstar-home-services-demo.lovable.app (fictional YGMN STEALTH concept). Values: Scope before tools / Respect the home / Plain language. The original still had a "[Your service area will be added here]" placeholder — this rebuild completes it. Multilingual (EN/FR/DE) pass was unfinished in the original and is not claimed complete here.
