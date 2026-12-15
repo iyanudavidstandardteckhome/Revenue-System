@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Physio Centre — Hounslow | Concept Demo</title>
+<meta name="description" content="Concept website demo for The Physio Centre in Hounslow, prepared by Iyanu David | Digital Revenue System.">
+<style>:root{--accent:#1d6f8e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FAF3E6;color:#1c2b3a;line-height:1.6;padding-bottom:76px}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.12;color:#0B2545;margin:0 0 .5em}
+h1{font-size:clamp(2.3rem,7vw,4.4rem)}h2{font-size:clamp(1.7rem,4.5vw,2.6rem)}h1 em,h2 em{color:var(--accent);font-style:italic}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.topbar{background:#0B2545;color:#FAF3E6;text-align:center;padding:9px 14px;font-size:.82rem;letter-spacing:.04em}
+.topbar b{color:#C9A227}
+nav{position:sticky;top:0;z-index:50;background:rgba(250,243,230,.96);border-bottom:3px solid #C9A227;backdrop-filter:blur(6px)}
+.navin{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 20px;max-width:1120px;margin:auto}
+.brand{font-family:Georgia,serif;font-weight:bold;color:#0B2545;font-size:1.05rem}.brand span{display:block;font-family:Verdana,sans-serif;font-weight:normal;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.links{display:none;gap:18px;font-size:.9rem}.links a{text-decoration:none}.links a:hover{color:var(--accent)}
+.btn{display:inline-block;background:#0B2545;color:#fff!important;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold;border:2px solid #0B2545;cursor:pointer;font-size:.95rem}
+.btn.gold{background:#C9A227;border-color:#C9A227;color:#0B2545!important}.btn.ghost{background:transparent;color:#0B2545!important}
+.btn:hover{transform:translateY(-1px)}
+.hero{padding:52px 0 40px;background:radial-gradient(600px 300px at 85% 10%,rgba(201,162,39,.25),transparent),#FAF3E6}
+.kicker{text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;font-weight:bold;color:var(--accent)}
+.hero p.lead{font-size:1.12rem;max-width:640px}
+.hero-grid{display:grid;gap:28px}
+.hero-card{background:#0B2545;color:#FAF3E6;border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.hero-card:before{content:"";position:absolute;width:280px;height:280px;border:36px solid rgba(201,162,39,.35);border-radius:50%;right:-110px;top:-110px}
+.hero-card h3{color:#fff;font-size:1.5rem}.hero-card .stat{color:#C9A227;font-weight:bold}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.strip{background:#0B2545;color:#FAF3E6;padding:34px 0}
+.strip .grid,.grid{display:grid;gap:18px}
+.num{font-family:Georgia,serif;font-size:2rem;color:#C9A227}.strip h3{color:#fff}
+section{padding:52px 0}.alt{background:#fff}
+.card{background:#fff;border:1px solid #e7dcc4;border-top:5px solid var(--accent);border-radius:16px;padding:22px;box-shadow:0 6px 22px rgba(11,37,69,.06)}
+.alt .card{background:#FAF3E6}
+.path{background:#0B2545;color:#FAF3E6;border-radius:20px;padding:28px}.path h3{color:#C9A227;font-size:1.45rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.chip{background:#fff;border:1.5px solid var(--accent);color:#0B2545;border-radius:999px;padding:7px 14px;font-size:.88rem}
+.search{width:100%;padding:13px 16px;border:2px solid #d9cba6;border-radius:999px;font-size:1rem;margin:10px 0 20px;background:#fff}
+form{display:grid;gap:12px}input,select,textarea{width:100%;padding:12px;border:1.5px solid #d9cba6;border-radius:10px;font:inherit;background:#fff}
+.note{background:#fff3d6;border-left:5px solid #C9A227;padding:14px 16px;border-radius:8px;font-size:.93rem}
+details{background:#fff;border:1px solid #e7dcc4;border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{font-weight:bold;color:#0B2545;cursor:pointer}
+footer{background:#0B2545;color:#dbe4ef;padding:44px 0 30px}footer h3{color:#C9A227}footer a{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0B2545;border-top:3px solid #C9A227;display:flex;gap:8px;padding:10px;justify-content:center;flex-wrap:wrap}
+.sticky a{color:#fff;text-decoration:none;font-weight:bold;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);font-size:.9rem}
+.sticky a.wa{background:#C9A227;color:#0B2545;border-color:#C9A227}
+#askBtn{position:fixed;right:16px;bottom:86px;z-index:61;background:var(--accent);color:#fff;border:none;padding:13px 18px;border-radius:999px;font-weight:bold;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#askPanel{position:fixed;right:16px;bottom:140px;z-index:61;width:min(330px,calc(100vw - 32px));background:#fff;border:2px solid #C9A227;border-radius:16px;padding:18px;display:none;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+@media(min-width:760px){.links{display:flex}.hero-grid{grid-template-columns:1.25fr .75fr}.strip .grid{grid-template-columns:repeat(4,1fr)}.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}form{grid-template-columns:1fr 1fr}form .full{grid-column:1/-1}}
+</style></head><body>
+<div class="topbar">Concept website prepared by Iyanu David | Digital Revenue System — a design demo for The Physio Centre, not the clinic's live website.</div>
+<nav><div class="navin"><a class="brand" href="#top" style="text-decoration:none">The Physio Centre<span>Hounslow</span></a>
+<div class="links"><a href="#why">Why us</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+<a class="btn gold" href="#enquire">Book / Enquire</a></div></nav>
+<header class="hero" id="top"><div class="wrap hero-grid"><div>
+<p class="kicker">Hounslow · Serving private &amp; corporate patients since 1990</p><h1>Three decades of Hounslow care, in <em>six</em> languages.</h1><p class="lead">The Physio Centre has served Hounslow since 1990 from the Vista Centre on Salisbury Road. English, Punjabi, Hindi, Gujarati, Marathi and Romanian are spoken — this concept finally puts that welcome front and centre.</p>
+<div class="cta-row"><a class="btn" href="#enquire">Book / Enquire</a><a class="btn ghost" href="tel:+442089909041">Call 0208 990 9041</a><a class="btn ghost" href="mailto:treat@thephysiocentre.com">Email the clinic</a></div>
+<div class="chips"><span class="chip">In Hounslow since 1990</span><span class="chip">Six languages spoken</span><span class="chip">CSP / HCPC physiotherapists</span><span class="chip">Private &amp; corporate patients</span></div></div>
+<aside class="hero-card"><p class="stat">Since 1990 · Six languages spoken</p><h3>The Physio Centre</h3><p>Vista Centre, 6th Floor, 50 Salisbury Road, Hounslow, Middlesex TW4 6JQ</p><p><strong>Opening hours:</strong><br>Mon–Thu 09:00–19:00 · Fri 09:00–17:00</p><p><strong>Phone:</strong> <a href="tel:+442089909041" style="color:#fff">0208 990 9041</a><br><strong>Email:</strong> <a href="mailto:treat@thephysiocentre.com" style="color:#fff">treat@thephysiocentre.com</a></p></aside>
+</div></header>
+<div class="strip" id="why"><div class="wrap"><h2 style="color:#fff">Why patients choose <em>The Physio Centre</em></h2><div class="grid"><div><div class="num">01</div><h3>Heritage you can trust</h3><p>Operating in Hounslow since 1990 for private and corporate patients.</p></div><div><div class="num">02</div><h3>Six languages spoken</h3><p>English, Punjabi, Hindi, Gujarati, Marathi and Romanian.</p></div><div><div class="num">03</div><h3>CSP &amp; HCPC physiotherapists</h3><p>Registered professional care, in clinic or remotely.</p></div><div><div class="num">04</div><h3>Corporate community focus</h3><p>Care for individuals and for local employers&#x27; teams.</p></div></div></div></div>
+<section><div class="wrap"><h2>Two clear paths, <em>no</em> guesswork</h2><div class="grid c2">
+<div class="path"><h3>New patient</h3><p>Start with an enquiry telling us what is troubling you. The clinic can then advise on assessment, suitability and the next available appointment in Hounslow.</p><a class="btn gold" href="#enquire">Start an enquiry</a></div>
+<div class="path"><h3>Returning patient</h3><p>Already known to The Physio Centre? Email or call to arrange follow-up care, ask about continuing your plan, or check whether a further block of sessions makes sense.</p><a class="btn gold" href="mailto:treat@thephysiocentre.com?subject=Returning patient enquiry — The Physio Centre">Email to rebook</a></div>
+</div></div></section>
+<section class="alt" id="services"><div class="wrap"><h2>Services at <em>The Physio Centre</em></h2>
+<p>Real services drawn from the clinic's own published information. Search to filter, then enquire — pricing is confirmed by the clinic directly, so nothing here invents a fee.</p>
+<input class="search" id="svcSearch" type="search" placeholder="Search services… e.g. private" aria-label="Search services">
+<div class="grid c3" id="svcGrid"><article class="card svc" data-name="private physiotherapy"><h3>Private physiotherapy</h3><p>Assessment and treatment at the Vista Centre clinic.</p><a class="btn ghost" href="mailto:treat@thephysiocentre.com?subject=Enquiry: Private physiotherapy at The Physio Centre">Enquire</a></article><article class="card svc" data-name="corporate physiotherapy"><h3>Corporate physiotherapy</h3><p>Support for local businesses and their staff.</p><a class="btn ghost" href="mailto:treat@thephysiocentre.com?subject=Enquiry: Corporate physiotherapy at The Physio Centre">Enquire</a></article><article class="card svc" data-name="remote treatment"><h3>Remote treatment</h3><p>Remote physiotherapy options where appropriate.</p><a class="btn ghost" href="mailto:treat@thephysiocentre.com?subject=Enquiry: Remote treatment at The Physio Centre">Enquire</a></article><article class="card svc" data-name="care in your language"><h3>Care in your language</h3><p>Enquire in English, Punjabi, Hindi, Gujarati, Marathi or Romanian.</p><a class="btn ghost" href="mailto:treat@thephysiocentre.com?subject=Enquiry: Care in your language at The Physio Centre">Enquire</a></article><article class="card svc" data-name="package-based care"><h3>Package-based care</h3><p>Session packages are offered — enquire for current, consistent pricing.</p><a class="btn ghost" href="mailto:treat@thephysiocentre.com?subject=Enquiry: Package-based care at The Physio Centre">Enquire</a></article><article class="card svc" data-name="evening appointments"><h3>Evening appointments</h3><p>Open until 19:00 Monday to Thursday.</p><a class="btn ghost" href="mailto:treat@thephysiocentre.com?subject=Enquiry: Evening appointments at The Physio Centre">Enquire</a></article></div><p id="noSvc" class="note" style="display:none">No service matches that search — try a shorter word, or email treat@thephysiocentre.com and ask.</p></div></section>
+<section id="how"><div class="wrap"><h2>How it <em>works</em></h2><div class="grid c3">
+<div class="card"><div class="num">01</div><h3>Enquire</h3><p>Send the short form below, email treat@thephysiocentre.com, or call 0208 990 9041.</p></div>
+<div class="card"><div class="num">02</div><h3>Assessment</h3><p>The clinic assesses your problem and explains the treatment options that fit you.</p></div>
+<div class="card"><div class="num">03</div><h3>Plan &amp; progress</h3><p>Agree a plan, attend your sessions in Hounslow, and review progress as you improve.</p></div>
+</div></div></section>
+<section class="alt" id="enquire"><div class="wrap"><h2>Brief <em>enquiry</em></h2>
+<p class="note"><strong>Demo form:</strong> this concept form does not send or store anything on a server. Pressing the button opens your own email app addressed to treat@thephysiocentre.com with your answers filled in — you stay in control of sending it.</p>
+<form id="enqForm"><label>Your name<input name="n" required autocomplete="name"></label>
+<label>Phone or email<input name="c" required></label>
+<label>I am a<select name="p"><option>New patient</option><option>Returning patient</option></select></label>
+<label>Service of interest<select name="s"><option>Private physiotherapy</option><option>Corporate physiotherapy</option><option>Remote treatment</option><option>Care in your language</option><option>Package-based care</option><option>Evening appointments</option><option>Not sure — please advise</option></select></label>
+<label class="full">What would you like help with?<textarea name="m" rows="4" placeholder="Briefly describe your problem or goal…"></textarea></label>
+<button class="btn gold full" type="submit">Open email to The Physio Centre</button></form></div></section>
+<section><div class="wrap"><h2>What this demo <em>does</em> and doesn't do</h2><div class="grid c2">
+<div class="card"><h3>It does</h3><ul><li>Show how The Physio Centre could present its real services, hours and contact routes clearly.</li><li>Give new and returning patients one obvious next step.</li><li>Use only facts published by the clinic — no invented reviews, ratings, results or prices.</li></ul></div>
+<div class="card"><h3>It doesn't</h3><ul><li>Take real bookings or payments, or store any personal data.</li><li>Replace the clinic's live website or medical advice.</li><li>Quote fees — the clinic confirms current pricing directly.</li></ul></div>
+</div></div></section>
+<section class="alt" id="faq"><div class="wrap"><h2>Questions, <em>answered</em></h2><details><summary>Where are you?</summary><p>Vista Centre, 6th Floor, 50 Salisbury Road, Hounslow TW4 6JQ.</p></details><details><summary>Which languages are spoken?</summary><p>English, Punjabi, Hindi, Gujarati, Marathi and Romanian.</p></details><details><summary>Do you treat corporate patients?</summary><p>Yes — the clinic serves both private and corporate patients.</p></details>
+<details><summary>Is this the clinic's real website?</summary><p>No. It is a concept demo prepared by Iyanu David | Digital Revenue System to show what a refreshed website for The Physio Centre could look like.</p></details>
+</div></section>
+<footer id="contact"><div class="wrap"><div class="grid c3">
+<div><h3>The Physio Centre</h3><p>Vista Centre, 6th Floor, 50 Salisbury Road, Hounslow, Middlesex TW4 6JQ</p><p>Mon–Thu 09:00–19:00 · Fri 09:00–17:00</p></div>
+<div><h3>Contact</h3><p>Phone: <a href="tel:+442089909041">0208 990 9041</a><br>Email: <a href="mailto:treat@thephysiocentre.com">treat@thephysiocentre.com</a></p></div>
+<div><h3>Explore</h3><p><a href="#services">Services</a> · <a href="#how">How it works</a> · <a href="#faq">FAQ</a> · <a href="#enquire">Enquire</a></p><p>Concept by <a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/">Iyanu David | Digital Revenue System</a></p></div>
+</div><p style="font-size:.85rem;opacity:.8">Demo concept only — clinic details drawn from its published information; please confirm appointments, fees and availability with the clinic directly.</p></div></footer>
+<div class="sticky"><a href="#services">Explore</a><a class="wa" href="https://wa.me/2347041016778">WhatsApp Iyanu</a><a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/">Portfolio</a><a href="#enquire">Book / Enquire</a></div>
+<button id="askBtn" aria-expanded="false">Ask the assistant</button>
+<div id="askPanel" role="dialog" aria-label="Demo assistant"><h3>Demo assistant</h3><p>This is a concept site for The Physio Centre in Hounslow. To reach the clinic, call <a href="tel:+442089909041">0208 990 9041</a> or email <a href="mailto:treat@thephysiocentre.com">treat@thephysiocentre.com</a>. To discuss a website like this, <a href="https://wa.me/2347041016778">WhatsApp Iyanu</a> or view the <a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/">portfolio</a>.</p><button class="btn" id="askClose">Close</button></div>
+<script>
+var b=document.getElementById('askBtn'),p=document.getElementById('askPanel');
+b.onclick=function(){var open=p.style.display==='block';p.style.display=open?'none':'block';b.setAttribute('aria-expanded',String(!open));};
+document.getElementById('askClose').onclick=function(){p.style.display='none';b.setAttribute('aria-expanded','false');};
+var s=document.getElementById('svcSearch');
+s.oninput=function(){var q=s.value.toLowerCase(),seen=0;document.querySelectorAll('.svc').forEach(function(c){var show=c.dataset.name.indexOf(q)>-1||c.textContent.toLowerCase().indexOf(q)>-1;c.style.display=show?'':'none';if(show)seen++;});document.getElementById('noSvc').style.display=seen?'none':'block';};
+document.getElementById('enqForm').onsubmit=function(e){e.preventDefault();var f=e.target;
+var body='Name: '+f.n.value+'\nContact: '+f.c.value+'\nPatient type: '+f.p.value+'\nService: '+f.s.value+'\n\n'+f.m.value;
+window.location.href='mailto:treat@thephysiocentre.com?subject='+encodeURIComponent('Website enquiry — The Physio Centre')+'&body='+encodeURIComponent(body);};
+</script></body></html>

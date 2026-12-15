@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Therapy Stars Ltd — Penley, Wrexham | Concept Website</title><meta name="description" content="Concept website for Therapy Stars Ltd, Penley, Wrexham. Private physiotherapy specialising in babies, children and young adults from a fully equipped Penley clinic — regular therapy, intensive reh">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FBF6EC;color:#17233B;line-height:1.6}
+a{color:inherit}.sans,nav,.btn,.card p,.feat p,footer,form,details p,.trust li,.kicker{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.topbar{background:#C9A227;color:#0B2545;text-align:center;padding:.55rem 1rem;font:600 .82rem system-ui;letter-spacing:.02em}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,37,69,.97);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 5vw}
+nav b{font-family:Georgia,serif;font-size:1.05rem}nav .links{display:none;gap:1.2rem;font-size:.9rem}nav a{text-decoration:none}
+.btn{display:inline-block;background:#C9A227;color:#0B2545!important;font-weight:700;padding:.7rem 1.3rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}.btn.ghost{background:transparent;color:#fff!important;border:2px solid #C9A227}
+.hero{background:radial-gradient(900px 500px at 85% -10%,#C2185B55,transparent),linear-gradient(135deg,#0B2545 55%,#123a6b);color:#fff;padding:4.5rem 5vw 4rem;overflow:hidden}
+.kicker{color:#C9A227;text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.04;margin:.6rem 0}h1 em,h2 em{color:#C9A227}
+.hero p{max-width:640px;font-size:1.12rem;color:#E8EDF5}.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.pill{display:inline-block;border:1px solid #C9A227;color:#F3D97B;border-radius:999px;padding:.25rem .8rem;font:600 .8rem system-ui;margin:.2rem .2rem 0 0}
+section{padding:3.5rem 5vw;max-width:1180px;margin:auto}h2{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.12;margin:.3rem 0 1rem}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.feat{background:#fff;border-top:4px solid #C2185B;border-radius:14px;padding:1.3rem;box-shadow:0 6px 24px rgba(11,37,69,.08)}
+.feat span{font-size:2rem;color:#C9A227;font-weight:700}.feat h3,.card h3{margin:.4rem 0}
+.dual{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.path{border-radius:20px;padding:2rem;color:#fff;background:linear-gradient(150deg,#0B2545,#C2185B)}
+.path.alt{background:#fff;color:#17233B;border:2px solid #0B2545}.path p{font-family:system-ui}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem}
+.card{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 6px 24px rgba(11,37,69,.08);display:flex;flex-direction:column}
+.card p{flex:1;color:#43506A}.card .btn{align-self:flex-start;padding:.5rem 1.1rem}
+.dark{background:#0B2545;color:#fff;max-width:none}.dark .inner{max-width:1180px;margin:auto}
+.trust{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.trust li{background:rgba(255,255,255,.08);border-left:4px solid #C9A227;border-radius:10px;padding:1rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}.step{background:#fff;border-radius:14px;padding:1.3rem}
+.step b{color:#C2185B;font-size:1.4rem}
+form{background:#fff;border-radius:18px;padding:1.8rem;box-shadow:0 8px 30px rgba(11,37,69,.1);display:grid;gap:.9rem}
+input,select,textarea{width:100%;padding:.8rem;border:1.5px solid #D8DEEA;border-radius:10px;font:1rem system-ui}
+details{background:#fff;border-radius:12px;padding:1rem 1.3rem;margin:.6rem 0}summary{font-weight:700;cursor:pointer;font-family:system-ui}
+.honest{background:#FFF3D6;border:2px dashed #C9A227;border-radius:16px;padding:1.6rem}
+footer{background:#071A33;color:#DCE5F2;padding:3rem 5vw 7rem}footer a{color:#F3D97B}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0B2545;color:#fff;display:flex;gap:.5rem;justify-content:center;align-items:center;padding:.65rem;flex-wrap:wrap;font-family:system-ui}
+.sticky a{text-decoration:none;font-weight:700;padding:.55rem 1rem;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}
+.sticky a.gold{background:#C9A227;color:#0B2545}
+#ask{position:fixed;right:1rem;bottom:4.6rem;z-index:61;background:#C2185B;color:#fff;border:0;border-radius:999px;padding:.75rem 1.2rem;font:700 .9rem system-ui;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#panel{position:fixed;right:1rem;bottom:8.2rem;z-index:61;width:min(330px,90vw);background:#fff;border-radius:16px;padding:1.3rem;box-shadow:0 16px 44px rgba(0,0,0,.28);display:none;font-family:system-ui}
+#panel.open{display:block}
+@media(min-width:820px){nav .links{display:flex}}
+</style></head><body>
+<div class="topbar">Concept website prepared by Iyanu David | Digital Revenue System</div>
+<nav><b>Therapy Stars Ltd</b><div class="links"><a href="#services">Services</a><a href="#why">Why us</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#enquire">Enquire</a></div><a class="btn" href="#enquire">Book / Enquire</a></nav>
+<header class="hero"><div class="kicker">Unit 36, Penley Industrial Estate, Wrexham</div><h1>Physio that helps children <em>shine</em>.</h1><p>Private physiotherapy specialising in babies, children and young adults from a fully equipped Penley clinic — regular therapy, intensive rehab, and home, school and nursery visits.</p>
+<div><span class="pill">Penley, Wrexham</span><span class="pill">By appointment — start with a complimentary phone call</span></div>
+<div class="cta"><a class="btn" href="#enquire">Book / Enquire</a><a class="btn ghost" href="tel:01948830583">Call 01948 830583</a><a class="btn ghost" href="mailto:admin@therapystars.co.uk">Email the clinic</a></div></header>
+<section><div class="kicker">Why Therapy Stars Ltd</div><h2>Four reasons patients <em>choose</em> this clinic</h2><div class="feats"><div class="feat"><span>01</span><h3>Paediatric specialists</h3><p>Babies, children and young adults — a clear, narrow niche.</p></div><div class="feat"><span>02</span><h3>90+ years combined</h3><p>Combined experience across the team, as stated by the clinic.</p></div><div class="feat"><span>03</span><h3>Intensive rehab</h3><p>Daily intensive physio in school holidays and post-surgery.</p></div><div class="feat"><span>04</span><h3>We come to you</h3><p>Clinic sessions plus home, school and nursery visits.</p></div></div></section>
+<section><div class="kicker">Start here</div><h2>New patient or <em>returning</em>?</h2><div class="dual">
+<div class="path"><h3>New patient</h3><p>Tell us what's going on, get a proper assessment, and leave with a clear plan — what it is, what we'll do, and what you do between visits.</p><a class="btn" href="#enquire">Start with an enquiry</a></div>
+<div class="path alt"><h3>Returning patient</h3><p>Pick up where you left off. Book your next session, progress your rehab, or ask about a new niggle before it becomes a bigger problem.</p><a class="btn" href="mailto:admin@therapystars.co.uk?subject=Returning%20patient%20enquiry">Email to rebook</a></div></div></section>
+<section id="services"><div class="kicker">Services & conditions</div><h2>Real services, <em>clearly</em> explained</h2><p class="sans">No prices are shown on this concept — the live site should publish the clinic's current prices so patients can decide with confidence.</p><div class="grid"><article class="card"><h3>Baby &amp; Child Physio</h3><p>Gentle, specialist physiotherapy for babies and children.</p><a class="btn" href="mailto:admin@therapystars.co.uk?subject=Enquiry%20—%20Baby &amp; Child Physio">Enquire</a></article><article class="card"><h3>Young Adult Physio</h3><p>Support through growth, sport and post-surgery recovery.</p><a class="btn" href="mailto:admin@therapystars.co.uk?subject=Enquiry%20—%20Young Adult Physio">Enquire</a></article><article class="card"><h3>Intensive Rehabilitation</h3><p>Intensive programmes, including daily physio in school holidays.</p><a class="btn" href="mailto:admin@therapystars.co.uk?subject=Enquiry%20—%20Intensive Rehabilitation">Enquire</a></article><article class="card"><h3>Post-Surgery Rehab</h3><p>Structured recovery after surgery, paced for your child.</p><a class="btn" href="mailto:admin@therapystars.co.uk?subject=Enquiry%20—%20Post-Surgery Rehab">Enquire</a></article><article class="card"><h3>Home &amp; School Visits</h3><p>Sessions at home, school or nursery where appropriate.</p><a class="btn" href="mailto:admin@therapystars.co.uk?subject=Enquiry%20—%20Home &amp; School Visits">Enquire</a></article><article class="card"><h3>Complimentary Call</h3><p>Start with a free phone call with a physiotherapist.</p><a class="btn" href="mailto:admin@therapystars.co.uk?subject=Enquiry%20—%20Complimentary Call">Enquire</a></article></div></section>
+<section class="dark" id="why"><div class="inner"><div class="kicker">Trust, honestly</div><h2>Facts from the clinic's <em>own</em> website</h2><ul class="trust"><li>Unit 36, Penley Industrial Estate, Penley, Wrexham LL13 0LQ</li><li>HCPC / CSP / APCP registration and DBS/safeguarding stated</li><li>90+ years&#x27; combined experience (clinic&#x27;s own claim)</li><li>Hydrotherapy currently unavailable — clinic working to bring it back</li></ul><p class="sans">Every fact above comes from the clinic's published website or Companies House record. No invented reviews, ratings or results.</p></div></section>
+<section id="how"><div class="kicker">How it works</div><h2>From enquiry to <em>recovery</em></h2><div class="steps">
+<div class="step"><b>1</b><h3>Enquire</h3><p class="sans">Send the brief form, email or call — tell us where it hurts and what you want to get back to.</p></div>
+<div class="step"><b>2</b><h3>Assess</h3><p class="sans">A proper assessment of your problem, movement and goals.</p></div>
+<div class="step"><b>3</b><h3>Plan & treat</h3><p class="sans">Hands-on treatment plus a progressive plan you understand.</p></div>
+<div class="step"><b>4</b><h3>Progress</h3><p class="sans">Review, progress the load, and build lasting capacity — not just short-term relief.</p></div></div></section>
+<section id="enquire"><div class="kicker">Brief enquiry</div><h2>Tell Therapy Stars Ltd what you <em>need</em></h2>
+<form onsubmit="event.preventDefault();document.getElementById('sent').style.display='block'">
+<label>Your name<input required placeholder="Full name"></label>
+<label>Email or phone<input required placeholder="How should the clinic reply?"></label>
+<label>I'm interested in<select><option>Baby &amp; Child Physio</option><option>Young Adult Physio</option><option>Intensive Rehabilitation</option><option>Post-Surgery Rehab</option><option>Home &amp; School Visits</option><option>Complimentary Call</option><option>Not sure — please advise</option></select></label>
+<label>Briefly, what's going on?<textarea rows="4" placeholder="e.g. Knee pain when running, started 3 weeks ago…"></textarea></label>
+<button class="btn" type="submit">Send enquiry (demo)</button>
+<p id="sent" style="display:none"><strong>Demo only:</strong> nothing was sent. On the live site this would email admin@therapystars.co.uk instantly — or <a href="mailto:admin@therapystars.co.uk">email the clinic now</a>.</p>
+<p style="color:#667">Honest note: this is a concept form. It does not store or send your details.</p></form></section>
+<section><div class="honest"><h2>What this demo does and <em>doesn't</em> do</h2><p class="sans"><strong>Does:</strong> show how Therapy Stars Ltd could look with a premium, mobile-first website — clear services, trust facts from your own site, and one obvious enquiry route for Penley, Wrexham patients. <strong>Doesn't:</strong> take real bookings, publish prices, or collect data. Those connect to your real booking system, price list and inbox on the live build.</p></div></section>
+<section id="faq"><div class="kicker">Questions</div><h2>Before you <em>enquire</em></h2><details><summary>How do we start?</summary><p>With a complimentary phone call with a physiotherapist to talk through your child&#x27;s needs.</p></details><details><summary>Where do sessions happen?</summary><p>At the Penley clinic, and home, school and nursery visits are offered.</p></details><details><summary>Is hydrotherapy available?</summary><p>Not currently — the clinic says it is working hard to bring it back. This demo says so honestly.</p></details><details><summary>Which areas do you cover?</summary><p>Penley/Wrexham and families travelling from Chester, Shrewsbury and across Shropshire.</p></details></section>
+<footer><h3 style="color:#fff">Therapy Stars Ltd</h3><p>Unit 36, Penley Industrial Estate, Penley, Wrexham LL13 0LQ<br>By appointment — start with a complimentary phone call<br>
+<a href="mailto:admin@therapystars.co.uk">admin@therapystars.co.uk</a> · <a href="tel:01948830583">01948 830583</a></p>
+<p><a href="#services">Services</a> · <a href="#how">How it works</a> · <a href="#faq">FAQ</a> · <a href="#enquire">Enquire</a></p>
+<p>Concept website prepared by Iyanu David | Digital Revenue System — <a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/">see the portfolio</a>. This is a demonstration, not the clinic's live website.</p></footer>
+<button id="ask" onclick="document.getElementById('panel').classList.toggle('open')">Ask the assistant</button>
+<div id="panel"><strong>Hi! I can point you the right way.</strong><p>Looking to book? <a href="#enquire">Use the enquiry form</a> or <a href="mailto:admin@therapystars.co.uk">email Therapy Stars Ltd</a>. Want this website for your clinic? <a href="https://wa.me/2347041016778">WhatsApp Iyanu</a>.</p></div>
+<div class="sticky"><a href="#services">Explore</a><a class="gold" href="https://wa.me/2347041016778">WhatsApp Iyanu</a><a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/">Portfolio</a></div>
+</body></html>

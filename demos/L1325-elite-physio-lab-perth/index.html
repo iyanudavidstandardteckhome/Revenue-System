@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elite Physio Lab — Perth | Concept Website</title><meta name="description" content="Concept website for Elite Physio Lab, Perth. Evidence-based physiotherapy and progressive rehab for all ages — from physios with professional football and high-performance sport experie">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FBF6EC;color:#17233B;line-height:1.6}
+a{color:inherit}.sans,nav,.btn,.card p,.feat p,footer,form,details p,.trust li,.kicker{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.topbar{background:#C9A227;color:#0B2545;text-align:center;padding:.55rem 1rem;font:600 .82rem system-ui;letter-spacing:.02em}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,37,69,.97);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 5vw}
+nav b{font-family:Georgia,serif;font-size:1.05rem}nav .links{display:none;gap:1.2rem;font-size:.9rem}nav a{text-decoration:none}
+.btn{display:inline-block;background:#C9A227;color:#0B2545!important;font-weight:700;padding:.7rem 1.3rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}.btn.ghost{background:transparent;color:#fff!important;border:2px solid #C9A227}
+.hero{background:radial-gradient(900px 500px at 85% -10%,#1B6B4A55,transparent),linear-gradient(135deg,#0B2545 55%,#123a6b);color:#fff;padding:4.5rem 5vw 4rem;overflow:hidden}
+.kicker{color:#C9A227;text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.04;margin:.6rem 0}h1 em,h2 em{color:#C9A227}
+.hero p{max-width:640px;font-size:1.12rem;color:#E8EDF5}.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.pill{display:inline-block;border:1px solid #C9A227;color:#F3D97B;border-radius:999px;padding:.25rem .8rem;font:600 .8rem system-ui;margin:.2rem .2rem 0 0}
+section{padding:3.5rem 5vw;max-width:1180px;margin:auto}h2{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.12;margin:.3rem 0 1rem}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.feat{background:#fff;border-top:4px solid #1B6B4A;border-radius:14px;padding:1.3rem;box-shadow:0 6px 24px rgba(11,37,69,.08)}
+.feat span{font-size:2rem;color:#C9A227;font-weight:700}.feat h3,.card h3{margin:.4rem 0}
+.dual{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.path{border-radius:20px;padding:2rem;color:#fff;background:linear-gradient(150deg,#0B2545,#1B6B4A)}
+.path.alt{background:#fff;color:#17233B;border:2px solid #0B2545}.path p{font-family:system-ui}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem}
+.card{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 6px 24px rgba(11,37,69,.08);display:flex;flex-direction:column}
+.card p{flex:1;color:#43506A}.card .btn{align-self:flex-start;padding:.5rem 1.1rem}
+.dark{background:#0B2545;color:#fff;max-width:none}.dark .inner{max-width:1180px;margin:auto}
+.trust{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.trust li{background:rgba(255,255,255,.08);border-left:4px solid #C9A227;border-radius:10px;padding:1rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}.step{background:#fff;border-radius:14px;padding:1.3rem}
+.step b{color:#1B6B4A;font-size:1.4rem}
+form{background:#fff;border-radius:18px;padding:1.8rem;box-shadow:0 8px 30px rgba(11,37,69,.1);display:grid;gap:.9rem}
+input,select,textarea{width:100%;padding:.8rem;border:1.5px solid #D8DEEA;border-radius:10px;font:1rem system-ui}
+details{background:#fff;border-radius:12px;padding:1rem 1.3rem;margin:.6rem 0}summary{font-weight:700;cursor:pointer;font-family:system-ui}
+.honest{background:#FFF3D6;border:2px dashed #C9A227;border-radius:16px;padding:1.6rem}
+footer{background:#071A33;color:#DCE5F2;padding:3rem 5vw 7rem}footer a{color:#F3D97B}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0B2545;color:#fff;display:flex;gap:.5rem;justify-content:center;align-items:center;padding:.65rem;flex-wrap:wrap;font-family:system-ui}
+.sticky a{text-decoration:none;font-weight:700;padding:.55rem 1rem;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}
+.sticky a.gold{background:#C9A227;color:#0B2545}
+#ask{position:fixed;right:1rem;bottom:4.6rem;z-index:61;background:#1B6B4A;color:#fff;border:0;border-radius:999px;padding:.75rem 1.2rem;font:700 .9rem system-ui;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#panel{position:fixed;right:1rem;bottom:8.2rem;z-index:61;width:min(330px,90vw);background:#fff;border-radius:16px;padding:1.3rem;box-shadow:0 16px 44px rgba(0,0,0,.28);display:none;font-family:system-ui}
+#panel.open{display:block}
+@media(min-width:820px){nav .links{display:flex}}
+</style></head><body>
+<div class="topbar">Concept website prepared by Iyanu David | Digital Revenue System</div>
+<nav><b>Elite Physio Lab</b><div class="links"><a href="#services">Services</a><a href="#why">Why us</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#enquire">Enquire</a></div><a class="btn" href="#enquire">Book / Enquire</a></nav>
+<header class="hero"><div class="kicker">Rodney Fitness Centre, Perth</div><h1>Train hard. Recover <em>smarter</em> in Perth.</h1><p>Evidence-based physiotherapy and progressive rehab for all ages — from physios with professional football and high-performance sport experience, based at Rodney Fitness Centre.</p>
+<div><span class="pill">Perth</span><span class="pill">Hours to confirm with the clinic</span></div>
+<div class="cta"><a class="btn" href="#enquire">Book / Enquire</a><a class="btn ghost" href="tel:07427696103">Call 07427 696103</a><a class="btn ghost" href="mailto:info@elitephysiolab.co.uk">Email the clinic</a></div></header>
+<section><div class="kicker">Why Elite Physio Lab</div><h2>Four reasons patients <em>choose</em> this clinic</h2><div class="feats"><div class="feat"><span>01</span><h3>Assess properly</h3><p>A clear assessment of your injury, movement and goals — not a rushed guess.</p></div><div class="feat"><span>02</span><h3>Rehab that progresses</h3><p>Gym-based progressive exercise that builds strength step by step.</p></div><div class="feat"><span>03</span><h3>Sport-informed care</h3><p>Experience from professional football and high-performance environments.</p></div><div class="feat"><span>04</span><h3>For every age</h3><p>Support for active people, post-surgery recovery and recurring pain.</p></div></div></section>
+<section><div class="kicker">Start here</div><h2>New patient or <em>returning</em>?</h2><div class="dual">
+<div class="path"><h3>New patient</h3><p>Tell us what's going on, get a proper assessment, and leave with a clear plan — what it is, what we'll do, and what you do between visits.</p><a class="btn" href="#enquire">Start with an enquiry</a></div>
+<div class="path alt"><h3>Returning patient</h3><p>Pick up where you left off. Book your next session, progress your rehab, or ask about a new niggle before it becomes a bigger problem.</p><a class="btn" href="mailto:info@elitephysiolab.co.uk?subject=Returning%20patient%20enquiry">Email to rebook</a></div></div></section>
+<section id="services"><div class="kicker">Services & conditions</div><h2>Real services, <em>clearly</em> explained</h2><p class="sans">No prices are shown on this concept — the live site should publish the clinic's current prices so patients can decide with confidence.</p><div class="grid"><article class="card"><h3>Sports Injury Physio</h3><p>Assessment and rehab for training and match-day injuries, with a return-to-play mindset.</p><a class="btn" href="mailto:info@elitephysiolab.co.uk?subject=Enquiry%20—%20Sports Injury Physio">Enquire</a></article><article class="card"><h3>Post-Surgery Rehab</h3><p>Structured, progressive rehabilitation after surgery to rebuild confidence and capacity.</p><a class="btn" href="mailto:info@elitephysiolab.co.uk?subject=Enquiry%20—%20Post-Surgery Rehab">Enquire</a></article><article class="card"><h3>Back &amp; Neck Pain</h3><p>Understand what&#x27;s driving your pain and build a plan to move with less of it.</p><a class="btn" href="mailto:info@elitephysiolab.co.uk?subject=Enquiry%20—%20Back &amp; Neck Pain">Enquire</a></article><article class="card"><h3>Shoulder Rehab</h3><p>Restore strength, control and range for work, sport and everyday life.</p><a class="btn" href="mailto:info@elitephysiolab.co.uk?subject=Enquiry%20—%20Shoulder Rehab">Enquire</a></article><article class="card"><h3>Knee Rehab</h3><p>Progressive loading and movement retraining for knee pain and injury.</p><a class="btn" href="mailto:info@elitephysiolab.co.uk?subject=Enquiry%20—%20Knee Rehab">Enquire</a></article><article class="card"><h3>Joint &amp; Recurring Pain</h3><p>For pain that keeps coming back — find the pattern, then change it.</p><a class="btn" href="mailto:info@elitephysiolab.co.uk?subject=Enquiry%20—%20Joint &amp; Recurring Pain">Enquire</a></article></div></section>
+<section class="dark" id="why"><div class="inner"><div class="kicker">Trust, honestly</div><h2>Facts from the clinic's <em>own</em> website</h2><ul class="trust"><li>Based at Rodney Fitness Centre, Perth</li><li>Physios with professional football / high-performance sport experience</li><li>Evidence-based physio and rehab for all ages</li><li>Progressive, gym-based exercise model</li></ul><p class="sans">Every fact above comes from the clinic's published website or Companies House record. No invented reviews, ratings or results.</p></div></section>
+<section id="how"><div class="kicker">How it works</div><h2>From enquiry to <em>recovery</em></h2><div class="steps">
+<div class="step"><b>1</b><h3>Enquire</h3><p class="sans">Send the brief form, email or call — tell us where it hurts and what you want to get back to.</p></div>
+<div class="step"><b>2</b><h3>Assess</h3><p class="sans">A proper assessment of your problem, movement and goals.</p></div>
+<div class="step"><b>3</b><h3>Plan & treat</h3><p class="sans">Hands-on treatment plus a progressive plan you understand.</p></div>
+<div class="step"><b>4</b><h3>Progress</h3><p class="sans">Review, progress the load, and build lasting capacity — not just short-term relief.</p></div></div></section>
+<section id="enquire"><div class="kicker">Brief enquiry</div><h2>Tell Elite Physio Lab what you <em>need</em></h2>
+<form onsubmit="event.preventDefault();document.getElementById('sent').style.display='block'">
+<label>Your name<input required placeholder="Full name"></label>
+<label>Email or phone<input required placeholder="How should the clinic reply?"></label>
+<label>I'm interested in<select><option>Sports Injury Physio</option><option>Post-Surgery Rehab</option><option>Back &amp; Neck Pain</option><option>Shoulder Rehab</option><option>Knee Rehab</option><option>Joint &amp; Recurring Pain</option><option>Not sure — please advise</option></select></label>
+<label>Briefly, what's going on?<textarea rows="4" placeholder="e.g. Knee pain when running, started 3 weeks ago…"></textarea></label>
+<button class="btn" type="submit">Send enquiry (demo)</button>
+<p id="sent" style="display:none"><strong>Demo only:</strong> nothing was sent. On the live site this would email info@elitephysiolab.co.uk instantly — or <a href="mailto:info@elitephysiolab.co.uk">email the clinic now</a>.</p>
+<p style="color:#667">Honest note: this is a concept form. It does not store or send your details.</p></form></section>
+<section><div class="honest"><h2>What this demo does and <em>doesn't</em> do</h2><p class="sans"><strong>Does:</strong> show how Elite Physio Lab could look with a premium, mobile-first website — clear services, trust facts from your own site, and one obvious enquiry route for Perth patients. <strong>Doesn't:</strong> take real bookings, publish prices, or collect data. Those connect to your real booking system, price list and inbox on the live build.</p></div></section>
+<section id="faq"><div class="kicker">Questions</div><h2>Before you <em>enquire</em></h2><details><summary>Where are you based?</summary><p>At Rodney Fitness Centre in Perth. Email or call to confirm your appointment details.</p></details><details><summary>Do you only treat athletes?</summary><p>No — the clinic supports all ages, including post-surgery rehab and recurring pain.</p></details><details><summary>How do I book?</summary><p>Use the enquiry form, email or phone and the team can confirm the next step.</p></details><details><summary>What happens first?</summary><p>An assessment of your injury and goals, then a progressive rehab plan.</p></details></section>
+<footer><h3 style="color:#fff">Elite Physio Lab</h3><p>Rodney Fitness Centre, Perth<br>Hours to confirm with the clinic<br>
+<a href="mailto:info@elitephysiolab.co.uk">info@elitephysiolab.co.uk</a> · <a href="tel:07427696103">07427 696103</a></p>
+<p><a href="#services">Services</a> · <a href="#how">How it works</a> · <a href="#faq">FAQ</a> · <a href="#enquire">Enquire</a></p>
+<p>Concept website prepared by Iyanu David | Digital Revenue System — <a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/">see the portfolio</a>. This is a demonstration, not the clinic's live website.</p></footer>
+<button id="ask" onclick="document.getElementById('panel').classList.toggle('open')">Ask the assistant</button>
+<div id="panel"><strong>Hi! I can point you the right way.</strong><p>Looking to book? <a href="#enquire">Use the enquiry form</a> or <a href="mailto:info@elitephysiolab.co.uk">email Elite Physio Lab</a>. Want this website for your clinic? <a href="https://wa.me/2347041016778">WhatsApp Iyanu</a>.</p></div>
+<div class="sticky"><a href="#services">Explore</a><a class="gold" href="https://wa.me/2347041016778">WhatsApp Iyanu</a><a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/">Portfolio</a></div>
+</body></html>
