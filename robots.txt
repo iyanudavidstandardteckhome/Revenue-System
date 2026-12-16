@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iyanudavidstandardteckhome.github.io/Revenue-System/sitemap.xml
