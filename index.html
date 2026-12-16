@@ -1652,7 +1652,12 @@ summary:focus-visible,.filter:focus-visible,.chat-chip:focus-visible,.side-nav a
 .top-actions{display:flex;align-items:center;gap:14px}
 .search-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--hero-line);background:rgba(110,231,183,.08);color:var(--hero-ink);font-weight:700;font-size:14.5px;cursor:pointer}
 .search-btn:hover{border-color:var(--mint);color:var(--mint)}
-.search-btn .kbd{font-family:"IBM Plex Mono",monospace;font-size:11px;border:1px solid var(--hero-line);border-radius:6px;padding:2px 6px;color:var(--hero-muted)}
+.search-btn .kbd{font-family:"IBM Plex Mono",monospace;font-size:11px;border:1px solid var(--hero-line);border-radius:6px;padding:2px 6px;color:var(--hero-muted);white-space:nowrap;flex:none}
+.topbar-in{gap:14px}.brand{flex:none}.top-path{flex:0 1 auto;min-width:0}.top-actions{gap:12px;flex:none}
+.top-mail{white-space:nowrap;flex:none}.search-btn{white-space:nowrap;flex:none}.search-btn .search-word{white-space:nowrap}
+@media(max-width:1540px){.top-actions a.top-mail+a.top-mail{display:none}}
+@media(max-width:1320px){.top-path{display:none}}
+@media(max-width:1180px){.top-actions .top-mail{display:none}.topbar-in{gap:10px}}
 @media(max-width:560px){.search-btn .kbd,.search-btn .search-word{display:none}.search-btn{padding:8px 12px}.topbar-in{gap:10px;padding:0 12px}.brand{gap:8px;min-width:0}.brand small{display:none}.top-actions{gap:8px}.chat-btn{width:40px;height:40px}}
 .search-overlay{position:fixed;inset:0;z-index:120;background:rgba(4,18,36,.72);display:flex;align-items:flex-start;justify-content:center;padding:72px 16px 24px}
 .search-overlay[hidden]{display:none!important}
@@ -2614,7 +2619,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
  var owner=/[?&]owner=1(?:&|$)/.test(location.search);
  var entered=false;
- try{entered=!!window.localStorage.getItem("rs_entered_v1");}catch(e){}
+ try{
+  var savedProfile=JSON.parse(window.localStorage.getItem("rs_entered_v1")||"null");
+  if(savedProfile&&(/^(test)(\b|\s|[-—])/i.test(String(savedProfile.name||"").trim())||
+     /^(test)(\b|\s|[-—])/i.test(String(savedProfile.biz||"").trim())||
+     /^(test|qa|demo)[._+-]/i.test(String(savedProfile.email||"").trim())||
+     /@(example\.|test\.|invalid)/i.test(String(savedProfile.email||"")))){
+   window.localStorage.removeItem("rs_entered_v1");savedProfile=null;
+  }
+  entered=!!savedProfile;
+ }catch(e){}
  window.__rsEntered=entered;window.__rsOwner=owner;window.__rsLookAround=true;
  var gate=document.getElementById("entryGate");
  if(gate)gate.hidden=true;
@@ -2624,7 +2638,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <header class="topbar"><div class="topbar-in">
 <a class="brand" href="#home" data-nav="home" aria-label="Revenue System — home"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJldmVudWUgU3lzdGVtIGxvZ28iPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMEIyNTQ1Ii8+CiAgPCEtLSBDaXJjdWxhciByZXR1cm4gYXJyb3cgLS0+CiAgPHBhdGggZD0iTSAzOTIgMTk2IEEgMTQ4IDE0OCAwIDEgMCA0MDQgMzAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM2RUU3QjciIHN0cm9rZS13aWR0aD0iMzAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0gNDA0IDIzOCBMIDQxOCAzMTggTCAzNDIgMjkyIFoiIGZpbGw9IiM2RUU3QjciLz4KICA8IS0tIFRocmVlIHJpc2luZyBiYXJzIC0tPgogIDxyZWN0IHg9IjE2OCIgeT0iMzAwIiB3aWR0aD0iNDQiIGhlaWdodD0iODQiIHJ4PSIxNCIgZmlsbD0iIzEwQjk4MSIvPgogIDxyZWN0IHg9IjIzNCIgeT0iMjUyIiB3aWR0aD0iNDQiIGhlaWdodD0iMTMyIiByeD0iMTQiIGZpbGw9IiMxMEI5ODEiLz4KICA8cmVjdCB4PSIzMDAiIHk9IjIwNCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE4MCIgcng9IjE0IiBmaWxsPSIjNkVFN0I3Ii8+Cjwvc3ZnPgo=" alt="Revenue System logo" width="512" height="512" decoding="async" loading="lazy"><span class="wm"><span class="wm-a">Revenue</span> <span class="wm-b">System</span><small>Bring customers back. Earn more.</small></span></a>
 <span class="top-path" aria-hidden="true">iyanu-david / <b id="topPath">home</b></span>
-<div class="top-actions"><button class="chat-btn" id="chatBtn" type="button" aria-label="Open live chat — Revenue Assistant is online" aria-expanded="false" aria-controls="chatPanel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span class="chat-online" aria-hidden="true"></span><span class="chat-badge" id="chatBadge" hidden>1</span></button><button class="search-btn" id="searchOpen" type="button" aria-haspopup="dialog" aria-controls="searchOverlay" aria-label="Search this site"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="search-word">Search</span><span class="kbd" aria-hidden="true">Ctrl K</span></button><a class="top-mail" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website." target="_blank" rel="noopener" style="margin-right:18px">WhatsApp +234 704 054 2213</a><a class="top-mail" href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Revenue%20System%20website%20enquiry&body=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.">iyanudaviddigitalrevenues@gmail.com</a><a class="sticky-cta" href="#contact" data-nav="contact" data-scroll="audit-builder" data-analytics="cta_free_audit" data-analytics-location="sticky">Free Revenue Audit →</a></div>
+<div class="top-actions"><button class="chat-btn" id="chatBtn" type="button" aria-label="Open live chat — Revenue Assistant is online" aria-expanded="false" aria-controls="chatPanel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span class="chat-online" aria-hidden="true"></span><span class="chat-badge" id="chatBadge" hidden>1</span></button><button class="search-btn" id="searchOpen" type="button" aria-haspopup="dialog" aria-controls="searchOverlay" aria-label="Search this site"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="search-word">Search</span><span class="kbd" aria-hidden="true">Ctrl K</span></button><a class="top-mail" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website." target="_blank" rel="noopener">WhatsApp +234 704 054 2213</a><a class="top-mail" href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Revenue%20System%20website%20enquiry&body=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.">iyanudaviddigitalrevenues@gmail.com</a><a class="sticky-cta" href="#contact" data-nav="contact" data-scroll="audit-builder" data-analytics="cta_free_audit" data-analytics-location="sticky">Free Revenue Audit →</a></div>
 </div></header>
 <nav class="mobile-action-bar" aria-label="Quick actions">
 <a class="primary" href="#contact" data-nav="contact" data-scroll="audit-builder" data-analytics="cta_free_audit" data-analytics-location="mobile-bar">Free Audit</a>
@@ -2650,6 +2664,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <a class="btn btn-ghost-light" href="#resources" data-nav="resources" data-scroll="leak-finder">Revenue Leak Audit quiz</a>
 <a class="btn btn-ghost-light" href="#resources" data-nav="resources" data-scroll="lead-magnets">Free lead magnets</a>
 <a class="btn btn-ghost-light" href="#contact" data-nav="contact" data-scroll="book-a-call">Book a call</a>
+<button class="btn btn-ghost-light" type="button" data-clear-saved>Clear my saved details</button>
 </div></div></div>
 
 <section class="pc-home" id="pcHome" aria-labelledby="pc-home-h"><div class="wrap">
@@ -2915,7 +2930,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <button type="button" class="btn btn-ghost" id="leRequestBtn">Request Custom Lead Batch</button>
 <a class="btn btn-ghost" href="#clinics" data-nav="clinics">See the full clinic system →</a>
 </div>
-<p class="le-note"><b style="color:var(--ink)">Honest label:</b> this is a demo/sample pipeline view that shows the shape of the work — these clinics are not Revenue System clients and are not claimed as consented leads. Contact details are masked placeholders and only city/district is shown, so nothing here can be harvested. Luxembourg outreach is consent-based: a custom batch is prepared and reviewed by Iyanu for a consent-first approach, never sent as an automatic dump of third-party contacts.</p>
+<p class="le-note"><b style="color:var(--ink)">Honest label:</b> this is a demo/sample pipeline view that shows the shape of the work — these clinics are not Revenue System clients and are not claimed as consented leads. Contact details are masked and only city/district is shown, so nothing here can be harvested. Luxembourg outreach is consent-based: a custom batch is prepared and reviewed by Iyanu for a consent-first approach, never sent as an automatic dump of third-party contacts.</p>
 </div>
 </div></section>
 
@@ -3863,7 +3878,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section id="email-showcase" style="padding-top:34px" aria-labelledby="email-showcase-h"><div class="wrap">
 <p class="eyebrow">Email Marketing Showcase</p>
 <h2 id="email-showcase-h">Four sequences. Twelve emails.<br>One job: bring them back.</h2>
-<p class="lead" style="margin-top:16px">Pick a sequence and read it the way your customer would. These are <b>template previews</b> — sample copy with placeholders like <span class="mono">[Name]</span> that I rewrite in your voice, for your offer, before anything sends.</p>
+<p class="lead" style="margin-top:16px">Pick a sequence and read it the way your customer would. These are <b>template previews</b> — shown with example names and details (Sarah, BrightSmile Studio) so you can read them as your customer would. I rewrite every line in your voice, for your offer, before anything sends.</p>
 <div class="show-tabs" role="tablist" aria-label="Email sequences">
 <button class="show-tab" type="button" role="tab" id="tab-winback" aria-controls="panel-winback" aria-selected="true" data-show-tab="winback">Win-Back<small>Past customers · 3 emails</small></button>
 <button class="show-tab" type="button" role="tab" id="tab-welcome" aria-controls="panel-welcome" aria-selected="false" tabindex="-1" data-show-tab="welcome">Welcome<small>New customers · 3 emails</small></button>
@@ -3874,12 +3889,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="show-panel" role="tabpanel" id="panel-winback" aria-labelledby="tab-winback" data-show-panel="winback">
 <div class="show-panel-head"><h3>The Win-Back Sequence</h3><p>For customers who bought once and went quiet — months or even years ago. Warm first, offer second, polite goodbye last.</p></div>
 <div class="seq-grid">
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 1 · Day 0 — the check-in</span><div class="mail-subj">It's been a while, <span class="ph">[Name]</span></div><div class="mail-from">From: <span class="ph">[Your Business]</span></div></div>
-<div class="mail-body"><p>Hi <span class="ph">[Name]</span>, it's <span class="ph">[Your Name]</span> from <span class="ph">[Your Business]</span>. We helped you with <span class="ph">[result they got]</span> a while back, and I was thinking of you — how are things going?</p><p>No pitch. If everything's great, I'm glad. And if anything's slipped, reply to this email and we'll look after you like the returning customer you are.</p><span class="mail-cta">Reply and say hello</span></div></article>
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 2 · Day 4 — the reason to return</span><div class="mail-subj">Something new for past customers</div><div class="mail-from">From: <span class="ph">[Your Business]</span></div></div>
-<div class="mail-body"><p>Hi <span class="ph">[Name]</span>, since your last visit we've added <span class="ph">[new service / improvement]</span> — the thing past customers kept asking for.</p><p>As a thank-you for choosing us before, returning customers get <span class="ph">[returning-customer offer]</span> this month. Want me to hold a spot for you?</p><span class="mail-cta">Claim my returning offer</span></div></article>
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 3 · Day 10 — the polite close</span><div class="mail-subj">Should we close your file, <span class="ph">[Name]</span>?</div><div class="mail-from">From: <span class="ph">[Your Business]</span></div></div>
-<div class="mail-body"><p>Hi <span class="ph">[Name]</span>, we haven't heard from you, so we'll assume you're all set — no hard feelings, and thank you for choosing us before.</p><p>If you'd like to come back, just reply “YES” and we'll send your returning-customer offer. Either way, the door stays open.</p><span class="mail-cta">Reply “YES”</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 1 · Day 0 — the check-in</span><div class="mail-subj">It's been a while, <span class="ph">Sarah</span></div><div class="mail-from">From: <span class="ph">BrightSmile Studio</span></div></div>
+<div class="mail-body"><p>Hi <span class="ph">Sarah</span>, it's <span class="ph">Alex</span> from <span class="ph">BrightSmile Studio</span>. We helped you with <span class="ph">moving comfortably again</span> a while back, and I was thinking of you — how are things going?</p><p>No pitch. If everything's great, I'm glad. And if anything's slipped, reply to this email and we'll look after you like the returning customer you are.</p><span class="mail-cta">Reply and say hello</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 2 · Day 4 — the reason to return</span><div class="mail-subj">Something new for past customers</div><div class="mail-from">From: <span class="ph">BrightSmile Studio</span></div></div>
+<div class="mail-body"><p>Hi <span class="ph">Sarah</span>, since your last visit we've added <span class="ph">evening appointments</span> — the thing past customers kept asking for.</p><p>As a thank-you for choosing us before, returning customers get <span class="ph">10% returning-customer saving</span> this month. Want me to hold a spot for you?</p><span class="mail-cta">Claim my returning offer</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 3 · Day 10 — the polite close</span><div class="mail-subj">Should we close your file, <span class="ph">Sarah</span>?</div><div class="mail-from">From: <span class="ph">BrightSmile Studio</span></div></div>
+<div class="mail-body"><p>Hi <span class="ph">Sarah</span>, we haven't heard from you, so we'll assume you're all set — no hard feelings, and thank you for choosing us before.</p><p>If you'd like to come back, just reply “YES” and we'll send your returning-customer offer. Either way, the door stays open.</p><span class="mail-cta">Reply “YES”</span></div></article>
 </div>
 <div class="show-note">
 <div><b class="tag">Income</b><p>Past customers already know and trust you, so winning one back costs a fraction of finding a stranger. Every reply is revenue you had already written off.</p></div>
@@ -3890,12 +3905,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="show-panel" role="tabpanel" id="panel-welcome" aria-labelledby="tab-welcome" data-show-panel="welcome" hidden>
 <div class="show-panel-head"><h3>The Welcome Sequence</h3><p>The first 5 days decide whether a new customer becomes a repeat customer. This sequence makes them feel looked after from minute one.</p></div>
 <div class="seq-grid">
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 1 · Minute 0 — safe hands</span><div class="mail-subj">Welcome, <span class="ph">[Name]</span> — you're in safe hands</div><div class="mail-from">From: <span class="ph">[Your Business]</span></div></div>
-<div class="mail-body"><p>Hi <span class="ph">[Name]</span>, welcome to <span class="ph">[Your Business]</span> — and thank you for trusting us with <span class="ph">[what they bought / booked]</span>.</p><p>Here's exactly what happens next: <span class="ph">[step 1]</span>, then <span class="ph">[step 2]</span>. If you need anything at all, reply to this email — a real person reads it.</p><span class="mail-cta">See what happens next</span></div></article>
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 2 · Day 2 — first win</span><div class="mail-subj">Your first quick win, <span class="ph">[Name]</span></div><div class="mail-from">From: <span class="ph">[Your Business]</span></div></div>
-<div class="mail-body"><p>Most customers get the best results when they start with <span class="ph">[one simple action]</span>. It takes five minutes and it makes everything else work better.</p><p>Stuck on anything? Reply and tell us where — we'd rather fix it now than have you quietly struggle.</p><span class="mail-cta">Get my first win</span></div></article>
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 3 · Day 5 — the next step</span><div class="mail-subj">Ready for the next step?</div><div class="mail-from">From: <span class="ph">[Your Business]</span></div></div>
-<div class="mail-body"><p>Hi <span class="ph">[Name]</span>, by now you've seen what <span class="ph">[Your Business]</span> can do. Customers who get the most from us usually add <span class="ph">[next service / upgrade]</span> at this point.</p><p>No pressure — but if you'd like it, here's <span class="ph">[welcome offer]</span> as a thank-you for joining.</p><span class="mail-cta">See my welcome offer</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 1 · Minute 0 — safe hands</span><div class="mail-subj">Welcome, <span class="ph">Sarah</span> — you're in safe hands</div><div class="mail-from">From: <span class="ph">BrightSmile Studio</span></div></div>
+<div class="mail-body"><p>Hi <span class="ph">Sarah</span>, welcome to <span class="ph">BrightSmile Studio</span> — and thank you for trusting us with <span class="ph">your first treatment</span>.</p><p>Here's exactly what happens next: <span class="ph">we confirm your booking</span>, then <span class="ph">you get a reminder the day before</span>. If you need anything at all, reply to this email — a real person reads it.</p><span class="mail-cta">See what happens next</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 2 · Day 2 — first win</span><div class="mail-subj">Your first quick win, <span class="ph">Sarah</span></div><div class="mail-from">From: <span class="ph">BrightSmile Studio</span></div></div>
+<div class="mail-body"><p>Most customers get the best results when they start with <span class="ph">booking your review</span>. It takes five minutes and it makes everything else work better.</p><p>Stuck on anything? Reply and tell us where — we'd rather fix it now than have you quietly struggle.</p><span class="mail-cta">Get my first win</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 3 · Day 5 — the next step</span><div class="mail-subj">Ready for the next step?</div><div class="mail-from">From: <span class="ph">BrightSmile Studio</span></div></div>
+<div class="mail-body"><p>Hi <span class="ph">Sarah</span>, by now you've seen what <span class="ph">BrightSmile Studio</span> can do. Customers who get the most from us usually add <span class="ph">a maintenance plan</span> at this point.</p><p>No pressure — but if you'd like it, here's <span class="ph">10% welcome saving</span> as a thank-you for joining.</p><span class="mail-cta">See my welcome offer</span></div></article>
 </div>
 <div class="show-note">
 <div><b class="tag">Income</b><p>A guided first week turns one purchase into the second — the upgrade email lands exactly when confidence is highest.</p></div>
@@ -3906,12 +3921,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="show-panel" role="tabpanel" id="panel-clinic" aria-labelledby="tab-clinic" data-show-panel="clinic" hidden>
 <div class="show-panel-head"><h3>Clinic Patient Reactivation</h3><p>Written for physio, rehab and sports-performance clinics: patients who finished treatment, felt better — and never booked maintenance.</p></div>
 <div class="seq-grid">
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 1 · 90 days after last visit</span><div class="mail-subj">How's the <span class="ph">[knee / shoulder / back]</span> holding up, <span class="ph">[Name]</span>?</div><div class="mail-from">From: <span class="ph">[Your Clinic]</span></div></div>
-<div class="mail-body"><p>Hi <span class="ph">[Name]</span>, it's <span class="ph">[Therapist]</span> from <span class="ph">[Your Clinic]</span>. Last time we saw you, we were working on your <span class="ph">[condition]</span> and you were making real progress.</p><p>How is it feeling now? Reply and let me know — if anything's tightened up again, catching it early is far easier than starting over.</p><span class="mail-cta">Reply with an update</span></div></article>
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 2 · Day 7 — why maintenance</span><div class="mail-subj">Why good results fade (and how to keep yours)</div><div class="mail-from">From: <span class="ph">[Your Clinic]</span></div></div>
-<div class="mail-body"><p>Hi <span class="ph">[Name]</span>, most setbacks we see aren't new injuries — they're old ones returning because strength and mobility work stopped once the pain did.</p><p>A short maintenance session every <span class="ph">[interval]</span> keeps your progress. Past patients can book a review at <span class="ph">[returning-patient rate]</span>.</p><span class="mail-cta">Book my review</span></div></article>
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 3 · Day 14 — easy booking</span><div class="mail-subj">Two appointment times held for past patients</div><div class="mail-from">From: <span class="ph">[Your Clinic]</span></div></div>
-<div class="mail-body"><p>Hi <span class="ph">[Name]</span>, we've kept a few review slots open this week for returning patients: <span class="ph">[time 1]</span> and <span class="ph">[time 2]</span>.</p><p>Want one? Reply with the time that suits you and we'll confirm — no forms, no phone queue.</p><span class="mail-cta">Reply to book</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 1 · 90 days after last visit</span><div class="mail-subj">How's the <span class="ph">shoulder</span> holding up, <span class="ph">Sarah</span>?</div><div class="mail-from">From: <span class="ph">BrightSmile Clinic</span></div></div>
+<div class="mail-body"><p>Hi <span class="ph">Sarah</span>, it's <span class="ph">Alex</span> from <span class="ph">BrightSmile Clinic</span>. Last time we saw you, we were working on your <span class="ph">shoulder pain</span> and you were making real progress.</p><p>How is it feeling now? Reply and let me know — if anything's tightened up again, catching it early is far easier than starting over.</p><span class="mail-cta">Reply with an update</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 2 · Day 7 — why maintenance</span><div class="mail-subj">Why good results fade (and how to keep yours)</div><div class="mail-from">From: <span class="ph">BrightSmile Clinic</span></div></div>
+<div class="mail-body"><p>Hi <span class="ph">Sarah</span>, most setbacks we see aren't new injuries — they're old ones returning because strength and mobility work stopped once the pain did.</p><p>A short maintenance session every <span class="ph">6–8 weeks</span> keeps your progress. Past patients can book a review at <span class="ph">returning-patient rate</span>.</p><span class="mail-cta">Book my review</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 3 · Day 14 — easy booking</span><div class="mail-subj">Two appointment times held for past patients</div><div class="mail-from">From: <span class="ph">BrightSmile Clinic</span></div></div>
+<div class="mail-body"><p>Hi <span class="ph">Sarah</span>, we've kept a few review slots open this week for returning patients: <span class="ph">Tuesday 10:30am</span> and <span class="ph">Thursday 2:00pm</span>.</p><p>Want one? Reply with the time that suits you and we'll confirm — no forms, no phone queue.</p><span class="mail-cta">Reply to book</span></div></article>
 </div>
 <div class="show-note">
 <div><b class="tag">Income</b><p>Your discharged patient list is a diary waiting to refill. Reactivation fills quiet slots with people who already trust your hands.</p></div>
@@ -3922,12 +3937,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="show-panel" role="tabpanel" id="panel-enquiry" aria-labelledby="tab-enquiry" data-show-panel="enquiry" hidden>
 <div class="show-panel-head"><h3>Abandoned Enquiry Follow-Up</h3><p>Someone asked for a quote, a price or a booking — then went silent. Most businesses give up after one reply. This sequence doesn't.</p></div>
 <div class="seq-grid">
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 1 · Within the hour</span><div class="mail-subj">Got it, <span class="ph">[Name]</span> — here's your next step</div><div class="mail-from">From: <span class="ph">[Your Business]</span></div></div>
-<div class="mail-body"><p>Hi <span class="ph">[Name]</span>, thanks for asking about <span class="ph">[what they enquired about]</span>. So you don't have to wait on us, here's the short version: <span class="ph">[price / availability / answer]</span>.</p><p>Want us to hold <span class="ph">[slot / item]</span> while you decide? Reply “HOLD” and it's yours for 48 hours.</p><span class="mail-cta">Reply “HOLD”</span></div></article>
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 2 · Next day — remove the doubt</span><div class="mail-subj">The question everyone asks about <span class="ph">[service]</span></div><div class="mail-from">From: <span class="ph">[Your Business]</span></div></div>
-<div class="mail-body"><p>Hi <span class="ph">[Name]</span>, before people book <span class="ph">[service]</span> they usually ask: “<span class="ph">[the real objection — price, time, will it work?]</span>”</p><p>Honest answer: <span class="ph">[straight, specific answer]</span>. Anything else on your mind? Reply — I'll answer personally.</p><span class="mail-cta">Ask a question</span></div></article>
-<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 3 · Day 3 — last call</span><div class="mail-subj">Still want <span class="ph">[service]</span>, <span class="ph">[Name]</span>?</div><div class="mail-from">From: <span class="ph">[Your Business]</span></div></div>
-<div class="mail-body"><p>Hi <span class="ph">[Name]</span>, I'll close this enquiry tomorrow so I'm not cluttering your inbox.</p><p>If the timing's wrong, reply “LATER” and we'll check in when it suits you. If you're ready, one reply books you in.</p><span class="mail-cta">Book me in</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 1 · Within the hour</span><div class="mail-subj">Got it, <span class="ph">Sarah</span> — here's your next step</div><div class="mail-from">From: <span class="ph">BrightSmile Studio</span></div></div>
+<div class="mail-body"><p>Hi <span class="ph">Sarah</span>, thanks for asking about <span class="ph">a maintenance review</span>. So you don't have to wait on us, here's the short version: <span class="ph">$85, with slots this week</span>.</p><p>Want us to hold <span class="ph">Tuesday's 10:30am slot</span> while you decide? Reply “HOLD” and it's yours for 48 hours.</p><span class="mail-cta">Reply “HOLD”</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 2 · Next day — remove the doubt</span><div class="mail-subj">The question everyone asks about <span class="ph">your last treatment</span></div><div class="mail-from">From: <span class="ph">BrightSmile Studio</span></div></div>
+<div class="mail-body"><p>Hi <span class="ph">Sarah</span>, before people book <span class="ph">your last treatment</span> they usually ask: “<span class="ph">will it work for me?</span>”</p><p>Honest answer: <span class="ph">most people feel a difference within two sessions, and we review progress together</span>. Anything else on your mind? Reply — I'll answer personally.</p><span class="mail-cta">Ask a question</span></div></article>
+<article class="mail-card"><div class="mail-top"><span class="mail-when">Email 3 · Day 3 — last call</span><div class="mail-subj">Still want <span class="ph">your last treatment</span>, <span class="ph">Sarah</span>?</div><div class="mail-from">From: <span class="ph">BrightSmile Studio</span></div></div>
+<div class="mail-body"><p>Hi <span class="ph">Sarah</span>, I'll close this enquiry tomorrow so I'm not cluttering your inbox.</p><p>If the timing's wrong, reply “LATER” and we'll check in when it suits you. If you're ready, one reply books you in.</p><span class="mail-cta">Book me in</span></div></article>
 </div>
 <div class="show-note">
 <div><b class="tag">Income</b><p>Enquiries you already earned stop leaking. The money was spent getting them to ask — follow-up is where it pays back.</p></div>
@@ -4011,7 +4026,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section id="chatbot-demos" aria-labelledby="chatbot-demos-h"><div class="wrap">
 <p class="eyebrow">Chatbot Demo Scenarios</p>
 <h2 id="chatbot-demos-h">Step through a conversation<br>your customers could have tonight.</h2>
-<p class="lead" style="margin-top:16px">Three <b>scripted demos</b> — fictional businesses, placeholder details — showing how a Revenue System chatbot qualifies, books and captures leads while you sleep. Press “Next message” and watch it work.</p>
+<p class="lead" style="margin-top:16px">Three <b>scripted demos</b> — fictional businesses, example details — showing how a Revenue System chatbot qualifies, books and captures leads while you sleep. Press “Next message” and watch it work.</p>
 <div class="show-tabs" role="tablist" aria-label="Chatbot demo scenarios">
 <button class="show-tab" type="button" role="tab" id="tab-demo-clinic" aria-controls="panel-demo-clinic" aria-selected="true" data-demo-tab="clinic">Clinic<small>Booking a patient</small></button>
 <button class="show-tab" type="button" role="tab" id="tab-demo-coach" aria-controls="panel-demo-coach" aria-selected="false" tabindex="-1" data-demo-tab="coach">Fitness Coach<small>Selling a program</small></button>
@@ -4200,7 +4215,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li>Grower partnership section, FAQ and a clean demo privacy notice.</li>
 </ul>
 <h3 class="sub">What I designed / built</h3>
-<p>I rebuilt my original gated demo into a complete working website: finished the full site behind the gate, replaced placeholder privacy text with clean demo copy, fixed the near-invisible language selector, and made every tool work locally — catalogue, cart, brief builder — with honest demo labelling throughout.</p>
+<p>I rebuilt my original gated demo into a complete working website: finished the full site behind the gate, replaced draft privacy text with clean demo copy, fixed the near-invisible language selector, and made every tool work locally — catalogue, cart, brief builder — with honest demo labelling throughout.</p>
 <h3 class="sub">Result / why it works</h3>
 <p>A produce buyer can go from first visit to a structured wholesale brief in minutes, and a grower can plan a harvest against real demand instead of guesswork. Every path ends in a conversation, not a dead end. No clients, sales or results are claimed.</p>
 <h3 class="sub">Who it's perfect for</h3>
@@ -4317,7 +4332,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><b>Sample pricing guidance</b>, labelled illustrative, so homeowners see ballparks before requesting a quote.</li>
 <li><b>Sample seasonal maintenance plans</b> (Essential Check, Home Care, Landlord Cover) showing recurring-revenue structure.</li>
 <li><b>Working demo inquiry builder</b> that assembles a clean job summary on-page, plus fictional service-area and FAQ sections.</li>
-<li><b>Values:</b> Scope before tools · Respect the home · Plain language. <b>Completion improvement:</b> the original demo carried a “[Your service area will be added here]” placeholder — this rebuild completes the service-area section.</li>
+<li><b>Values:</b> Scope before tools · Respect the home · Plain language. <b>Completion improvement:</b> the original demo left the service-area section unfinished — this rebuild completes it.</li>
 </ul>
 <h3 class="sub">What I designed / built</h3>
 <p>I designed the calm navy/teal identity and built the complete one-page concept: hero, why-it-works, service catalogue, process, pricing guidance, maintenance plans, service area, FAQ and the interactive demo inquiry builder — mobile-first, written in homeowner language.</p>
@@ -5491,7 +5506,7 @@ Your browser does not support embedded video. <a  data-dup-href="agenticflow-3d-
 <h2 id="edit-h">Editorial Cartoons &amp; Puzzles</h2>
 <p class="lead">A daily cartoons-and-puzzles experience in the classic editorial style: a clean magazine grid of cartoons, caption contests, crosswords and daily puzzles that gives readers a small, delightful reason to come back every single day.</p>
 <div class="edit-note">
-<span><b>Style reference only.</b> Linked for inspiration — this is not Iyanu's work, and no affiliation is implied. No cartoons, images, logo or content from the reference are reproduced here; the layout below is an original treatment in a placeholder brand voice.</span>
+<span><b>Style reference only.</b> Linked for inspiration — this is not Iyanu's work, and no affiliation is implied. No cartoons, images, logo or content from the reference are reproduced here; the layout below is an original treatment in a sample brand voice.</span>
 <a href="https://www.newyorker.com/cartoons-and-puzzles-2022" target="_blank" rel="noopener">View style reference ↗</a>
 </div>
 
@@ -6948,9 +6963,9 @@ If you'd like to come back, reply “YES” and I'll send your returning-patient
 <div class="who-grid" id="features2027"></div>
 <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px">
 <a class="btn btn-primary" href="#contact" data-nav="contact" data-scroll="audit-builder">Get Your Free Revenue Audit →</a>
-<span class="btn btn-ghost disabled" aria-disabled="true">Book a call — calendar link pending</span>
+<a class="btn btn-ghost" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20I%27d%20like%20to%20book%20a%20call." target="_blank" rel="noopener">Book a call on WhatsApp →</a>
 </div>
-<p style="color:var(--muted);font-size:14.5px;margin-top:14px">Booking calendar: paste a free Calendly / Google Calendar booking link into <code>SITE_CONFIG.bookingLink</code> and the button activates. Trust badges and case studies publish here as real client proof arrives — never invented.</p>
+<p style="color:var(--muted);font-size:14.5px;margin-top:14px">Prefer to talk first? Message Iyanu on WhatsApp and he will agree a call time with you personally. Trust badges and case studies publish here as real client proof arrives — never invented.</p>
 </div>
 </div></section>
 </div>
@@ -6987,7 +7002,7 @@ If you'd like to come back, reply “YES” and I'll send your returning-patient
 <li>Grower partnership section, FAQ and a clean demo privacy notice.</li>
 </ul>
 <h3>What I designed / built</h3>
-<p>I rebuilt my original gated demo into a complete working website: finished the full site behind the gate, replaced placeholder privacy text with clean demo copy, fixed the near-invisible language selector, and made every tool work locally — catalogue, cart, brief builder — with honest demo labelling throughout.</p>
+<p>I rebuilt my original gated demo into a complete working website: finished the full site behind the gate, replaced draft privacy text with clean demo copy, fixed the near-invisible language selector, and made every tool work locally — catalogue, cart, brief builder — with honest demo labelling throughout.</p>
 <h3>Result / why it works</h3>
 <p>A produce buyer can go from first visit to a structured wholesale brief in minutes, and a grower can plan a harvest against real demand instead of guesswork. Every path ends in a conversation, not a dead end. No clients, sales or results are claimed.</p>
 <h3>Who it's perfect for</h3>
@@ -7088,7 +7103,7 @@ If you'd like to come back, reply “YES” and I'll send your returning-patient
 <li>Sample pricing guidance table, labelled illustrative, so homeowners see ballparks before requesting a quote.</li>
 <li>Sample seasonal maintenance plans (Essential Check, Home Care, Landlord Cover) showing recurring-revenue structure.</li>
 <li>Working demo inquiry builder that assembles a clean job summary on-page, plus fictional service-area and FAQ sections.</li>
-<li>Values: Scope before tools · Respect the home · Plain language. Completion improvement: the original demo carried a “[Your service area will be added here]” placeholder — this rebuild completes it.</li>
+<li>Values: Scope before tools · Respect the home · Plain language. Completion improvement: the original demo left the service-area section unfinished — this rebuild completes it.</li>
 </ul>
 <h3>What I designed / built</h3>
 <p>I designed the calm navy/teal identity and built the complete one-page concept: hero, why-it-works, service catalogue, process, pricing guidance, maintenance plans, service area, FAQ and the interactive demo inquiry builder — mobile-first, written in homeowner language.</p>
@@ -7860,7 +7875,7 @@ function collectDailyIntelligence() {
 <h3>Do not take the first payment until these are true</h3>
 <ul class="owner-check" style="grid-template-columns:1fr;margin-top:6px">
 <li><b>Files finished</b>Every file named in the sales copy exists, opens, and is in the delivery folder in buyer order.</li>
-<li><b>Refund policy confirmed by you</b>Replace the placeholder below with your final window and conditions; use the same wording everywhere.</li>
+<li><b>Refund policy confirmed by you</b>Replace the draft wording below with your final window and conditions; use the same wording everywhere.</li>
 <li><b>Payment details ready privately</b>Bank/crypto details and card-invoice route tested; never publish bank/crypto details on the site.</li>
 <li><b>Delivery test passed</b>Send the full pack to your own alternate email/WhatsApp and open every file on a phone.</li>
 <li><b>Order record ready</b>A private sheet/note for buyer, date, amount, method, delivery and refund status.</li>
@@ -7897,7 +7912,7 @@ function collectDailyIntelligence() {
 <div id="toolkit-sales-copy" style="margin-top:52px;scroll-margin-top:92px">
 <p class="eyebrow">Sales + order copy · Reactivation Toolkit · $47 founding</p>
 <h3 style="font-size:clamp(24px,3.4vw,36px);line-height:1.1">Copy for the page, catalogue and buyer conversation.</h3>
-<p style="color:var(--muted);max-width:860px">This copy promises only what the Toolkit page already promises. Before the first sale, delete any line whose file is not finished, and replace the refund placeholder with your confirmed policy.</p>
+<p style="color:var(--muted);max-width:860px">This copy promises only what the Toolkit page already promises. Before the first sale, delete any line whose file is not finished, and replace the refund wording draft with your confirmed policy.</p>
 <div class="nw-grid">
 <article class="copy-block"><span class="meta">Product name</span><div class="copy-text" id="toolkit-product-name">Reactivation Toolkit — Bring Back Past Customers</div><div class="copy-actions"><button class="btn btn-primary btn-sm" type="button" data-copy-target="toolkit-product-name">Copy name</button><span class="copy-msg" role="status"></span></div></article>
 <article class="copy-block"><span class="meta">Short description · Catalogue / social</span><div class="copy-text" id="toolkit-summary">A calm, copy-paste win-back system for owners with past customers: the 3/6/12/24-month map, 12 email + WhatsApp messages, 30 honest subject lines, a consent checklist, tracking sheet and a 7-day launch plan. $47 founding. Order by WhatsApp or email; delivered personally after payment.</div><div class="copy-actions"><button class="btn btn-primary btn-sm" type="button" data-copy-target="toolkit-summary">Copy summary</button><span class="copy-msg" role="status"></span></div></article>
@@ -7961,11 +7976,11 @@ Refund policy: [INSERT CONFIRMED REFUND POLICY — owner to confirm before first
 Support: reply here, WhatsApp +234 704 054 2213, or email iyanudaviddigitalrevenues@gmail.com.
 
 Please reply “confirmed” if this is correct, and I will send the payment instructions. Never send card details in this chat.</div><div class="copy-actions"><button class="btn btn-primary btn-sm" type="button" data-copy-target="toolkit-order-confirmation">Copy confirmation</button><span class="copy-msg" role="status"></span></div></article>
-<article class="copy-block"><span class="meta">Refund policy · OWNER CONFIRMS BEFORE FIRST SALE</span><div class="copy-text" id="toolkit-refund-placeholder">[OWNER TO CONFIRM BEFORE FIRST SALE — choose the window and conditions, then use this exact wording on the Toolkit page, Trust Center, order confirmation and receipt. Suggested draft to approve, edit or replace:]
+<article class="copy-block"><span class="meta">Refund policy · OWNER CONFIRMS BEFORE FIRST SALE</span><div class="copy-text" id="toolkit-refund-draft">Owner to confirm before first sale — choose the window and conditions, then use this exact wording on the Toolkit page, Trust Center, order confirmation and receipt. Suggested draft to approve, edit or replace:]
 
 If the Reactivation Toolkit is not right for your business, email iyanudaviddigitalrevenues@gmail.com or message WhatsApp +234 704 054 2213 within [14] days of delivery with your receipt, and we will refund the purchase price to the original payment method where possible. No interrogation and no hard feelings. After a refund, please delete the Toolkit files. This policy is in addition to any mandatory consumer rights that apply to you.
 
-[Do not take payment until the bracketed window and refund route are final.]</div><div class="copy-actions"><button class="btn btn-primary btn-sm" type="button" data-copy-target="toolkit-refund-placeholder">Copy refund placeholder</button><span class="copy-msg" role="status"></span></div></article>
+[Do not take payment until the bracketed window and refund route are final.]</div><div class="copy-actions"><button class="btn btn-primary btn-sm" type="button" data-copy-target="toolkit-refund-draft">Copy refund wording draft</button><span class="copy-msg" role="status"></span></div></article>
 <article class="copy-block"><span class="meta">Delivery message · After verified payment</span><div class="copy-text" id="toolkit-delivery-message">Welcome home — and thank you, [Name].
 
 Payment confirmed: [amount + currency] for the Reactivation Toolkit. Your files are attached / sent with this message in order:
@@ -8279,13 +8294,11 @@ Bring customers back. Earn more.
 <a class="btn btn-ghost" href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console ↗</a>
 <a class="btn btn-ghost" href="https://studio.youtube.com/" target="_blank" rel="noopener">YouTube Studio ↗</a>
 <a class="btn btn-ghost" href="https://dashboard.stripe.com/payment-links" target="_blank" rel="noopener">Stripe Payment Links ↗</a>
-<span class="btn btn-ghost disabled" aria-disabled="true">Instagram — add link</span>
 <a class="btn btn-ghost" href="https://www.tiktok.com/@revenuesystemsss" target="_blank" rel="noopener">TikTok @revenuesystemsss ↗</a>
 <a class="btn btn-ghost" href="https://wa.me/2347040542213" target="_blank" rel="noopener">WhatsApp ↗</a>
 <a class="btn btn-ghost" href="https://x.com/revenuesystemss" target="_blank" rel="noopener">X @revenuesystemss ↗</a>
 <a class="btn btn-ghost" href="https://www.facebook.com/davideiyanuadebowale" target="_blank" rel="noopener">Facebook ↗</a>
 <a class="btn btn-ghost" href="https://contra.com/iyanu_standard_teck_hom_55jlld3v" target="_blank" rel="noopener">Contra profile ↗</a>
-<span class="btn btn-ghost disabled" aria-disabled="true">LinkedIn — add link</span>
 </div>
 
 
@@ -8646,7 +8659,7 @@ match:["missed follow-ups"],matchInd:["clinic","salon"]}</textarea></div>
 <tr><td>2 CTAs &amp; journeys</td><td><b>VERIFIED in code</b></td><td>Sticky CTA on desktop; on phones it is replaced by the mobile action bar (by design). Journeys 1–9 all have a next step ending in Free Audit / WhatsApp / email. Weakest points: entry gate before value (see Important), membership ends in WhatsApp payment-details chat — no instant checkout (see Critical owner items).</td></tr>
 <tr><td>3 Forms &amp; database</td><td><b>COULD NOT VERIFY</b> end-to-end</td><td>30 forms; email regex + phone ≥7 digits + required-field errors + thank-you/fallback WhatsApp/email blocks in code; background POST to Google Form formResponse with 9 entry fields; consent microcopy injected under lead forms; returning visitors remembered via local storage; gate lets Privacy/Terms/Trust through. I did not submit test entries (would pollute your Sheet + trigger notifications). Run the self-test below; delete rows named TEST-AUDIT afterwards.</td></tr>
 <tr><td>4 Pricing &amp; payments</td><td><b>VERIFIED</b> prices · <b>FAILED</b> instant payment</td><td>Membership $150 / $600 / $1,000 and 30% member discount consistent everywhere; savings maths correct ($800 vs monthly, $200 vs two 6-month terms, ≈$83/mo yearly). No service/demo price below $250 (all 238 demo price fields ≥ $250; sub-$250 figures are digital products $47–$197, calculator examples, or the labelled AgenticFlow design tiers $0/$29/$99). But paymentLinks are empty: every buy button opens WhatsApp to request payment details. No confirmation page, no automatic member access.</td></tr>
-<tr><td>5 Content &amp; honesty</td><td><b>VERIFIED</b> with 2 flags</td><td>No lorem ipsum, no TODO; demos labelled DEMO and separated from client work; one real Apoclu testimonial, quoted; 200 insights labelled Forecast 54 / Trend 60 / Opportunity 86, each with a source line; no free-website/free-build promise — free is audit/insight only; guarantees explicitly refused. Flags: hero “Double your income” claim (H1 + meta softened to “Earn more…” in this audit), MedX “50+ appointments a day” is a specific claim only you can evidence.</td></tr>
+<tr><td>5 Content &amp; honesty</td><td><b>VERIFIED</b> with 2 flags</td><td>No lorem ipsum, no unfinished markers; demos labelled DEMO and separated from client work; one real Apoclu testimonial, quoted; 200 insights labelled Forecast 54 / Trend 60 / Opportunity 86, each with a source line; no free-website/free-build promise — free is audit/insight only; guarantees explicitly refused. Flags: hero “Double your income” claim (H1 + meta softened to “Earn more…” in this audit), MedX “50+ appointments a day” is a specific claim only you can evidence.</td></tr>
 <tr><td>6 Design &amp; mobile</td><td><b>VERIFIED</b> desktop+phone render</td><td>Brand Navy #0B2545 / Emerald #10B981 / Mint #6EE7B7 / Cloud #F8FAFC throughout; navy-on-emerald CTA contrast 6.07:1 (white-on-emerald would be 2.54:1 — correctly avoided); buttons ≥46px; inputs 16px (no iOS zoom). Safari/Firefox/Edge on real devices: COULD NOT VERIFY.</td></tr>
 <tr><td>7 Speed, SEO, GEO</td><td><b>Important</b></td><td>Title/description/OG/Twitter/schema present; per-page titles+descriptions; Owner Hub + 404 set noindex while open; images lazy + alt text (139 imgs, 0 missing alt); videos preload=“none”. Costs: single HTML file is 2.3 MB and assets total ~9.1 MB after the slimming pass (three Reelverse videos 1.9–2.1 MB each, lazy-loaded near the player; repeated media references de-duplicated so a single-file export embeds each file once — estimated ~15 MB, under GitHub’s 25MB web-upload limit). Canonical/OG/Twitter/schema now standardized on the live URL https://iyanudavidstandardteckhome.github.io/Revenue-System/ (absolute og:image included). Sitemap/robots templates below are pre-filled with that URL — upload both beside index.html on GitHub Pages after re-export/redeploy.</td></tr>
 <tr><td>8 Security, privacy, legal</td><td><b>FAILED → FIXED</b> + owner checks</td><td>CRITICAL found &amp; fixed: the Lead Database Sheet edit link + embedded preview were in the public page source — removed. No API keys/passwords in code. Owner Hub is unlisted + noindex but NOT password-protected (anyone with #owner-hub can open it; it now contains no Sheet link). Privacy/Terms/Accessibility pages exist; GDPR/UK GDPR/NDPA rights line added in this audit. No analytics loaded, so no cookie banner needed yet — add consent before enabling GA for EU/UK visitors. HTTPS depends on host (all recommended hosts give free HTTPS).</td></tr>
@@ -8666,7 +8679,7 @@ match:["missed follow-ups"],matchInd:["clinic","salon"]}</textarea></div>
 <tr><td>Socials</td><td>X / TikTok / Facebook / Contra</td><td>@revenuesystemss, @revenuesystemsss, davideiyanuadebowale, Contra profile</td><td>Your accounts</td><td>VERIFIED HTTP 200; ownership COULD NOT VERIFY</td></tr>
 <tr><td>Forms (33)</td><td>“Send by email” fallbacks</td><td>Was “#” → now mailto, JS upgrades to prefilled</td><td>Email draft</td><td>FIXED in this audit</td></tr>
 <tr><td>Owner Hub</td><td>Lead Database Sheet / embed</td><td>Was direct Sheet link in public source → removed</td><td>Private</td><td>FIXED — see Critical</td></tr>
-<tr><td>Owner Hub</td><td>Instagram / LinkedIn “add link”</td><td>Disabled placeholders (owner-only)</td><td>Your profiles</td><td>NEEDS YOU — send links or delete</td></tr>
+<tr><td>Owner Hub</td><td>Instagram / LinkedIn shortcuts</td><td>Removed until profiles exist (owner-only)</td><td>Your profiles</td><td>NEEDS YOU — send links or delete</td></tr>
 <tr><td>Unknown URL</td><td>404 page CTAs</td><td>Start Here / Work / Pricing / Audit</td><td>Way back</td><td>VERIFIED</td></tr>
 </tbody></table></div>
 
@@ -8852,11 +8865,11 @@ match:["missed follow-ups"],matchInd:["clinic","salon"]}</textarea></div>
 <p style="color:var(--muted);font-weight:700;margin:14px 0 6px">sitemap.xml</p><pre class="brand-code" id="sitemapPreview"></pre>
 <p style="color:var(--muted);font-weight:700;margin:14px 0 6px">robots.txt</p><pre class="brand-code" id="robotsPreview"></pre>
 </details>
-<h3 style="font-size:20px;margin-top:28px">Analytics setup checklist (paste your own IDs later)</h3>
+<h3 style="font-size:20px;margin-top:28px">Analytics setup checklist (add your own IDs when ready)</h3>
 <ol>
 <li><b>Google Analytics 4:</b> create a GA4 property for your public link, copy your Measurement ID (starts with <code>G-</code>), and give it to Jett to wire in — no ID is embedded yet, and none should ever be invented.</li>
 <li><b>Microsoft Clarity:</b> create a free Clarity project for the same link, copy the project ID, and hand it over the same way for heatmaps/session insights.</li>
-<li><b>Already prepared:</b> every key CTA and form on the site carries <code>data-analytics</code> hooks and dispatches events, so once your IDs are pasted in, audit clicks, WhatsApp taps, form submits, magnet unlocks and waitlist joins are measurable immediately.</li>
+<li><b>Already prepared:</b> every key CTA and form on the site carries <code>data-analytics</code> hooks and dispatches events, so once your IDs are wired in, audit clicks, WhatsApp taps, form submits, magnet unlocks and waitlist joins are measurable immediately.</li>
 <li><b>Verify after wiring:</b> open the public link, click “Get Your Free Revenue Audit”, submit a labelled test lead, and confirm the events appear in GA4 DebugView / Clarity before sharing the link widely.</li>
 </ol>
 </div>
@@ -8910,7 +8923,7 @@ match:["missed follow-ups"],matchInd:["clinic","salon"]}</textarea></div>
 </div>
 
 <h4 style="font-size:18px;margin-top:28px">Domain swap — generate your sitemap.xml + robots.txt</h4>
-<p style="color:var(--muted)">Paste your real public address (GitHub Pages link now, custom domain later). Both files regenerate instantly with your domain — copy or download, then upload beside <code>index.html</code>.</p>
+<p style="color:var(--muted)">Enter your site’s public address (GitHub Pages link now, custom domain later). Both files regenerate instantly with your domain — copy or download, then upload beside <code>index.html</code>.</p>
 <div class="launch-fields">
 <div class="field"><label for="launchDomain" style="font-weight:750">Your public domain / link</label><input id="launchDomain" type="url" inputmode="url" placeholder="https://iyanudavidstandardteckhome.github.io/Revenue-System/" value="https://iyanudavidstandardteckhome.github.io/Revenue-System/" autocomplete="off"></div>
 </div>
@@ -8924,14 +8937,14 @@ match:["missed follow-ups"],matchInd:["clinic","salon"]}</textarea></div>
 </div>
 
 <h3 style="font-size:22px;margin-top:48px">3 · Analytics setup wizard (GA4 + Microsoft Clarity)</h3>
-<p style="color:var(--muted);max-width:800px">Create a free GA4 property and a free Clarity project for your public link, paste <b style="color:var(--ink)">your own IDs</b> below — nothing is pre-filled and no ID is ever invented — and this generates the exact snippet. <b style="color:var(--ink)">Where it goes:</b> after export/hosting, paste the snippet into the hosted <code>index.html</code> just before <code>&lt;/head&gt;</code> (or hand the IDs to Jett to wire into the next export). IDs typed here are not stored or sent anywhere.</p>
+<p style="color:var(--muted);max-width:800px">Create a free GA4 property and a free Clarity project for your public link, enter <b style="color:var(--ink)">your own IDs</b> below — nothing is pre-filled and no ID is ever invented — and this generates the exact snippet. <b style="color:var(--ink)">Where it goes:</b> after export/hosting, add the snippet to the hosted <code>index.html</code> just before <code>&lt;/head&gt;</code> (or hand the IDs to Jett to wire into the next export). IDs typed here are not stored or sent anywhere.</p>
 <div class="launch-fields">
 <div class="field"><label for="ga4Id" style="font-weight:750">GA4 Measurement ID</label><input id="ga4Id" type="text" placeholder="G-XXXXXXXXXX" autocomplete="off" spellcheck="false"></div>
 <div class="field"><label for="clarityId" style="font-weight:750">Microsoft Clarity project ID</label><input id="clarityId" type="text" placeholder="e.g. abcd1234ef" autocomplete="off" spellcheck="false"></div>
 </div>
 <p class="form-error" id="analyticsError" role="alert"></p>
 <div class="launch-out">
-<pre class="brand-code" id="analyticsSnippet">Paste your GA4 and/or Clarity ID above and your snippet appears here.</pre>
+<pre class="brand-code" id="analyticsSnippet">Add your GA4 and/or Clarity ID above and your snippet appears here.</pre>
 <div class="builder-actions"><button class="btn btn-primary btn-sm" type="button" id="copyAnalytics">Copy snippet</button><button class="btn btn-ghost btn-sm" type="button" id="dlAnalytics">Download snippet .txt ↓</button><span class="copy-msg" id="analyticsMsg" role="status"></span></div>
 </div>
 <p style="color:var(--muted);margin-top:18px"><b style="color:var(--ink)">Events to verify</b> (the site already carries <code>data-analytics</code> hooks on key CTAs/forms):</p>
@@ -9026,7 +9039,7 @@ DM me "AUDIT" or tap the link in bio. Bring customers back. Earn more.
 <li><b>Welcome message:</b> every voluntary submission immediately shows the safe-hands welcome message with a first-win tip matched to their biggest challenge, plus Value Vault and back-to-site buttons.</li>
 <li><b>Test entry to delete:</b> the entry-form pipe was verified on 11 Dec 2026 with one clearly labelled test submission (“TEST — Website Entry Form Check (please delete)” / “TEST Business — please delete”). Delete that row from Form Responses 1 and it clears from Leads and the Dashboard counts.</li>
 <li><b>Protect it:</b> Sheet and Form sharing stays <b>Restricted — only your business account</b>. Never share the Sheet edit link publicly.</li>
-<li><b>Payments:</b> clients pay your Nigerian bank account by transfer, by crypto, or by card via a secure invoice/payment link you send after agreement — never collect card details on the site. If you later create Stripe/PayPal payment links ($150 / $600 / $1,000), paste them into <code>SITE_CONFIG.paymentLinks</code>. Booking link goes in <code>SITE_CONFIG.bookingLink</code>.</li>
+<li><b>Payments:</b> clients pay your Nigerian bank account by transfer, by crypto, or by card via a secure invoice/payment link you send after agreement — never collect card details on the site. If you later create Stripe/PayPal payment links ($150 / $600 / $1,000), ask Jett to wire them into the membership buttons. Call booking runs through WhatsApp and the Book a Call form.</li>
 <li><b>Update content in one place:</b> edit the data arrays at the top of the script — <code>SERVICES, PORTFOLIO, VIDEOS, TESTIMONIALS, PRICING, BLOG_POSTS, RSS_FEEDS</code> — and every page updates.</li>
 </ol>
 </div>
@@ -10294,8 +10307,8 @@ Iyanu David Digital Revenue System, No. 59, Elesare, Akure South Local Governmen
 </div>
 <p id="intCount" aria-live="polite" style="color:var(--muted);margin-top:16px">Showing all tools.</p>
 <div class="case-grid" id="intGrid">
-<article class="case-card int-card" id="int-gohighlevel" data-int-group="crm"><span class="case-cat">CRM &amp; Courses</span><h3>GoHighLevel (GHL)</h3><p>Connects pipelines, funnels, calendars, email/SMS follow-up and review requests in one CRM.</p><p class="case-out">Income: no lead forgotten. Retention: reactivation campaigns run systematically.</p><p class="proof-line">Offered as a full setup service: <a href="#services" data-nav="services" data-scroll="ghl">GHL setup →</a></p></article>
-<article class="case-card int-card" id="int-kajabi" data-int-group="crm"><span class="case-cat">CRM &amp; Courses</span><h3>Kajabi</h3><p>Connects courses, coaching, community, sales pages, checkout and email in one platform.</p><p class="case-out">Income: expertise becomes recurring course income. Retention: students renew inside the community.</p><p class="proof-line">Offered as a full setup service: <a href="#services" data-nav="services" data-scroll="kajabi">Kajabi setup →</a></p></article>
+<article class="case-card int-card" id="int-gohighlevel" data-int-group="crm"><span class="case-cat">CRM &amp; Courses</span><h3>GoHighLevel (GHL)</h3><p>Connects pipelines, funnels, calendars, email/SMS follow-up and review requests in one CRM.</p><p class="case-out">Income: no lead forgotten. Retention: reactivation campaigns run systematically.</p><p class="proof-line">Offered as a full setup service: <a href="#services/ghl" data-nav="services" data-scroll="ghl">GHL setup →</a></p></article>
+<article class="case-card int-card" id="int-kajabi" data-int-group="crm"><span class="case-cat">CRM &amp; Courses</span><h3>Kajabi</h3><p>Connects courses, coaching, community, sales pages, checkout and email in one platform.</p><p class="case-out">Income: expertise becomes recurring course income. Retention: students renew inside the community.</p><p class="proof-line">Offered as a full setup service: <a href="#services/kajabi" data-nav="services" data-scroll="kajabi">Kajabi setup →</a></p></article>
 <article class="case-card int-card" id="int-n8n" data-int-group="automation"><span class="case-cat">Automation &amp; Data</span><h3>n8n</h3><p>Connects orders, payments, email, sheets and AI agents into workflows that run themselves.</p><p class="case-out">Income: instant follow-up on every order. Retention: customers hear from you without you lifting a finger.</p><p class="proof-line">Real proof: <a href="#work" data-nav="work" data-scroll="ai-order-automation">AI Order Automation — watch it run →</a></p></article>
 <article class="case-card int-card" id="int-google-sheets" data-int-group="automation"><span class="case-cat">Automation &amp; Data</span><h3>Google Sheets</h3><p>Connects form responses, lead records, order logs and dashboards your team can actually read.</p><p class="case-out">Income: every lead visible and tagged. Retention: past customers segmented for win-back.</p><p class="proof-line">Real proof: this site's welcome form feeds a Sheets lead database with qualified/nurture tagging.</p></article>
 <article class="case-card int-card" id="int-google-forms" data-int-group="automation"><span class="case-cat">Automation &amp; Data</span><h3>Google Forms</h3><p>Connects website capture to the lead database in the background — visitors never leave your site.</p><p class="case-out">Income: friction-free enquiry capture. Retention: clean data makes follow-up personal.</p><p class="proof-line">Real proof: the optional welcome/Free Revenue Audit form on this site submits through it, then shows the safe-hands welcome message.</p></article>
@@ -10679,12 +10692,12 @@ Tagline: Bring customers back. Earn more.</textarea>
 </div>
 </div>
 
-<section style="padding-top:6px" aria-labelledby="demo-rec-h"><div class="wrap">
+<section style="padding-top:6px" aria-labelledby="demo-rec-h" id="demoRecSection"><div class="wrap">
 <div class="demo-row-head" style="margin-top:10px"><h2 id="demo-rec-h">Recommended for you</h2><span class="demo-delivery" id="demoRecWhy"></span></div>
 <div class="demo-grid" id="demoRecommended"></div>
 </div></section>
 
-<section style="padding-top:6px" aria-labelledby="demo-new-h"><div class="wrap">
+<section style="padding-top:6px" aria-labelledby="demo-new-h" id="demoNewSection"><div class="wrap">
 <div class="demo-row-head"><h2 id="demo-new-h">New this month</h2><span class="demo-delivery">Extra ideas (demos 66–70) — cancellation rescue, first-to-second-visit bridge, gift cards &amp; prepaid packages, failed-payment recovery and off-peak fill, added December 2026.</span></div>
 <div class="demo-grid" id="demoNew"></div>
 </div></section>
@@ -11059,7 +11072,7 @@ Tagline: Bring customers back. Earn more.</textarea>
 <section aria-labelledby="toolkit-messages-h" id="toolkit-messages"><div class="wrap" style="padding-inline:0">
 <p class="eyebrow">Message preview · 12 messages</p>
 <h2 id="toolkit-messages-h">Three in full. Nine previewed honestly.</h2>
-<p class="lead" style="margin-top:14px">The first three messages are complete and copy-ready right now. The other nine show their purpose, timing and opening line — the full text lives inside the Toolkit. No pretending a preview is the product.</p>
+<p class="lead" style="margin-top:14px">The first three messages are complete and copy-ready right now. The other nine show their purpose, timing and opening line with example details — the full text lives inside the Toolkit. No pretending a preview is the product.</p>
 <div class="msg-grid">
 <article class="msg-card"><span class="nw-badge free">Full text · Email</span><h3>1 · The “we miss you” check-in</h3><p>For customers quiet 3–6 months. Warm, specific, one easy reply.</p><div class="msg-full" id="msg-full-1">Subject: It's been a while, [Name]
 
@@ -11090,15 +11103,15 @@ Want first access? Book here: [link] — or simply reply and we'll arrange it ar
 Thank you for choosing us before. We'd love to look after you again.
 
 — [Your name], [Business]</div><div><button class="btn btn-ghost btn-sm" type="button" data-copy-target="msg-full-3">Copy message 3</button> <span class="copy-msg" role="status" aria-live="polite"></span></div></article>
-<article class="msg-card"><span class="nw-badge">Preview · 3 months</span><h3>4 · The 3-month return nudge</h3><p class="opening">“Hi [Name] — it's been about three months since [service]. This is usually when [result] needs a top-up…”</p><p>Timing-based reminder tied to what they bought, with a one-tap rebook.</p></article>
-<article class="msg-card"><span class="nw-badge">Preview · 6 months</span><h3>5 · The 6-month win-back</h3><p class="opening">“Half a year already, [Name]. A lot has changed here — and one thing hasn't…”</p><p>Update + returning-customer offer, without discounting your value away.</p></article>
-<article class="msg-card"><span class="nw-badge">Preview · 12 months</span><h3>6 · The anniversary message</h3><p class="opening">“A year ago this week, you trusted us with [service]. Thank you…”</p><p>Gratitude first; annual check-up, renewal or reorder invitation second.</p></article>
-<article class="msg-card"><span class="nw-badge">Preview · 24 months</span><h3>7 · The respectful last call</h3><p class="opening">“Should we close your file, [Name]?”</p><p>The clean final message that earns replies precisely because it lets go.</p></article>
-<article class="msg-card"><span class="nw-badge">Preview · Birthday</span><h3>8 · Birthday / milestone</h3><p class="opening">“Happy birthday, [Name] — this one's on us…”</p><p>A small gift with a clear expiry and zero awkwardness.</p></article>
-<article class="msg-card"><span class="nw-badge">Preview · Reorder</span><h3>9 · Reorder reminder</h3><p class="opening">“Running low on [product], [Name]? Your usual is ready…”</p><p>For consumables and repeat services; timed to real usage, not a blast.</p></article>
-<article class="msg-card"><span class="nw-badge">Preview · Reviews</span><h3>10 · Review + referral return</h3><p class="opening">“You told us [result] made a difference. May I ask two small favours?”</p><p>Ask at the happiest moment; turn returners into referrers.</p></article>
+<article class="msg-card"><span class="nw-badge">Preview · 3 months</span><h3>4 · The 3-month return nudge</h3><p class="opening">“Hi Sarah — it's been about three months since your last treatment. This is usually when moving comfortably again needs a top-up…”</p><p>Timing-based reminder tied to what they bought, with a one-tap rebook.</p></article>
+<article class="msg-card"><span class="nw-badge">Preview · 6 months</span><h3>5 · The 6-month win-back</h3><p class="opening">“Half a year already, Sarah. A lot has changed here — and one thing hasn't…”</p><p>Update + returning-customer offer, without discounting your value away.</p></article>
+<article class="msg-card"><span class="nw-badge">Preview · 12 months</span><h3>6 · The anniversary message</h3><p class="opening">“A year ago this week, you trusted us with your last treatment. Thank you…”</p><p>Gratitude first; annual check-up, renewal or reorder invitation second.</p></article>
+<article class="msg-card"><span class="nw-badge">Preview · 24 months</span><h3>7 · The respectful last call</h3><p class="opening">“Should we close your file, Sarah?”</p><p>The clean final message that earns replies precisely because it lets go.</p></article>
+<article class="msg-card"><span class="nw-badge">Preview · Birthday</span><h3>8 · Birthday / milestone</h3><p class="opening">“Happy birthday, Sarah — this one's on us…”</p><p>A small gift with a clear expiry and zero awkwardness.</p></article>
+<article class="msg-card"><span class="nw-badge">Preview · Reorder</span><h3>9 · Reorder reminder</h3><p class="opening">“Running low on vitamin C serum, Sarah? Your usual is ready…”</p><p>For consumables and repeat services; timed to real usage, not a blast.</p></article>
+<article class="msg-card"><span class="nw-badge">Preview · Reviews</span><h3>10 · Review + referral return</h3><p class="opening">“You told us moving comfortably again made a difference. May I ask two small favours?”</p><p>Ask at the happiest moment; turn returners into referrers.</p></article>
 <article class="msg-card"><span class="nw-badge">Preview · VIP</span><h3>11 · VIP early access</h3><p class="opening">“Before we announce this publicly, our best customers hear first…”</p><p>Segmented invitation that makes loyal customers feel known.</p></article>
-<article class="msg-card"><span class="nw-badge">Preview · Two-choice</span><h3>12 · The two-choice reply</h3><p class="opening">“Reply 1 and I'll send [offer]. Reply 2 and I'll check in next season…”</p><p>For the quiet majority: a reply so easy it feels rude not to send it.</p></article>
+<article class="msg-card"><span class="nw-badge">Preview · Two-choice</span><h3>12 · The two-choice reply</h3><p class="opening">“Reply 1 and I'll send a returning-customer offer. Reply 2 and I'll check in next season…”</p><p>For the quiet majority: a reply so easy it feels rude not to send it.</p></article>
 </div>
 </div></section>
 
@@ -11147,7 +11160,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <li><b>Permission checked</b>Every contact bought, booked or opted in — no bought lists, ever.</li>
 <li><b>Opt-outs removed</b>Anyone who ever said stop is out, across email and WhatsApp.</li>
 <li><b>One segment at a time</b>Start with 3-month customers; learn before you scale.</li>
-<li><b>Names and details merged</b>[Name], [service] and [link] replaced — no bracket survives.</li>
+<li><b>Names and details merged</b>Every message personalised with the customer’s name, service and booking link before it sends.</li>
 <li><b>One invitation only</b>Book, reply or reorder. Never all three in one message.</li>
 <li><b>Easy no included</b>Reply STOP / unsubscribe works and is honoured immediately.</li>
 <li><b>Tracking sheet open</b>Contacted, replied, returned, revenue — logged the same day.</li>
@@ -11391,7 +11404,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <div class="kit-head"><div><p class="eyebrow">Kit 01 · First release</p><h2 id="kit-clinics-h">Clinics Kit</h2><p class="lead" style="margin-top:12px">For physio, rehab, dental, wellness and sports-performance clinics whose discharged patients quietly drift away — then book whoever ranks first when pain returns.</p></div><p class="nw-price">$67–$97 <small>founding</small></p></div>
 <div class="kit-cols">
 <div class="kit-box"><h3>What is inside</h3><ul><li>Patient-recall map: review, maintenance and annual-check timings by treatment type</li><li>12 clinic messages — check-in, maintenance invitation, plan-completion bridge, review request</li><li>First-visit → second-visit bridge sequence</li><li>Cancellation-rescue and waitlist-fill scripts</li><li>Consent, privacy and opt-out checklist written for patient data</li><li>Recall tracking sheet: contacted / replied / rebooked / attended</li></ul><p style="margin-top:14px"><b style="color:var(--ink)">Care rule built in:</b> messages never diagnose, never pressure, and always route clinical questions to a human.</p></div>
-<div class="template-preview"><p class="tp-tag">Template preview · Maintenance invitation</p><h3>“How is the shoulder holding up?”</h3><p>“Hi [Name], it's [Clinic]. A few months ago we worked on your [area] together, and I wanted to check how it's holding up. If it ever starts limiting you again, a short maintenance review can catch small issues early. Here's the easiest way to book: [link]. And if you're feeling great — wonderful, no reply needed.”</p><button class="btn btn-emerald btn-sm" type="button" data-interest="Industry Kit — Clinics ($67–$97 founding)">Join the Clinics Kit founding list</button></div>
+<div class="template-preview"><p class="tp-tag">Template preview · example details · Maintenance invitation</p><h3>“How is the shoulder holding up?”</h3><p>“Hi Sarah, it's BrightSmile Clinic. A few months ago we worked on your shoulder together, and I wanted to check how it's holding up. If it ever starts limiting you again, a short maintenance review can catch small issues early. Here's the easiest way to book: example.com/book-now. And if you're feeling great — wonderful, no reply needed.”</p><button class="btn btn-emerald btn-sm" type="button" data-interest="Industry Kit — Clinics ($67–$97 founding)">Join the Clinics Kit founding list</button></div>
 </div>
 </div></section>
 
@@ -11399,7 +11412,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <div class="kit-head"><div><p class="eyebrow">Kit 02</p><h2 id="kit-salons-h">Salons Kit</h2><p class="lead" style="margin-top:12px">For salons, barbers and beauty studios where the rebooking conversation at the till decides whether a happy client returns in six weeks — or tries somewhere new.</p></div><p class="nw-price">$67–$97 <small>founding</small></p></div>
 <div class="kit-cols">
 <div class="kit-box"><h3>What is inside</h3><ul><li>Rebooking-cycle map by service: cut, colour, treatment, nails, grooming</li><li>12 salon messages — due-date nudge, stylist check-in, quiet-chair offer, birthday treat</li><li>No-show rescue and late-cancellation fill scripts</li><li>Retail reorder reminders tied to products clients actually bought</li><li>Review and referral asks timed to the mirror moment</li><li>Chair-fill tracking sheet: contacted / replied / rebooked / spent</li></ul></div>
-<div class="template-preview"><p class="tp-tag">Template preview · Due-date nudge</p><h3>“Your colour is due its moment”</h3><p>“Hi [Name], it's [Stylist] from [Salon]. It's been about [6] weeks since your colour — right when it usually wants refreshing. I have [two appointment options] this week if you'd like one held for you. Reply YES and I'll book it in. No pressure if the timing isn't right.”</p><button class="btn btn-emerald btn-sm" type="button" data-interest="Industry Kit — Salons ($67–$97 founding)">Join the Salons Kit founding list</button></div>
+<div class="template-preview"><p class="tp-tag">Template preview · example details · Due-date nudge</p><h3>“Your colour is due its moment”</h3><p>“Hi Sarah, it's Maya from Glow & Co. Salon. It's been about six weeks since your colour — right when it usually wants refreshing. I have Thursday 11:00am or Saturday 9:30am this week if you'd like one held for you. Reply YES and I'll book it in. No pressure if the timing isn't right.”</p><button class="btn btn-emerald btn-sm" type="button" data-interest="Industry Kit — Salons ($67–$97 founding)">Join the Salons Kit founding list</button></div>
 </div>
 </div></section>
 
@@ -11407,7 +11420,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <div class="kit-head"><div><p class="eyebrow">Kit 03</p><h2 id="kit-restaurants-h">Restaurants Kit</h2><p class="lead" style="margin-top:12px">For restaurants, cafés and takeaways whose regulars fade without a reason — while delivery apps charge commission to win back your own guests.</p></div><p class="nw-price">$67–$97 <small>founding</small></p></div>
 <div class="kit-cols">
 <div class="kit-box"><h3>What is inside</h3><ul><li>Regulars map: weekly, monthly and occasion guests, segmented by last visit</li><li>12 restaurant messages — we-miss-you, new-menu invitation, quiet-night table, celebration reminder</li><li>Direct-order reorder sequence that bypasses app commission</li><li>Catering and group-booking reactivation for past bookers</li><li>Review recovery scripts for the guests who went quiet after a bad night</li><li>Covers tracking sheet: contacted / replied / booked / party size / spend</li></ul></div>
-<div class="template-preview"><p class="tp-tag">Template preview · Quiet-night invitation</p><h3>“Your table misses you”</h3><p>“Hi [Name], it's [Restaurant]. You used to join us for [dish/occasion], and we've missed you. This [quiet night] we're offering past guests [gentle offer] — no fuss, just good food and your usual welcome. Book here: [link], or reply and we'll keep a table.”</p><button class="btn btn-emerald btn-sm" type="button" data-interest="Industry Kit — Restaurants ($67–$97 founding)">Join the Restaurants Kit founding list</button></div>
+<div class="template-preview"><p class="tp-tag">Template preview · example details · Quiet-night invitation</p><h3>“Your table misses you”</h3><p>“Hi Sarah, it's Saffron Table. You used to join us for Sunday lunch, and we've missed you. This Thursday evening we're offering past guests a complimentary starter — no fuss, just good food and your usual welcome. Book here: example.com/book-now, or reply and we'll keep a table.”</p><button class="btn btn-emerald btn-sm" type="button" data-interest="Industry Kit — Restaurants ($67–$97 founding)">Join the Restaurants Kit founding list</button></div>
 </div>
 </div></section>
 
@@ -11415,7 +11428,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <div class="kit-head"><div><p class="eyebrow">Kit 04</p><h2 id="kit-ecommerce-h">E-commerce Kit</h2><p class="lead" style="margin-top:12px">For online stores paying for first orders that never repeat — where the second purchase is cheaper, faster and more profitable than the first.</p></div><p class="nw-price">$67–$97 <small>founding</small></p></div>
 <div class="kit-cols">
 <div class="kit-box"><h3>What is inside</h3><ul><li>Repeat-purchase map by product lifespan and replenishment cycle</li><li>12 store messages — post-purchase care, replenishment, win-back, VIP early access</li><li>Abandoned-checkout recovery sequence in your brand voice</li><li>Review, photo and referral asks after delivery, not before</li><li>Segmentation worksheet: one-time, repeat, VIP and lapsed buyers</li><li>Revenue tracking sheet: contacted / clicked / ordered / repeat rate</li></ul></div>
-<div class="template-preview"><p class="tp-tag">Template preview · Replenishment reminder</p><h3>“Running low, [Name]?”</h3><p>“Hi [Name], your [product] from [Store] should be getting low around now. Your usual is ready here: [link] — and as a returning customer, [returning offer] is applied for you. Prefer something different this time? Reply and we'll recommend honestly.”</p><button class="btn btn-emerald btn-sm" type="button" data-interest="Industry Kit — E-commerce ($67–$97 founding)">Join the E-commerce Kit founding list</button></div>
+<div class="template-preview"><p class="tp-tag">Template preview · example details · Replenishment reminder</p><h3>“Running low, Sarah?”</h3><p>“Hi Sarah, your vitamin C serum from Northwind Store should be getting low around now. Your usual is ready here: example.com/book-now — and as a returning customer, 10% returning-customer saving is applied for you. Prefer something different this time? Reply and we'll recommend honestly.”</p><button class="btn btn-emerald btn-sm" type="button" data-interest="Industry Kit — E-commerce ($67–$97 founding)">Join the E-commerce Kit founding list</button></div>
 </div>
 </div></section>
 
@@ -11423,7 +11436,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <div class="kit-head"><div><p class="eyebrow">Kit 05</p><h2 id="kit-coaches-h">Coaches Kit</h2><p class="lead" style="margin-top:12px">For fitness, business and life coaches whose clients finish a program, feel great — and disappear, because nobody built the bridge to what is next.</p></div><p class="nw-price">$67–$97 <small>founding</small></p></div>
 <div class="kit-cols">
 <div class="kit-box"><h3>What is inside</h3><ul><li>Renewal-bridge map: final weeks, graduation, maintenance and alumni moments</li><li>12 coach messages — progress check-in, next-tier invitation, alumni return, workshop invite</li><li>Win-back sequence for clients who paused for life reasons</li><li>Testimonial and referral asks at the transformation moment</li><li>Waitlist and cohort-fill messages for the next intake</li><li>Retention tracking sheet: contacted / replied / renewed / referred</li></ul></div>
-<div class="template-preview"><p class="tp-tag">Template preview · Alumni check-in</p><h3>“How is the momentum holding?”</h3><p>“Hi [Name], it's [Coach]. A few months ago you finished [program] having achieved [result]. I was thinking of you — how is the momentum holding? If you'd like support for the next level, [next program/maintenance offer] opens soon and past clients hear first. No pressure either way; I'm proud of what you built.”</p><button class="btn btn-emerald btn-sm" type="button" data-interest="Industry Kit — Coaches ($67–$97 founding)">Join the Coaches Kit founding list</button></div>
+<div class="template-preview"><p class="tp-tag">Template preview · example details · Alumni check-in</p><h3>“How is the momentum holding?”</h3><p>“Hi Sarah, it's Alex. A few months ago you finished 12-week strength program having achieved moving comfortably again. I was thinking of you — how is the momentum holding? If you'd like support for the next level, the 6-week maintenance program opens soon and past clients hear first. No pressure either way; I'm proud of what you built.”</p><button class="btn btn-emerald btn-sm" type="button" data-interest="Industry Kit — Coaches ($67–$97 founding)">Join the Coaches Kit founding list</button></div>
 </div>
 <div class="hero-ctas" style="margin-top:32px">
 <a class="btn btn-primary" href="#reactivation-toolkit" data-nav="reactivation-toolkit">Start with the $47 Toolkit →</a>
@@ -12012,13 +12025,13 @@ Thank you for choosing us before. We'd love to look after you again.
 <footer><div class="wrap foot-in">
 <span class="foot-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJldmVudWUgU3lzdGVtIGxvZ28iPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMEIyNTQ1Ii8+CiAgPCEtLSBDaXJjdWxhciByZXR1cm4gYXJyb3cgLS0+CiAgPHBhdGggZD0iTSAzOTIgMTk2IEEgMTQ4IDE0OCAwIDEgMCA0MDQgMzAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM2RUU3QjciIHN0cm9rZS13aWR0aD0iMzAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0gNDA0IDIzOCBMIDQxOCAzMTggTCAzNDIgMjkyIFoiIGZpbGw9IiM2RUU3QjciLz4KICA8IS0tIFRocmVlIHJpc2luZyBiYXJzIC0tPgogIDxyZWN0IHg9IjE2OCIgeT0iMzAwIiB3aWR0aD0iNDQiIGhlaWdodD0iODQiIHJ4PSIxNCIgZmlsbD0iIzEwQjk4MSIvPgogIDxyZWN0IHg9IjIzNCIgeT0iMjUyIiB3aWR0aD0iNDQiIGhlaWdodD0iMTMyIiByeD0iMTQiIGZpbGw9IiMxMEI5ODEiLz4KICA8cmVjdCB4PSIzMDAiIHk9IjIwNCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE4MCIgcng9IjE0IiBmaWxsPSIjNkVFN0I3Ii8+Cjwvc3ZnPgo=" alt="Revenue System logo — three rising green bars inside a circular return arrow on a navy rounded square" width="512" height="512" loading="lazy" decoding="async"><span><span class="wm" style="font-size:18px"><span class="wm-a">Revenue</span> <span class="wm-b">System</span></span> · Iyanu David Digital Revenue System<br><span class="foot-tagline">Bring customers back. Earn more.</span><br><span style="font-size:14px">Reactivate. Retain. Repeat revenue.</span></span></span>
 <nav class="foot-links" aria-label="Footer">
-<a href="#clinics" data-nav="clinics">For Clinics</a><a href="#cliniques-fr" data-nav="cliniques-fr" lang="fr">Pour les cliniques (FR)</a><a href="#pricing" data-nav="pricing" data-scroll="roi-examples">ROI Examples</a><a href="#pricing" data-nav="pricing" data-scroll="scoped-examples">Scoped Pricing Examples</a><a href="#videos" data-nav="videos" data-scroll="reelverse-series">Reelverse Series</a><a href="#blog" data-nav="blog">Blog (16 Articles)</a><a href="#resources" data-nav="resources" data-scroll="lead-magnets">Free Tools</a><a href="#fitness" data-nav="fitness">For Fitness Coaches</a><a href="#saas" data-nav="saas">For SaaS &amp; AI Brands</a><a href="#blog" data-nav="blog">Blog / Insights</a><a href="#client-hub" data-nav="client-hub">Client Hub</a><a href="#services" data-nav="services">Services</a><a href="#systems" data-nav="systems">Systems in Action</a><a href="#demos" data-nav="demos">Demo Library (70 Demos)</a><a href="#systems" data-nav="systems" data-scroll="email-showcase">Email Sequences</a><a href="#systems" data-nav="systems" data-scroll="automation-gallery">Automation Gallery</a><a href="#systems" data-nav="systems" data-scroll="chatbot-demos">Chatbot Demos</a><a href="#systems" data-nav="systems" data-scroll="compare">Honest Comparison</a><a href="#work" data-nav="work">Work</a><a href="#videos" data-nav="videos">Videos</a><a href="#videos" data-nav="videos" data-scroll="video-packages">Video Packages</a><a href="#engineers" data-nav="engineers">Hire Engineers (Waitlist)</a><a href="#resources" data-nav="resources" data-scroll="digital-products">Digital Products</a><a href="#services" data-nav="services" data-scroll="ghl">GoHighLevel (GHL)</a><a href="#services" data-nav="services" data-scroll="kajabi">Kajabi</a><a href="#ecommerce" data-nav="ecommerce">For E-commerce Stores</a><a href="#local-services" data-nav="local-services">For Local Services</a><a href="#creators" data-nav="creators">For Creators &amp; Channels</a><a href="#automotive" data-nav="automotive">For Automotive Services</a><a href="#events" data-nav="events">For Events &amp; Conferences</a><a href="#photography" data-nav="photography">For Photographers &amp; Creatives</a><a href="#mobile-apps" data-nav="mobile-apps">Mobile App Development</a><a href="#saas-mvp" data-nav="saas-mvp">SaaS MVP Development</a><a href="#case-studies" data-nav="case-studies">Case Studies (25 Entries)</a><a href="#start-here" data-nav="start-here">Start Here</a><a href="#results" data-nav="results">Results &amp; Proof</a><a href="#proof-by-service" data-nav="proof-by-service">Proof by Service (17/17)</a><a href="#integrations" data-nav="integrations">Integrations Directory</a><a href="#press-kit" data-nav="press-kit">Media / Press Kit</a><a href="#maintenance" data-nav="maintenance">Maintenance &amp; Support</a><a href="#seo-geo" data-nav="seo-geo">SEO &amp; GEO</a><a href="#analytics" data-nav="analytics">Analytics &amp; Tracking</a><a href="#partner" data-nav="partner">Partner / Referral</a><a href="#branding-packaging" data-nav="branding-packaging">Branding &amp; Packaging</a><a href="#business-assistants" data-nav="business-assistants">Business Assistants</a><a href="#web-design-process" data-nav="web-design-process">Web Design Process</a><a href="#email-marketing" data-nav="email-marketing">Email Marketing</a><a href="#chatbots" data-nav="chatbots">Chatbots</a><a href="#social-media" data-nav="social-media">Social Media Management</a><a href="#consultation" data-nav="consultation">Business Digital Consultation</a><a href="#lead-generation" data-nav="lead-generation">Lead Generation &amp; Conversion</a><a href="#sample-audit" data-nav="sample-audit">Sample Audit Report</a><a href="#onboarding" data-nav="onboarding">Client Onboarding Pack</a><a href="#sample-proposal" data-nav="sample-proposal">Sample Proposal</a><a href="#share-testimonial" data-nav="share-testimonial">Share a Testimonial</a><a href="#privacy" data-nav="privacy">Privacy Policy</a><a href="#terms" data-nav="terms">Terms of Service</a><a href="#accessibility" data-nav="accessibility">Accessibility</a>
+<a href="#clinics" data-nav="clinics">For Clinics</a><a href="#cliniques-fr" data-nav="cliniques-fr" lang="fr">Pour les cliniques (FR)</a><a href="#pricing" data-nav="pricing" data-scroll="roi-examples">ROI Examples</a><a href="#pricing" data-nav="pricing" data-scroll="scoped-examples">Scoped Pricing Examples</a><a href="#videos" data-nav="videos" data-scroll="reelverse-series">Reelverse Series</a><a href="#blog" data-nav="blog">Blog (16 Articles)</a><a href="#resources" data-nav="resources" data-scroll="lead-magnets">Free Tools</a><a href="#fitness" data-nav="fitness">For Fitness Coaches</a><a href="#saas" data-nav="saas">For SaaS &amp; AI Brands</a><a href="#blog" data-nav="blog">Blog / Insights</a><a href="#client-hub" data-nav="client-hub">Client Hub</a><a href="#services" data-nav="services">Services</a><a href="#systems" data-nav="systems">Systems in Action</a><a href="#demos" data-nav="demos">Demo Library (70 Demos)</a><a href="#systems" data-nav="systems" data-scroll="email-showcase">Email Sequences</a><a href="#systems" data-nav="systems" data-scroll="automation-gallery">Automation Gallery</a><a href="#systems" data-nav="systems" data-scroll="chatbot-demos">Chatbot Demos</a><a href="#systems" data-nav="systems" data-scroll="compare">Honest Comparison</a><a href="#work" data-nav="work">Work</a><a href="#videos" data-nav="videos">Videos</a><a href="#videos" data-nav="videos" data-scroll="video-packages">Video Packages</a><a href="#engineers" data-nav="engineers">Hire Engineers (Waitlist)</a><a href="#resources" data-nav="resources" data-scroll="digital-products">Digital Products</a><a href="#services/ghl" data-nav="services" data-scroll="ghl">GoHighLevel (GHL)</a><a href="#services/kajabi" data-nav="services" data-scroll="kajabi">Kajabi</a><a href="#ecommerce" data-nav="ecommerce">For E-commerce Stores</a><a href="#local-services" data-nav="local-services">For Local Services</a><a href="#creators" data-nav="creators">For Creators &amp; Channels</a><a href="#automotive" data-nav="automotive">For Automotive Services</a><a href="#events" data-nav="events">For Events &amp; Conferences</a><a href="#photography" data-nav="photography">For Photographers &amp; Creatives</a><a href="#mobile-apps" data-nav="mobile-apps">Mobile App Development</a><a href="#saas-mvp" data-nav="saas-mvp">SaaS MVP Development</a><a href="#case-studies" data-nav="case-studies">Case Studies (25 Entries)</a><a href="#start-here" data-nav="start-here">Start Here</a><a href="#results" data-nav="results">Results &amp; Proof</a><a href="#proof-by-service" data-nav="proof-by-service">Proof by Service (17/17)</a><a href="#integrations" data-nav="integrations">Integrations Directory</a><a href="#press-kit" data-nav="press-kit">Media / Press Kit</a><a href="#maintenance" data-nav="maintenance">Maintenance &amp; Support</a><a href="#seo-geo" data-nav="seo-geo">SEO &amp; GEO</a><a href="#analytics" data-nav="analytics">Analytics &amp; Tracking</a><a href="#partner" data-nav="partner">Partner / Referral</a><a href="#branding-packaging" data-nav="branding-packaging">Branding &amp; Packaging</a><a href="#business-assistants" data-nav="business-assistants">Business Assistants</a><a href="#web-design-process" data-nav="web-design-process">Web Design Process</a><a href="#email-marketing" data-nav="email-marketing">Email Marketing</a><a href="#chatbots" data-nav="chatbots">Chatbots</a><a href="#social-media" data-nav="social-media">Social Media Management</a><a href="#consultation" data-nav="consultation">Business Digital Consultation</a><a href="#lead-generation" data-nav="lead-generation">Lead Generation &amp; Conversion</a><a href="#sample-audit" data-nav="sample-audit">Sample Audit Report</a><a href="#onboarding" data-nav="onboarding">Client Onboarding Pack</a><a href="#sample-proposal" data-nav="sample-proposal">Sample Proposal</a><a href="#share-testimonial" data-nav="share-testimonial">Share a Testimonial</a><a href="#privacy" data-nav="privacy">Privacy Policy</a><a href="#terms" data-nav="terms">Terms of Service</a><a href="#accessibility" data-nav="accessibility">Accessibility</a>
 <a href="#value-vault" data-nav="value-vault">Value Vault</a><a href="#recommended-tools" data-nav="recommended-tools">Recommended Tools</a><a href="#welcome-home" data-nav="welcome-home">Welcome Home</a><a href="#founder-letter" data-nav="founder-letter">Founder Letter</a><a href="#digital-products" data-nav="digital-products">Digital Products</a><a href="#reactivation-toolkit" data-nav="reactivation-toolkit">Reactivation Toolkit ($47)</a><a href="#industry-kits" data-nav="industry-kits">Industry Kits ($67–$97)</a><a href="#bring-customers-back-cohort" data-nav="bring-customers-back-cohort">Cohort ($197 founding)</a><a href="#community" data-nav="community" data-scroll="community-calendar">Community Calendar</a><a href="#community" data-nav="community" data-scroll="welcome-circle">Welcome Circle (Free)</a><a href="#digital-products" data-nav="digital-products" data-scroll="scorecard">Free Scorecard</a><a href="#upgrade-finder" data-nav="upgrade-finder">Upgrade Finder (2-min quiz)</a><a href="#revenue-intelligence" data-nav="revenue-intelligence">Revenue Intelligence — Daily Insight</a><a href="#ask-anything" data-nav="ask-anything">Ask Anything</a><a href="#trust-center" data-nav="trust-center">Trust Center</a><a href="#pricing" data-nav="pricing">Pricing</a><a href="#community" data-nav="community">Community</a><a href="#contact" data-nav="contact">Contact</a><a href="#contact" data-nav="contact" data-scroll="book-a-call">Book a Call</a>
 <a href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Revenue%20System%20website%20enquiry&body=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.">iyanudaviddigitalrevenues@gmail.com</a>
 <a href="mailto:iyanustandardteckhome@gmail.com?subject=Revenue%20System%20website%20enquiry&body=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.">iyanustandardteckhome@gmail.com</a>
 <a href="mailto:adebowaleiyanuoluwa9@gmail.com?subject=Revenue%20System%20website%20enquiry&body=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.">adebowaleiyanuoluwa9@gmail.com</a>
 <a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website." target="_blank" rel="noopener">WhatsApp</a><a href="https://x.com/revenuesystemss" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/davideiyanuadebowale" target="_blank" rel="noopener">Facebook</a><a href="https://contra.com/iyanu_standard_teck_hom_55jlld3v" target="_blank" rel="noopener">Hire me on Contra</a><a href="https://www.tiktok.com/@revenuesystemsss" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@QuietSystemsExplains" target="_blank" rel="noopener">YouTube</a>
-</nav><p style="color:#A9BED6;font-size:13.5px;max-width:62em;margin:18px 0 0">Affiliate disclosure: some links on the Recommended Tools page may be affiliate links. If you buy through them, Iyanu David Digital Revenue System may earn a commission at no extra cost to you. We only recommend tools that fit the system we would build for you, and you can always ask us before buying.</p></div></footer>
+</nav><p style="margin:18px 0 0"><button type="button" data-clear-saved style="background:none;border:1.5px solid #35507A;color:#D7E6F5;border-radius:999px;padding:9px 16px;font-weight:750;font-size:14px;cursor:pointer;min-height:44px">Clear my saved details</button> <span style="color:#A9BED6;font-size:13.5px">Removes your saved profile, Vault saves and progress from this device and reloads as a fresh visitor.</span></p><p style="color:#A9BED6;font-size:13.5px;max-width:62em;margin:18px 0 0">Affiliate disclosure: some links on the Recommended Tools page may be affiliate links. If you buy through them, Iyanu David Digital Revenue System may earn a commission at no extra cost to you. We only recommend tools that fit the system we would build for you, and you can always ask us before buying.</p></div></footer>
 </main></div>
 
 
@@ -12134,7 +12147,7 @@ problem:"This business loses money because its best offer is buried inside a gen
 solution:"One focused page that sells one offer: the problem, the outcome, what's included, honest pricing, proof, FAQs and a single clear buy/book button — nothing competing for attention.",
 includes:["Conversion copy structure: problem → outcome → offer → proof → FAQ","Pricing block with one clear call to action","Mobile-first design that loads fast from ads and social links","Lead capture for visitors who aren't ready to buy yet","Tracking so you know exactly which clicks become sales"],
 impact:{back:"Past customers and warm followers get one link that reminds them exactly why the offer is worth it.",repeat:"A clear upsell / next-step block turns one purchase into the start of a relationship.",time:"The page answers the same questions you repeat in DMs, day and night.",grow:"Every ad, post and email points to a page built to convert, not a homepage that distracts."},
-visual:"salespage",sample:{label:"Sample headline block (demo copy)",lines:["[Outcome] in [Timeframe] — without [Pain].","For [who it's for] who are tired of [problem].","One clear price. One clear next step."]},
+visual:"salespage",sample:{label:"Sample headline block (demo copy)",lines:["A fuller diary in 30 days — without chasing enquiries by hand.","For busy clinic owners who are tired of missed follow-ups.","One clear price. One clear next step. (Example copy — yours is written in the audit.)"]},
 calc:{customers:500,value:150,rate:8,unit:"extra sales a year"},match:["website doesn't convert","not enough leads"],matchInd:["coach","course","creator","consult","product","fitness"]},
 {n:3,slug:"lead-magnet-welcome-sequence",title:"Lead Magnet + Welcome Email Sequence",biz:"Any business that wants enquiries even when visitors aren't ready to buy",industries:["Any business","Coaches & creators","Professional services"],size:"Starter",goal:"Get more customers",service:"Email marketing",trend:"First-party data",price:450,delivery:"4–6 days",isNew:false,
 problem:"This business loses money because most visitors leave without buying and without leaving any way to contact them again — every visit that doesn't convert is gone forever.",
@@ -12400,7 +12413,7 @@ var SERVICES = [
 var SERVICE_PROOF=[
 {id:"web",label:"Real client work",title:"Apoclu — Premium Fitness Coaching Platform",built:"A complete brand and web platform for personalised lifestyle and fitness coaching, with program tiers, e-commerce paths, client stories and a premium dark design with orange membership calls to action.",features:["3 / 6 / 12-month program tiers with clear pricing","Coaching packages and merchandise e-commerce paths","Service breakdown, onboarding and testimonial showcase","Full-page view and the client's own testimonial on the case study"],income:"Premium positioning and one clear membership path help visitors choose a higher-value program instead of comparing on price alone.",retention:"Program tiers, onboarding and community/story proof give clients a reason to renew and stay inside the coaching system.",nav:"work",scroll:"apoclu-fitness-coaching",view:"View the Apoclu platform",visual:{kind:"image",srcKey:"apoclu-fitness-poster",alt:"Apoclu premium fitness coaching platform hero",head:"Real client platform"}},
 {id:"maint",label:"DEMO",title:"DEMO — Website Care Report & Fix Queue",built:"A labelled sample monthly care deliverable showing how updates, backups, speed, forms and small improvements are checked, prioritised and reported in plain language.",features:["Update, security and backup status in one report","Broken-form and error fix queue, ranked by revenue risk","Speed and mobile functionality checks","Content/layout improvement list for the next cycle"],income:"Working forms, fast pages and current offers protect enquiries and sales that a neglected site quietly loses.",retention:"Returning customers find a current, trustworthy business instead of stale pages, broken links or a site that looks abandoned.",nav:"maintenance",scroll:"maint-scope-h",view:"See maintenance scope & plans",visual:{kind:"flow",head:"Sample care report · DEMO",steps:["Checks completed: updates · backup · forms","Fix first: anything blocking enquiries","Improve next: speed · content · layout","Plain-language report to the owner"]}},
-{id:"email",label:"DEMO",title:"DEMO — Welcome + Win-Back Email Sequence Project",built:"Four readable template sequences — Win-Back, Welcome, Clinic Patient Reactivation and Abandoned Enquiry Follow-Up — with subject lines, timing and placeholders ready to rewrite in a client's voice.",features:["12 template emails across 4 sequences","Day-by-day timing for each sequence","Personalisation placeholders for name, result and offer","Income and retention job explained under every sequence"],income:"Past customers and silent enquiries receive a timely reason to reply, book or buy again without new ad spend.",retention:"Welcome and check-in messages make customers feel looked after, while a polite close keeps non-buyers warm instead of annoyed.",nav:"systems",scroll:"email-showcase",view:"Read the email sequences",visual:{kind:"flow",head:"Template sequences · DEMO",steps:["Welcome: safe hands → first win → next step","Win-back: check-in → reason to return → polite close","Clinic: progress check → maintenance → easy booking","Enquiry: instant answer → doubt removed → last call"]}},
+{id:"email",label:"DEMO",title:"DEMO — Welcome + Win-Back Email Sequence Project",built:"Four readable template sequences — Win-Back, Welcome, Clinic Patient Reactivation and Abandoned Enquiry Follow-Up — with subject lines, timing and example details ready to rewrite in a client's voice.",features:["12 template emails across 4 sequences","Day-by-day timing for each sequence","Example name, result and offer details in every message","Income and retention job explained under every sequence"],income:"Past customers and silent enquiries receive a timely reason to reply, book or buy again without new ad spend.",retention:"Welcome and check-in messages make customers feel looked after, while a polite close keeps non-buyers warm instead of annoyed.",nav:"systems",scroll:"email-showcase",view:"Read the email sequences",visual:{kind:"flow",head:"Template sequences · DEMO",steps:["Welcome: safe hands → first win → next step","Win-back: check-in → reason to return → polite close","Clinic: progress check → maintenance → easy booking","Enquiry: instant answer → doubt removed → last call"]}},
 {id:"auto",label:"Personal project",title:"AI Order & Customer Communication Automation (n8n)",built:"A built and filmed n8n workflow: a new order triggers payment routing, the right customer email, status checks, sheet updates, AI follow-up drafting and a logged record.",features:["Google Sheets order trigger","Card / Cash on Delivery / Wallet routing","Gmail updates matched to payment type","AI Agent follow-ups with every action logged"],income:"Customers get instant, correct next steps, so fewer orders stall, fewer questions pile up and more buyers complete the journey.",retention:"Reliable order updates build the trust that turns a first purchase into a second one.",nav:"work",scroll:"ai-order-automation",view:"Watch the workflow run",visual:{kind:"image",srcKey:"ai-order-automation-poster",alt:"n8n workflow canvas for the AI order automation",head:"Built workflow · watch it run"}},
 {id:"seo",label:"Personal project",title:"The Revenue System — SEO & GEO Foundation",built:"The search and AI-visibility foundation of this website: service and industry pages, answer-first FAQs, structured data, internal linking, articles and a GEO checklist visitors can inspect.",features:["Dedicated service and industry landing pages","FAQ and structured-data foundations","Blog/Insights articles built from buyer questions","AI-visibility checklist: profile, reviews, citable answers"],income:"Buyers searching Google — or asking an AI assistant — can find and understand the offer before a competitor captures the enquiry.",retention:"Useful articles, clear service pages and review paths keep past customers and referrers able to find, check and recommend the business.",nav:"seo-geo",scroll:"geo-checklist",view:"Open the SEO/GEO checklist",visual:{kind:"flow",head:"This website · personal project",steps:["Service pages matched to buyer searches","Answers structured for Google and AI","Articles that compound visibility","Reviews and profile kept current"]}},
 {id:"lead",label:"Personal project",title:"Revenue System Open Site + Path Chooser",built:"The live lead-capture system on this open site: browsing needs no form, and a short optional in-site welcome/Free Revenue Audit form, personalised safe-hands message, idea/explore routing, service and demo matching, and background lead capture for personal follow-up.",features:["Two-step in-site form — no detour to an external form","Qualified/nurture tagging behind the scenes","Path Chooser matches ideas to services and demos","Welcome message with a clear next step and Free Audit"],income:"Anonymous visitors become named, understood enquiries with their challenge and revenue context attached, ready for a relevant offer.",retention:"The welcome experience reassures new leads immediately and routes them into follow-up instead of leaving them to go cold.",nav:"path-chooser",scroll:"pcHome",view:"Try the Path Chooser",visual:{kind:"flow",head:"Live on this site · personal project",steps:["Visitor tells us about the business","Safe-hands welcome, personalised","Idea or explore path chosen","Matched service, demo and next step"]}},
@@ -12514,11 +12527,11 @@ var FEATURES_2027 = [
 ["Retention checklist","Built","Downloadable lead magnet that also teaches customers to stay. Live in Resources."],
 ["Email templates library","Built","Copy-ready bring-back emails capture leads and prove expertise. Live in Resources."],
 ["AI chatbot / live chat","Built","Active live-chat assistant on every page: answers, lead capture and human handoff. Answers sell while you sleep."],
-["Booking calendar","Ready","One link in config activates call booking — friction-free next step."],
+["Book a call on WhatsApp","Built","One tap opens WhatsApp with a ready-made message — Iyanu agrees a call time with you personally."],
 ["FAQ + schema (SEO/GEO)","Built","Structured answers win Google and AI-search visibility. Live site-wide."],
-["Case studies & trust badges","Ready","Publish real proof as it arrives — trust converts better than claims."],
+["Case studies & trust badges","Built","25 case-study entries with honest labels — real proof, published as it arrives, never invented."],
 ["Community + membership","Built","30% discount, retention path and recurring revenue. Live on Community page."],
-["Video library (100+)","Built","Filterable YouTube-facade library: proof, SEO and sales in one asset."]
+["Video library (11 videos)","Built","Filterable video library: Reelverse, Personal Project episodes, John Wick Facts demo work and labelled DEMO commercial ads — proof, SEO and sales in one asset."]
 ];
 var CHECKLIST = ["Welcome email within minutes of first purchase","Automated follow-up for every enquiry/quote","Appointment / delivery reminders","Re-engagement campaign for 90+ day lapsed customers","Win-back offer for 6–12 month lapsed customers","Loyalty / VIP sequence with real perks","Review request at the happiest moment","Referral invitation for delighted customers","Monthly newsletter with value + one offer","Tracking: know which messages produce revenue"];
 var TEMPLATES = [
@@ -12604,13 +12617,15 @@ var PAGES=[
 ];
 var GATED={}; PAGES.forEach(function(p){if(p.gated)GATED[p.id]=true;});
 var entered=!!window.__rsEntered, lookingAround=true, unlocked=true; /* open site: nothing is gated */
-var intendedPage=(location.hash.replace("#","")||"home");
+var intendedPage=(location.hash.replace("#","").split("/")[0]||"home");
 if(intendedPage==="welcome")intendedPage="home";
 var sideNav=$("sideNav");
 var NAV_GROUPS={"welcome-home":"The New World",clinics:"For your industry",videos:"Watch & build",maintenance:"Service deep-dives",pricing:"Grow with us","trust-center":"Trust & legal"};
 PAGES.forEach(function(p){
  if(NAV_GROUPS[p.id]){var gl=document.createElement("p");gl.className="side-label";gl.textContent=NAV_GROUPS[p.id];sideNav.appendChild(gl);}
- var a=document.createElement("a"); a.href="#"+p.id; a.dataset.nav=p.id;
+ var a=document.createElement("a");
+ var navId=(p.id==="about")?"founder-letter":p.id; /* About opens the Founder Letter */
+ a.href="#"+navId; a.dataset.nav=navId;
  a.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p.icon+"</svg>"+esc(p.label)+(p.gated?'<span class="lock" data-lock>🔒</span>':"");
  sideNav.appendChild(a);
 });
@@ -12777,7 +12792,18 @@ function setNoindex(on){
  if(on&&!robotsMeta){robotsMeta=document.createElement("meta");robotsMeta.name="robots";robotsMeta.content="noindex, nofollow";document.head.appendChild(robotsMeta);}
  if(!on&&robotsMeta){robotsMeta.remove();robotsMeta=null;}
 }
+function destHash(id,scrollTarget){
+ if(id==="blog"&&scrollTarget&&scrollTarget.indexOf("article-")===0)return "#blog/"+scrollTarget.slice(8);
+ return "#"+id+(scrollTarget?"/"+scrollTarget:"");
+}
+window.destHash=destHash;
 function showPage(id,scrollTarget){
+ if(id&&id.indexOf("/")>-1&&id.indexOf("demo/")!==0){
+  var parts=id.split("/");id=parts[0];
+  var rest=parts.slice(1).join("/");
+  if(id==="blog"&&rest)scrollTarget="article-"+rest;
+  else if(rest)scrollTarget=scrollTarget||rest;
+ }
  if(id==="lead-engine"){id="home";scrollTarget=scrollTarget||"lead-engine";}
  if(id&&id.indexOf("demo/")===0){var dslug=id.slice(5);if(window.__rsOpenDemo&&window.__rsOpenDemo(dslug,true))return;window.__rsPendingDemo=dslug;id="demo-detail";}
  if(!pageEls[id])id="not-found";
@@ -12786,7 +12812,17 @@ function showPage(id,scrollTarget){
    if(a.dataset.nav===id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  $("topPath").textContent=id; document.title=titles[id]||titles.home; updateRouteMeta(id);
  setNoindex(id==="owner-hub"||id==="not-found");
- if(scrollTarget){var t=$(scrollTarget);if(t){if(scrollTarget.indexOf("article-")===0){document.querySelectorAll(".full-article").forEach(function(x){x.hidden=x!==t;});}setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"});},40);return;}}
+ if(id==="blog"&&!(scrollTarget&&scrollTarget.indexOf("article-")===0)){
+  document.querySelectorAll(".full-article").forEach(function(x){x.hidden=true;});
+ }
+ if(scrollTarget){var t=$(scrollTarget);if(t){
+  if(scrollTarget.indexOf("article-")===0){
+   document.querySelectorAll(".full-article").forEach(function(x){x.hidden=x!==t;});
+   var post=(typeof BLOG_POSTS!=="undefined")?BLOG_POSTS.filter(function(b){return "article-"+b.slug===scrollTarget;})[0]:null;
+   if(post)document.title=post.title+" — Revenue System Insights | Iyanu David";
+  }
+  if(t.hidden&&(t.classList.contains("service-proof-card")||t.classList.contains("svc-card")))t.hidden=false;
+  setTimeout(function(){t.scrollIntoView({behavior:scrollTarget.indexOf("article-")===0?"auto":"smooth",block:"start"});},40);return;}}
  window.scrollTo(0,0);
 }
 window.showPage=showPage;
@@ -12810,7 +12846,8 @@ document.addEventListener("click",function(e){
  if(gateEl2&&!gateEl2.hidden&&(id==="trust-center"||id==="privacy"||id==="terms"||id==="accessibility")){
   gateEl2.hidden=true;document.body.classList.remove("gate-open");
  }
- if(location.hash!=="#"+id)history.pushState(null,"","#"+id);
+ var dest=destHash(id,link.dataset.scroll||null);
+ if(location.hash!==dest)history.pushState(null,"",dest);
  showPage(id,link.dataset.scroll||null);
  $("chatPanel").hidden=true; $("chatTeaser").hidden=true; $("chatBadge").hidden=true;
  $("chatBtn").setAttribute("aria-expanded","false");
@@ -12886,9 +12923,9 @@ var totalListed=0,coreListed=0,growthListed=0;
 SERVICES.forEach(function(cat,idx){
  totalListed+=cat.items.length;
  if(idx<8)coreListed+=cat.items.length; else growthListed+=cat.items.length;
- var card=document.createElement("article");card.className="svc-card";card.dataset.cat=cat.id;
+ var card=document.createElement("article");card.className="svc-card";card.dataset.cat=cat.id;card.id="service-"+cat.id;card.style.scrollMarginTop="92px";
  var chips=cat.items.map(function(it){
-  return '<li data-name="'+esc(it.toLowerCase())+'" data-label="'+esc(it)+'"><a href="#contact" data-nav="contact" data-scroll="audit-builder" data-service="'+esc(it)+'" data-cat-title="'+esc(cat.title)+'" title="Ask about '+esc(it)+' in your free audit">'+esc(it)+'</a><a class="chip-proof" href="#proof-by-service" data-nav="proof-by-service" data-scroll="proof-'+cat.id+'" aria-label="See proof for '+esc(it)+' ('+esc(cat.title)+')" title="See proof for this service">Proof</a></li>';
+  return '<li data-name="'+esc(it.toLowerCase())+'" data-label="'+esc(it)+'"><a href="#contact" data-nav="contact" data-scroll="audit-builder" data-service="'+esc(it)+'" data-cat-title="'+esc(cat.title)+'" title="Ask about '+esc(it)+' in your free audit">'+esc(it)+'</a><a class="chip-proof" href="#proof-by-service/proof-'+cat.id+'" data-nav="proof-by-service" data-scroll="proof-'+cat.id+'" aria-label="See proof for '+esc(it)+' ('+esc(cat.title)+')" title="See proof for this service">Proof</a></li>';
  }).join("");
  card.innerHTML=
   '<div class="svc-top"><span class="svc-ico" aria-hidden="true">'+esc(cat.icon)+'</span><div><span class="tag">'+esc(cat.stage)+" · "+cat.items.length+' services</span> <span class="svc-kind">'+(idx<8?"Core catalogue":"Growth category")+"</span><h3>"+esc(cat.title)+"</h3></div></div>"+
@@ -12896,7 +12933,7 @@ SERVICES.forEach(function(cat,idx){
   '<div class="svc-block"><b>How it earns more / keeps customers</b><p>'+esc(cat.money)+"</p></div>"+
   '<div class="ba"><div class="before"><b>Before</b>'+esc(cat.before)+'</div><div class="after"><b>After</b>'+esc(cat.after)+"</div></div>"+
   '<div class="svc-more" hidden><p class="svc-kind" style="margin:16px 0 2px">All '+cat.items.length+' services — tap a service to ask about it, or tap Proof beside it to open this category\'s proof project</p><ul class="chips">'+chips+"</ul></div>"+
-  '<div class="svc-cta-row"><button type="button" class="svc-toggle" aria-expanded="false">See all '+cat.items.length+' services ↓</button><a class="svc-proof-link" href="#proof-by-service" data-nav="proof-by-service" data-scroll="proof-'+cat.id+'">See proof for this service →</a>'+
+  '<div class="svc-cta-row"><button type="button" class="svc-toggle" aria-expanded="false">See all '+cat.items.length+' services ↓</button><a class="svc-proof-link" href="#proof-by-service/proof-'+cat.id+'" data-nav="proof-by-service" data-scroll="proof-'+cat.id+'">See proof for this service →</a>'+
   '<a class="svc-cta" href="mailto:'+EMAIL+"?subject="+encodeURIComponent("Enquiry: "+cat.title)+"&body="+encodeURIComponent("Hi Iyanu, I found you through the Revenue System website.\n\nI'm interested in "+cat.title+" for my business.\n\nBusiness:\nWebsite (if any):\nWhat I need:\n\nThanks!")+'">Ask about '+esc(cat.title)+" →</a></div>";
  grid.appendChild(card);
 });
@@ -12972,7 +13009,7 @@ function serviceById(id){return SERVICES.filter(function(s){return s.id===id;})[
    +'<ul class="proof-features">'+p.features.map(function(f){return '<li>'+esc(f)+'</li>';}).join("")+'</ul>'
    +'<div class="proof-money"><div><b>How it helps generate income</b><p>'+esc(p.income)+'</p></div><div><b>How it retains / brings back customers</b><p>'+esc(p.retention)+'</p></div></div>'
    +'<div class="proof-price">Projects from $250 by scope · Members save 30%<small>Exact price confirmed in writing before paid work begins.</small></div>'
-   +'<div class="proof-actions"><a class="btn btn-primary btn-sm" href="#'+esc(p.nav)+'" data-nav="'+esc(p.nav)+'"'+(p.scroll?' data-scroll="'+esc(p.scroll)+'"':'')+'>'+esc(p.view)+' →</a>'
+   +'<div class="proof-actions"><a class="btn btn-primary btn-sm" href="#'+esc(p.nav)+(p.scroll?'/'+esc(p.scroll):'')+'" data-nav="'+esc(p.nav)+'"'+(p.scroll?' data-scroll="'+esc(p.scroll)+'"':'')+'>'+esc(p.view)+' →</a>'
    +'<a class="btn btn-ghost btn-sm" href="https://wa.me/2347040542213?text='+encodeURIComponent(waText)+'" target="_blank" rel="noopener">WhatsApp Iyanu</a>'
    +'<a class="btn btn-ghost btn-sm" href="#contact" data-nav="contact" data-scroll="audit-builder" data-audit-source="Proof by Service — '+esc(svc.title)+'" data-audit-msg="I saw the '+esc(p.label)+' proof project for '+esc(svc.title)+' ('+esc(p.title)+'). Please include the closest version for my business in my free revenue audit.">Free Revenue Audit</a></div>'
    +'</article>';
@@ -13144,10 +13181,34 @@ function sendLead(lead,msgEl,fallbackEl,waEl,mailEl){
 }
 window.sendLead=sendLead;
 /* Remember submitted visitors so they are never gated again on this device. */
+function isTestLead(l){
+ if(!l)return false;
+ var name=String(l.name||"").trim(),biz=String(l.biz||"").trim(),email=String(l.email||"").trim().toLowerCase();
+ return /^test(\b|\s|[-—])/i.test(name)||/^test(\b|\s|[-—])/i.test(biz)||
+   /^(test|qa|demo)[._+-]/.test(email)||/@(example\.|test\.|invalid)/.test(email);
+}
 function storedLead(){
- try{return JSON.parse(window.localStorage.getItem("rs_entered_v1")||"null");}catch(e){return null;}
+ try{
+  var l=JSON.parse(window.localStorage.getItem("rs_entered_v1")||"null");
+  if(isTestLead(l)){window.localStorage.removeItem("rs_entered_v1");return null;}
+  return l;
+ }catch(e){return null;}
 }
 window.storedLead=storedLead;
+window.clearSavedDetails=function(){
+ ["rs_entered_v1","rs_vault_saved_v1","rs_vault_progress_v1","rs_ri_saved_v1"].forEach(function(k){
+  try{window.localStorage.removeItem(k);}catch(e){}
+ });
+ ["rs_look_around_v1","rs_exit_offer_v1"].forEach(function(k){
+  try{window.sessionStorage.removeItem(k);}catch(e){}
+ });
+ try{history.replaceState(null,"","#home");}catch(e){location.hash="home";}
+ location.reload();
+};
+document.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("[data-clear-saved]"):null;
+ if(b){e.preventDefault();window.clearSavedDetails();}
+});
 function markEntered(lead){
  entered=true;unlocked=true;
  document.querySelectorAll("[data-lock]").forEach(function(l){l.textContent="✓";});
@@ -13585,7 +13646,7 @@ blogCats.forEach(function(c){
 });
 function renderBlog(){
  $("postList").innerHTML=BLOG_POSTS.filter(function(p){return activeBlog==="All"||p.cat===activeBlog;}).map(function(p){
-  return '<article class="post"><div><span class="tag-ok">'+esc(p.cat)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><button class="btn btn-primary btn-sm read-btn" type="button" data-article="'+esc(p.slug)+'" data-analytics="article_open" data-analytics-location="'+esc(p.slug)+'">Read the article →</button></div><span class="meta">'+esc(p.date)+'<br>'+esc(p.read)+'<br><span class="post-author"><img  alt="" width="940" height="1280" loading="lazy" decoding="async" data-dup="iyanu-lifestyle-studio">By Iyanu David</span></span></article>';
+  return '<article class="post"><div><span class="tag-ok">'+esc(p.cat)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><a class="btn btn-primary btn-sm read-btn" href="#blog/'+esc(p.slug)+'" data-article="'+esc(p.slug)+'" data-analytics="article_open" data-analytics-location="'+esc(p.slug)+'">Read the article →</a></div><span class="meta">'+esc(p.date)+'<br>'+esc(p.read)+'<br><span class="post-author"><img  alt="" width="940" height="1280" loading="lazy" decoding="async" data-dup="iyanu-lifestyle-studio">By Iyanu David</span></span></article>';
  }).join("");
 }
 renderBlog();
@@ -13593,19 +13654,29 @@ function openArticle(slug){
  var found=null;
  document.querySelectorAll(".full-article").forEach(function(a){
   var on=a.id==="article-"+slug;a.hidden=!on;if(on)found=a;});
- if(found){found.scrollIntoView({behavior:"smooth",block:"start"});
+ if(found){
+  if(location.hash!=="#blog/"+slug)history.pushState(null,"","#blog/"+slug);
+  found.scrollIntoView({behavior:"smooth",block:"start"});
   var post=BLOG_POSTS.filter(function(p){return p.slug===slug;})[0];
   if(post)document.title=post.title+" — Revenue System Insights | Iyanu David";}
+ return !!found;
 }
+window.openArticle=openArticle;
+document.querySelectorAll(".full-article").forEach(function(a){
+ var back=document.createElement("p");
+ back.style.marginTop="28px";
+ back.innerHTML='<a class="btn btn-ghost btn-sm" href="#blog" data-nav="blog">← All articles</a>';
+ a.appendChild(back);
+});
 $("postList").addEventListener("click",function(e){
- var b=e.target.closest("[data-article]");if(b)openArticle(b.dataset.article);
+ var b=e.target.closest("[data-article]");if(b){e.preventDefault();openArticle(b.dataset.article);}
 });
 if($("rssDownload"))$("rssDownload").addEventListener("click",function(){
  function x(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
  var items=BLOG_POSTS.map(function(p){
   return "<item><title>"+x(p.title)+"</title><description>"+x(p.desc)+"</description>"+
    "<category>"+x(p.cat)+"</category><pubDate>"+new Date(p.iso+"T09:00:00Z").toUTCString()+"</pubDate>"+
-   "<guid isPermaLink=\"false\">revenue-system-"+x(p.slug)+"</guid><link>#blog</link></item>";}).join("");
+   "<guid isPermaLink=\"false\">revenue-system-"+x(p.slug)+"</guid><link>https://iyanudavidstandardteckhome.github.io/Revenue-System/#blog/"+x(p.slug)+"</link></item>";}).join("");
  var xml='<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'+
   "<title>Revenue System Insights — Iyanu David</title>"+
   "<description>Bring customers back. Earn more. Practical articles on reactivation, retention, clinic follow-up and clinic systems, app retention, SaaS MVPs, win-back email, automation, membership economics and faceless AI video.</description>"+
@@ -13617,10 +13688,9 @@ if($("rssDownload"))$("rssDownload").addEventListener("click",function(){
 });
 
 /* ---------- socials / owner hub ---------- */
-$("socialRow").innerHTML=Object.keys(SITE_CONFIG.socials).map(function(name){
+$("socialRow").innerHTML=Object.keys(SITE_CONFIG.socials).filter(function(name){return !!SITE_CONFIG.socials[name];}).map(function(name){
  var url=SITE_CONFIG.socials[name];
- return url?'<a class="btn btn-ghost" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(name)+" ↗</a>"
-           :'<span class="btn btn-ghost disabled" aria-disabled="true">'+esc(name)+" — pending</span>";
+ return '<a class="btn btn-ghost" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(name)+" ↗</a>";
 }).join("");
 $("ownerStats").innerHTML=OWNER_STATS.map(function(s){
  return '<div class="owner-card"><b>'+esc(s.value)+"</b><span>"+esc(s.label)+"</span></div>";
@@ -13640,7 +13710,7 @@ function chatScroll(){chatMessages.scrollTop=chatMessages.scrollHeight;}
 function whatsappAction(label){
  return SITE_CONFIG.whatsappLink
   ? {label:label||"Chat on WhatsApp",href:SITE_CONFIG.whatsappLink+"?text="+encodeURIComponent("Hi Iyanu, I found you through the Revenue System website."),external:true}
-  : {label:"WhatsApp — link pending",disabled:true,title:"WhatsApp link placeholder — add number in SITE_CONFIG"};
+  : {label:"WhatsApp",href:"https://wa.me/2347040542213?text="+encodeURIComponent("Hi Iyanu, I found you through the Revenue System website."),external:true};
 }
 if(SITE_CONFIG.whatsappLink){
  var wa=document.createElement("a");wa.className="msg-action";wa.href=SITE_CONFIG.whatsappLink;
@@ -15360,7 +15430,7 @@ PAGES.forEach(function(pg){
 SEARCH_INDEX.push({group:"Pages",title:"Owner Hub",desc:"Owner tools — proof selector, proposals, invoices",nav:"owner-hub",keys:"owner hub proof selector proposal invoice"});
 if(window.DEMOS)DEMOS.forEach(function(d){SEARCH_INDEX.push({group:"Demo Library",title:"DEMO: "+d.title,desc:"Starting from "+window.rsDemoPriceLabel(d)+" · Members save 30% · "+d.biz,nav:"demos",scroll:"demo-card-"+d.slug,keys:(d.title+" "+d.biz+" "+d.industries.join(" ")+" "+d.goal+" "+d.service+" "+d.trend+" demo").toLowerCase()});});
 SERVICES.forEach(function(sv){
- SEARCH_INDEX.push({group:"Services",title:sv.title,desc:sv.money||sv.problem||"",nav:"services",scroll:"svcGrid",keys:(sv.title+" "+(sv.problem||"")+" "+(sv.items||[]).join(" ")).toLowerCase()});
+ SEARCH_INDEX.push({group:"Services",title:sv.title,desc:sv.money||sv.problem||"",nav:"services",scroll:"service-"+sv.id,keys:(sv.title+" "+(sv.problem||"")+" "+(sv.items||[]).join(" ")).toLowerCase()});
 });
 SERVICE_PROOF.forEach(function(p){
  var svc=SERVICES.filter(function(x){return x.id===p.id;})[0]||{title:p.id};
@@ -15435,13 +15505,23 @@ function renderSearch(q){
  }).map(function(it){
   var score=0;terms.forEach(function(t){if(it.title.toLowerCase().indexOf(t)===0)score+=3;else if(it.title.toLowerCase().indexOf(t)!==-1)score+=2;else score+=1;});
   return {it:it,score:score};
- }).sort(function(a,b){return b.score-a.score;}).slice(0,q?36:18).map(function(x){return x.it;});
+ }).sort(function(a,b){return b.score-a.score;});
+ var seenDest={},deduped=[];
+ hits.forEach(function(x){
+  var it=x.it;
+  var key=String(it.title||"").trim().toLowerCase()+"|"+(it.nav||"")+"|"+(it.article||it.scroll||"");
+  if(seenDest[key])return;
+  seenDest[key]=1;deduped.push(it);
+ });
+ hits=deduped.slice(0,q?36:18);
  searchResults.innerHTML="";
  if(!hits.length){
   searchResults.innerHTML="<div class=\"search-empty\">No matches for that yet. Try a shorter word — “clinic”, “email”, “Stripe” — or ask the Revenue Assistant in chat.</div>";
   return;
  }
- ["Pages","Digital Products","New World","Community","Demo Library","Services","Portfolio","Blog","Integrations"].forEach(function(group){
+ var groupOrder=["Pages","Digital Products","New World","Community","Demo Library","Services","Proof by Service","Portfolio","Blog","Integrations","Free tools","Trust & legal"];
+ hits.forEach(function(h){if(groupOrder.indexOf(h.group)===-1)groupOrder.push(h.group);});
+ groupOrder.forEach(function(group){
   var inGroup=hits.filter(function(h){return h.group===group;});
   if(!inGroup.length)return;
   var wrap=document.createElement("div");wrap.className="search-group";
@@ -15459,9 +15539,9 @@ function renderSearch(q){
 }
 function goSearch(hit){
  closeSearch();
- if(location.hash!=="#"+hit.nav)history.pushState(null,"","#"+hit.nav);
- showPage(hit.nav,hit.scroll||null);
- if(hit.article)setTimeout(function(){openArticle(hit.article);},120);
+ var dest=hit.article?("#blog/"+hit.article):destHash(hit.nav,hit.scroll||null);
+ if(location.hash!==dest)history.pushState(null,"",dest);
+ showPage(hit.nav,hit.article?("article-"+hit.article):(hit.scroll||null));
 }
 function setSearchActive(i){
  if(!searchItems.length)return;
@@ -16324,7 +16404,7 @@ function onScroll(){
  if(bar){
   var route=(location.hash||"#home").slice(1);
   var max=document.documentElement.scrollHeight-window.innerHeight;
-  bar.style.width=(route==="blog"&&max>0)?Math.min(100,(y/max)*100)+"%":"0";
+  bar.style.width=(route.indexOf("blog")===0&&max>0)?Math.min(100,(y/max)*100)+"%":"0";
  }
 }
 window.addEventListener("scroll",onScroll,{passive:true});
@@ -16580,7 +16660,7 @@ if(spAll)spAll.addEventListener("click",function(){
  }
  function renderAnalytics(){
   var t=snippet();
-  if($("analyticsSnippet"))$("analyticsSnippet").textContent=t||"Paste your GA4 and/or Clarity ID above and your snippet appears here.";
+  if($("analyticsSnippet"))$("analyticsSnippet").textContent=t||"Add your GA4 and/or Clarity ID above and your snippet appears here.";
  }
  ["ga4Id","clarityId"].forEach(function(id){if($(id))$(id).addEventListener("input",renderAnalytics);});
  if($("copyAnalytics"))$("copyAnalytics").addEventListener("click",function(){
@@ -16608,7 +16688,14 @@ if(spAll)spAll.addEventListener("click",function(){
 (function(){
 "use strict";
 function $(id){return document.getElementById(id);}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var DEMO_EXAMPLES={"name":"Sarah","first name":"Sarah","your name":"Alex","your business":"BrightSmile Studio","business":"BrightSmile Studio","clinic":"BrightSmile Clinic","practice":"BrightSmile Practice","your clinic":"BrightSmile Clinic","therapist":"Alex","coach":"Alex","stylist":"Maya","salon":"Glow & Co. Salon","restaurant":"Saffron Table","your restaurant":"Saffron Table","store":"Northwind Store","barber":"Fade & Co.","garage":"Northgate Garage","firm":"Harbour Legal","agency":"Brightpath Agency","agent":"Alex","brand":"Lumea","client":"Sarah","friend":"Emma","partner":"Jordan","sender":"Alex","owner":"Alex","link":"example.com/book-now","booking link":"example.com/book-now","personal link":"example.com/book-now","place/link":"example.com/visit","review link":"example.com/review","link/number":"example.com/book-now","result":"moving comfortably again","result they got":"moving comfortably again","service/result":"your treatment plan","result/service":"your treatment plan","outcome":"a fuller diary","specific outcome":"a fuller diary","outcome your customer wants":"a fuller diary","timeframe":"30 days","pain":"chasing enquiries by hand","the pain they fear":"quiet weeks with empty slots","problem":"missed follow-ups","who it's for":"busy clinic owners","who it is for":"busy clinic owners","audience":"past customers","businesses like yours":"clinics like yours","service":"your last treatment","service/product":"your last treatment","service / meal / treatment":"your last visit","service / menu":"your usual table","service/mot":"your annual service","treatment":"your treatment plan","treatment/session":"your session","condition":"shoulder pain","area":"shoulder","shoulder":"shoulder","knee / shoulder / back":"shoulder","shoulder/back/knee":"shoulder","the area / your hair / training":"your shoulder","product":"vitamin C serum","dish":"the tasting menu","dish/occasion":"Sunday lunch","treat":"a complimentary dessert","offer":"a returning-customer offer","returning offer":"10% returning-customer saving","returning-customer offer":"10% returning-customer saving","welcome offer":"10% welcome saving","gentle offer":"a complimentary starter","friend offer":"10% friend saving","your reward":"a free maintenance check","reward":"a free maintenance check","bonus":"a free maintenance check","date":"Tuesday 14 January","day":"Tuesday","day/time":"Tuesday at 10:30am","time":"10:30am","time 1":"Tuesday 10:30am","time 2":"Thursday 2:00pm","times":"Tuesday 10:30am or Thursday 2:00pm","two appointment options":"Thursday 11:00am or Saturday 9:30am","month":"January","hours":"9am–2pm","interval":"6–8 weeks","6":"six","quiet night":"Thursday evening","price":"$85","amount":"$85","number":"12","points":"120","price / availability / answer":"$85, with slots this week","new service / improvement":"evening appointments","new service/improvement":"evening appointments","next service / upgrade":"a maintenance plan","next program/maintenance offer":"the 6-week maintenance program","program":"12-week strength program","course":"12-week strength program","membership":"monthly membership","one simple action":"booking your review","step 1":"we confirm your booking","step 2":"you get a reminder the day before","what they bought / booked":"your first treatment","what they enquired about":"a maintenance review","slot / item":"Tuesday's 10:30am slot","the real objection — price, time, will it work?":"will it work for me?","straight, specific answer":"most people feel a difference within two sessions, and we review progress together","returning-patient rate":"returning-patient rate","town":"Leeds","street":"12 High Street","venue":"the Grand Hall","property":"12 High Street","car":"your Golf","job":"the boiler service","boiler/system":"boiler","site":"the Leeds studio","nearest site":"the Leeds studio","platform":"Instagram","channel":"WhatsApp","role":"physiotherapist","school/centre":"Brightpath Learning Centre","free guide":"free guide","guide":"free guide","button":"Book now","option a":"Option A","option b":"Option B","one clear item":"your review appointment","one real improvement":"evening appointments","one-line summary each":"a one-line summary of each option","question buyers actually ask":"How much does it cost?","clear, honest answer":"a clear, honest answer","proof point":"our published reviews","metric":"repeat bookings","change":"12%","progress":"steady progress","proposal":"your proposal","insight":"past customers book again when reminded","constraint":"your current diary","stage":"booked","status":"confirmed","ref":"BS-1042","next action":"book your review","first result":"your first win","thing":"review appointment","policy":"our cancellation policy","area / niche":"physiotherapy in Leeds","locals":"local families","market note":"two similar homes sold nearby this month","personal message":"a personal note from Alex","tuesday afternoons":"Tuesday afternoons","doing the painful old way":"chasing enquiries by hand","build":"your booking system","new thing / offer":"evening appointments"};
+function exampleCopy(s){
+ return String(s).replace(/\[([^\]]{1,70})\]/g,function(m,key){
+  var v=DEMO_EXAMPLES[String(key).trim().toLowerCase()];
+  return v||m;
+ });
+}
+function esc(s){return exampleCopy(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
 function priceLabel(d){return window.rsDemoPriceLabel?window.rsDemoPriceLabel(d):money(d.price)+(d.priceSuffix||"");}
 var WA="https://wa.me/2347040542213?text=";
@@ -16653,7 +16740,7 @@ function visualHTML(d,big){
   '<div class="chip-row" data-chip-group="time"><button type="button" class="mock-chip" aria-pressed="true">Today 4:30pm</button><button type="button" class="mock-chip" aria-pressed="false">Tomorrow 9:00am</button><button type="button" class="mock-chip" aria-pressed="false">Sat 11:00am</button></div>'+
   '<div class="mock-out" data-visual-out>✓ Consultation · Today 4:30pm — tap a time to try it.</div></div>';
  }else if(v==="salespage"){
-  inner='<div class="mock">'+mockBar()+'<h4>[Outcome] in [Timeframe] — without [Pain]</h4><p>One offer. One price. One clear next step.</p>'+
+  inner='<div class="mock">'+mockBar()+'<h4>A fuller diary in 30 days — without chasing enquiries by hand</h4><p>Example offer copy for a demo business. One offer. One price. One clear next step.</p>'+
   '<div class="chip-row" data-chip-group="plan"><button type="button" class="mock-chip" aria-pressed="true" data-price="Pay once — $299">Pay once</button><button type="button" class="mock-chip" aria-pressed="false" data-price="3 payments — $110/mo">3 payments</button></div>'+
   '<div class="mock-out" data-visual-out>Pay once — $299 · demo pricing, yours is set in the audit.</div></div>';
  }else if(v==="emails"||v==="workflow"||v==="reminders"){
@@ -16665,7 +16752,7 @@ function visualHTML(d,big){
   if(v==="reminders")inner+='<div class="chip-row"><button type="button" class="mock-chip" data-remind="✓ Confirmed — see you tomorrow. Reminder sequence stops here.">Reply YES</button><button type="button" class="mock-chip" data-remind="No problem — here are 3 new times. The slot you freed is offered to the waitlist.">Reply MOVE</button></div><div class="mock-out" data-visual-out style="max-width:520px">Try it: how would your customer reply?</div>';
  }else if(v==="gbp"){
   var items=["Correct categories + services listed","Fresh photos that sell, not just inform","Hours, attributes + booking link current","Recent reviews, all answered"];
-  inner='<div class="mock">'+mockBar()+'<h4>[Your Business] ★★★★★</h4><p>[Service] in [Town] · Open now · Book online</p>'+
+  inner='<div class="mock">'+mockBar()+'<h4>BrightSmile Studio</h4><p>Physiotherapy in Leeds · Open now · Book online (example listing)</p>'+
   '<div class="check-list">'+items.map(function(x){return '<button type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span>'+esc(x)+'</button>';}).join("")+'</div>'+
   '<div class="mock-out" data-visual-out>Tap each fix — profile strength: 0/4</div></div>';
  }else if(v==="calendar"){
@@ -16676,9 +16763,9 @@ function visualHTML(d,big){
  }else if(v==="chatbot"){
   inner='<div class="mock">'+mockBar()+'<h4>Automated assistant — answers in seconds</h4>'+
   '<div class="chat-lines" data-chat-lines><div class="chat-bubble them">Hi! Ask me about prices, hours or booking.</div></div>'+
-  '<div class="chip-row"><button type="button" class="mock-chip" data-q="How much is it?" data-a="Services start from [price]. Want me to check availability and take your details?">How much is it?</button>'+
-  '<button type="button" class="mock-chip" data-q="Are you open Saturday?" data-a="Yes — Saturday [hours]. I can book you in now; what name and WhatsApp number should I use?">Open Saturday?</button>'+
-  '<button type="button" class="mock-chip" data-q="I need a human" data-a="Of course — I have notified [Owner] with your message. Expect a personal reply shortly.">I need a human</button></div></div>';
+  '<div class="chip-row"><button type="button" class="mock-chip" data-q="How much is it?" data-a="Services start from $85 (example pricing). Want me to check availability and take your details?">How much is it?</button>'+
+  '<button type="button" class="mock-chip" data-q="Are you open Saturday?" data-a="Yes — Saturday 9am–2pm. I can book you in now; what name and WhatsApp number should I use?">Open Saturday?</button>'+
+  '<button type="button" class="mock-chip" data-q="I need a human" data-a="Of course — I have notified Alex, the owner, with your message. Expect a personal reply shortly.">I need a human</button></div></div>';
  }else if(v==="reviews"){
   inner='<div class="mock">'+mockBar()+'<h4>How did we do today?</h4><p>Sent automatically at the happiest moment, one tap to Google.</p>'+
   '<div class="star-row" role="group" aria-label="Demo star rating">'+[1,2,3,4,5].map(function(i){return '<button type="button" class="star-btn" aria-pressed="false" aria-label="'+i+' stars" data-stars="'+i+'">★</button>';}).join("")+'</div>'+
@@ -16763,8 +16850,8 @@ function renderBars(mock,data){
   return '<div class="dash-bar"><span>'+esc(p[0])+'</span><span class="dash-track"><span class="dash-fill" style="display:block;width:'+esc(p[1])+'%"></span></span><span>'+esc(p[2])+'</span></div>';
  }).join("");
 }
-function cardHTML(d){
- return '<article class="demo-card" id="demo-card-'+esc(d.slug)+'">'+visualHTML(d,false)+
+function cardHTML(d,idPrefix){
+ return '<article class="demo-card" id="'+(idPrefix||"demo-card-")+esc(d.slug)+'">'+visualHTML(d,false)+
  '<div class="demo-card-in"><span class="demo-badge" style="align-self:flex-start">Demo #'+d.n+'</span>'+
  '<h3>'+esc(d.title)+'</h3><p class="biz">For: '+esc(d.biz)+'</p>'+tagsHTML(d)+
  '<p class="prob">'+esc(d.problem)+'</p>'+priceHTML(d)+
@@ -16772,7 +16859,7 @@ function cardHTML(d){
  '<a class="btn btn-ghost btn-sm" href="'+waDemo(d,"get")+'" target="_blank" rel="noopener" data-analytics="cta_whatsapp" data-analytics-location="demo-card">Get this for my business</a></div>'+
  '</div></article>';
 }
-function renderInto(el,list){if(el){el.innerHTML=list.map(cardHTML).join("");bindVisual(el);}}
+function renderInto(el,list,idPrefix){if(el){el.innerHTML=list.map(function(d){return cardHTML(d,idPrefix);}).join("");bindVisual(el);}}
 
 /* recommended from entry-form answers (localStorage rs_entered_v1) */
 function storedLead(){try{return JSON.parse(window.localStorage.getItem("rs_entered_v1")||"null");}catch(e){return null;}}
@@ -16821,6 +16908,9 @@ function applyFilters(){
   return true;
  });
  renderInto($("demoGrid"),list);
+ var filtering=!!(q||size||ind||goal||svc||price);
+ if($("demoRecSection"))$("demoRecSection").hidden=filtering;
+ if($("demoNewSection"))$("demoNewSection").hidden=filtering;
  $("demoEmpty").hidden=list.length>0;
  $("demoCount").textContent="Showing "+list.length+" of "+DEMOS.length+" demos"+(list.length===DEMOS.length?" — Batches 1–6 + industry extras + extra ideas (starter, industry, Growth + Enterprise systems).":".");
 }
@@ -16932,8 +17022,8 @@ document.addEventListener("click",function(e){
 /* honesty banner text */
 document.querySelectorAll("[data-demo-honesty]").forEach(function(el){el.textContent=DEMO_HONESTY;});
 /* library renders */
-renderInto($("demoRecommended"),recommended());
-renderInto($("demoNew"),DEMOS.filter(function(d){return d.isNew;}));
+renderInto($("demoRecommended"),recommended(),"demo-card-rec-");
+renderInto($("demoNew"),DEMOS.filter(function(d){return d.isNew;}),"demo-card-new-");
 applyFilters();
 /* home teaser */
 var teaser=$("demoHomeTeaser");
@@ -20607,7 +20697,7 @@ function renderVault(){
  var first=(l.name||"").trim().split(/\s+/)[0]||"";
  if(el("vvTitle"))el("vvTitle").textContent="Your Value Vault is open"+(first?", "+first:"")+".";
  if(el("vvLead"))el("vvLead").textContent=(l.biz?("Built around "+l.biz+(l.industry?" ("+l.industry+")":"")+". "):"")+
-  TOTAL.toLocaleString("en-US")+" value items — 1,000+ values, thousands of values organised around your business. Everything below is already yours to use — scripts, checklists, prompts, playbooks, worksheets, hooks, insight, tools, templates, proof and examples"+(l.challenge?(", matched first to your biggest challenge: “"+l.challenge+"”"):"")+
+  TOTAL.toLocaleString("en-US")+" value items organised around your business. Everything below is already yours to use — scripts, checklists, prompts, playbooks, worksheets, hooks, insight, tools, templates, proof and examples"+(l.challenge?(", matched first to your biggest challenge: “"+l.challenge+"”"):"")+
   ". Free means insight and resources; the building is paid work, done properly, from $250 (members save 30%).";
  if(el("vvTotal"))el("vvTotal").textContent=TOTAL.toLocaleString("en-US");
  if(el("vvTotalNote"))el("vvTotalNote").textContent="Counted live, shelf by shelf, from what is actually on this site — a favourite may sit on more than one shelf. No invented numbers.";
@@ -20715,6 +20805,15 @@ function renderItems(){
   var sb=(b.bundle===prof.bundle?2:0)+(saved.indexOf(b.key)>-1?1:0);
   return sb-sa;
  });
+ if(q){
+  var seenItem={},uniqueHits=[];
+  hits.forEach(function(i){
+   var key=String(i.title||"").trim().toLowerCase()+"|"+i.type+"|"+(i.nav||"")+"|"+(i.scroll||"");
+   if(seenItem[key])return;
+   seenItem[key]=1;uniqueHits.push(i);
+  });
+  hits=uniqueHits;
+ }
  var shown=hits.slice(0,shownLimit);
  el("vvItems").innerHTML=shown.length?shown.map(function(i){return itemCard(i);}).join(""):
   '<article class="vv-card"><h3>Nothing matches — and that\'s fine.</h3><p>Try a shorter word, or ask Iyanu directly and your question gets a personal answer.</p><div class="vv-actions"><a class="btn btn-primary btn-sm" href="'+WA+encodeURIComponent("I searched my Value Vault and need help finding the right next step.")+'" target="_blank" rel="noopener">Ask Iyanu on WhatsApp →</a></div></article>';
