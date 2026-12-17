@@ -1,0 +1,27 @@
+name: unpack-legit-library
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-legit.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index and media
+        run: |
+          rm -rf media
+          unzip -o deploy/rs-legit.zip -d .
+          rm -rf deploy .github/workflows/unpack-legit.yml
+          ls media | wc -l
+          ls media | grep -i reelverse && exit 1 || echo "no reelverse"
+          stat -c '%s' index.html
+      - name: Commit
+        run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Remove Reelverse, add 5 AI DEMO ads (salon v2), honest counts"
+          git push
