@@ -13,15 +13,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#17181b; --paper:#222429; --ink:#f4edda; --muted:#b9b3a4;
-  --navy:#0f1013; --navy2:#1c1e23; --navy3:#2a2d34; --gold:#d9b96a; --gold2:#e8cd8a;
-  --line:#3b3e45; --wa:#128c4a; --wa-dark:#0a5c2f; --red:#ff7a8a;
-  --shadow:0 28px 70px rgba(0,0,0,.55); --radius:22px; --focus:#e8cd8a;
+  --bg:#FAF9F6; --paper:#FDFCF8; --ink:#1A1D21; --muted:#475569;
+  --navy:#0B2545; --navy2:#12325C; --navy3:#1A1D21; --gold:#854D0E; --gold2:#F5C518;
+  --line:#E7E2D9; --wa:#047857; --wa-dark:#065F46; --red:#B91C1C;
+  --shadow:0 28px 70px rgba(26,29,33,.16); --radius:22px; --focus:#854D0E;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px;scroll-padding-bottom:120px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:radial-gradient(1100px 520px at 85% -5%,rgba(217,185,106,.14),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(255,255,255,.05),transparent 55%),var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,sans-serif;line-height:1.55;
+body{margin:0;background:radial-gradient(1100px 520px at 85% -5%,rgba(234,179,8,.16),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(16,185,129,.07),transparent 55%),var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,sans-serif;line-height:1.55;
   padding-bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -40,8 +40,8 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;text-decoration:none;
   font-weight:800;border-radius:999px;padding:.88rem 1.55rem;transition:transform .15s,background .15s;text-align:center}
 .btn:hover{transform:translateY(-1px)}
-.btn-gold{background:linear-gradient(135deg,var(--gold2),#b98f3e);color:#1c1405}
-.btn-navy{background:#f4edda;color:#17181b}
+.btn-gold{background:linear-gradient(135deg,#F5C518,#EAB308);color:#1A1D21}
+.btn-navy{background:#0B2545;color:#FDFCF8}
 .btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:var(--wa-dark)}
 .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 .btn-light{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.45)}
@@ -194,11 +194,24 @@ section{padding:4.4rem 0 0}
 .card-media{overflow:hidden}
 .card-media img{animation:kenburns 14s ease-in-out infinite alternate}
 .dlg-media img{animation:kenburns 16s ease-in-out infinite alternate}
+
+/* Revenue System palette: light black / light white / gold */
+.demobar{background:#1A1D21;color:#FAF9F6;border-bottom:2px solid #EAB308}
+.demobar a{color:#F5C518}
+.strip,.marquee,footer,.stickybar{background:#1A1D21;color:#FAF9F6}
+.strip{border-block:2px solid #EAB308}
+footer a,.stickybar a{color:#F5C518}
+footer .btn-wa,.stickybar .btn-wa{color:#fff}
+input,select{background:#FDFCF8;color:#1A1D21}
+.card,.panel,.service,.insight,.calc,.assistant{background-color:#FDFCF8}
+.wordmark{color:#1A1D21}
+::selection{background:#F5C518;color:#1A1D21}
+@media (prefers-color-scheme:dark){:root{--bg:#1A1D21;--paper:#23272E;--ink:#FDFCF8;--muted:#CBD5E1;--line:#3A4048;--gold:#F5C518;--focus:#F5C518}input,select{background:#23272E;color:#FDFCF8}.card,.panel,.service,.insight,.calc,.assistant{background-color:#23272E}.wordmark{color:#FDFCF8}.btn-navy{background:#F5C518;color:#1A1D21}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="demobar"><div class="wrap"><b>UNOFFICIAL CONCEPT</b> · Designed by <a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/" target="_blank" rel="noopener">Iyanu David | Digital Revenue System</a> · Not Savills' official website · All listings &amp; ranges illustrative</div></div>
+<div class="demobar"><div class="wrap"><b>UNOFFICIAL CONCEPT</b> · Designed by <a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/" target="_blank" rel="noopener">Iyanu David | Digital Revenue System</a> · Concept redesign by Iyanu David — not affiliated with Savills · All listings &amp; ranges illustrative</div></div>
 
 <nav aria-label="Main">
   <div class="wrap navin">
@@ -207,7 +220,7 @@ section{padding:4.4rem 0 0}
       <a href="#valuation">Sell</a><a href="#homes">Buy</a><a href="#services">Services</a>
       <a href="#insights">Insights</a><a href="#office">Offices</a><a href="#faq">FAQ</a>
     </div>
-    <a class="navphone" href="tel:+442074998644">+44 (0)20 7499 8644</a>
+    <a class="navphone" href="tel:+2347040542213">+234 704 054 2213</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu ☰</button>
     <a class="btn btn-gold navcta" href="#valuation">Book a valuation</a>
   </div>
@@ -215,7 +228,7 @@ section{padding:4.4rem 0 0}
     <a href="#valuation">Sell — instant valuation</a><a href="#homes">Buy — browse homes</a>
     <a href="#calculator">Mortgage calculator</a><a href="#services">Services</a>
     <a href="#insights">Insights</a><a href="#office">Offices</a><a href="#automation">WhatsApp automation</a>
-    <a href="#faq">FAQ</a><a href="tel:+442074998644">Call +44 (0)20 7499 8644</a>
+    <a href="#faq">FAQ</a><a href="tel:+2347040542213">Call +234 704 054 2213</a>
   </div>
 </nav>
 
@@ -279,7 +292,7 @@ section{padding:4.4rem 0 0}
         <div class="slots" id="slots" role="group" aria-label="Choose a valuation slot"></div>
         <div class="actions">
           <button class="btn btn-gold" id="confirmSlot" type="button">Confirm this slot</button>
-          <a class="btn btn-wa" id="waValuation" href="https://wa.me/447890653037?text=Hello%20Savills%20team%2C%20I%27d%20like%20to%20talk%20about%20a%20valuation%20or%20viewing.%20%28Sent%20from%20the%20Iyanu%20David%20concept%20demo%29" target="_blank" rel="noopener">Confirm on WhatsApp instead</a>
+          <a class="btn btn-wa" id="waValuation" href="https://wa.me/2347040542213?text=Hello%20Iyanu%2C%20I%27d%20like%20to%20talk%20about%20a%20valuation%20or%20viewing.%20%28Sent%20from%20the%20Iyanu%20David%20concept%20demo%29" target="_blank" rel="noopener">Confirm on WhatsApp instead</a>
         </div>
         <div class="confirm" id="confirmBox" aria-live="polite"></div>
       </div>
@@ -549,7 +562,7 @@ details[open] summary::after{content:"–"}
   <div class="sec-head">
     <p class="eyebrow">From the audit of savills.co.uk</p>
     <h2>The money leaks, <em>plugged</em></h2>
-    <p class="lead">Every fix below comes from the audit Iyanu David shared with the Savills team, checked against how premium UK agents now convert visitors. High-intent sellers and buyers shouldn't have to work this hard to become a viewing or a valuation.</p>
+    <p class="lead">Every fix below comes from a concept audit prepared by Iyanu David, checked against how premium UK agents now convert visitors. High-intent sellers and buyers shouldn't have to work this hard to become a viewing or a valuation.</p>
   </div>
   <div class="ba">
     <article class="before">
@@ -718,7 +731,7 @@ details[open] summary::after{content:"–"}
       </div>
       <div class="sim-actions">
         <button class="btn btn-light" id="simReplay" type="button">↻ Replay scenario</button>
-        <a class="btn btn-wa" id="simWa" href="https://wa.me/447890653037?text=Hello%20Savills%20team%2C%20I%27d%20like%20to%20talk%20about%20a%20valuation%20or%20viewing.%20%28Sent%20from%20the%20Iyanu%20David%20concept%20demo%29" target="_blank" rel="noopener">Open WhatsApp (real number)</a>
+        <a class="btn btn-wa" id="simWa" href="https://wa.me/2347040542213?text=Hello%20Iyanu%2C%20I%27d%20like%20to%20talk%20about%20a%20valuation%20or%20viewing.%20%28Sent%20from%20the%20Iyanu%20David%20concept%20demo%29" target="_blank" rel="noopener">Open WhatsApp (real number)</a>
       </div>
       <p class="sim-note">Illustrative conversation for this concept. In the live build this runs through WhatsApp Business + CRM automation (e.g. GoHighLevel), with consent and opt-out handled properly.</p>
     </div>
@@ -787,7 +800,7 @@ details[open] summary::after{content:"–"}
     <div><h4>Talk to the designer</h4>
       <a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/" target="_blank" rel="noopener">Iyanu David — portfolio</a>
       <a href="https://www.savills.co.uk" target="_blank" rel="noopener">Savills' official site</a>
-      <a href="tel:+442074998644">Savills main line: +44 (0)20 7499 8644</a></div>
+      <a href="tel:+2347040542213">Iyanu David: +234 704 054 2213</a></div>
   </div>
   <p class="foot-note">Unofficial concept for discussion purposes. Not affiliated with or endorsed by Savills. All property details, prices and valuation ranges shown are illustrative only. Photography is illustrative. Research sources are linked where used.</p>
 </div></footer>
@@ -809,7 +822,7 @@ details[open] summary::after{content:"–"}
     <div class="dlg-confirm" id="dlgConfirm" aria-live="polite"></div>
     <div class="dlg-actions">
       <button class="btn btn-navy" id="dlgHold" type="button">Hold this viewing (demo)</button>
-      <a class="btn btn-wa" id="dlgWa" href="https://wa.me/447890653037?text=Hello%20Savills%20team%2C%20I%27d%20like%20to%20talk%20about%20a%20valuation%20or%20viewing.%20%28Sent%20from%20the%20Iyanu%20David%20concept%20demo%29" target="_blank" rel="noopener">WhatsApp this viewing</a>
+      <a class="btn btn-wa" id="dlgWa" href="https://wa.me/2347040542213?text=Hello%20Iyanu%2C%20I%27d%20like%20to%20talk%20about%20a%20valuation%20or%20viewing.%20%28Sent%20from%20the%20Iyanu%20David%20concept%20demo%29" target="_blank" rel="noopener">WhatsApp this viewing</a>
       <a class="btn btn-ghost" href="#valuation" id="dlgValue">Value my home instead</a>
     </div>
     <p style="color:var(--muted);font-size:.85rem;margin-top:1rem">Illustrative listing for this concept — not live stock. Material information shown is demo data; the live build pulls tenure, EPC and council tax from the property feed.</p>
@@ -818,7 +831,7 @@ details[open] summary::after{content:"–"}
 
 <div class="stickybar"><div class="wrap">
   <a class="btn btn-gold" href="#valuation">Get my instant range</a>
-  <a class="btn btn-wa" id="stickyWa" href="https://wa.me/447890653037?text=Hello%20Savills%20team%2C%20I%27d%20like%20to%20talk%20about%20a%20valuation%20or%20viewing.%20%28Sent%20from%20the%20Iyanu%20David%20concept%20demo%29" target="_blank" rel="noopener">WhatsApp a viewing</a>
+  <a class="btn btn-wa" id="stickyWa" href="https://wa.me/2347040542213?text=Hello%20Iyanu%2C%20I%27d%20like%20to%20talk%20about%20a%20valuation%20or%20viewing.%20%28Sent%20from%20the%20Iyanu%20David%20concept%20demo%29" target="_blank" rel="noopener">WhatsApp a viewing</a>
 </div></div>
 
 <button class="assistant-btn" id="assistantBtn" aria-expanded="false" aria-controls="assistant">Ask assistant</button>
@@ -840,7 +853,7 @@ details[open] summary::after{content:"–"}
 <script>
 (function(){
   "use strict";
-  var WA = "447890653037"; /* Savills' published WhatsApp (from the audit pitch) */
+  var WA = "2347040542213"; /* Iyanu David WhatsApp handoff */
   function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
   document.getElementById("stickyWa").href = waLink("Hello Savills team, I'd like to arrange a viewing. (Sent from the Iyanu David concept demo)");
   document.getElementById("waValuation").href = waLink("Hello Savills team, I'd like to book a valuation. (Sent from the Iyanu David concept demo)");
@@ -1186,7 +1199,7 @@ details[open] summary::after{content:"–"}
       "shown before you submit, with a named local expert and opening hours in the live build." +
       '<div class="actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="' +
       waLink("Hello Savills team, I'm in " + pc + " and I'd like to speak to my local team. (Sent from the Iyanu David concept demo)") +
-      '">WhatsApp the team</a><a class="btn btn-ghost" href="tel:+442074998644">Call +44 (0)20 7499 8644</a></div>';
+      '">WhatsApp the team</a><a class="btn btn-ghost" href="tel:+2347040542213">Call +234 704 054 2213</a></div>';
     out.classList.add("show");
   }
   document.getElementById("routeForm").addEventListener("submit", function(e){
