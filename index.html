@@ -2627,10 +2627,10 @@ h1[tabindex="-1"]:focus,.full-article h2[tabindex="-1"]:focus,#main:focus{outlin
 <div class="field"><label for="gEmail">Email *</label><input id="gEmail" type="email" autocomplete="email" placeholder="you@business.com"></div>
 <div class="field"><label for="gPhone">Phone / WhatsApp *</label><input id="gPhone" type="tel" autocomplete="tel" placeholder="+1 …"></div>
 </div>
-<div class="field"><label for="gBiz">Business name *</label><input id="gBiz" autocomplete="organization" placeholder="Your business"></div>
+<div class="field"><label for="gBiz">Business name *</label><input id="gBiz" autocomplete="organization" placeholder="Your business" required aria-required="true"></div>
 <div class="field-row">
 <div class="field"><label for="gSite">Website link (if you have one)</label><input id="gSite" autocomplete="url" placeholder="www…"></div>
-<div class="field"><label for="gIndustry">Industry *</label><input id="gIndustry" placeholder="e.g. Physiotherapy clinic"></div>
+<div class="field"><label for="gIndustry">Industry *</label><input id="gIndustry" placeholder="e.g. Physiotherapy clinic" required aria-required="true"></div>
 </div>
 <p class="form-error" id="gError1" role="alert"></p>
 <button class="gate-btn" id="gateContinue" type="button">Continue →</button>
@@ -12247,6 +12247,7 @@ function openGate(){
   if(!$("gBiz").value)$("gBiz").value=prev.biz||"";}
  $("gateFormWrap").hidden=false;$("gateThanks").hidden=true;$("gFallback").hidden=true;
  $("gateClose").hidden=false;
+ refreshAudienceRoute();
  gateStep(1);gateEl.hidden=false;document.body.classList.add("gate-open");
  gateEl.scrollTop=0;
  if(window.innerWidth>640)setTimeout(function(){$("gName").focus();},60);
@@ -12260,6 +12261,29 @@ function closeGate(page){
 }
 function fieldCheck(el,ok){el.setAttribute("aria-invalid",ok?"false":"true");return ok;}
 function gateIsOwner(){return /business owner/i.test($("gAudience")?$("gAudience").value:"");}
+/* Business name / Industry are required only for business owners. For every
+   non-owner audience (student, job seeker, partner, just exploring) the
+   labels read "(optional)", required/aria-required are switched off and any
+   stale aria-invalid is cleared. With no audience chosen yet, the
+   owner-style required labels stay until a choice is made. */
+function refreshGateBizIndustry(){
+ var v=$("gAudience")?$("gAudience").value:"";
+ var nonOwner=!!v&&!gateIsOwner();
+ [["gBiz","Business name"],["gIndustry","Industry"]].forEach(function(pair){
+  var input=$(pair[0]);if(!input)return;
+  var label=document.querySelector('label[for="'+pair[0]+'"]');
+  if(nonOwner){
+   if(label)label.textContent=pair[1]+" (optional)";
+   input.required=false;input.removeAttribute("required");
+   input.setAttribute("aria-required","false");
+   input.removeAttribute("aria-invalid");
+  }else{
+   if(label)label.textContent=pair[1]+" *";
+   input.required=true;input.setAttribute("required","");
+   input.setAttribute("aria-required","true");
+  }
+ });
+}
 function gateStep1Valid(){
  var owner=gateIsOwner();
  var checks=[
@@ -12286,6 +12310,7 @@ var AUDIENCE_ROUTES={
  "Just exploring":{msg:"Welcome — browse freely, nothing required. Start with the demos and free tools; come back to this form when something fits.",links:[["demos","Demo Library"],["resources","Free resources"],["value-vault","Value Vault"]]}
 };
 function refreshAudienceRoute(){
+ refreshGateBizIndustry();
  var v=$("gAudience").value,box=$("gAudienceRoute"),r=AUDIENCE_ROUTES[v];
  if(!r){box.hidden=true;box.innerHTML="";$("gateSubmit").textContent="Request my Free Revenue Audit";$("gateContinue").textContent="Continue →";return;}
  box.hidden=false;
@@ -12293,6 +12318,7 @@ function refreshAudienceRoute(){
  $("gateSubmit").textContent="Send my details";$("gateContinue").textContent="Send my details →";
 }
 $("gAudience").addEventListener("change",refreshAudienceRoute);
+refreshAudienceRoute();
 document.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("[data-route-page]"):null;
  if(a&&!gateEl.hidden){e.preventDefault();closeGate(a.dataset.routePage);}
