@@ -2619,6 +2619,9 @@ h1[tabindex="-1"]:focus,.full-article h2[tabindex="-1"]:focus,#main:focus{outlin
 <div class="gate-progress"><div class="track" aria-hidden="true"><div class="fill" id="gateFill"></div></div><span class="step-label" id="gateStepLabel">Step 1 of 2</span></div>
 <form id="gateForm" novalidate>
 <div id="gateStep1">
+<div class="field"><label for="gAudience">I am a… *</label>
+<select id="gAudience"><option value="">Choose one…</option><option>Business owner / decision-maker</option><option>Student / learning</option><option>Job seeker / engineer looking for work</option><option>Partner / referrer</option><option>Just exploring</option></select></div>
+<div id="gAudienceRoute" class="gate-note" role="status" hidden style="margin:0 0 14px"></div>
 <div class="field"><label for="gName">Full name *</label><input id="gName" autocomplete="name" placeholder="Your full name"></div>
 <div class="field-row">
 <div class="field"><label for="gEmail">Email *</label><input id="gEmail" type="email" autocomplete="email" placeholder="you@business.com"></div>
@@ -3007,6 +3010,7 @@ h1[tabindex="-1"]:focus,.full-article h2[tabindex="-1"]:focus,#main:focus{outlin
 <a class="door" href="#creators" data-nav="creators"><span class="n">09</span><span><h3>Creators &amp; Channels</h3><p>Faceless video systems and an audience that returns — and buys.</p></span><span class="go" aria-hidden="true">→</span></a>
 </div>
 <p style="color:var(--muted);margin-top:26px">Plus deep-dives: <a href="#mobile-apps" data-nav="mobile-apps" style="color:var(--accent-text);font-weight:750">Mobile App Development</a> · <a href="#saas-mvp" data-nav="saas-mvp" style="color:var(--accent-text);font-weight:750">SaaS MVP Development</a> · <a href="#case-studies" data-nav="case-studies" style="color:var(--accent-text);font-weight:750">Case Studies (all 27 entries)</a> · <a href="#maintenance" data-nav="maintenance" style="color:var(--accent-text);font-weight:750">Website Maintenance &amp; Support</a> · <a href="#seo-geo" data-nav="seo-geo" style="color:var(--accent-text);font-weight:750">SEO &amp; GEO</a> · <a href="#analytics" data-nav="analytics" style="color:var(--accent-text);font-weight:750">Analytics &amp; Tracking</a> · <a href="#partner" data-nav="partner" style="color:var(--accent-text);font-weight:750">Partner / Referral</a></p>
+<p style="color:var(--muted);margin-top:14px;max-width:56em">Salon, restaurant, trades or home-services business? Start at <a href="#local-services" data-nav="local-services" style="color:var(--accent-text);font-weight:750">Local Services</a> and the <a href="#industry-kits" data-nav="industry-kits" style="color:var(--accent-text);font-weight:750">Industry Kits</a> (clinics, salons, restaurants, e-commerce, coaches). Estate agency? See the labelled <a href="#demos" data-nav="demos" style="color:var(--accent-text);font-weight:750">Savills UK concept demo</a>. Not a business owner? Students, job seekers and partners have their own doors on <a href="#start-here" data-nav="start-here" style="color:var(--accent-text);font-weight:750">Start Here</a> — no audit form required.</p>
 </div></section>
 
 <section aria-labelledby="ways-h"><div class="wrap">
@@ -8020,6 +8024,19 @@ If you'd like to come back, reply “YES” and I'll send your returning-patient
 <article class="physio-card" style="background:var(--card);border-color:var(--line)"><h3>Abandoned enquiry / cart</h3><p style="color:var(--muted)">For quotes, bookings and checkouts left unfinished. Helpful reminders answer the likely objection, restate the next step and hand over to a human when the reply needs judgement.</p><p class="money"><span>Income mechanism</span>Nearly-won revenue is recovered before a competitor answers.</p></article>
 </div>
 
+<div style="margin-top:72px">
+<p class="eyebrow">Planning cycles &amp; seasonality</p>
+<h2 style="font-size:clamp(26px,3.6vw,38px)">Campaigns timed to when your customers plan — not when you remember.</h2>
+<p class="lead" style="margin-top:12px;max-width:54em">Template patterns we adapt to your list and consent basis. Educational first, offer second: useful planning content keeps you present through quiet months, so the booking lands with you when the cycle turns.</p>
+<div class="physio-grid" style="margin-top:26px">
+<article class="physio-card" style="background:var(--card);border-color:var(--line)"><h3>Clinics &amp; physio</h3><p style="color:var(--muted)">New-year restart, pre-season sports screening, post-holiday stiffness: a short educational note (“what to check before training ramps up”), then one easy rebooking link for past patients.</p><p class="money"><span>Retention mechanism</span>Past patients return on the cycle, not on a discount.</p></article>
+<article class="physio-card" style="background:var(--card);border-color:var(--line)"><h3>Local &amp; home services</h3><p style="color:var(--muted)">Seasonal maintenance reminders — heating before winter, servicing before summer, annual checks on the anniversary of the last job — segmented by service bought.</p><p class="money"><span>Income mechanism</span>Diary filled from your own history, ahead of competitors.</p></article>
+<article class="physio-card" style="background:var(--card);border-color:var(--line)"><h3>Coaches &amp; creators</h3><p style="color:var(--muted)">January and September planning windows: a teach-first mini-series for not-yet buyers, then cohort or program invitations to the segment that engaged.</p><p class="money"><span>Income mechanism</span>Nurture converts when motivation peaks.</p></article>
+<article class="physio-card" style="background:var(--card);border-color:var(--line)"><h3>Stores &amp; e-commerce</h3><p style="color:var(--muted)">Holiday and replenishment cycles: early useful guidance for past buyers, purchase-based recommendations, and a calm final reminder — never a blast to the whole list.</p><p class="money"><span>Retention mechanism</span>Repeat orders timed to real need.</p></article>
+</div>
+<p style="color:var(--muted);margin-top:22px;max-width:56em"><b style="color:var(--ink)">Educational nurture, mapped by segment:</b> business owners get audit findings, proof and one next step; not-ready enquirers get teaching content matched to their challenge; students and explorers get the <a href="#blog" data-nav="blog" style="color:var(--accent-text);font-weight:750">blog</a>, <a href="#resources" data-nav="resources" style="color:var(--accent-text);font-weight:750">free tools</a> and <a href="#community" data-nav="community" style="color:var(--accent-text);font-weight:750">Welcome Circle</a>; partners get proof they can forward. Every list stays consent-based with an easy opt-out.</p>
+</div>
+
 <div id="sequence-builder" style="scroll-margin-top:80px;margin-top:72px">
 <p class="eyebrow">Interactive sequence builder</p>
 <h2 style="font-size:clamp(26px,3.6vw,38px)">Build a template plan for your business.</h2>
@@ -9000,6 +9017,16 @@ Iyanu David Digital Revenue System, No. 59, Elesare, Akure South Local Governmen
 </div>
 <div class="path-detail" id="pathDetail" aria-live="polite"></div>
 <p style="color:var(--muted);margin-top:26px;max-width:52em">None of these fit? Local services, automotive, events and photography have their own doors in the menu — or <a href="#consultation" data-nav="consultation" style="color:var(--accent-text);font-weight:750">book a digital consultation</a> and Iyanu will point you at the right system personally. Prefer to just tell us about your business? <button type="button" data-open-entry style="border:0;background:none;padding:0;color:var(--accent-text);font-weight:750;cursor:pointer;font:inherit">Open the 60-second welcome form →</button></p>
+<div style="margin-top:44px">
+<p class="eyebrow">Not a business owner?</p>
+<h2 style="font-size:clamp(26px,3.6vw,38px)">Your door is here too — no audit questions.</h2>
+<p class="lead" style="margin-top:12px;max-width:52em">The welcome form now asks who you are first, so students, job seekers and partners are routed to the right resources instead of a business audit. Or go straight there:</p>
+<div class="physio-grid" style="margin-top:26px">
+<article class="physio-card" style="background:var(--card);border-color:var(--line)"><h3>Student / learning</h3><p style="color:var(--muted)">Learn the system free: practical articles, free tools and the Value Vault, plus the free Welcome Circle community.</p><p style="margin-top:12px"><a href="#blog" data-nav="blog" style="color:var(--accent-text);font-weight:750">Blog →</a> · <a href="#resources" data-nav="resources" style="color:var(--accent-text);font-weight:750">Free resources →</a> · <a href="#community" data-nav="community" style="color:var(--accent-text);font-weight:750">Welcome Circle →</a></p></article>
+<article class="physio-card" style="background:var(--card);border-color:var(--line)"><h3>Job seeker / engineer</h3><p style="color:var(--muted)">Looking for work, not customers? Join the Hire Engineers waitlist — a concept platform, honestly labelled, not a live marketplace yet.</p><p style="margin-top:12px"><a href="#engineers" data-nav="engineers" style="color:var(--accent-text);font-weight:750">Hire Engineers →</a></p></article>
+<article class="physio-card" style="background:var(--card);border-color:var(--line)"><h3>Partner / referrer</h3><p style="color:var(--muted)">Know a business losing customers? Introduce us — terms agreed per partner, in writing, before any introduction.</p><p style="margin-top:12px"><a href="#partner" data-nav="partner" style="color:var(--accent-text);font-weight:750">Partner / Referral →</a></p></article>
+<article class="physio-card" style="background:var(--card);border-color:var(--line)"><h3>Just exploring</h3><p style="color:var(--muted)">Browse the labelled demos and free tools first. Come back when something fits — the site is fully open.</p><p style="margin-top:12px"><a href="#demos" data-nav="demos" style="color:var(--accent-text);font-weight:750">Demo Library →</a> · <a href="#value-vault" data-nav="value-vault" style="color:var(--accent-text);font-weight:750">Value Vault →</a></p></article>
+</div></div>
 </div></section>
 </div>
 
@@ -12029,13 +12056,14 @@ var HELP_OPTIONS=["Website Design & Development","Website Maintenance & Support"
  "Business Digital Consultation","Chatbots","Business Assistants","Faceless UGC / Commercial AI Videos",
  "Social Media Management & Automation","GoHighLevel (GHL)","Kajabi","Lead Magnets","Digital Products",
  "Hire Engineers App","Free Revenue Audit","Community Membership"];
-function leadTag(revenue,challenge){
+function leadTag(revenue,challenge,audience){
+ if(audience&&!/business owner/i.test(audience))return "nurture";
  if(["$5,000 – $20,000","$20,000 – $100,000","Over $100,000"].indexOf(revenue)!==-1)return "qualified";
  if(revenue==="$1,000 – $5,000"&&/never return|not enough leads|missed follow-ups/i.test(challenge||""))return "qualified";
  return "nurture";
 }
 function rsUtm(){try{var u=sessionStorage.getItem("rs_utm_v1");if(u)return u;var q=new URLSearchParams(location.search),parts=[];["utm_source","utm_medium","utm_campaign"].forEach(function(k){if(q.get(k))parts.push(k+"="+q.get(k));});u=parts.join("&")||"-";sessionStorage.setItem("rs_utm_v1",u);return u;}catch(e){return "-";}}
-function leadCategory(lead){return "[RS-LEAD v1] tag="+leadTag(lead.revenue,lead.challenge)+"; need="+(((lead.help||[]).join("+"))||lead.need||"Free Revenue Audit")+"; interest="+(lead.interest||lead.source||"Revenue System website")+"; budget="+(lead.budget||lead.revenue||"Prefer not to say")+"; timeline="+(lead.timeline||"not stated")+"; source="+(lead.source||"Revenue System website")+"; utm="+rsUtm();}
+function leadCategory(lead){return "[RS-LEAD v1] tag="+leadTag(lead.revenue,lead.challenge,lead.audience)+"; audience="+(lead.audience||"not stated")+"; need="+(((lead.help||[]).join("+"))||lead.need||"Free Revenue Audit")+"; interest="+(lead.interest||lead.source||"Revenue System website")+"; budget="+(lead.budget||lead.revenue||"Prefer not to say")+"; timeline="+(lead.timeline||"not stated")+"; source="+(lead.source||"Revenue System website")+"; utm="+rsUtm();}
 window.leadCategory=leadCategory;try{window.__rsInterest=sessionStorage.getItem("rs_interest_v1")||"";}catch(e){} rsUtm();
 /* Configurator capture: whatever a visitor configured (Path Chooser,
    Upgrade Finder, calculator, demo, service) is organised into the lead
@@ -12078,7 +12106,7 @@ function postLead(lead){
   .catch(function(){if(timer)clearTimeout(timer);return false;});
 }
 function leadLines(lead){
- return ["Name: "+(lead.name||""),"Email: "+(lead.email||""),"Phone/WhatsApp: "+(lead.phone||""),
+ return ["Name: "+(lead.name||""),"Audience: "+(lead.audience||"not stated"),"Email: "+(lead.email||""),"Phone/WhatsApp: "+(lead.phone||""),
   "Business: "+(lead.biz||""),"Website: "+(lead.site||"none yet"),"Industry: "+(lead.industry||""),
   "Biggest challenge: "+(lead.challenge||""),"Monthly revenue: "+(lead.revenue||""),
   "Help wanted: "+((lead.help||[]).join(", ")||"Free Revenue Audit"),
@@ -12231,22 +12259,47 @@ function closeGate(page){
  showPage(target);
 }
 function fieldCheck(el,ok){el.setAttribute("aria-invalid",ok?"false":"true");return ok;}
+function gateIsOwner(){return /business owner/i.test($("gAudience")?$("gAudience").value:"");}
 function gateStep1Valid(){
+ var owner=gateIsOwner();
  var checks=[
+  fieldCheck($("gAudience"),!!$("gAudience").value),
   fieldCheck($("gName"),!!$("gName").value.trim()),
   fieldCheck($("gEmail"),validEmail($("gEmail").value.trim())),
   fieldCheck($("gPhone"),$("gPhone").value.replace(/[^0-9]/g,"").length>=7),
-  fieldCheck($("gBiz"),!!$("gBiz").value.trim()),
-  fieldCheck($("gIndustry"),!!$("gIndustry").value.trim())];
+  fieldCheck($("gBiz"),!owner||!!$("gBiz").value.trim()),
+  fieldCheck($("gIndustry"),!owner||!!$("gIndustry").value.trim())];
  if(checks.indexOf(false)!==-1){
-  $("gError1").textContent="Please complete the starred fields with a valid email and WhatsApp number, so Iyanu can review your business properly.";
-  var firstBad=["gName","gEmail","gPhone","gBiz","gIndustry"][checks.indexOf(false)];
+  $("gError1").textContent=owner?"Please complete the starred fields with a valid email and WhatsApp number, so Iyanu can review your business properly.":"Please tell us who you are, with a valid email and WhatsApp number — business details are optional for you.";
+  var firstBad=["gAudience","gName","gEmail","gPhone","gBiz","gIndustry"][checks.indexOf(false)];
   $(firstBad).focus();return false;
  }
  $("gError1").textContent="";return true;
 }
+/* Audience routing: buyers get the audit; students, job seekers, partners
+   and explorers get a kind redirect to the right door instead of being
+   forced through business/revenue questions. */
+var AUDIENCE_ROUTES={
+ "Student / learning":{msg:"Welcome — no business details needed. Learn free first: articles, the Value Vault and the Welcome Circle are built for you. Leave your details only if you want Iyanu to point you at the right resources.",links:[["blog","Read the blog"],["resources","Free resources"],["community","Welcome Circle"]]},
+ "Job seeker / engineer looking for work":{msg:"Welcome — this form is for business owners, so no audit questions for you. Engineers join the Hire Engineers waitlist; that is the honest door for work enquiries.",links:[["engineers","Hire Engineers waitlist"],["blog","Read the blog"]]},
+ "Partner / referrer":{msg:"Welcome, partner — no revenue questions needed. The partner page explains introductions and terms agreed in writing first.",links:[["partner","Partner / Referral"],["case-studies","Proof to share"]]},
+ "Just exploring":{msg:"Welcome — browse freely, nothing required. Start with the demos and free tools; come back to this form when something fits.",links:[["demos","Demo Library"],["resources","Free resources"],["value-vault","Value Vault"]]}
+};
+function refreshAudienceRoute(){
+ var v=$("gAudience").value,box=$("gAudienceRoute"),r=AUDIENCE_ROUTES[v];
+ if(!r){box.hidden=true;box.innerHTML="";$("gateSubmit").textContent="Request my Free Revenue Audit";$("gateContinue").textContent="Continue →";return;}
+ box.hidden=false;
+ box.innerHTML=esc(r.msg)+" "+r.links.map(function(l){return '<a href="#'+l[0]+'" data-route-page="'+l[0]+'" style="color:var(--accent-text);font-weight:750">'+esc(l[1])+" →</a>";}).join(" · ");
+ $("gateSubmit").textContent="Send my details";$("gateContinue").textContent="Send my details →";
+}
+$("gAudience").addEventListener("change",refreshAudienceRoute);
+document.addEventListener("click",function(e){
+ var a=e.target.closest?e.target.closest("[data-route-page]"):null;
+ if(a&&!gateEl.hidden){e.preventDefault();closeGate(a.dataset.routePage);}
+});
 $("gateContinue").addEventListener("click",function(){
  if(!gateStep1Valid())return;
+ if(!gateIsOwner()){if($("gateForm").requestSubmit)$("gateForm").requestSubmit();return;}
  gateStep(2);scrollGateCard();
  if(window.innerWidth>640)setTimeout(function(){$("gChallenge").focus();},60);
 });
@@ -12270,8 +12323,9 @@ $("gateForm").addEventListener("submit",function(e){
  var challenge=$("gChallenge").value,revenue=$("gRevenue").value;
  var help=Array.prototype.map.call(document.querySelectorAll('input[name="gHelpOpt"]:checked'),function(c){return c.value;});
  var timeline=$("gTimeline")?$("gTimeline").value:"";
- var okC=fieldCheck($("gChallenge"),!!challenge),okR=fieldCheck($("gRevenue"),!!revenue),okT=fieldCheck($("gTimeline"),!!timeline);
- if(!okC||!okR||!okT||!help.length){
+ var owner=gateIsOwner();
+ var okC=fieldCheck($("gChallenge"),!owner||!!challenge),okR=fieldCheck($("gRevenue"),!owner||!!revenue),okT=fieldCheck($("gTimeline"),!owner||!!timeline);
+ if(owner&&(!okC||!okR||!okT||!help.length)){
   $("gError2").textContent=!help.length&&okC&&okR
    ?"Choose at least one thing you'd like help with — the Free Revenue Audit is a great start."
    :"Please choose your biggest challenge and monthly revenue range.";
@@ -12279,14 +12333,15 @@ $("gateForm").addEventListener("submit",function(e){
   return;
  }
  $("gError2").textContent="";
- var lead={source:"Website welcome / Free Revenue Audit form",name:$("gName").value.trim(),email:$("gEmail").value.trim(),
+ var lead={source:"Website welcome / Free Revenue Audit form",audience:$("gAudience").value,name:$("gName").value.trim(),email:$("gEmail").value.trim(),
   phone:$("gPhone").value.trim(),biz:$("gBiz").value.trim(),site:$("gSite").value.trim(),
-  industry:$("gIndustry").value.trim(),challenge:challenge,revenue:revenue,help:help,timeline:timeline,budget:revenue,interest:(window.__rsInterest||"Free Revenue Audit")};
+  industry:$("gIndustry").value.trim()||$("gAudience").value,challenge:challenge||"Other",revenue:revenue||"Prefer not to say",help:help.length?help:["Free Revenue Audit"],timeline:timeline||"not stated",budget:revenue||"Prefer not to say",interest:(window.__rsInterest||"Free Revenue Audit")};
  markEntered(lead);
  $("gateFormWrap").hidden=true;$("gateThanks").hidden=false;$("gateClose").hidden=true;
  if(window.__rsRenderVault)window.__rsRenderVault();
  renderWelcome($("gThanksTitle"),$("gThanksText"),lead.name,lead.biz,challenge,
-  "The full site was already open — services, pricing, portfolio, case studies and the Value Vault are yours to browse while you wait.");
+  owner?"The full site was already open — services, pricing, portfolio, case studies and the Value Vault are yours to browse while you wait."
+       :"You were routed as \u201c"+lead.audience+"\u201d, so no audit questions were asked. Iyanu will reply pointing you at the right resources — blog, free tools, Welcome Circle, partner page or the Hire Engineers waitlist.");
  scrollGateCard();
  sendLead(lead,$("gSaveMsg"),$("gFallback"),$("gFallbackWa"),$("gFallbackMail"));
 });
