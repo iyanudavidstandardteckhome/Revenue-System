@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="Big Farmer USA — portfolio demo. Good food starts with good ground. A farm-to-market wholesale concept rebuilt by Iyanu David Digital Revenue System.">
 <link rel="icon" href="data:,">
-<title>Big Farmer USA — Good food starts with good ground</title>
+<title>Big Farmer USA (DEMO) — Good food starts with good ground</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -408,6 +408,7 @@ dialog::backdrop{background:rgba(13,38,25,.55)}
             <div class="form-grid">
               <div class="field"><label for="bName">Your name</label><input id="bName" autocomplete="name" placeholder="Jordan Miller"></div>
               <div class="field"><label for="bCompany">Company / farm</label><input id="bCompany" autocomplete="organization" placeholder="Miller Fresh Markets"></div>
+              <div class="field"><label for="bContact">Your email or phone</label><input id="bContact" autocomplete="email" placeholder="you@company.com"></div>
               <div class="field"><label for="bRegion">Region</label><input id="bRegion" placeholder="Midwest, USA"></div>
               <div class="field"><label for="bVolume" id="bVolumeLabel">Typical volume</label>
                 <select id="bVolume"><option value="">Select one</option><option>A few cases a week</option><option>10–50 cases a week</option><option>50–200 cases a week</option><option>Pallet / truckload scale</option></select></div>
@@ -418,6 +419,7 @@ dialog::backdrop{background:rgba(13,38,25,.55)}
               <div class="field full"><label for="bNotes" id="bNotesLabel">Anything else? (crops, pack sizes, delivery notes)</label><textarea id="bNotes" placeholder="e.g. Heirloom tomatoes and sweet corn for weekend markets; Friday delivery preferred."></textarea></div>
             </div>
             <p class="meta" id="cartInBrief" style="margin-top:14px"></p>
+            <p id="briefError" role="alert" style="display:none;color:#b3261e;font-weight:700;margin-top:10px"></p>
           </form>
           <div class="preview">
             <h3>Your brief, as it will read</h3>
@@ -783,6 +785,7 @@ function briefText(){
   var lines=["Hi Iyanu, I found you through the Revenue System website.","",""+L.title,""];
   var name=$("#bName").value.trim(),company=$("#bCompany").value.trim(),region=$("#bRegion").value.trim();
   lines.push("Name: "+(name||"—"));
+  var contact=$("#bContact").value.trim();if(contact)lines.push("Contact: "+contact);
   if(company)lines.push("Company / farm: "+company);
   if(region)lines.push("Region: "+region);
   if($("#bVolume").value)lines.push(L.vol+": "+$("#bVolume").value);
@@ -809,10 +812,32 @@ function updateBrief(){
     ?(items.length?"Your demo basket ("+items.reduce(function(s,i){return s+i.qty},0)+" cases) is included in the brief automatically.":"Tip: add lines from the catalogue and they'll appear in this brief automatically.")
     :"";
 }
-["bName","bCompany","bRegion","bVolume","bFreq","bTimeline","bNotes"].forEach(function(id){
+["bName","bCompany","bContact","bRegion","bVolume","bFreq","bTimeline","bNotes"].forEach(function(id){
   $("#"+id).addEventListener("input",updateBrief);$("#"+id).addEventListener("change",updateBrief);
 });
+
+function validateBrief(){
+  var nameEl=$("#bName"),contactEl=$("#bContact"),contact=contactEl.value.trim();
+  var contactOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)||contact.replace(/\D/g,'').length>=7;
+  var essential=$("#bVolume").value||$("#bFreq").value||$("#bNotes").value.trim()||cartItems().length;
+  var problems=[];
+  if(nameEl.value.trim().length<2)problems.push("your name");
+  if(!contactOk)problems.push("a valid email or phone number");
+  if(!essential)problems.push("a volume, frequency, basket item or note so the brief says what you need");
+  nameEl.setAttribute("aria-invalid",nameEl.value.trim().length<2?"true":"false");
+  contactEl.setAttribute("aria-invalid",contactOk?"false":"true");
+  var err=$("#briefError");
+  if(problems.length){
+    err.textContent="Please add "+problems.join(", ")+" before handing this brief over — nothing has been sent.";
+    err.style.display="block";
+    (nameEl.value.trim().length<2?nameEl:(!contactOk?contactEl:$("#bVolume"))).focus();
+    return false;
+  }
+  err.textContent="";err.style.display="none";return true;
+}
+["#briefWhatsApp","#briefEmail"].forEach(function(sel){$(sel).addEventListener("click",function(ev){if(!validateBrief())ev.preventDefault();});});
 $("#copyBrief").addEventListener("click",function(){
+  if(!validateBrief())return;
   var text=briefText();
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){toast("Brief copied — paste it anywhere.")},function(){fallbackCopy(text)});

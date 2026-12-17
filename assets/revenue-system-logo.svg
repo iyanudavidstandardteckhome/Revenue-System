@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Revenue System logo">
+  <rect width="512" height="512" rx="112" fill="#0B2545"/>
+  <!-- Circular return arrow -->
+  <path d="M 392 196 A 148 148 0 1 0 404 300" fill="none" stroke="#6EE7B7" stroke-width="30" stroke-linecap="round"/>
+  <path d="M 404 238 L 418 318 L 342 292 Z" fill="#6EE7B7"/>
+  <!-- Three rising bars -->
+  <rect x="168" y="300" width="44" height="84" rx="14" fill="#10B981"/>
+  <rect x="234" y="252" width="44" height="132" rx="14" fill="#10B981"/>
+  <rect x="300" y="204" width="44" height="180" rx="14" fill="#6EE7B7"/>
+</svg>

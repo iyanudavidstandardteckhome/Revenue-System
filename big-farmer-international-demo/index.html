@@ -228,6 +228,7 @@ dialog::backdrop{background:rgba(16,40,26,.55)}
 <div class="field full"><label for="fNotes">What are you looking for?</label><textarea id="fNotes" rows="4" placeholder="Produce, preferred pack, volume, timing, and any handling requirements"></textarea></div>
 <div class="field full"><button class="btn btn-primary" type="submit" style="justify-content:center">Preview my demo brief ↗</button>
 <p style="color:var(--muted);font-size:.86rem;margin:4px 0 0">Demo only: this form stays in your browser and does not send or save the information you enter.</p></div>
+<p id="briefError" role="alert" style="display:none;color:#b3261e;font-weight:700"></p>
 <div class="brief-preview" id="briefPreview" aria-live="polite"></div>
 </form>
 </div></div></section>
@@ -434,6 +435,20 @@ function renderSelected(){
 $('briefForm').addEventListener('submit',function(e){e.preventDefault();
  var name=$('fName').value.trim(),company=$('fCompany').value.trim(),email=$('fEmail').value.trim();
  var keys=Object.keys(state.brief);
+ var problems=[];
+ if(name.length<2)problems.push('your name');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))problems.push('a valid work email');
+ if(!keys.length&&!$('fNotes').value.trim())problems.push('a selected product or a note saying what you are looking for');
+ $('fName').setAttribute('aria-invalid',name.length<2?'true':'false');
+ $('fEmail').setAttribute('aria-invalid',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?'false':'true');
+ var bErr=$('briefError');
+ if(problems.length){
+   bErr.textContent='Please add '+problems.join(', ')+' before previewing this brief — nothing has been sent.';
+   bErr.style.display='block';
+   (name.length<2?$('fName'):(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?$('fEmail'):$('fNotes'))).focus();
+   return;
+ }
+ bErr.textContent='';bErr.style.display='none';
  var lines=['BIG FARMER INTERNATIONAL — DEMO BUYER BRIEF','(Portfolio demo preview only — not an order, not submitted anywhere)','',
   'Name: '+(name||'—'),'Company: '+(company||'—'),'Work email: '+(email||'—'),
   'Destination: '+$('fDest').value,'Estimated volume: '+$('fVolume').value,'Timing: '+$('fTiming').value,'',
