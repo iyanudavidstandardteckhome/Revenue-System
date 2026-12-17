@@ -13,7 +13,7 @@
 <style>
 :root{
   --cream:#fbf5ea; --paper:#fffdf8; --ink:#26201a; --muted:#6b5f52;
-  --coral:#f2765c; --coral-deep:#c94f33; --blue:#1e4fd8; --blue-deep:#173a9e;
+  --coral:#f2765c; --coral-deep:#9c341e; --blue:#1e4fd8; --blue-deep:#173a9e;
   --mustard:#e9a13b; --sage:#5f7d5a; --line:#e7dbc8; --radius:18px;
 }
 *{box-sizing:border-box}
@@ -148,7 +148,7 @@ details p{color:var(--muted);padding-bottom:18px;font-size:.95rem}
 form.enquiry{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:32px;display:grid;gap:16px}
 form.enquiry label{font-weight:700;font-size:.93rem;display:grid;gap:7px}
 .form-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-#form-out{background:#eef4e9;border:1px solid #c9dcbf;border-radius:14px;padding:16px 18px;font-size:.94rem;display:none;white-space:pre-wrap}
+#form-out{background:#eef4e9;border:1px solid #c9dcbf;border-radius:14px;padding:16px 18px;font-size:.94rem;display:none;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .visit-info{display:grid;gap:10px;margin-top:22px;font-size:.97rem}
 .visit-info strong{min-width:110px;display:inline-block}
 /* footer */
@@ -188,7 +188,7 @@ footer a:hover{color:#ffb59f}
 <header class="site">
   <div class="wrap nav">
     <a class="brand" href="#top">CommonThread<span>.</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav id="mainNav" aria-label="Main">
       <a href="#shop">Visit &amp; Reuse Shop</a>
       <a href="#camps">Camps &amp; Classes</a>
@@ -197,7 +197,7 @@ footer a:hover{color:#ffb59f}
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="lang" type="button" id="langBtn" aria-label="Language: English (demo)">🌐 EN ▾</button>
+    <span class="lang" aria-label="Language: English only in this concept">🌐 EN only</span>
     <a class="btn coral small support-btn" href="#support">Support</a>
   </div>
 </header>
@@ -578,18 +578,18 @@ footer a:hover{color:#ffb59f}
 <script>
 // Mobile menu
 var menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
-menuBtn.addEventListener('click',function(){
-  var open=nav.classList.toggle('open');
+function setMenu(open){
+  nav.classList.toggle('open',open);
   menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
   menuBtn.textContent=open?'✕':'☰';
-});
+}
+menuBtn.addEventListener('click',function(){setMenu(!nav.classList.contains('open'));});
 nav.addEventListener('click',function(e){
-  if(e.target.tagName==='A'){nav.classList.remove('open');menuBtn.textContent='☰';menuBtn.setAttribute('aria-expanded','false');}
+  if(e.target.tagName==='A')setMenu(false);
 });
-// Language demo
-document.getElementById('langBtn').addEventListener('click',function(){
-  this.textContent='🌐 EN (demo)';
-  setTimeout(function(){document.getElementById('langBtn').textContent='🌐 EN ▾';},1600);
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menuBtn.focus();}
 });
 // Program filter
 var chips=document.querySelectorAll('.chip'),programs=document.querySelectorAll('.program');
@@ -633,21 +633,43 @@ document.querySelectorAll('.amount').forEach(function(btn){
   });
 });
 // Demo enquiry form
-document.getElementById('enquiryForm').addEventListener('submit',function(e){
+var enquiryForm=document.getElementById('enquiryForm');
+function invalidateEnquiryPreview(){
+  var out=document.getElementById('form-out');
+  out.innerHTML='';out.style.display='none';
+}
+enquiryForm.addEventListener('input',invalidateEnquiryPreview);
+enquiryForm.addEventListener('change',invalidateEnquiryPreview);
+enquiryForm.addEventListener('submit',function(e){
   e.preventDefault();
   var fd=new FormData(this),out=document.getElementById('form-out');
+  var name=String(fd.get('name')||'').trim(),email=String(fd.get('email')||'').trim(),message=String(fd.get('message')||'').trim();
+  var nameEl=this.elements.name,emailEl=this.elements.email,messageEl=this.elements.message;
+  var problems=[];
+  if(!name)problems.push('your name');
+  if(!email)problems.push('your email');
+  if(!message)problems.push('a message');
+  nameEl.setAttribute('aria-invalid',!name?'true':'false');
+  emailEl.setAttribute('aria-invalid',!email?'true':'false');
+  messageEl.setAttribute('aria-invalid',!message?'true':'false');
+  if(problems.length){
+    out.style.display='block';
+    out.textContent='Please add '+problems.join(', ')+' — blank or spaces-only entries cannot be previewed. Nothing was sent.';
+    (!name?nameEl:(!email?emailEl:messageEl)).focus();
+    return;
+  }
   out.style.display='block';
    var preview='🧵 Enquiry preview (demo — nothing was sent)\n\n'
-    +'From: '+fd.get('name')+' <'+fd.get('email')+'>\n'
+    +'From: '+name+' <'+email+'>\n'
     +'Interested in: '+fd.get('topic')+'\n'
-    +'Message: '+fd.get('message')+'\n\n'
+    +'Message: '+message+'\n\n'
     +'In a live studio site, this would land in the studio inbox with an instant friendly reply.';
    out.textContent='';
-   var pre=document.createElement('div');pre.style.whiteSpace='pre-wrap';pre.textContent=preview;out.appendChild(pre);
+   var pre=document.createElement('div');pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';pre.style.wordBreak='break-word';pre.textContent=preview;out.appendChild(pre);
    var wa=document.createElement('a');
    wa.href='https://wa.me/2347040542213?text='+encodeURIComponent('Hi Iyanu, I found you through the Revenue System website. I tried the CommonThread concept enquiry:\n\n'+preview);
    wa.target='_blank';wa.rel='noopener';wa.textContent='Send this enquiry to Iyanu on WhatsApp \u2192';
-   wa.style.cssText='display:inline-block;margin-top:14px;font-weight:800;padding:.7rem 1.1rem;border-radius:999px;background:var(--coral-deep,#c94f33);color:#fff;text-decoration:none';
+   wa.style.cssText='display:inline-block;margin-top:14px;font-weight:800;padding:.7rem 1.1rem;border-radius:999px;background:var(--coral-deep,#9c341e);color:#fff;text-decoration:none';
    out.appendChild(wa);
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
@@ -656,7 +678,7 @@ document.getElementById('enquiryForm').addEventListener('submit',function(e){
 <!-- Revenue System concept CTA + automated assistant (preset answers only; nothing is sent by this page) -->
 <style>
 .rs-sticky{display:none}
-.rs-chat-btn{position:fixed;right:16px;bottom:16px;z-index:90;border:0;cursor:pointer;font:inherit;font-weight:800;padding:.72rem 1.05rem;border-radius:999px;background:var(--coral-deep,#c94f33);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.rs-chat-btn{position:fixed;right:16px;bottom:16px;z-index:90;border:0;cursor:pointer;font:inherit;font-weight:800;padding:.72rem 1.05rem;border-radius:999px;background:var(--coral-deep,#9c341e);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .rs-chat{display:none;position:fixed;right:16px;bottom:74px;z-index:91;width:min(340px,calc(100vw - 32px));background:var(--paper,#fffdf8);color:var(--ink,#222);border:1.5px solid var(--line,#ddd);border-radius:18px;padding:1rem;box-shadow:0 22px 50px rgba(0,0,0,.28)}
 .rs-chat.show{display:block}
 .rs-chat h3{margin:0 2rem .35rem 0;font-size:1.08rem}
@@ -665,13 +687,13 @@ document.getElementById('enquiryForm').addEventListener('submit',function(e){
 .rs-chat .rs-qs button{text-align:left;font:inherit;font-weight:700;cursor:pointer;border:1.5px solid var(--line,#ddd);background:transparent;color:inherit;border-radius:12px;padding:.55rem .8rem}
 .rs-chat .rs-ans{display:none;margin-top:.7rem;font-size:.92rem;line-height:1.5}
 .rs-chat .rs-ans.show{display:block}
-.rs-chat .rs-wa{display:inline-block;margin-top:.8rem;font-weight:800;padding:.62rem 1rem;border-radius:999px;background:var(--coral-deep,#c94f33);color:#fff;text-decoration:none}
+.rs-chat .rs-wa{display:inline-block;margin-top:.8rem;font-weight:800;padding:.62rem 1rem;border-radius:999px;background:var(--coral-deep,#9c341e);color:#fff;text-decoration:none}
 .rs-chat .rs-x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line,#ddd);background:transparent;color:inherit;cursor:pointer}
 @media (max-width:820px){
  body{padding-bottom:72px}
  .rs-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:89;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--cream,#fbf5ea);box-shadow:0 -8px 24px rgba(0,0,0,.18)}
  .rs-sticky a{flex:1;text-align:center;font-weight:800;text-decoration:none;padding:.78rem .5rem;border-radius:12px;font-size:.95rem}
- .rs-sticky a:first-child{background:var(--coral-deep,#c94f33);color:#fff}
+ .rs-sticky a:first-child{background:var(--coral-deep,#9c341e);color:#fff}
  .rs-sticky a:last-child{background:transparent;color:var(--ink,#26201a);border:1.5px solid var(--ink,#26201a)}
  .rs-chat-btn{bottom:86px}
  .rs-chat{bottom:144px}

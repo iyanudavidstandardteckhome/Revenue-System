@@ -223,8 +223,8 @@ dialog::backdrop{background:rgba(16,40,26,.55)}
 <div class="field"><label for="fCompany">Company</label><input type="text" id="fCompany" placeholder="Company name" autocomplete="organization"></div>
 <div class="field"><label for="fEmail">Work email</label><input type="email" id="fEmail" placeholder="you@company.com" autocomplete="email"></div>
 <div class="field"><label for="fDest">Destination</label><select id="fDest"></select></div>
-<div class="field"><label for="fVolume">Estimated volume</label><select id="fVolume"><option>Still exploring</option><option>Under 500 kg</option><option>500 kg – 2 tonnes</option><option>2 – 10 tonnes</option><option>10+ tonnes / recurring</option></select></div>
-<div class="field"><label for="fTiming">Timing</label><select id="fTiming"><option>Flexible / exploring</option><option>Within 2 weeks</option><option>Within 1–2 months</option><option>Seasonal / recurring programme</option></select></div>
+<div class="field"><label for="fVolume">Estimated volume</label><select id="fVolume"><option value="">Not specified</option><option>Still exploring</option><option>Under 500 kg</option><option>500 kg – 2 tonnes</option><option>2 – 10 tonnes</option><option>10+ tonnes / recurring</option></select></div>
+<div class="field"><label for="fTiming">Timing</label><select id="fTiming"><option value="">Not specified</option><option>Flexible / exploring</option><option>Within 2 weeks</option><option>Within 1–2 months</option><option>Seasonal / recurring programme</option></select></div>
 <div class="field full"><label for="fNotes">What are you looking for?</label><textarea id="fNotes" rows="4" placeholder="Produce, preferred pack, volume, timing, and any handling requirements"></textarea></div>
 <div class="field full"><button class="btn btn-primary" type="submit" style="justify-content:center">Preview my demo brief ↗</button>
 <p style="color:var(--muted);font-size:.86rem;margin:4px 0 0">Demo only: this form stays in your browser and does not send or save the information you enter.</p></div>
@@ -316,29 +316,39 @@ var PRODUCTS=[
 ];
 var state={market:MARKETS[0],mode:'retail',bag:{},brief:{}};
 function $(id){return document.getElementById(id)}
-function money(usd){var v=usd*state.market.rate;return state.market.symbol+v.toFixed(2)}
+function moneyMinor(usd){return Math.round(usd*state.market.rate*100)}
+function formatMinor(minor){return state.market.symbol+(minor/100).toFixed(2)}
+function money(usd){return formatMinor(moneyMinor(usd))}
+function bagLineMinor(k){var it=state.bag[k];return moneyMinor(byId(it.id).price*it.pack)*it.qty}
+function bagTotalMinor(){return Object.keys(state.bag).reduce(function(s,k){return s+bagLineMinor(k)},0)}
+function bagTotalMoney(){return formatMinor(bagTotalMinor())}
+function invalidateCheckout(){var c=document.getElementById('checkoutState');if(c)c.innerHTML=''}
+function invalidateBrief(){var pv=document.getElementById('briefPreview');if(pv){pv.innerHTML='';pv.classList.remove('show')}}
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2600)}
 function waLink(text){return 'https://wa.me/2347040542213?text='+encodeURIComponent(text)}
 var WA_BASE='Hi Iyanu, I found you through the Revenue System website. I tried the Big Farmer International portfolio demo and I would like a store like this for my business.';
 function refreshWa(){$('waFooter').href=waLink(WA_BASE);$('waSticky').href=waLink(WA_BASE);$('waChat').href=waLink(WA_BASE);
- var items=Object.keys(state.bag).map(function(k){var p=byId(k);return state.bag[k].qty+' × '+p.name+' ('+state.bag[k].pack+'kg sample pack)'});
- $('waBag').href=waLink(WA_BASE+(items.length?'\n\nMy demo bag: '+items.join(', ')+'. Demo subtotal: '+money(bagTotalUsd())+' ('+state.market.code+' preview).':''));
+ var items=Object.keys(state.bag).map(function(k){var it=state.bag[k],p=byId(it.id);return it.qty+' × '+p.name+' ('+it.pack+'kg sample pack)'});
+ $('waBag').href=waLink(WA_BASE+(items.length?'\n\nMy demo bag: '+items.join(', ')+'. Demo subtotal: '+bagTotalMoney()+' ('+state.market.code+' preview).':''));
 }
 function byId(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}
-function bagTotalUsd(){return Object.keys(state.bag).reduce(function(s,k){var it=state.bag[k];return s+byId(k).price*it.pack*it.qty},0)}
+function bagTotalUsd(){return Object.keys(state.bag).reduce(function(s,k){var it=state.bag[k];return s+byId(it.id).price*it.pack*it.qty},0)}
 function bagCount(){return Object.keys(state.bag).reduce(function(s,k){return s+state.bag[k].qty},0)}
 
 /* markets */
-var ms=$('marketSelect'),dest=$('fDest'),row=$('countryRow');
+var ms=$('marketSelect'),dest=$('fDest'),row=$('countryRow'),destTouched=false;
 MARKETS.forEach(function(m){
  var o=document.createElement('option');o.value=m.id;o.textContent=m.country+' · '+m.code;ms.appendChild(o);
  var o2=document.createElement('option');o2.value=m.country;o2.textContent=m.country;dest.appendChild(o2);
  var b=document.createElement('button');b.type='button';b.className='country-btn';b.textContent=m.country;b.dataset.id=m.id;b.setAttribute('aria-pressed',m.id==='us');b.addEventListener('click',function(){setMarket(m.id)});row.appendChild(b);
 });
 function setMarket(id){state.market=MARKETS.filter(function(m){return m.id===id})[0];ms.value=id;
+ if(!destTouched)dest.value=state.market.country;
+ invalidateCheckout();invalidateBrief();
  $('marketSummary').textContent=state.market.country+' · '+state.market.code;
  Array.prototype.forEach.call(row.children,function(b){b.setAttribute('aria-pressed',b.dataset.id===id)});
  renderProducts();renderBag();refreshWa();toast('Market preview: '+state.market.country+' · '+state.market.code+' (static demo conversion)')}
+dest.value=state.market.country;
 ms.addEventListener('change',function(){setMarket(ms.value)});
 
 /* categories */
@@ -380,16 +390,26 @@ function renderProducts(){
    '<label style="font-size:.75rem;font-weight:700">Pack<br><select class="pack-select" aria-label="Pack size for '+p.name+'"><option value="1">1 kg</option><option value="2">2 kg</option><option value="5">5 kg</option></select></label></div>'+
    '<button type="button" class="add-btn'+(state.mode==='wholesale'&&inBrief?' added':'')+'">'+(state.mode==='retail'?'Add sample pack +':(inBrief?'✓ In your buyer brief — tap to remove':'Add to buyer brief +'))+'</button></div>';
   var packSel=card.querySelector('.pack-select'),priceEl=card.querySelector('[data-price]');
-  packSel.addEventListener('change',function(){if(priceEl)priceEl.textContent=money(p.price*Number(packSel.value))});
+  if(state.mode==='wholesale'&&state.brief[p.id])packSel.value=String(state.brief[p.id].pack);
+  if(priceEl)priceEl.textContent=money(p.price*Number(packSel.value));
+  packSel.addEventListener('change',function(){
+   if(priceEl)priceEl.textContent=money(p.price*Number(packSel.value));
+   if(state.mode==='wholesale'&&state.brief[p.id]&&state.brief[p.id].pack!==Number(packSel.value)){
+    state.brief[p.id]={pack:Number(packSel.value)};renderSelected();invalidateBrief();
+    toast(p.name+' brief pack updated to '+packSel.value+'kg');
+   }
+  });
   card.querySelector('.add-btn').addEventListener('click',function(){
    if(state.mode==='retail'){
-    var cur=state.bag[p.id];
-    if(cur&&cur.pack===Number(packSel.value))cur.qty++;else state.bag[p.id]={pack:Number(packSel.value),qty:cur?cur.qty+1:1};
-    renderBag();refreshWa();toast(p.name+' ('+packSel.value+'kg) added to your demo bag');
+    var key=p.id+'|'+packSel.value,cur=state.bag[key];
+    if(cur)cur.qty=Math.min(99,cur.qty+1);else state.bag[key]={id:p.id,pack:Number(packSel.value),qty:1};
+    invalidateCheckout();renderBag();refreshWa();toast(p.name+' ('+packSel.value+'kg) added to your demo bag');
    }else{
-    if(state.brief[p.id]){delete state.brief[p.id];toast(p.name+' removed from your buyer brief')}
+    if(state.brief[p.id]&&state.brief[p.id].pack!==Number(packSel.value)){
+     state.brief[p.id]={pack:Number(packSel.value)};toast(p.name+' brief pack updated to '+packSel.value+'kg');
+    }else if(state.brief[p.id]){delete state.brief[p.id];toast(p.name+' removed from your buyer brief')}
     else{state.brief[p.id]={pack:Number(packSel.value)};toast(p.name+' added to your buyer brief')}
-    renderSelected();renderProducts();
+    invalidateBrief();renderSelected();renderProducts();
    }
   });
   grid.appendChild(card);
@@ -402,17 +422,17 @@ function renderBag(){
  var box=$('bagItems');box.innerHTML='';
  var keys=Object.keys(state.bag);
  if(!keys.length){box.innerHTML='<p style="color:var(--muted)">Your demo bag is empty. Add a sample pack from the produce catalogue.</p>'}
- keys.forEach(function(k){var p=byId(k),it=state.bag[k];
+ keys.forEach(function(k){var it=state.bag[k],p=byId(it.id);
   var rowEl=document.createElement('div');rowEl.className='bag-item';
   rowEl.innerHTML='<img src="'+p.img+'" alt=""><div style="flex:1"><b>'+p.name+'</b><br><span style="color:var(--muted);font-size:.86rem">'+it.pack+'kg sample pack · '+money(p.price*it.pack)+' each</span></div>'+
-   '<div class="qty"><button type="button" aria-label="Decrease quantity of '+p.name+'">−</button><b>'+it.qty+'</b><button type="button" aria-label="Increase quantity of '+p.name+'">+</button></div>'+
-   '<b>'+money(p.price*it.pack*it.qty)+'</b>';
+   '<div class="qty"><button type="button" data-bag-key="'+k+'" data-act="dec" aria-label="Decrease quantity of '+p.name+' '+it.pack+'kg pack">−</button><b>'+it.qty+'</b><button type="button" data-bag-key="'+k+'" data-act="inc" aria-label="Increase quantity of '+p.name+' '+it.pack+'kg pack">+</button></div>'+
+   '<b>'+formatMinor(bagLineMinor(k))+'</b>';
   var btns=rowEl.querySelectorAll('.qty button');
-  btns[0].addEventListener('click',function(){it.qty--;if(it.qty<1)delete state.bag[k];renderBag();refreshWa()});
-  btns[1].addEventListener('click',function(){it.qty++;renderBag();refreshWa()});
+  btns[0].addEventListener('click',function(){it.qty--;if(it.qty<1)delete state.bag[k];invalidateCheckout();renderBag();refreshWa();var f=document.querySelector('[data-bag-key="'+k+'"][data-act="dec"]');(f||$('closeBag')).focus()});
+  btns[1].addEventListener('click',function(){it.qty=Math.min(99,it.qty+1);invalidateCheckout();renderBag();refreshWa();var f=document.querySelector('[data-bag-key="'+k+'"][data-act="inc"]');if(f)f.focus()});
   box.appendChild(rowEl);
  });
- $('bagTotal').textContent=money(bagTotalUsd());
+ $('bagTotal').textContent=bagTotalMoney();
  $('bagCurrencyNote').textContent='Shown in '+state.market.code+' using a static demo conversion — not live FX, tax, shipping or a real checkout total.';
 }
 $('openBag').addEventListener('click',function(){renderBag();$('bagDialog').showModal()});
@@ -421,11 +441,15 @@ $('bagDialog').addEventListener('click',function(e){if(e.target===this)this.clos
 $('clearBag').addEventListener('click',function(){state.bag={};$('checkoutState').innerHTML='';renderBag();refreshWa();toast('Demo bag cleared')});
 $('checkoutBtn').addEventListener('click',function(){
  if(!bagCount()){toast('Your demo bag is empty — add a sample pack first');return}
- $('checkoutState').innerHTML='<div style="background:var(--sagebg);border-radius:12px;padding:16px;margin-top:14px"><b>✓ Demo checkout preview complete.</b><p style="margin:6px 0 0">This is where a live store would take payment and confirm delivery. Here, nothing was charged, ordered or stored. Demo subtotal: <b>'+money(bagTotalUsd())+'</b> ('+state.market.code+' preview). Want checkout like this on your own store? Send the bag to Iyanu on WhatsApp below.</p></div>';
+ $('checkoutState').innerHTML='<div style="background:var(--sagebg);border-radius:12px;padding:16px;margin-top:14px"><b>✓ Demo checkout preview complete.</b><p style="margin:6px 0 0">This is where a live store would take payment and confirm delivery. Here, nothing was charged, ordered or stored. Demo subtotal: <b>'+bagTotalMoney()+'</b> ('+state.market.code+' preview). Want checkout like this on your own store? Send the bag to Iyanu on WhatsApp below.</p></div>';
  toast('Demo checkout preview complete — no payment taken');
 });
 
 /* brief */
+['fName','fCompany','fEmail','fDest','fVolume','fTiming','fNotes'].forEach(function(id){
+ $(id).addEventListener('input',invalidateBrief);
+ $(id).addEventListener('change',function(){if(id==='fDest')destTouched=true;invalidateBrief()});
+});
 function renderSelected(){
  var keys=Object.keys(state.brief);
  $('selectedCount').textContent=keys.length+' sample product'+(keys.length===1?'':'s')+' selected';
@@ -443,6 +467,7 @@ $('briefForm').addEventListener('submit',function(e){e.preventDefault();
  $('fEmail').setAttribute('aria-invalid',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?'false':'true');
  var bErr=$('briefError');
  if(problems.length){
+   invalidateBrief();
    bErr.textContent='Please add '+problems.join(', ')+' before previewing this brief — nothing has been sent.';
    bErr.style.display='block';
    (name.length<2?$('fName'):(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?$('fEmail'):$('fNotes'))).focus();
@@ -451,7 +476,8 @@ $('briefForm').addEventListener('submit',function(e){e.preventDefault();
  bErr.textContent='';bErr.style.display='none';
  var lines=['BIG FARMER INTERNATIONAL — DEMO BUYER BRIEF','(Portfolio demo preview only — not an order, not submitted anywhere)','',
   'Name: '+(name||'—'),'Company: '+(company||'—'),'Work email: '+(email||'—'),
-  'Destination: '+$('fDest').value,'Estimated volume: '+$('fVolume').value,'Timing: '+$('fTiming').value,'',
+  'Destination: '+(destTouched?$('fDest').value:'Not specified (market preview: '+state.market.country+')'),
+   'Estimated volume: '+($('fVolume').value||'Not specified'),'Timing: '+($('fTiming').value||'Not specified'),'',
   'Selected sample products: '+(keys.length?keys.map(function(k){return byId(k).name+' ('+state.brief[k].pack+'kg ref)'}).join(', '):'None selected yet'),
   'Notes: '+($('fNotes').value.trim()||'—'),'',
   'Next step in a live operation: review crop, season, pack format, export requirements and route before quoting.'];

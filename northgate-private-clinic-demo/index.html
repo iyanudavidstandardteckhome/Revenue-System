@@ -15,12 +15,14 @@
   --bg:#faf8f2; --surface:#fffdf8; --surface2:#f3efe4; --ink:#1b1e23; --muted:#565d66;
   --line:#e3ddcf; --navy:#0b2545; --navy2:#12335c; --emerald:#0a7a5c; --emerald-bright:#10b981;
   --mint:#d9f2e7; --gold:#b8891b; --gold-soft:#f6e7bd; --charcoal:#23272e; --danger:#b42318;
+  --link:#076b50; --eyebrow:#076b50; --tick:#076b50;
   --shadow:0 18px 45px rgba(11,37,69,.13); --radius:18px;
   --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#14171c;--surface:#1d2128;--surface2:#262b34;--ink:#f4f1e8;--muted:#b9bec7;--line:#343b47;
-  --navy:#0e2c52;--mint:#173d31;--gold:#e3b94e;--gold-soft:#3d341c;--shadow:0 18px 45px rgba(0,0,0,.45)}
+  --navy:#0e2c52;--mint:#173d31;--gold:#e3b94e;--gold-soft:#3d341c;--shadow:0 18px 45px rgba(0,0,0,.45);
+  --danger:#ffa79a;--link:#6ee7b7;--eyebrow:#6ee7b7;--tick:#6ee7b7}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -32,13 +34,13 @@ h1{font-size:clamp(2.35rem,6vw,4.3rem);font-weight:600;letter-spacing:-.01em}
 h2{font-size:clamp(1.85rem,4vw,2.9rem);font-weight:600}
 h3{font-size:1.28rem;font-weight:600}
 p{margin:0}
-a{color:var(--emerald);font-weight:600}
+a{color:var(--link);font-weight:600}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 section{padding:64px 0}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--emerald)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--eyebrow)}
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--gold)}
 .lede{color:var(--muted);font-size:1.08rem;max-width:68ch}
 .section-head{display:grid;gap:14px;margin-bottom:34px}
@@ -72,12 +74,12 @@ nav.main a:hover{background:var(--surface2)}
 .hero{padding:44px 0 56px;background:radial-gradient(720px 420px at 88% -10%,var(--mint),transparent 65%),radial-gradient(560px 380px at -10% 20%,var(--gold-soft),transparent 60%)}
 .hero-grid{display:grid;gap:36px;align-items:center}
 @media(min-width:980px){.hero-grid{grid-template-columns:1.02fr .98fr}}
-.hero h1 em{font-style:normal;color:var(--emerald)}
+.hero h1 em{font-style:normal;color:var(--link)}
 .hero .lede{margin:20px 0 26px;font-size:1.16rem}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
 .hero-points{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
 .hero-points li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
-.tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--mint);color:var(--emerald);display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:2px}
+.tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--mint);color:var(--tick);display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:2px}
 .hero-media{position:relative}
 .hero-media img{width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .hero-card{margin-top:-34px;margin-left:16px;margin-right:16px;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;display:grid;gap:10px}
@@ -159,7 +161,7 @@ label.f input,label.f select,label.f textarea{min-height:48px;padding:11px 14px;
 @media(min-width:760px){.form-grid{grid-template-columns:1fr 1fr}}
 .err{color:var(--danger);font-weight:600;font-size:.9rem;margin-top:10px;min-height:1.2em}
 .confirm{text-align:left;display:grid;gap:14px}
-.confirm .big-check{width:64px;height:64px;border-radius:50%;background:var(--mint);color:var(--emerald);display:grid;place-items:center;font-size:1.8rem;font-weight:800}
+.confirm .big-check{width:64px;height:64px;border-radius:50%;background:var(--mint);color:var(--tick);display:grid;place-items:center;font-size:1.8rem;font-weight:800}
 .ref-code{font-family:ui-monospace,Menlo,monospace;font-weight:800;background:var(--surface2);padding:4px 12px;border-radius:8px}
 /* guide */
 .guide-toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
@@ -175,7 +177,7 @@ label.f input,label.f select,label.f textarea{min-height:48px;padding:11px 14px;
 .con-row{display:grid;gap:8px;padding:22px}
 @media(min-width:860px){.con-row{grid-template-columns:.9fr 1.1fr;gap:26px}}
 .con-row .fix{background:var(--mint);border-radius:14px;padding:16px}
-.con-row .fix b{color:var(--emerald)}
+.con-row .fix b{color:var(--link)}
 .compare{display:grid;gap:16px}
 @media(min-width:900px){.compare{grid-template-columns:repeat(4,1fr)}}
 .compare .card{display:flex;flex-direction:column;gap:10px}
@@ -214,7 +216,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:16p
 details+details{margin-top:12px}
 summary{cursor:pointer;font-weight:700;padding:16px 0;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.4rem;color:var(--emerald);flex:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--link);flex:none}
 details[open ] summary::after{content:"–"}
 details p{padding:0 0 18px;color:var(--muted)}
 /* sale */
@@ -263,6 +265,7 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to main content</a>
 
 <div class="demo-bar"><div class="wrap">
   <span><span class="demo-tag">DEMO</span>&nbsp; Sample clinic website by <b>The Revenue System</b> — every name, price &amp; slot is illustrative.</span>
@@ -281,7 +284,7 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
   <a class="btn btn-primary btn-sm" href="#book" style="white-space:nowrap;flex:none">Book a visit</a>
 </div></header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 <!-- HERO -->
 <div class="hero"><div class="wrap hero-grid">
   <div>
@@ -371,7 +374,7 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
       <h3 id="quiz-h">Which visit fits you?</h3>
       <p class="small">This finder suggests a <b>type of visit</b> only — it does not diagnose. If you have severe or worsening symptoms, call 911 or go to urgent care / ER.</p>
       <div class="progress" aria-hidden="true"><i id="quizBar" style="width:8%"></i></div>
-      <div id="quizBody"></div>
+      <div id="quizBody" aria-live="polite"></div>
     </article>
 
     <article class="panel" aria-labelledby="ins-h">
@@ -417,7 +420,7 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
     <p class="lede">Service → provider → date &amp; time → your details → confirmation. Try the full flow — it works end to end. In this demo, the confirmation hands off to Iyanu at The Revenue System on WhatsApp/email; in your live clinic it goes to your front desk and calendar.</p>
   </div>
   <div class="steps" id="bookSteps" aria-label="Booking progress"></div>
-  <div class="book-panel" id="bookPanel"></div>
+  <div class="book-panel" id="bookPanel" aria-live="polite"></div>
   <p class="small" style="margin-top:16px">⚠️ Emergency? Call <b>911</b>. Chest pain, difficulty breathing, signs of stroke, severe bleeding or allergic reaction need emergency care — not an online booking.</p>
 </div></section>
 
@@ -701,6 +704,12 @@ function $(s, r){ return (r||document).querySelector(s); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 var toastTimer;
 function toast(msg){ var t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},3400); }
+function validContact(v){ v=String(v).trim();
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return true;
+  if(!/^[+()\-.\s\d]+$/.test(v)) return false;
+  return v.replace(/\D/g,"").length>=7; }
+function localDateStr(d){ var m=d.getMonth()+1, day=d.getDate();
+  return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day; }
 
 /* ---------- DATA (all DEMO / sample) ---------- */
 var SERVICES = [
@@ -820,7 +829,7 @@ var FAQS = [
 
 /* ---------- SERVICES ---------- */
 var activeCat = "All";
-function svcIcon(s){ return '<span class="svc-icon" aria-hidden="true" style="font-size:1.25rem;color:var(--emerald)">'+s.icon+'</span>'; }
+function svcIcon(s){ return '<span class="svc-icon" aria-hidden="true" style="font-size:1.25rem;color:var(--tick)">'+s.icon+'</span>'; }
 function renderFilters(){
   $("#svcFilters").innerHTML = CATS.map(function(c){
     return '<button class="filter-btn" data-cat="'+esc(c)+'" aria-pressed="'+(c===activeCat)+'">'+esc(c)+'</button>';
@@ -861,23 +870,31 @@ var quizStep = 0, quizAnswers = [];
 var QUIZ = [
  {q:"What best describes why you're here?", opts:[
    ["I feel unwell now","sick"],["I'm due a check-up / screening","checkup"],
-   ["Managing an ongoing condition","chronic"],["A specific women's / men's health concern","specific"]]},
+   ["Managing an ongoing condition","chronic"],["A specific women's health concern","specific-womens"],
+   ["A specific men's health concern","specific-mens"]]},
  {q:"How urgent does it feel?", opts:[
    ["Severe, sudden or worsening fast","emergency"],["Uncomfortable — this week if possible","week"],
    ["Not urgent — planning ahead","planning"],["Just need advice / results explained","advice"]]},
  {q:"Who is the visit for?", opts:[
    ["Me — adult","adult"],["My child / teenager","child"],["My partner or parent","family"],["Whole household","household"]]}
 ];
-function renderQuiz(){
+function renderQuiz(focusFirst){
   var body = $("#quizBody");
   $("#quizBar").style.width = (quizStep>=QUIZ.length ? 100 : 8 + quizStep*30) + "%";
   if(quizStep >= QUIZ.length){
     var a = quizAnswers, rec, why, warn=false;
     if(a[1]==="emergency"){ rec=null; warn=true; }
+    else if(a[2]==="child"){
+      if(a[0]==="sick"){ rec="sick"; why="A same-week sick visit is the right general / paediatric starting point for an unwell child, with follow-up if symptoms persist."; }
+      else if(a[0]==="checkup"){ rec="sports"; why="A sports & school physical covers clearance, forms and a general health check for your child in one visit."; }
+      else if(a[0]==="chronic"){ rec="newpatient"; why="For a child managing an ongoing condition, start with a general / paediatric new-patient visit so the full history is reviewed and the right ongoing plan (or specialist referral) is set — not an adult blood-pressure visit."; }
+      else { rec="newpatient"; why="For a child or teenager with a specific concern, a general / paediatric new-patient visit is the appropriate starting point, with referral onward if needed — adult women's/men's health visits are not the right route."; }
+    }
+    else if(a[0]==="specific-womens"){ rec="womens"; why="A dedicated women's health visit gives the concern proper time and privacy."; }
+    else if(a[0]==="specific-mens"){ rec="mens"; why="A dedicated men's health visit gives the concern proper time and privacy."; }
     else if(a[0]==="sick"){ rec="sick"; why="A same-week sick visit gets you seen promptly, with follow-up if symptoms persist."; }
-    else if(a[0]==="chronic"){ rec="bp"; why="Ongoing conditions do best with regular check-ins and the same provider — start with a chronic-care visit."; }
-    else if(a[0]==="specific"){ rec="womens"; why="A dedicated women's or men's health visit gives the concern proper time and privacy."; }
-    else if(a[2]==="child"){ rec="sports"; why="A sports & school physical covers clearance, forms and a general health check in one visit."; }
+    else if(a[0]==="chronic"&&a[2]==="adult"){ rec="bp"; why="Ongoing conditions do best with regular check-ins and the same provider — start with a chronic-care visit."; }
+    else if(a[0]==="chronic"){ rec="newpatient"; why="For a partner, parent or household member managing an ongoing condition, a new-patient visit reviews the full history first, then sets the right chronic-care plan with the same provider."; }
     else { rec="annual"; why="An annual physical with screening and labs is the right foundation — everything else builds on it."; }
     if(warn){
       body.innerHTML = '<div class="result warn" role="alert"><h4>Please seek urgent care now</h4>'+
@@ -892,7 +909,8 @@ function renderQuiz(){
         '<button class="btn btn-ghost btn-sm" id="quizRestart">Start again</button></div></div>';
       $("#quizBook").addEventListener("click", function(){ startBooking({service:rec}); });
     }
-    $("#quizRestart").addEventListener("click", function(){ quizStep=0; quizAnswers=[]; renderQuiz(); });
+    $("#quizRestart").addEventListener("click", function(){ quizStep=0; quizAnswers=[]; renderQuiz(true); });
+    if(focusFirst){ var fb=$("#quizBook")||$("#quizRestart"); if(fb) fb.focus(); }
     return;
   }
   var step = QUIZ[quizStep];
@@ -905,11 +923,14 @@ function renderQuiz(){
   Array.prototype.forEach.call(body.querySelectorAll("[data-quiz]"), function(b){
     b.addEventListener("click", function(){
       quizAnswers[quizStep] = step.opts[+b.getAttribute("data-quiz")][1];
-      quizStep++; renderQuiz();
+      if(quizStep===1 && quizAnswers[1]==="emergency"){ quizStep=QUIZ.length; }
+      else { quizStep++; }
+      renderQuiz(true);
     });
   });
+  if(focusFirst){ var fo=body.querySelector("[data-quiz]"); if(fo) fo.focus(); }
   var back = $("#quizBack");
-  if(back) back.addEventListener("click", function(){ quizStep--; renderQuiz(); });
+  if(back) back.addEventListener("click", function(){ quizStep--; renderQuiz(true); });
 }
 renderQuiz();
 
@@ -928,13 +949,12 @@ $("#insForm").addEventListener("submit", function(e){
     html = '<div class="result warn"><span class="chip">Verification needed · DEMO</span><h4>We\'d verify this plan for you</h4>'+
       '<p>Your insurer isn\'t in the demo list. In a live clinic, the team checks your exact benefits before the visit and confirms your cost in writing — no obligation to book.</p>';
   } else {
-    var inNet = plan!=="HMO";
     var low = Math.max(15, Math.round(svc.price*0.15)), high = Math.round(svc.price*0.35);
-    html = '<div class="result'+(inNet?"":" warn")+'"><span class="chip">'+(inNet?"Likely in-network":"Check network carefully")+' · DEMO estimate</span>'+
+    html = '<div class="result warn"><span class="chip">Coverage varies · DEMO estimate</span>'+
       '<h4>'+esc(insurer)+' '+esc(plan)+' — '+esc(svc.name)+'</h4>'+
-      '<p>'+(inNet
-        ? 'Sample result: this plan type is typically in-network for this visit. Estimated patient cost <b>$'+low+'–$'+high+'</b> after deductible, versus $'+svc.price+' self-pay.'
-        : 'Sample result: HMO plans often need a referral and strict network match. Estimated patient cost <b>$'+low+'–$'+high+'</b> if in-network; the clinic would confirm before you book.')+'</p>'+
+      '<p>Coverage varies by plan/network — verify with insurer; demo estimate only. '+
+      (plan==="HMO" ? 'HMO plans may also need a referral and a strict network match. ' : '')+
+      'If this visit is covered, the sample estimated patient cost is <b>$'+low+'–$'+high+'</b> after deductible, versus $'+svc.price+' self-pay.</p>'+
       '<p class="small">Illustrative demo figures only — not a coverage guarantee. Exact benefits are always verified before a real visit.</p>';
   }
   html += '<div class="row"><button class="btn btn-primary btn-sm" id="insBook">Book this visit</button>'+
@@ -979,7 +999,7 @@ function startBooking(prefill){
   if(booking.service && booking.provider) booking.step = 3;
   else if(booking.service) booking.step = 2;
   else if(booking.provider) booking.step = 1;
-  renderBooking();
+  renderBooking(true);
   document.getElementById("book").scrollIntoView({behavior:"smooth"});
   toast("Booking started — pick your " + STEP_NAMES[booking.step-1].toLowerCase());
 }
@@ -988,12 +1008,18 @@ function nextDays(n){
   while(out.length<n){ d.setDate(d.getDate()+1); if(d.getDay()!==0) out.push(new Date(d)); }
   return out;
 }
-function fmtDate(d){ return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}); }
+function fmtDate(d){ return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"}); }
 function slotsFor(dateStr, providerId){
   var times=["7:40 AM","8:20 AM","9:00 AM","9:40 AM","10:30 AM","11:15 AM","1:00 PM","1:45 PM","2:30 PM","3:20 PM","4:10 PM","5:00 PM","5:50 PM","6:30 PM"];
   var seed=0, key=dateStr+(providerId||"any");
   for(var i=0;i<key.length;i++) seed=(seed*31+key.charCodeAt(i))%997;
-  return times.filter(function(_,i){ return ((seed+i*7)%5)!==0; });
+  var isSat=/^Sat\b/.test(dateStr);
+  return times.filter(function(t,i){
+    if(((seed+i*7)%5)===0) return false;
+    if(isSat){ var m=t.match(/^(\d+):(\d+)\s(AM|PM)$/); if(!m) return false;
+      var mins=(+m[1]%12)*60+(+m[2])+(m[3]==="PM"?720:0);
+      if(mins<480||mins>840) return false; }
+    return true; });
 }
 function summaryHTML(){
   var s=booking.service?svcById(booking.service):null, p=booking.provider?provById(booking.provider):null;
@@ -1002,31 +1028,38 @@ function summaryHTML(){
     '<span>Provider: '+(p?esc(p.name):"—")+'</span>'+
     '<span>When: '+(booking.date?esc(booking.date)+(booking.time?" at "+esc(booking.time):""):"—")+'</span></div>';
 }
-function renderBooking(){
+function renderBooking(focusHeading){
+  var panelEl=$("#bookPanel"), activeEl=document.activeElement, focusSel=null;
+  if(panelEl&&activeEl&&panelEl.contains(activeEl)){
+    if(activeEl.id) focusSel="#"+activeEl.id;
+    else { var attrs=["data-b-service","data-b-provider","data-b-day","data-b-time"];
+      for(var ai=0;ai<attrs.length;ai++){ var av=activeEl.getAttribute&&activeEl.getAttribute(attrs[ai]);
+        if(av){ focusSel="["+attrs[ai]+'="'+av+'"]'; break; } } }
+  }
   $("#bookSteps").innerHTML = STEP_NAMES.map(function(n,i){
     var cls = (i+1===booking.step)?"active":((i+1<booking.step)?"done":"");
-    return '<span class="step-pill '+cls+'"><span class="n">'+((i+1<booking.step)?"✓":(i+1))+'</span>'+n+'</span>';
+    return '<span class="step-pill '+cls+'"'+(i+1===booking.step?' aria-current="step"':'')+'><span class="n">'+((i+1<booking.step)?"✓":(i+1))+'</span>'+n+'</span>';
   }).join("");
   var panel = $("#bookPanel"), html = "";
   if(booking.step===1){
-    html = '<h3 style="font-size:1.6rem">What do you need?</h3><p class="small">Choose a visit type. Prices are starting-from self-pay demo figures.</p>'+
+    html = '<h3 tabindex="-1" style="font-size:1.6rem">What do you need?</h3><p class="small">Choose a visit type. Prices are starting-from self-pay demo figures.</p>'+
       '<div class="choice-grid">' + SERVICES.map(function(s){
         return '<button class="opt" data-b-service="'+s.id+'" aria-pressed="'+(booking.service===s.id)+'"><span><b>'+esc(s.name)+'</b><br><span class="small">'+s.mins+' min · '+esc(s.cat)+'</span></span><span class="price">from $'+s.price+'</span></button>';
       }).join("") + '</div>';
   } else if(booking.step===2){
-    html = '<h3 style="font-size:1.6rem">Who would you like to see?</h3><p class="small">Continuity matters — rebook the provider who knows you, or take the first available.</p>'+
+    html = '<h3 tabindex="-1" style="font-size:1.6rem">Who would you like to see?</h3><p class="small">Continuity matters — rebook the provider who knows you, or take the first available.</p>'+
       '<div class="choice-grid">' + PROVIDERS.map(function(p){
         return '<button class="opt" data-b-provider="'+p.id+'" aria-pressed="'+(booking.provider===p.id)+'"><span><b>'+esc(p.name)+'</b><br><span class="small">'+esc(p.role)+' · '+esc(p.focus)+'</span></span><span aria-hidden="true">→</span></button>';
       }).join("") + '</div>' + summaryHTML();
   } else if(booking.step===3){
     var days = nextDays(7);
-    html = '<h3 style="font-size:1.6rem">Pick a day &amp; time</h3><p class="small">Demo availability for the next 7 clinic days (closed Sundays). A live clinic syncs with its real schedule.</p>'+
+    html = '<h3 tabindex="-1" style="font-size:1.6rem">Pick a day &amp; time</h3><p class="small">Demo availability for the next 7 clinic days (closed Sundays). A live clinic syncs with its real schedule.</p>'+
       '<div class="choice-grid three" id="dayGrid">' + days.map(function(d){
         var label = fmtDate(d);
         return '<button class="opt" data-b-day="'+esc(label)+'" aria-pressed="'+(booking.date===label)+'"><span><b>'+esc(label)+'</b><br><span class="small">'+slotsFor(label,booking.provider).length+' demo slots</span></span></button>';
       }).join("") + '</div><div id="timeArea"></div>' + summaryHTML();
   } else if(booking.step===4){
-    html = '<h3 style="font-size:1.6rem">Your details</h3><p class="small">Demo only — nothing is stored or sent anywhere until you choose WhatsApp or email handoff on the next step.</p>'+
+    html = '<h3 tabindex="-1" style="font-size:1.6rem">Your details</h3><p class="small">Demo only — nothing is stored or sent anywhere until you choose WhatsApp or email handoff on the next step.</p>'+
       '<form id="bookForm" novalidate><div class="form-grid">'+
       '<label class="f">Full name<input id="bkName" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" value="'+esc(booking.name)+'" required></label>'+
       '<label class="f">Email or mobile<input id="bkContact" type="text" autocomplete="email" placeholder="you@example.com or +1 512…" value="'+esc(booking.contact)+'" required></label>'+
@@ -1040,7 +1073,7 @@ function renderBooking(){
       (booking.notes?"\nNotes: "+booking.notes:"")+
       "\n\nI'd like a website like this for my clinic.";
     html = '<div class="confirm"><span class="big-check" aria-hidden="true">✓</span>'+
-      '<h3 style="font-size:1.8rem">Demo booking confirmed</h3>'+
+      '<h3 tabindex="-1" style="font-size:1.8rem">Demo booking confirmed</h3>'+
       '<p>Reference <span class="ref-code">'+esc(booking.ref)+'</span> · <span class="demo-tag">DEMO</span></p>'+
       '<p><b>'+esc(s.name)+'</b> with <b>'+esc(p.name)+'</b><br>'+esc(booking.date)+' at '+esc(booking.time)+' · '+s.mins+' minutes · from $'+s.price+' self-pay (demo)</p>'+
       '<p class="small">In a live clinic, '+esc(booking.name.split(" ")[0]||"the patient")+' would now receive confirmation and reminders automatically, and the front desk would see this in the schedule. Here, hand the demo booking to Iyanu to start your own build:</p>'+
@@ -1061,7 +1094,7 @@ function renderBooking(){
     b.addEventListener("click", function(){ booking.service=b.getAttribute("data-b-service"); booking.step=2; renderBooking(); });
   });
   Array.prototype.forEach.call(panel.querySelectorAll("[data-b-provider]"), function(b){
-    b.addEventListener("click", function(){ booking.provider=b.getAttribute("data-b-provider"); booking.step=3; renderBooking(); });
+    b.addEventListener("click", function(){ var np=b.getAttribute("data-b-provider"); if(np!==booking.provider) booking.time=null; booking.provider=np; booking.step=3; renderBooking(); });
   });
   Array.prototype.forEach.call(panel.querySelectorAll("[data-b-day]"), function(b){
     b.addEventListener("click", function(){ booking.date=b.getAttribute("data-b-day"); booking.time=null; renderBooking(); });
@@ -1076,27 +1109,48 @@ function renderBooking(){
       b.addEventListener("click", function(){ booking.time=b.getAttribute("data-b-time"); renderBooking(); });
     });
   }
-  var back=$("#bkBack"); if(back) back.addEventListener("click", function(){ booking.step--; renderBooking(); });
+  function saveDetails(){ if(booking.step===4&&$("#bkName")){
+    booking.name=$("#bkName").value; booking.contact=$("#bkContact").value; booking.notes=$("#bkNotes").value; } }
+  if(booking.step===4){ ["#bkName","#bkContact","#bkNotes"].forEach(function(sel){
+    var el=$(sel); if(el) el.addEventListener("input", saveDetails); }); }
+  var back=$("#bkBack"); if(back) back.addEventListener("click", function(){ saveDetails(); booking.step--; renderBooking(); });
   var again=$("#bookAgain"); if(again) again.addEventListener("click", function(){ startBooking({}); });
+  function confirmBooking(){
+    booking.name=$("#bkName").value.trim(); booking.contact=$("#bkContact").value.trim(); booking.notes=$("#bkNotes").value.trim();
+    if(booking.name.length<2){ $("#bkErr").textContent="Please enter your full name."; $("#bkName").setAttribute("aria-invalid","true"); $("#bkName").focus(); return; }
+    $("#bkName").removeAttribute("aria-invalid");
+    if(!validContact(booking.contact)){
+      $("#bkErr").textContent="Enter a valid email address, or a phone number (at least 7 digits, phone characters only), so the clinic can confirm.";
+      $("#bkContact").setAttribute("aria-invalid","true"); $("#bkContact").focus(); return;
+    }
+    $("#bkContact").removeAttribute("aria-invalid");
+    booking.ref = "NG-DEMO-" + (Math.random().toString(36).slice(2,7).toUpperCase()+"00000").slice(0,5);
+    booking.step=5; renderBooking(true); toast("Demo booking confirmed: "+booking.ref);
+    panel.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  var bookFormEl=$("#bookForm");
+  if(bookFormEl) bookFormEl.addEventListener("submit", function(e){ e.preventDefault(); confirmBooking(); });
   var next=$("#bkNext");
   if(next) next.addEventListener("click", function(){
     var err=$("#bkStepErr");
     if(booking.step===1 && !booking.service){ err.textContent="Choose a service to continue."; return; }
     if(booking.step===2 && !booking.provider){ err.textContent="Choose a provider — or First available."; return; }
-    if(booking.step===3 && (!booking.date || !booking.time)){ err.textContent="Pick a day, then a time."; return; }
-    if(booking.step===4){
-      booking.name=$("#bkName").value.trim(); booking.contact=$("#bkContact").value.trim(); booking.notes=$("#bkNotes").value.trim();
-      if(booking.name.length<2){ $("#bkErr").textContent="Please enter your full name."; $("#bkName").focus(); return; }
-      if(booking.contact.indexOf("@")<1 && booking.contact.replace(/\D/g,"").length<7){
-        $("#bkErr").textContent="Enter a valid email or mobile number so the clinic can confirm."; $("#bkContact").focus(); return;
+    if(booking.step===3){
+      if(!booking.date || !booking.time){ err.textContent="Pick a day, then a time."; return; }
+      if(slotsFor(booking.date, booking.provider).indexOf(booking.time)<0){
+        booking.time=null; renderBooking();
+        var e2=$("#bkStepErr"); if(e2) e2.textContent="That time is not available with this provider — please pick another time.";
+        var firstSlot=panel.querySelector("[data-b-time]"); if(firstSlot) firstSlot.focus();
+        return;
       }
-      booking.ref = "NG-DEMO-" + Math.random().toString(36).slice(2,7).toUpperCase();
-      booking.step=5; renderBooking(); toast("Demo booking confirmed: "+booking.ref);
-      panel.scrollIntoView({behavior:"smooth",block:"center"});
-      return;
     }
+    if(booking.step===4){ confirmBooking(); return; }
     booking.step++; renderBooking();
   });
+  if(focusHeading){ var hd=panel.querySelector("h3"); if(hd) hd.focus(); }
+  else if(focusSel){ var fe=panel.querySelector(focusSel);
+    if(fe) fe.focus();
+    else { var hd2=panel.querySelector("h3"); if(hd2) hd2.focus(); } }
 }
 renderBooking();
 
@@ -1151,8 +1205,8 @@ function renderPlans(){
     });
   });
 }
-$("#billMonthly").addEventListener("click", function(){ billing="monthly"; renderPlans(); });
-$("#billAnnual").addEventListener("click", function(){ billing="annual"; renderPlans(); });
+$("#billMonthly").addEventListener("click", function(){ billing="monthly"; $("#planResult").innerHTML=""; renderPlans(); });
+$("#billAnnual").addEventListener("click", function(){ billing="annual"; $("#planResult").innerHTML=""; renderPlans(); });
 renderPlans();
 
 /* ---------- RETENTION JOURNEYS ---------- */
@@ -1178,16 +1232,18 @@ renderRetention();
 /* reminder form */
 (function(){
   var d = new Date(); d.setDate(d.getDate()+30);
-  var iso = d.toISOString().slice(0,10);
-  var input = $("#remDate"); input.min = new Date().toISOString().slice(0,10); input.value = iso;
+  var input = $("#remDate"); input.min = localDateStr(new Date()); input.value = localDateStr(d);
 })();
 $("#remForm").addEventListener("submit", function(e){
   e.preventDefault();
   var type=$("#remType").value, date=$("#remDate").value, name=$("#remName").value.trim(), contact=$("#remContact").value.trim();
   var err=$("#remErr");
-  if(!date){ err.textContent="Choose a reminder date."; return; }
-  if(name.length<2){ err.textContent="Please enter your name."; return; }
-  if(contact.indexOf("@")<1 && contact.replace(/\D/g,"").length<7){ err.textContent="Enter a valid email or phone for the reminder."; return; }
+  if(!date){ err.textContent="Choose a reminder date."; $("#remDate").focus(); return; }
+  if(date < localDateStr(new Date())){ err.textContent="Choose a reminder date that is today or in the future — past dates cannot be scheduled."; $("#remDate").setAttribute("aria-invalid","true"); $("#remDate").focus(); return; }
+  $("#remDate").removeAttribute("aria-invalid");
+  if(name.length<2){ err.textContent="Please enter your name."; $("#remName").focus(); return; }
+  if(!validContact(contact)){ err.textContent="Enter a valid email address, or a phone number (at least 7 digits, phone characters only), for the reminder."; $("#remContact").setAttribute("aria-invalid","true"); $("#remContact").focus(); return; }
+  $("#remContact").removeAttribute("aria-invalid");
   err.textContent="";
   var nice = new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
   var msg="Hi Iyanu, I set a DEMO care reminder on the Private Clinic website.\nType: "+type+"\nDate: "+nice+"\nName: "+name+"\nContact: "+contact+"\n\nI'd like reminders like this for my clinic's patients.";
@@ -1239,7 +1295,7 @@ function botReply(qRaw){
   } else if(/refill|prescription|medication|reminder|follow/.test(q)){
     r = "The retention system sends follow-up, annual-check and refill reminders automatically. See how each journey works — and set a demo reminder — in <a href='#retention'>Reminders</a>.";
   } else if(/provider|doctor|team|who/.test(q)){
-    r = "Six sample demo providers are listed under <a href='#providers'>Providers</a> — family medicine, internal medicine, women's health and more. A live site carries your real team.";
+    r = "Five sample demo providers are listed under <a href='#providers'>Providers</a> — family medicine, internal medicine, women's health and more. A live site carries your real team.";
   } else if(/hour|open|where|location|address|parking/.test(q)){
     r = "Demo hours: Mon–Fri 7am–7pm, Sat 8am–2pm, closed Sundays. Demo address: 1200 Congress Ave, Austin, TX. (Sample details — your live site shows your real location.)";
   } else if(/build|website|buy|sale|clinic owner|revenue/.test(q)){

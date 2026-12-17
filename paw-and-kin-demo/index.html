@@ -238,8 +238,9 @@ form.inquiry{display:grid;gap:16px}
 .closing .paw-big{color:var(--mint);display:grid;place-items:center;margin-bottom:20px}
 .closing h2{max-width:44rem;margin:14px auto 18px}
 .closing p{color:var(--muted);max-width:34rem;margin:0 auto 30px}
-footer.site{border-top:1px solid var(--line);background:#0a181c;padding:52px 0 120px}
+footer.site{border-top:1px solid var(--line);background:#0a181c;padding:52px 0 calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(min-width:960px){footer.site{padding-bottom:52px}}
+@media(max-width:959px){body{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 .foot-grid{display:grid;gap:32px}
 @media(min-width:860px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr}}
 footer h4{letter-spacing:.2em;font-size:.72rem;text-transform:uppercase;color:var(--rust);margin:0 0 14px}
@@ -258,8 +259,8 @@ footer ul a:hover{color:var(--mint)}
 /* bag drawer */
 .overlay{position:fixed;inset:0;background:rgba(5,14,17,.68);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
 .overlay.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:var(--bg2);z-index:90;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;border-left:1px solid var(--line2)}
-.drawer.open{transform:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:var(--bg2);z-index:90;transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;display:flex;flex-direction:column;border-left:1px solid var(--line2)}
+.drawer.open{transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
 .drawer-head h3{margin:0;font-size:1.25rem}
 .drawer-head p{margin:2px 0 0;color:var(--faint);font-size:.82rem}
@@ -700,12 +701,12 @@ footer ul a:hover{color:var(--mint)}
 <div class="sticky-cta">
   <a class="btn btn-rust" href="#shop">Shop essentials</a>
   <a class="btn btn-ghost" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Paw%20%26%20Kin%20demo." target="_blank" rel="noopener">WhatsApp</a>
-  <button class="btn btn-mint sticky-chat" id="stickyChat" type="button" aria-label="Ask Paw and Kin automated assistant">Ask</button>
+  <button class="btn btn-mint sticky-chat" id="stickyChat" type="button" aria-label="Ask Paw and Kin automated assistant" aria-expanded="false" aria-controls="chatPanel">Ask</button>
 </div>
 
 <!-- bag drawer -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle" aria-hidden="true">
+<aside class="drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle" aria-hidden="true" inert>
   <div class="drawer-head">
     <div><h3 id="bagTitle">Your demo bag</h3><p>Sample prices in USD · no payment is taken</p></div>
     <button class="icon-btn" id="closeBag" aria-label="Close bag">✕</button>
@@ -791,7 +792,7 @@ menuBtn.addEventListener("click", function(){
   menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 });
 $all("a", mobileNav).forEach(function(a){ a.addEventListener("click", function(){
-  mobileNav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false");
+  mobileNav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); menuBtn.setAttribute("aria-label","Open menu");
 });});
 
 /* ---------- product catalogue (demo, sample USD) ---------- */
@@ -900,7 +901,7 @@ function renderBag(){
   $("#demoCheckout").style.opacity = ids.length === 0 ? ".45" : "1";
 }
 function addToBag(id, openAfter){
-  bag[id] = (bag[id] || 0) + 1;
+  bag[id] = Math.min(99, (bag[id] || 0) + 1);
   $("#bagConfirm").classList.remove("show");
   renderBag();
   toast(byId[id].name + " added to your demo bag ✓");
@@ -914,20 +915,31 @@ grid.addEventListener("click", function(e){
 });
 $("#bagBody").addEventListener("click", function(e){
   var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
-  if(inc){ bag[inc.getAttribute("data-inc")]++; }
-  if(dec){ var id = dec.getAttribute("data-dec"); bag[id]--; if(bag[id] <= 0) delete bag[id]; }
+  var focusSel = null;
+  if(inc){ var incId = inc.getAttribute("data-inc"); bag[incId] = Math.min(99, bag[incId] + 1); focusSel = '[data-inc="' + incId + '"]'; }
+  if(dec){ var id = dec.getAttribute("data-dec"); bag[id]--; if(bag[id] <= 0) delete bag[id]; else focusSel = '[data-dec="' + id + '"]'; }
   if(rem){ delete bag[rem.getAttribute("data-remove")]; toast("Removed from demo bag."); }
-  if(inc || dec || rem){ $("#bagConfirm").classList.remove("show"); renderBag(); }
+  if(inc || dec || rem){
+    $("#bagConfirm").classList.remove("show"); renderBag();
+    var target = focusSel ? $(focusSel, $("#bagBody")) : null;
+    (target || $("#closeBag")).focus();
+  }
 });
-function openBag(){
+var bagOpener = null;
+function openBag(opener){
+  if(opener) bagOpener = opener;
+  else if(document.activeElement && !drawer.contains(document.activeElement)) bagOpener = document.activeElement;
+  drawer.removeAttribute("inert");
   drawer.classList.add("open"); overlay.classList.add("open");
   drawer.setAttribute("aria-hidden","false"); $("#closeBag").focus();
 }
 function closeBag(){
+  var target = (bagOpener && document.contains(bagOpener)) ? bagOpener : $("#openBag");
+  target.focus();
   drawer.classList.remove("open"); overlay.classList.remove("open");
-  drawer.setAttribute("aria-hidden","true"); $("#openBag").focus();
+  drawer.setAttribute("aria-hidden","true"); drawer.setAttribute("inert","");
 }
-$("#openBag").addEventListener("click", openBag);
+$("#openBag").addEventListener("click", function(){ openBag(this); });
 $("#closeBag").addEventListener("click", closeBag);
 overlay.addEventListener("click", closeBag);
 $("#clearBag").addEventListener("click", function(){
@@ -946,9 +958,10 @@ $("#demoCheckout").addEventListener("click", function(){
 renderBag();
 
 /* ---------- product modal ---------- */
-var modal = $("#productModal"), modalId = null;
+var modal = $("#productModal"), modalId = null, modalOpener = null;
 function openModal(id){
   var p = byId[id]; modalId = id;
+  if(document.activeElement && !modal.contains(document.activeElement)) modalOpener = document.activeElement;
   $("#modalCat").textContent = p.cat;
   var tile = $("#modalTile"); tile.style.background = p.bg; tile.innerHTML = ICONS[p.icon];
   $("#modalTitle").textContent = p.name;
@@ -958,12 +971,31 @@ function openModal(id){
   $("#modalPrice").innerHTML = money(p.price) + "<small>SAMPLE USD</small>";
   modal.classList.add("open"); $("#closeModal").focus();
 }
-function closeModal(){ modal.classList.remove("open"); }
-$("#closeModal").addEventListener("click", closeModal);
+function closeModal(returnFocus){
+  modal.classList.remove("open");
+  if(returnFocus !== false && modalOpener && document.contains(modalOpener)) modalOpener.focus();
+}
+$("#closeModal").addEventListener("click", function(){ closeModal(); });
 modal.addEventListener("click", function(e){ if(e.target === modal) closeModal(); });
-$("#modalAdd").addEventListener("click", function(){ if(modalId){ closeModal(); addToBag(modalId, true); } });
+$("#modalAdd").addEventListener("click", function(){ if(modalId){ var opener = modalOpener; closeModal(false); bagOpener = opener; addToBag(modalId, true); } });
 document.addEventListener("keydown", function(e){
-  if(e.key === "Escape"){ closeModal(); if(drawer.classList.contains("open")) closeBag(); closeChat(); }
+  if(e.key === "Escape"){
+    if(modal.classList.contains("open")) closeModal();
+    else if(drawer.classList.contains("open")) closeBag();
+    else if(chatPanel.classList.contains("open")) closeChat(true);
+    else if(mobileNav.classList.contains("open")){ mobileNav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); menuBtn.setAttribute("aria-label","Open menu"); menuBtn.focus(); }
+    return;
+  }
+  if(e.key !== "Tab") return;
+  var container = modal.classList.contains("open") ? modal : (drawer.classList.contains("open") ? drawer : null);
+  if(!container) return;
+  var focusables = $all('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', container)
+    .filter(function(el){ return el.getClientRects().length > 0 || el === document.activeElement; });
+  if(!focusables.length) return;
+  var first = focusables[0], last = focusables[focusables.length - 1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  else if(!container.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
 });
 
 /* ---------- fit checker ---------- */
@@ -1033,12 +1065,18 @@ $("#inquiryForm").addEventListener("submit", function(e){
   var consent = $("#fConsent").checked;
   var err = $("#formError");
   var problems = [];
-  if(!name) problems.push("your name");
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push("a valid email");
+  var emailOk = /^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/.test(email)
+    && email.indexOf("..") === -1 && email.charAt(0) !== "." && email.split("@")[0].slice(-1) !== ".";
+  if(name.length < 2) problems.push("your name (at least 2 characters)");
+  if(!emailOk) problems.push("a valid email");
   if(!consent) problems.push("the understanding checkbox");
+  $("#fName").setAttribute("aria-invalid", name.length < 2 ? "true" : "false");
+  $("#fEmail").setAttribute("aria-invalid", emailOk ? "false" : "true");
+  $("#fConsent").setAttribute("aria-invalid", consent ? "false" : "true");
   if(problems.length){
     err.textContent = "Please add " + problems.join(", ") + " so your preview is complete.";
-    err.classList.add("show"); err.scrollIntoView({behavior:"smooth", block:"center"});
+    err.classList.add("show");
+    (name.length < 2 ? $("#fName") : (!emailOk ? $("#fEmail") : $("#fConsent"))).focus();
     return;
   }
   err.classList.remove("show");
@@ -1080,7 +1118,7 @@ function botAnswer(q){
     return "The companion shop shows 12 demo essentials for dogs, cats and small pets — nutrition, walk & travel, play, and care & rest — with sample USD prices. Try the search and filters, and add items to the demo bag to see totals work.";
   if(s.indexOf("website") !== -1 || s.indexOf("business") !== -1 || s.indexOf("build") !== -1 || s.indexOf("cost") !== -1)
     return "This demo was rebuilt by Iyanu David Digital Revenue System — bring customers back, earn more. For a website like this (working shop, forms and follow-up), message Iyanu on WhatsApp below or see the portfolio in the footer and ask for a Free Revenue Audit.";
-  if(s.indexOf("hello") !== -1 || s.indexOf("hi") !== -1)
+  if(/\b(hello|hi|hey)\b/.test(s))
     return "Hello, and welcome to Paw & Kin. Ask me about puppy matching, the demo essentials, or getting a website like this for your business.";
   return "I can help with puppy matching, the demo essentials, or a website like this for your business. For anything else, Iyanu replies personally on WhatsApp — use the green button below.";
 }
@@ -1089,25 +1127,32 @@ function ask(q){
   addMsg(q, "user");
   setTimeout(function(){ addMsg(botAnswer(q), "bot"); }, 350);
 }
-function openChat(){
-  chatPanel.classList.add("open"); chatFab.setAttribute("aria-expanded","true");
+var chatOpener = null;
+function setChatExpanded(open){
+  chatFab.setAttribute("aria-expanded", open ? "true" : "false");
+  if(stickyChat) stickyChat.setAttribute("aria-expanded", open ? "true" : "false");
+}
+function openChat(opener){
+  if(opener) chatOpener = opener;
+  chatPanel.classList.add("open"); setChatExpanded(true);
   if(!greeted){
     greeted = true;
     addMsg("Hi, I'm the Paw & Kin automated assistant. This is a demo store, so I answer from the page — for a human, Iyanu is on WhatsApp below. What would you like to know?", "bot");
   }
   $("#chatInput").focus();
 }
-function closeChat(){
-  chatPanel.classList.remove("open"); chatFab.setAttribute("aria-expanded","false");
+function closeChat(returnFocus){
+  chatPanel.classList.remove("open"); setChatExpanded(false);
+  if(returnFocus && chatOpener && document.contains(chatOpener)) chatOpener.focus();
 }
 chatFab.addEventListener("click", function(){
-  if(chatPanel.classList.contains("open")) closeChat(); else openChat();
+  if(chatPanel.classList.contains("open")) closeChat(true); else openChat(this);
 });
 var stickyChat = $("#stickyChat");
 if(stickyChat) stickyChat.addEventListener("click", function(){
-  if(chatPanel.classList.contains("open")) closeChat(); else openChat();
+  if(chatPanel.classList.contains("open")) closeChat(true); else openChat(this);
 });
-$("#closeChat").addEventListener("click", closeChat);
+$("#closeChat").addEventListener("click", function(){ closeChat(true); });
 $("#chatQuick").addEventListener("click", function(e){
   var b = e.target.closest("[data-q]"); if(b) ask(b.getAttribute("data-q"));
 });

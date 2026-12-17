@@ -111,7 +111,7 @@ td.price{font-weight:800;color:var(--navy);white-space:nowrap}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
 .plan{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:26px}
 .plan.featured{border-color:var(--teal);box-shadow:var(--shadow);position:relative}
-.plan .badge{position:absolute;top:-13px;left:22px;background:var(--teal);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.plan .badge{position:absolute;top:-13px;left:22px;background:var(--teal-dark);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
 .plan h3{font-size:1.25rem;color:var(--navy)}
 .plan .amount{font-family:"Source Serif 4",serif;font-size:2rem;font-weight:700;color:var(--navy);margin:10px 0 2px}
 .plan .amount small{font-size:.9rem;color:var(--muted);font-family:"Public Sans",sans-serif;font-weight:600}
@@ -148,7 +148,7 @@ details p{margin:0;padding:0 20px 18px;color:var(--muted);font-size:.95rem}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .jobs{display:flex;flex-wrap:wrap;gap:8px}
 .job-chip{border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:9px 15px;font-weight:600;font-size:.88rem;cursor:pointer}
-.job-chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.job-chip[aria-pressed="true"]{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
 .summary-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:26px}
 .summary-card h3{font-size:1.3rem;margin-bottom:12px}
 .summary-card pre{white-space:pre-wrap;font-family:"Public Sans",sans-serif;font-size:.94rem;line-height:1.65;background:rgba(7,24,43,.55);border-radius:12px;padding:18px;margin:0 0 18px;color:#e6f2fa;min-height:180px}
@@ -400,16 +400,12 @@ dialog::backdrop{background:rgba(7,24,43,.6)}
             <input id="fContact" type="text" placeholder="e.g. alex@example.com or +1 555 010 2030" autocomplete="email">
           </div>
           <div class="field">
-            <label for="fContact">Your email or phone</label>
-            <input id="fContact" type="text" placeholder="e.g. alex@example.com or +1 555 010 2030" autocomplete="email">
-          </div>
-          <div class="field">
             <label for="fService">Service</label>
             <select id="fService"></select>
           </div>
           <div class="field">
             <label>Jobs to include</label>
-            <div class="jobs" id="jobChips" role="group" aria-label="Jobs to include"></div>
+            <div class="jobs" id="jobChips" role="group" aria-label="Jobs to include" tabindex="-1"></div>
           </div>
           <div class="field-row">
             <div class="field">
@@ -434,6 +430,7 @@ dialog::backdrop{background:rgba(7,24,43,.6)}
             <label for="fNotes">Anything else?</label>
             <textarea id="fNotes" placeholder="Access notes, parts you already have, photos you could share…"></textarea>
           </div>
+          <button class="btn btn-navy" type="submit">Check inquiry</button>
         </form>
         <div class="summary-card">
           <h3>Your demo job summary</h3>
@@ -442,8 +439,7 @@ dialog::backdrop{background:rgba(7,24,43,.6)}
           <a class="btn btn-ghost" id="waBtn" href="https://wa.me/2347040542213" target="_blank" rel="noopener">Optional: message Iyanu on WhatsApp</a>
           <p style="font-size:.86rem;color:#b9cfdf;margin:12px 0 0">The demo itself sends nothing. That WhatsApp button is separate — it opens a real chat with Iyanu (the designer) with this summary prefilled, only if you choose to tap it.</p>
           <p class="copy-status" id="copyStatus" role="status"></p>
-          <p id="inquiryError" role="alert" style="display:none;color:#fecaca;font-weight:700;font-size:.9rem;margin:10px 0 0"></p>
-          <p id="inquiryError" role="alert" style="display:none;color:#fecaca;font-weight:700;font-size:.9rem;margin:10px 0 0"></p>
+                    <p id="inquiryError" role="alert" style="display:none;color:#fecaca;font-weight:700;font-size:.9rem;margin:10px 0 0"></p>
           <p style="font-size:.86rem;color:#b9cfdf;margin:0">On a live site this summary would land in the business inbox with follow-up automation attached — the customer hears back fast, and hears again next season.</p>
         </div>
       </div>
@@ -641,33 +637,15 @@ function updateSummary(){
 }
 renderJobs();updateSummary();
 
-function validateInquiry(){
-  var nameEl=document.getElementById('fName'),contactEl=document.getElementById('fContact');
-  var jobs=Object.keys(selectedJobs).filter(function(k){return selectedJobs[k];});
-  var contact=contactEl.value.trim();
-  var contactOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)||contact.replace(/\D/g,'').length>=7;
-  var problems=[];
-  if(nameEl.value.trim().length<2)problems.push('your name');
-  if(!contactOk)problems.push('a valid email or phone number');
-  if(!jobs.length)problems.push('at least one job ticked above');
-  nameEl.setAttribute('aria-invalid',nameEl.value.trim().length<2?'true':'false');
-  contactEl.setAttribute('aria-invalid',contactOk?'false':'true');
-  var err=document.getElementById('inquiryError');
-  if(problems.length){
-    err.textContent='Please add '+problems.join(', ')+' before handing this brief over — nothing has been sent.';
-    err.style.display='block';
-    (nameEl.value.trim().length<2?nameEl:(!contactOk?contactEl:document.getElementById('jobChips'))).focus();
-    return false;
-  }
-  err.textContent='';err.style.display='none';return true;
-}
-document.getElementById('waBtn').addEventListener('click',function(e){if(!validateInquiry())e.preventDefault();});
 
 function validateInquiry(){
   var nameEl=document.getElementById('fName'),contactEl=document.getElementById('fContact');
   var jobs=Object.keys(selectedJobs).filter(function(k){return selectedJobs[k];});
   var contact=contactEl.value.trim();
-  var contactOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)||contact.replace(/\D/g,'').length>=7;
+  var emailOk=/^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/.test(contact)&&contact.indexOf('..')===-1&&contact.charAt(0)!=='.'&&contact.split('@')[0].slice(-1)!=='.';
+  var phoneDigits=contact.replace(/\D/g,'');
+  var phoneOk=/^\+?[0-9][0-9\s().-]*$/.test(contact)&&phoneDigits.length>=7&&phoneDigits.length<=15;
+  var contactOk=emailOk||phoneOk;
   var problems=[];
   if(nameEl.value.trim().length<2)problems.push('your name');
   if(!contactOk)problems.push('a valid email or phone number');
@@ -686,7 +664,6 @@ function validateInquiry(){
 document.getElementById('waBtn').addEventListener('click',function(e){if(!validateInquiry())e.preventDefault();});
 document.getElementById('copyBtn').addEventListener('click',function(){
   if(!validateInquiry())return;
-  if(!validateInquiry())return;
   var status=document.getElementById('copyStatus');
   function done(){status.textContent='Copied — paste it anywhere to see the demo summary.';}
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -697,7 +674,12 @@ document.getElementById('copyBtn').addEventListener('click',function(){
     document.body.removeChild(ta);
   }
 });
-document.getElementById('inquiryForm').addEventListener('submit',function(e){e.preventDefault();validateInquiry();});
+document.getElementById('inquiryForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!validateInquiry())return;
+  updateSummary();
+  document.getElementById('copyStatus').textContent='Looks complete — copy the summary or message Iyanu on WhatsApp when ready. Nothing was sent.';
+});
 </script>
 
 <!-- Revenue System concept CTA + automated assistant (preset answers only; nothing is sent by this page) -->

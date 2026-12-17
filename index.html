@@ -1677,6 +1677,7 @@ summary:focus-visible,.filter:focus-visible,.chat-chip:focus-visible,.side-nav a
 .search-item span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
 .search-item:hover,.search-item.active{background:var(--chip)}
 .search-empty{padding:22px 18px;color:var(--muted)}
+.search-count{padding:12px 8px 0;color:var(--muted);font-size:13.5px;margin:0}
 .int-card .proof-line{color:var(--ink);font-weight:650}
 .int-card .proof-line a{font-weight:800}
 .path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
@@ -1771,6 +1772,7 @@ summary:focus-visible,.filter:focus-visible,.chat-chip:focus-visible,.side-nav a
 .reading-progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--emerald,#10B981);z-index:390;pointer-events:none}
 .back-top{position:fixed;right:18px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:71;width:50px;height:50px;border-radius:50%;border:2px solid var(--mint,#6EE7B7);background:#0B2545;color:#6EE7B7;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.35);display:none;place-items:center}
 .back-top.show{display:grid}
+.back-top:focus-visible{outline:3px solid var(--mint,#6EE7B7);outline-offset:3px;border-radius:50%}
 img[loading="lazy"]:not(.img-loaded){background:linear-gradient(100deg,rgba(11,37,69,.08) 40%,rgba(110,231,183,.18) 50%,rgba(11,37,69,.08) 60%);background-size:200% 100%;animation:skel 1.4s linear infinite}
 @keyframes skel{to{background-position:-200% 0}}
 @media(max-width:760px){
@@ -2528,6 +2530,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
 <!-- OPTIONAL WELCOME / FREE AUDIT FORM: the site is fully open — this dialog
      only opens when a visitor chooses a "Tell us about your business" CTA.
      No entry wall, no forced sign-up, no account or password. Submitting
@@ -6457,7 +6460,7 @@ Your browser does not support embedded video. <a data-dup-href="demo-ai-peakform
 <p class="lead" style="margin-top:12px">Put in a real project price. See what membership saves you — and whether the plan pays for itself.</p>
 <div class="member-calc">
 <div class="builder" style="margin:0">
-<div class="field"><label for="mcPrice">Project price before member discount ($)</label><input id="mcPrice" type="number" min="0" value="2000" inputmode="decimal"></div>
+<div class="field"><label for="mcPrice">Project price before member discount ($)</label><input id="mcPrice" type="number" min="250" max="5000" value="2000" inputmode="decimal"></div>
 <div class="field"><label for="mcCount">Projects like this per year</label><input id="mcCount" type="number" min="1" max="52" value="2" inputmode="numeric"></div>
 <div class="field"><label for="mcPlan">Membership plan</label>
 <select id="mcPlan">
@@ -9403,7 +9406,7 @@ Tagline: Bring customers back. Earn more.</textarea>
 <div><label for="demoFIndustry">Industry</label><select id="demoFIndustry"><option value="">All industries</option></select></div>
 <div><label for="demoFGoal">Goal</label><select id="demoFGoal"><option value="">All goals</option></select></div>
 <div><label for="demoFService">Service type</label><select id="demoFService"><option value="">All services</option></select></div>
-<div><label for="demoFPrice">Price</label><select id="demoFPrice"><option value="">Any price</option><option value="0-400">Up to $400</option><option value="401-500">$401 – $500</option><option value="501-750">$501 – $750</option><option value="751-1500">$751 – $1,500</option><option value="1501-2500">$1,501 – $2,500</option><option value="2501-999999">$2,500+</option></select></div>
+<div><label for="demoFPrice">Price</label><select id="demoFPrice"><option value="">Any price</option><option value="0-400">Up to $400</option><option value="401-500">$401 – $500</option><option value="501-750">$501 – $750</option><option value="751-1500">$751 – $1,500</option><option value="1501-2499">$1,501 – $2,499</option><option value="2500-999999">$2,500+</option></select></div>
 </div>
 </div>
 <p class="demo-count" id="demoCount" aria-live="polite"></p>
@@ -10379,7 +10382,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <p id="pcScoreText"></p>
 <p id="pcScoreCost" style="color:var(--mint);font-weight:750"></p></div>
 </div>
-<h3 style="margin-top:28px">Your top money leaks — and the paid fix for each</h3>
+<h3 style="margin-top:28px" id="pcLeaksHeading">Your top money leaks — and the paid fix for each</h3>
 <div id="pcLeaks"></div>
 <p class="copy-msg" id="pcBSaveMsg" role="status" style="margin-top:18px"></p>
 <div class="gate-fallback" id="pcBFallback" hidden>
@@ -10770,7 +10773,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <div class="search-row">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
 <label for="searchInput" style="position:absolute;left:-9999px">Search pages, services, portfolio and blog</label>
-<input id="searchInput" type="search" placeholder="Search pages, services, portfolio, blog…" autocomplete="off" enterkeyhint="search">
+<input id="searchInput" type="search" placeholder="Search pages, services, portfolio, blog…" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
 <button class="search-close" id="searchClose" type="button" aria-label="Close search">×</button>
 </div>
 <p class="search-hint">Try “clinic”, “Stripe”, “win-back”, “CarKit” — ↑ ↓ to move, Enter to open, Esc to close. Shortcut: Ctrl/⌘ K or /</p>
@@ -11236,7 +11239,7 @@ window.__RS_DATA={SERVICES:SERVICES,SERVICE_PROOF:SERVICE_PROOF,PORTFOLIO:PORTFO
 var EMAIL = SITE_CONFIG.email;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function $(id){return document.getElementById(id);}
-function moneyFmt(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function moneyFmt(n){n=Number(n);if(!isFinite(n))n=0;return "$"+Math.round(n).toLocaleString("en-US");}
 
 /* ---------- navigation + entry gate ---------- */
 var PAGES=[
@@ -11591,17 +11594,18 @@ document.querySelectorAll("[data-scratch]").forEach(function(t){
 
 /* ---------- revenue calculator ---------- */
 function calc(){
- var past=Math.max(0,parseFloat($("calcPast").value)||0),
-     aov=Math.max(0,parseFloat($("calcAov").value)||0),
-     rate=parseFloat($("calcRate").value)||0,
-     freq=Math.max(1,parseFloat($("calcFreq").value)||1),
-     returning=past*rate/100, first=returning*aov, year=first*freq;
+ var past=Math.round(Math.min(10000000,Math.max(0,parseFloat($("calcPast").value)||0))),
+     aov=Math.min(1000000,Math.max(0,parseFloat($("calcAov").value)||0)),
+     rate=Math.min(100,Math.max(0,parseFloat($("calcRate").value)||0)),
+     freq=Math.min(52,Math.max(1,parseFloat($("calcFreq").value)||1)),
+     returning=(past>0&&rate>0)?Math.min(past,Math.max(1,Math.round(past*rate/100))):0,
+     first=returning*aov, year=first*freq;
  $("calcRateLabel").textContent=rate+"%";
  $("calcBig").textContent=moneyFmt(year);
- $("calcReturning").textContent=Math.round(returning).toLocaleString("en-US");
+ $("calcReturning").textContent=returning.toLocaleString("en-US");
  $("calcFirst").textContent=moneyFmt(first);
  $("calcYear").textContent=moneyFmt(year);
- $("calcSentence").textContent="If "+Math.round(returning).toLocaleString("en-US")+" of your "+past.toLocaleString("en-US")+" past customers return and spend "+moneyFmt(aov)+" "+(freq===1?"once":freq+" times")+" a year…";
+ $("calcSentence").textContent="If "+returning.toLocaleString("en-US")+" of your "+past.toLocaleString("en-US")+" past customers return and spend "+moneyFmt(aov)+" "+(freq===1?"once":freq+" times")+" a year…";
 }
 ["calcPast","calcAov","calcRate","calcFreq"].forEach(function(id){$(id).addEventListener("input",calc);});
 calc();
@@ -11722,7 +11726,7 @@ function serviceById(id){return SERVICES.filter(function(s){return s.id===id;})[
 /* ---------- portfolio / counters / before-after ---------- */
 $("repoGrid").innerHTML=PORTFOLIO.map(function(r){
  var ext=/^https?:/.test(r.live);
- return '<article class="repo"><div class="repo-head"><span class="owner">iyanu-david /</span><span class="name">'+esc(r.repo)+'</span>'+(r.tag?'<span class="tag-ph">'+esc(r.tag)+'</span>':r.liveWork?'<span class="tag-ok">Live work</span>':'<span class="tag-ph">Sample</span>')+'</div>'+
+ return '<article class="repo" id="repo-'+esc(r.repo)+'" style="scroll-margin-top:92px"><div class="repo-head"><span class="owner">iyanu-david /</span><span class="name">'+esc(r.repo)+'</span>'+(r.tag?'<span class="tag-ph">'+esc(r.tag)+'</span>':r.liveWork?'<span class="tag-ok">Live work</span>':'<span class="tag-ph">Sample</span>')+'</div>'+
  "<h3>"+esc(r.title)+"</h3><p>"+esc(r.desc)+'</p><p class="result"><span>'+(r.liveWork?"See it live":"Result it achieved")+'</span>'+esc(r.result)+"</p>"+
  '<div class="repo-meta"><span><span class="dot"></span>'+esc(r.cat)+"</span>"+r.meta.map(function(m){return "<span>"+esc(m)+"</span>";}).join("")+"</div>"+
  '<a class="btn btn-ghost btn-sm" href="'+esc(r.live)+'"'+(ext?' target="_blank" rel="noopener"':' data-nav="'+esc(r.live.replace("#",""))+'"'+(r.scroll?' data-scroll="'+esc(r.scroll)+'"':''))+'>'+esc(r.liveLabel)+" →</a>"+(r.source?' <a class="btn btn-ghost btn-sm" href="'+esc(r.source)+'" target="_blank" rel="noopener">GitHub source →</a>':"")+"</article>";
@@ -12077,18 +12081,25 @@ $("memberForm").addEventListener("submit",function(e){
 /* ---------- membership 30% savings calculator ---------- */
 function memberCalc(){
  if(!$("mcPrice"))return;
- var price=Math.max(0,parseFloat($("mcPrice").value)||0),
-     count=Math.max(1,parseFloat($("mcCount").value)||1),
+ var price=Math.min(5000,Math.max(250,parseFloat($("mcPrice").value)||250)),
+     count=Math.min(52,Math.max(1,Math.round(parseFloat($("mcCount").value)||1))),
      planEl=$("mcPlan"),plan=parseFloat(planEl.value)||1000,
      per=price*0.30,saving=per*count,net=saving-plan;
+ if(!isFinite(plan)||plan<=0)plan=1000;
  $("mcSaving").textContent=moneyFmt(saving);
  $("mcMemberPrice").textContent=moneyFmt(price*0.70);
  $("mcPerProject").textContent=moneyFmt(per);
  $("mcPlanCost").textContent=moneyFmt(plan);
  $("mcNet").textContent=(net<0?"−":"")+moneyFmt(Math.abs(net));
+ var onYearly=planEl.value==="1000";
+ var oneMore=saving+per>=plan;
  $("mcVerdict").textContent=net>=0?
   "Membership pays for itself and leaves you "+moneyFmt(net)+" ahead — before priority support, exclusive resources and the community.":
-  "At this volume the discount covers "+moneyFmt(saving)+" of the "+moneyFmt(plan)+" membership. One more project — or the Yearly plan — puts you ahead, and you still get priority support, resources and community.";
+  "At this volume the discount covers "+moneyFmt(saving)+" of the "+moneyFmt(plan)+" membership. "+
+  (oneMore?"One more project puts you ahead":
+   onYearly?"More projects at this price put you ahead":
+   "More projects at this price — or the Yearly plan — put you ahead")+
+  ", and you still get priority support, resources and community.";
  var opt=planEl.options[planEl.selectedIndex];
  if($("mcJoin")&&opt)$("mcJoin").dataset.plan=opt.dataset.label||"";
 }
@@ -12198,9 +12209,9 @@ function quizSummaryText(){
   "Recommended first moves: "+r.recs.join("; ")+"\n\nPlease review my report and tell me my first fix.";
 }
 function buildQuizReport(){
- var past=Math.max(0,parseFloat($("qPast").value)||0),
-     aov=Math.max(0,parseFloat($("qAov").value)||0),
-     freq=Math.max(1,parseFloat($("qFreq").value)||1);
+ var past=Math.round(Math.min(10000000,Math.max(0,parseFloat($("qPast").value)||0))),
+     aov=Math.min(1000000,Math.max(0,parseFloat($("qAov").value)||0)),
+     freq=Math.min(52,Math.max(1,parseFloat($("qFreq").value)||1));
  if(past<=0||aov<=0){
   $("qNumError").textContent="Add your past customers and average order value so your estimate is real — rough numbers are fine.";
   return;
@@ -14121,7 +14132,7 @@ document.querySelectorAll("[data-copy-hex]").forEach(function(btn){
 });
 
 /* ---------- batch: sitewide search ---------- */
-var SEARCH_INDEX=[];
+var SEARCH_INDEX=[];window.SEARCH_INDEX=SEARCH_INDEX;
 var PAGE_KEYWORDS={
  "upgrade-finder":"upgrade finder next upgrade quiz roadmap what should i improve next year do now do next do later ranked impact website email automation seo video follow-up analytics loyalty reviews booking download print",
  "path-chooser":"path chooser not sure where to start i have an idea exploring free revenue audit revenue health score money leaks calculator maximize revenue",
@@ -14168,7 +14179,7 @@ SERVICE_PROOF.forEach(function(p){
 });
 PORTFOLIO.forEach(function(pr){
  if(!pr||!pr.title)return;
- SEARCH_INDEX.push({group:"Portfolio",title:pr.title,desc:pr.result||pr.desc||"",nav:"work",scroll:pr.scroll||pr.repo,keys:(pr.title+" "+(pr.cat||"")+" "+(pr.desc||"")+" "+(pr.meta||[]).join(" ")).toLowerCase()});
+ SEARCH_INDEX.push({group:"Portfolio",title:pr.title,desc:pr.result||pr.desc||"",nav:"work",scroll:pr.scroll||("repo-"+pr.repo),keys:(pr.title+" "+(pr.cat||"")+" "+(pr.desc||"")+" "+(pr.meta||[]).join(" ")).toLowerCase()});
 });
 BLOG_POSTS.forEach(function(bp){
  SEARCH_INDEX.push({group:"Blog",title:bp.title,desc:bp.desc,nav:"blog",article:bp.slug,keys:(bp.title+" "+bp.cat+" "+bp.desc).toLowerCase()});
@@ -14192,6 +14203,7 @@ BLOG_POSTS.forEach(function(bp){
 ["Gemini AI","int-gemini","ai generation dashform"],
 ["ChatGPT AI","int-chatgpt","ai copy chatbot dashform"]].forEach(function(t){
  SEARCH_INDEX.push({group:"Integrations",title:t[0],desc:"Tool I build with — what it connects and what it earns",nav:"integrations",scroll:t[1],keys:(t[0]+" "+t[2]).toLowerCase()});
+});
 [["Digital Products","Bring-Customers-Back Scorecard (Free)","12 questions, score out of 24, weakest leaks named, downloadable report","digital-products","scorecard","scorecard free quiz score bring customers back leak report download print"],
 ["Digital Products","Reactivation Toolkit — $47 founding","Full contents, sample chapter, workbook sample, 12 win-back messages (3 in full), WhatsApp order + manual delivery","reactivation-toolkit",null,"toolkit reactivation win-back templates 47 founding sample chapter workbook whatsapp order manual delivery checklist"],
 ["Digital Products","Toolkit workbook sample — download / print","Exercise 1: count past customers, estimate return value, permission check","reactivation-toolkit","toolkit-workbook-sample","toolkit workbook sample download print pdf exercise past customers"],
@@ -14214,7 +14226,6 @@ BLOG_POSTS.forEach(function(bp){
 ["Community","Community calendar — weekly rhythm","Build-along, industry pods, office hours, wins, calm letter","community","community-calendar","community calendar weekly rhythm office hours pods wins schedule"],
 ["Community","Welcome Circle (free door) — join here","Free community: Saturday calm growth letter, industry pod, wins","community","welcome-circle","welcome circle free community join signup pod"]
 ].forEach(function(r){SEARCH_INDEX.push({group:r[0],title:r[1],desc:r[2],nav:r[3],scroll:r[4],keys:(r[1]+" "+r[2]+" "+r[5]).toLowerCase()});});
-});
 var searchOverlay=$("searchOverlay"),searchInput=$("searchInput"),searchResults=$("searchResults"),searchActive=-1,searchItems=[];
 function openSearch(){
  if(!searchOverlay)return;
@@ -14225,6 +14236,7 @@ function openSearch(){
 function closeSearch(){
  if(!searchOverlay)return;
  searchOverlay.hidden=true;var g=$("entryGate");if(!g||g.hidden)document.body.classList.remove("gate-open");
+ if(searchInput){searchInput.setAttribute("aria-expanded","false");searchInput.removeAttribute("aria-activedescendant");}
  var b=$("searchOpen"); if(b)b.focus();
 }
 function renderSearch(q){
@@ -14243,8 +14255,11 @@ function renderSearch(q){
   if(seenDest[key])return;
   seenDest[key]=1;deduped.push(it);
  });
+ var totalHits=deduped.length;
  hits=deduped.slice(0,q?36:18);
  searchResults.innerHTML="";
+ if(searchInput){searchInput.setAttribute("aria-expanded",hits.length?"true":"false");searchInput.removeAttribute("aria-activedescendant");}
+ if(totalHits>hits.length){var scount=document.createElement("p");scount.className="search-count";scount.textContent="Showing "+hits.length+" of "+totalHits+" results — keep typing to narrow it down.";searchResults.appendChild(scount);}
  if(!hits.length){
   searchResults.innerHTML="<div class=\"search-empty\">No matches for that yet. Try a shorter word — “clinic”, “email”, “Stripe” — or ask the Revenue Assistant in chat.</div>";
   return;
@@ -14257,7 +14272,7 @@ function renderSearch(q){
   var wrap=document.createElement("div");wrap.className="search-group";
   var h=document.createElement("h3");h.textContent=group;wrap.appendChild(h);
   inGroup.forEach(function(hit){
-   var b=document.createElement("button");b.type="button";b.className="search-item";b.setAttribute("role","option");
+   var b=document.createElement("button");b.type="button";b.className="search-item";b.setAttribute("role","option");b.id="search-item-"+searchItems.length;b.setAttribute("aria-selected","false");
    var bold=document.createElement("b");bold.textContent=hit.title;
    var span=document.createElement("span");span.textContent=hit.desc;
    b.appendChild(bold);b.appendChild(span);
@@ -14269,6 +14284,20 @@ function renderSearch(q){
 }
 function goSearch(hit){
  closeSearch();
+ if(hit.scroll&&(hit.nav==="demos"||hit.nav==="work")){
+  var target=document.getElementById(hit.scroll);
+  if(!target||target.hidden){
+   if(hit.nav==="demos"){
+    var ds=$("demoSearch");if(ds)ds.value="";
+    ["demoFSize","demoFIndustry","demoFGoal","demoFService","demoFPrice"].forEach(function(id){var f=$(id);if(f)f.value="";});
+    if(ds)ds.dispatchEvent(new Event("input",{bubbles:true}));
+   }else{
+    var ws=$("workSearch");
+    if(ws){ws.value="";ws.dispatchEvent(new Event("input",{bubbles:true}));}
+    var allBtn=document.querySelector("#workFilters .filter");if(allBtn)allBtn.click();
+   }
+  }
+ }
  var dest=hit.article?("#blog/"+hit.article):destHash(hit.nav,hit.scroll||null);
  if(location.hash!==dest)history.pushState(null,"",dest);
  showPage(hit.nav,hit.article?("article-"+hit.article):(hit.scroll||null));
@@ -14276,7 +14305,8 @@ function goSearch(hit){
 function setSearchActive(i){
  if(!searchItems.length)return;
  searchActive=(i+searchItems.length)%searchItems.length;
- searchItems.forEach(function(x,j){x.el.classList.toggle("active",j===searchActive);});
+ searchItems.forEach(function(x,j){x.el.classList.toggle("active",j===searchActive);x.el.setAttribute("aria-selected",j===searchActive?"true":"false");});
+ if(searchInput)searchInput.setAttribute("aria-activedescendant",searchItems[searchActive].el.id);
  searchItems[searchActive].el.scrollIntoView({block:"nearest"});
 }
 if($("searchOpen"))$("searchOpen").addEventListener("click",openSearch);
@@ -14292,8 +14322,74 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Escape"){e.preventDefault();closeSearch();}
  else if(e.key==="ArrowDown"){e.preventDefault();setSearchActive(searchActive+1);}
  else if(e.key==="ArrowUp"){e.preventDefault();setSearchActive(searchActive-1);}
- else if(e.key==="Enter"&&searchItems.length){e.preventDefault();goSearch(searchItems[Math.max(searchActive,0)].hit);}
+ else if(e.key==="Enter"&&searchItems.length){
+  if(e.target!==searchInput&&!(searchResults&&searchResults.contains(e.target)))return;
+  e.preventDefault();goSearch(searchItems[Math.max(searchActive,0)].hit);
+ }
 });
+
+
+/* ---------- generic focus trap for aria-modal dialogs ---------- */
+(function(){
+ var lastOutside=null,lastOutsideAt=0,openers={},suppressReturnUntil=0;
+ function modalOf(el){return el&&el.closest?el.closest('[aria-modal="true"]'):null;}
+ function isCloseControl(el){
+  var label=((el.id||"")+" "+(el.className||"")+" "+((el.getAttribute&&el.getAttribute("aria-label"))||"")+" "+(el.textContent||"")).toLowerCase();
+  return /close|dismiss|no thanks|keep browsing/.test(label);
+ }
+ document.addEventListener("focusin",function(e){
+  if(!modalOf(e.target)){lastOutside=e.target;lastOutsideAt=Date.now();}
+ });
+ document.addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest("a,button"):null;
+  if(!t)return;
+  if(!modalOf(t)){lastOutside=t;lastOutsideAt=Date.now();}
+  else if(!isCloseControl(t))suppressReturnUntil=Date.now()+500;
+ },true);
+ function visibleModals(){
+  return Array.prototype.filter.call(document.querySelectorAll('[aria-modal="true"]'),function(m){return !m.hidden;});
+ }
+ function focusables(m){
+  return Array.prototype.filter.call(
+   m.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),
+   function(el){return el.getClientRects().length>0&&getComputedStyle(el).visibility!=="hidden";});
+ }
+ document.addEventListener("keydown",function(e){
+  var modals=visibleModals();if(!modals.length)return;
+  var modal=modals[modals.length-1];
+  if(e.key==="Escape"){
+   setTimeout(function(){
+    if(modal.hidden)return;
+    var btn=focusables(modal).filter(isCloseControl)[0];
+    if(btn)btn.click();
+    else{modal.hidden=true;if(!visibleModals().length)document.body.classList.remove("gate-open");}
+   },0);
+   return;
+  }
+  if(e.key!=="Tab")return;
+  var items=focusables(modal);
+  if(!items.length){e.preventDefault();return;}
+  var first=items[0],last=items[items.length-1],active=document.activeElement;
+  if(!modal.contains(active)){e.preventDefault();(e.shiftKey?last:first).focus();}
+  else if(e.shiftKey&&active===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&active===last){e.preventDefault();first.focus();}
+ });
+ if(window.MutationObserver){
+  document.querySelectorAll('[aria-modal="true"]').forEach(function(modal,idx){
+   var key=modal.id||("modal-"+idx);
+   new MutationObserver(function(){
+    if(!modal.hidden){
+     openers[key]=(lastOutside&&Date.now()-lastOutsideAt<2000)?lastOutside:null;
+     return;
+    }
+    var opener=openers[key];openers[key]=null;
+    if(!opener||!document.contains(opener)||Date.now()<suppressReturnUntil)return;
+    var active=document.activeElement;
+    if(!active||active===document.body||modal.contains(active))opener.focus();
+   }).observe(modal,{attributes:true,attributeFilter:["hidden"]});
+  });
+ }
+})();
 
 /* ---------- batch: document downloads, testimonial form, exit/scroll offer ---------- */
 document.querySelectorAll("[data-download-from]").forEach(function(btn){
@@ -14790,7 +14886,7 @@ function exampleCopy(s){
  });
 }
 function esc(s){return exampleCopy(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function money(n){n=Number(n);if(!isFinite(n))n=0;return "$"+Math.round(n).toLocaleString("en-US");}
 function priceLabel(d){return window.rsDemoPriceLabel?window.rsDemoPriceLabel(d):money(d.price)+(d.priceSuffix||"");}
 var WA="https://wa.me/2347040542213?text=";
 function waDemo(d,kind){
@@ -15084,10 +15180,13 @@ function bindCalc(d){
  var c=$("dcCustomers"),v=$("dcValue"),r=$("dcRate"),out=$("dcOut");
  if(!c||!v||!r||!out)return;
  function run(){
-  var customers=Math.max(0,parseFloat(c.value)||0),value=Math.max(0,parseFloat(v.value)||0),rate=parseFloat(r.value)||0;
+  var customers=Math.round(Math.min(10000000,Math.max(0,parseFloat(c.value)||0))),
+      value=Math.min(1000000,Math.max(0,parseFloat(v.value)||0)),
+      rate=Math.min(100,Math.max(0,parseFloat(r.value)||0));
   $("dcRateLabel").textContent=rate+"%";
-  var won=customers*rate/100,total=won*value;
-  out.innerHTML="If <b>"+Math.round(won).toLocaleString("en-US")+"</b> of your "+customers.toLocaleString("en-US")+
+  var won=(customers>0&&rate>0)?Math.min(customers,Math.max(1,Math.round(customers*rate/100))):0,
+      total=won*value;
+  out.innerHTML="If <b>"+won.toLocaleString("en-US")+"</b> of your "+customers.toLocaleString("en-US")+
    " become "+esc(d.calc.unit)+" at "+money(value)+" each, that's an estimated <b>"+money(total)+"</b> a year — "+
    "against "+(d.priceSuffix?"a retainer starting from ":(d.exactPrice?"a one-time build at ":"a one-time build starting from "))+priceLabel(d)+". Estimate only; your free audit uses your real numbers.";
  }
@@ -15512,7 +15611,7 @@ form.addEventListener("submit",function(e){
 function el(id){return document.getElementById(id);}
 if(!el("pcIdeaForm"))return;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function money(n){n=Number(n);if(!isFinite(n))n=0;return "$"+Math.round(n).toLocaleString("en-US");}
 function val(id){var n=el(id);return n?n.value.trim():"";}
 function num(id){var n=parseFloat(val(id));return isFinite(n)&&n>0?n:0;}
 function cut(t,max){t=String(t||"").replace(/\s+/g," ").trim();return t.length>max?t.slice(0,max-1)+"…":t;}
@@ -15558,20 +15657,24 @@ function demoPriceLine(d){
   return '<span class="pc-price">'+(d.exactPrice?"Exact price ":"Starting from ")+label+
     '<small>Members pay '+(d.exactPrice?"":"from ")+money(base*0.7)+(d.priceSuffix||"")+' — save 30%</small></span>';
 }
+function pcWordHit(hay,key){
+  var k=String(key||"").toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  if(!k)return false;
+  return new RegExp("(^|[^a-z0-9])"+k+"s?([^a-z0-9]|$)").test(hay);
+}
 function matchDemos(keys,goal,industry,count){
-  var demos=(window.DEMOS||[]).slice();
   var ind=(industry||"").toLowerCase();
-  demos.forEach(function(d){
+  var scored=(window.DEMOS||[]).map(function(d){
     var hay=(d.title+" "+d.service+" "+d.biz+" "+(d.trend||"")).toLowerCase();
     var score=0;
-    keys.forEach(function(k){if(hay.indexOf(k)>-1)score+=3;});
+    keys.forEach(function(k){if(pcWordHit(hay,k))score+=3;});
     if(goal&&d.goal===goal)score+=4;
     (d.matchInd||[]).forEach(function(m){if(ind&&ind.indexOf(m)>-1)score+=5;});
     (d.industries||[]).forEach(function(m){if(ind&&ind.indexOf(m.toLowerCase().split(" ")[0])>-1)score+=1;});
-    d.__pcScore=score;
-  });
-  demos.sort(function(a,b){return b.__pcScore-a.__pcScore||a.price-b.price;});
-  return demos.slice(0,count||3);
+    return {d:d,score:score};
+  }).filter(function(x){return x.score>=3;});
+  scored.sort(function(a,b){return b.score-a.score||a.d.price-b.d.price;});
+  return scored.slice(0,count||3).map(function(x){return x.d;});
 }
 function demoCard(d,why){
   return '<article class="pc-match"><span class="tag-ok">DEMO · #'+d.n+'</span>'+
@@ -15595,13 +15698,17 @@ function renderIdeaMatches(){
   var services=wants.map(function(w){return CATALOG[w];}).filter(Boolean);
   var keys=[];services.forEach(function(s){keys=keys.concat(s.keys);});
   var demos=matchDemos(keys,goal,industry,3);
-  var startFrom=Math.min.apply(null,services.map(function(s){return s.price;}));
+  var startFrom=services.reduce(function(a,s){return a+s.price;},0);
   intro.innerHTML="Matched to your idea"+(goal?' and your goal — <b>'+esc(goal.toLowerCase())+'</b>':"")+
     ". Combined starting point from <b>"+money(startFrom)+"</b> (members from <b>"+money(startFrom*0.7)+"</b>). Exact scope and price confirmed in writing before paid work begins.";
   box.innerHTML=services.map(function(s){
       return '<article class="pc-match"><span class="tag-ok">Matching service</span><h4>'+esc(s.title)+'</h4><p>'+esc(s.blurb)+'</p>'+priceLine(s.price)+
         '<a class="btn btn-ghost btn-sm" href="#services" data-nav="services" data-scroll="svcGrid">See this service →</a></article>';
-    }).join("")+demos.map(function(d){return demoCard(d);}).join("");
+    }).join("")+demos.map(function(d){return demoCard(d);}).join("")+
+    (demos.length<3?'<article class="pc-match"><span class="tag-ok">Honest note</span><h4>'+
+      (demos.length?("Only "+demos.length+" demo"+(demos.length===1?"":"s")+" genuinely match"+(demos.length===1?"es":"")+" so far")
+                   :"No demo genuinely matches yet")+
+      '</h4><p>We would rather show fewer real matches than pad this list with near-misses. Tell Iyanu your idea below and he will point you to the closest build — or build it custom, starting from $250 (members save 30%).</p></article>':"");
   return {wants:wants,services:services,demos:demos,startFrom:startFrom};
 }
 ["pcWantPills","pcAGoal","pcABizType"].forEach(function(id){
@@ -15626,8 +15733,8 @@ el("pcIdeaForm").addEventListener("submit",function(e){
     val("pcABudget")?("Budget: "+val("pcABudget")):"",
     val("pcATimeline")?("Timeline: "+val("pcATimeline")):"",
     val("pcAIdea")?("Idea: "+cut(val("pcAIdea"),420)):"",
-    "Matched demos: "+demoNames.join(" · "),
-    "Starting from "+money(m.startFrom)+" (members "+money(m.startFrom*0.7)+")"
+    "Matched demos: "+(demoNames.length?demoNames.join(" · "):"none closely matched yet"),
+    "Combined starting point "+money(m.startFrom)+" (members "+money(m.startFrom*0.7)+")"
   ].filter(Boolean).join(" · ");
   var lead={
     name:val("pcAName"),email:val("pcAEmail"),phone:val("pcAPhone"),
@@ -15662,17 +15769,19 @@ el("pcIdeaForm").addEventListener("submit",function(e){
 
 /* ================= PATH B: calculator ================= */
 function calcValues(){
-  var past=num("pcCalcPast"),aov=num("pcCalcAov"),
-      rate=parseFloat(el("pcCalcRate").value)||10,
-      freq=Math.max(1,num("pcCalcFreq")||1);
-  var returning=past*rate/100, year=returning*aov*freq;
+  var past=Math.round(Math.min(10000000,num("pcCalcPast"))),
+      aov=Math.min(1000000,num("pcCalcAov")),
+      rate=Math.min(100,Math.max(0,parseFloat(el("pcCalcRate").value)||10)),
+      freq=Math.min(52,Math.max(1,num("pcCalcFreq")||1));
+  var returning=(past>0&&rate>0)?Math.min(past,Math.max(1,Math.round(past*rate/100))):0;
+  var year=returning*aov*freq;
   return {past:past,aov:aov,rate:rate,freq:freq,returning:returning,year:year,monthly:year/12};
 }
 function renderCalc(){
   var c=calcValues();
   el("pcCalcRateLabel").textContent=c.rate+"%";
   el("pcCalcBig").textContent=money(c.year);
-  el("pcCalcSentence").textContent="If "+Math.round(c.returning).toLocaleString("en-US")+" of your "+
+  el("pcCalcSentence").textContent="If "+c.returning.toLocaleString("en-US")+" of your "+
     c.past.toLocaleString("en-US")+" past customers return and spend "+money(c.aov)+
     (c.freq===1?" once":(" "+c.freq+" times"))+" a year…";
   el("pcCalcMonthly").textContent="That is about "+money(c.monthly)+
@@ -15724,7 +15833,7 @@ var LEAKS={
    fix:"A second-visit bridge: thank-you, guidance, and a timely invitation back before the memory fades."}
 };
 function audit(){
-  var score=100,leaks=[];
+  var score=100,leaks=[],refinements=[];
   function add(key,points){score-=points;if(leaks.indexOf(key)===-1)leaks.push(key);}
   var follow=val("pcBFollow"),tools=val("pcBTools"),repeat=val("pcBRepeat"),
       frustration=val("pcBFrustration"),past=num("pcBPast");
@@ -15747,12 +15856,14 @@ function audit(){
     "No email marketing / retention system":"followup",
     "Need content, videos or social media":"content"};
   if(frustMap[frustration])add(frustMap[frustration],8);
-  ["reviews","second","tracking"].forEach(function(k){if(leaks.length<3)add(k,0);});
+  ["reviews","second","tracking"].forEach(function(k){
+    if(leaks.length+refinements.length<3&&leaks.indexOf(k)===-1)refinements.push(k);
+  });
   score=Math.max(8,Math.min(97,Math.round(score)));
-  return {score:score,leaks:leaks.slice(0,5)};
+  return {score:score,leaks:leaks.slice(0,5),refinements:refinements};
 }
 function band(score){
-  if(score>=80)return {name:"Strong foundation",text:"Your system already keeps customers close. The leaks below are refinements — small fixes that compound."};
+  if(score>=80)return {name:"Strong foundation",text:"Your system already keeps customers close. Anything listed below as a refinement is not a leak — just a small fix that compounds."};
   if(score>=60)return {name:"Leaking quietly",text:"The business works, but money slips out between purchases. Fixing the top leaks is usually cheaper than new advertising."};
   if(score>=40)return {name:"Serious leaks",text:"Customers you already earned are drifting away and enquiries go cold. The good news: these are system problems, and systems can be fixed in order."};
   return {name:"Revenue emergency — fixable",text:"Most of your growth is currently left to chance and memory. Start with leak one below; each fix makes the next one pay faster."};
@@ -15774,7 +15885,11 @@ el("pcExploreForm").addEventListener("submit",function(e){
   el("pcScoreText").textContent=b.text;
   el("pcScoreCost").textContent="With your numbers, recovering "+c.rate+"% of "+c.past.toLocaleString("en-US")+
     " past customers is an estimated "+money(c.year)+" a year ("+money(c.monthly)+"/month). Estimate only — your personal audit replaces it with real figures.";
-  el("pcLeaks").innerHTML=a.leaks.map(function(key,i){
+  var leaksHeading=el("pcLeaksHeading");
+  if(leaksHeading)leaksHeading.textContent=a.leaks.length?
+    "Your top money leaks — and the paid fix for each":
+    "No leaks scored — refinements to consider next";
+  el("pcLeaks").innerHTML=(a.leaks.length?a.leaks.map(function(key,i){
     var leak=LEAKS[key],svc=CATALOG[leak.service];
     var demo=matchDemos(svc.keys,"",industry,1)[0];
     return '<article class="pc-leak"><span class="n">'+(i+1)+'</span><div>'+
@@ -15784,18 +15899,29 @@ el("pcExploreForm").addEventListener("submit",function(e){
       '<span style="font-weight:750">'+esc(svc.title)+'</span>'+
       (demo?'<button type="button" class="btn btn-ghost btn-sm" data-demo-open="'+esc(demo.slug)+'">See DEMO #'+demo.n+': '+esc(demo.title)+' →</button>':"")+
       '</div></div></article>';
-  }).join("");
+  }).join(""):'<p style="color:var(--muted);line-height:1.65">Your answers show the core systems are already in place — nothing below scored points against you.</p>')+
+  (a.refinements.length?'<h3 style="margin-top:28px">Refinements — not leaks</h3>'+
+    '<p style="color:var(--muted);line-height:1.65">These scored no points against you today. They are next-level improvements to consider once the leaks above are handled — or straight away if you have no leaks.</p>'+
+    a.refinements.map(function(key){
+      var leak=LEAKS[key];
+      return '<article class="pc-leak"><span class="n">✓</span><div>'+
+        '<h4>'+esc(leak.title)+'</h4>'+
+        '<p class="fix">Refinement: '+esc(leak.fix)+'</p>'+
+        '</div></article>';
+    }).join(""):"");
   var leakTitles=a.leaks.map(function(k){return LEAKS[k].title;});
+  var refinementTitles=a.refinements.map(function(k){return LEAKS[k].title;});
   var details=[
     "Path Chooser — Exploring — Free Revenue Audit",
     "Revenue Health Score "+a.score+"/100 ("+b.name+")",
-    "Top leaks: "+leakTitles.join(" · "),
+    "Top leaks: "+(leakTitles.length?leakTitles.join(" · "):"none — no leaks scored"),
+    refinementTitles.length?("Refinements (not leaks): "+refinementTitles.join(" · ")):"",
     "Past customers "+c.past+" · AOV "+money(c.aov)+" · Recovery "+c.rate+"% x"+c.freq+
       " = est. "+money(c.year)+"/yr",
     "Follow-up now: "+val("pcBFollow")+" · Tools: "+(val("pcBTools")||"not stated")+
       " · Repeat: "+(val("pcBRepeat")||"not stated"),
     "Frustration: "+val("pcBFrustration")
-  ].join(" · ");
+  ].filter(Boolean).join(" · ");
   var helpSeen={},help=[];
   a.leaks.forEach(function(k){var h=CATALOG[LEAKS[k].service].help;
     if(!helpSeen[h]){helpSeen[h]=1;help.push(h);}});
@@ -15864,7 +15990,7 @@ if(gateEnter)gateEnter.addEventListener("click",function(){
 function el(id){return document.getElementById(id);}
 if(!el("ufQuiz"))return;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function money(n){n=Number(n);if(!isFinite(n))n=0;return "$"+Math.round(n).toLocaleString("en-US");}
 function val(id){var n=el(id);return n?n.value.trim():"";}
 function cut(t,max){t=String(t||"").replace(/\s+/g," ").trim();return t.length>max?t.slice(0,max-1)+"…":t;}
 function validEmail(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v||"");}
@@ -16321,7 +16447,7 @@ renderStep(false);
 function el(id){return document.getElementById(id);}
 if(!el("riArchive"))return;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function money(n){n=Number(n);if(!isFinite(n))n=0;return "$"+Math.round(n).toLocaleString("en-US");}
 
 var INSIGHTS=[
 {n:1,cat:"Bring Customers Back",label:"Trend",size:"Growth",ind:["All industries","Clinics & healthcare","E-commerce","Local services"],
