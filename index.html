@@ -203,6 +203,27 @@ h1,h2,h3{line-height:1.04;letter-spacing:-.02em;margin:0}h2{font-size:clamp(30px
 .chips li[hidden]{display:none}.chips li mark{background:var(--mint);color:var(--navy);border-radius:3px;padding:0 1px}
 .svc-cta{margin-top:auto;padding-top:18px;display:inline-flex;align-items:center;gap:7px;font-weight:750;color:var(--accent-text);text-decoration:none;min-height:44px}
 .svc-cta:hover{text-decoration:underline}
+.next-piece{margin:16px 0 4px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--chip);font-size:15px;color:var(--muted)}
+.next-piece .np-label{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);font-weight:700;margin-bottom:5px}
+.next-piece b{color:var(--ink)}
+.next-piece .np-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px}
+.next-piece .np-links a{color:var(--accent-text);font-weight:750;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.next-piece .np-links a:hover{text-decoration:underline}
+.next-piece-sec{padding:8px 0 64px}
+.steps.three{grid-template-columns:repeat(3,1fr)}@media(max-width:900px){.steps.three{grid-template-columns:1fr}}
+.process-strip{margin:28px 0 6px;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;background:var(--card)}
+.process-strip h3{font-size:20px;font-weight:850;margin:0 0 10px}
+.process-strip ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.process-strip li{display:inline-flex;align-items:center;gap:8px;font-weight:650;color:var(--ink);font-size:15px}
+.process-strip li .n{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent-text);font-weight:700}
+.process-strip li:not(:last-child)::after{content:"\2192";color:var(--accent-text);font-weight:900;margin-left:2px}
+.process-strip p{margin:12px 0 0;color:var(--muted);font-size:15px}
+.not-ready{margin:22px 0 0;border:1px dashed var(--line);border-radius:var(--radius);padding:20px 22px;background:var(--bg)}
+.not-ready h3{font-size:20px;font-weight:850;margin:0 0 8px}
+.not-ready p{margin:0 0 6px;color:var(--muted);font-size:15.5px}
+.not-ready .np-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:6px}
+.not-ready .np-links a{color:var(--accent-text);font-weight:750;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.not-ready .np-links a:hover{text-decoration:underline}
 .no-results{text-align:center;padding:44px 20px;border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted)}.no-results[hidden]{display:none}
 /* repos / cards */
 .repo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}@media(max-width:860px){.repo-grid{grid-template-columns:1fr}}
@@ -3811,7 +3832,8 @@ h1[tabindex="-1"]:focus,.full-article h2[tabindex="-1"]:focus,#main:focus{outlin
 <section style="padding-top:6px"><div class="wrap">
 <div class="svc-grid" id="svcGrid"></div>
 <div class="no-results" id="noResults" hidden><p style="margin:0 0 6px;font-weight:750;color:var(--ink)">No service matches that search.</p><p style="margin:0">Try a shorter word — or <a href="#contact" data-nav="contact" data-scroll="audit-builder" style="color:var(--accent-text);font-weight:700">ask in your free audit</a>.</p></div>
-<p style="color:var(--muted);margin-top:26px;font-size:15px">Count note: the core catalogue lists 119 entries; 3 services sit in two areas each, so there are 116 unique core services. The 9 growth categories are additional.</p>
+<p style="color:var(--muted);margin-top:26px;font-size:15px"><b style="color:var(--ink)">Already bought one of these?</b> Every category below names its natural next piece — the one add-on that logically follows what you have, with its income and retention job. One offer at a time, scoped and priced in writing, members save 30%.</p>
+<p style="color:var(--muted);margin-top:14px;font-size:15px">Count note: the core catalogue lists 119 entries; 3 services sit in two areas each, so there are 116 unique core services. The 9 growth categories are additional.</p>
 <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-primary" href="#pricing" data-nav="pricing">See Starter / Growth / Scale pricing →</a><a class="btn btn-ghost" href="#contact" data-nav="contact" data-scroll="audit-builder">Get Your Free Revenue Audit</a></div>
 
 <div style="margin-top:72px" id="ghl">
@@ -6290,6 +6312,15 @@ Your browser does not support embedded video. <a data-dup-href="demo-ai-peakform
 </div>
 <section style="padding-top:10px"><div class="wrap">
 <div class="ways" id="packageCards"></div>
+<div class="process-strip"><h3>How delivery runs — no invented timelines</h3>
+<ol><li><span class="n">01</span>Free Revenue Audit</li><li><span class="n">02</span>Written scope, price &amp; timeline</li><li><span class="n">03</span>Build, with milestone updates</li><li><span class="n">04</span>Launch &amp; handover</li><li><span class="n">05</span>Day 7 / 30 / 90 check-ins</li></ol>
+<p>Your timeline is agreed in writing for your scope before paid work begins — it depends on the build and on feedback arriving, so no fixed delivery date is promised here that scope hasn't earned. If a date ever moves, you hear it from Iyanu first, with the new date. <a href="#client-hub" data-nav="client-hub" style="color:var(--accent-text);font-weight:750">See the full client journey in the Client Hub →</a></p></div>
+<div class="not-ready"><h3>Membership &amp; offers — plainly, no invented deadlines</h3>
+<p>Members save <b style="color:var(--ink)">30% on all projects</b> while membership is active: <b style="color:var(--ink)">$150/month, $600/6 months, or $1,000/year</b>. That is the standing offer — no countdown, no expiring discount, and no other percentage is promised anywhere on this site. Founding labels elsewhere (Toolkit, kits, cohort, community rhythm) mean exactly what they say: being finished or set with the first members, honestly labelled, with terms confirmed in writing before any payment.</p>
+<div class="np-links"><a href="#community" data-nav="community" data-scroll="member-signup">Membership — 30% off →</a><a href="#client-hub" data-nav="client-hub">How working together runs →</a></div></div>
+<div class="not-ready"><h3>Not ready yet? Start with free value — no pressure.</h3>
+<p>Plenty of owners look around first. Take the free Bring-Customers-Back Scorecard, read Revenue Intelligence, or join the free Welcome Circle. Anything you opt into carries an opt-out, honoured immediately — and nothing here starts a sales sequence you didn't ask for.</p>
+<div class="np-links"><a href="#digital-products" data-nav="digital-products" data-scroll="scorecard">Free Scorecard (3 min) →</a><a href="#revenue-intelligence" data-nav="revenue-intelligence">Revenue Intelligence →</a><a href="#community" data-nav="community" data-scroll="welcome-circle">Free Welcome Circle →</a></div></div>
 
 <h2 style="font-size:clamp(26px,3.6vw,38px);margin-top:64px">Compare Starter vs Growth vs Scale</h2>
 <div class="table-wrap"><table aria-label="Package comparison">
@@ -7596,7 +7627,13 @@ If you'd like to come back, reply “YES” and I'll send your returning-patient
 <li><span class="tick">✓</span><span>Search &amp; AI visibility<small>Whether customers find you on Google and in AI answers.</small></span></li>
 <li><span class="tick">✓</span><span>Conversion path<small>How easily a visitor becomes an enquiry, booking or sale.</small></span></li>
 <li><span class="tick">✓</span><span>Follow-up, retention &amp; reactivation<small>What happens after someone buys — and how past customers return.</small></span></li>
-</ul></div>
+</ul>
+<div class="process-strip"><h3>How delivery runs — no invented timelines</h3>
+<ol><li><span class="n">01</span>Free Revenue Audit</li><li><span class="n">02</span>Written scope, price &amp; timeline</li><li><span class="n">03</span>Build, with milestone updates</li><li><span class="n">04</span>Launch &amp; handover</li><li><span class="n">05</span>Day 7 / 30 / 90 check-ins</li></ol>
+<p>Your timeline is agreed in writing for your scope before paid work begins — it depends on the build and on feedback arriving, so no fixed delivery date is promised here that scope hasn't earned. If a date ever moves, you hear it from Iyanu first, with the new date. <a href="#client-hub" data-nav="client-hub" style="color:var(--accent-text);font-weight:750">See the full client journey in the Client Hub →</a></p></div>
+<div class="not-ready"><h3>Not ready yet? Start with free value — no pressure.</h3>
+<p>Plenty of owners look around first. Take the free Bring-Customers-Back Scorecard, read Revenue Intelligence, or join the free Welcome Circle. Anything you opt into carries an opt-out, honoured immediately — and nothing here starts a sales sequence you didn't ask for.</p>
+<div class="np-links"><a href="#digital-products" data-nav="digital-products" data-scroll="scorecard">Free Scorecard (3 min) →</a><a href="#revenue-intelligence" data-nav="revenue-intelligence">Revenue Intelligence →</a><a href="#community" data-nav="community" data-scroll="welcome-circle">Free Welcome Circle →</a></div></div></div>
 <div class="builder"><h3>Request your free audit</h3>
 <p class="sub">Send it right here — your details go straight to Iyanu, who reviews every submission personally and replies on WhatsApp or by email. No instant score here and no automated report: a person reads this. Private, no spam. Prefer email? The preview below prepares one for your mail app instead.</p>
 <div class="field-row">
@@ -7706,7 +7743,7 @@ If you'd like to come back, reply “YES” and I'll send your returning-patient
 <p class="crumb">iyanu-david / <b>client-hub</b></p>
 <p class="eyebrow">Client Hub</p>
 <h1>Working together, without the guesswork.</h1>
-<p class="lead">Everything a Revenue System client needs to know: how onboarding works, the project timeline, how we communicate, how revisions run, member priority, and how payment works. No login, no password — your project lives in our agreed WhatsApp and email thread, and this page is the map.</p>
+<p class="lead">Everything a Revenue System client needs to know: how onboarding works, the project timeline, how we communicate, how revisions run, what happens after launch (Day 7 / 30 / 90 check-ins), member priority, and how payment works. No login, no password — your project lives in our agreed WhatsApp and email thread, and this page is the map.</p>
 <div class="hero-ctas" style="margin-top:26px"><a class="btn btn-primary" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20I%27m%20a%20client%20and%20I%27d%20like%20an%20update%20on%20my%20project." target="_blank" rel="noopener" data-analytics="cta_whatsapp" data-analytics-location="client-hub">Message Iyanu on WhatsApp →</a><a class="btn btn-ghost" href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=My%20Revenue%20System%20project&body=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.">Email about my project</a></div>
 </div>
 
@@ -7736,6 +7773,27 @@ If you'd like to come back, reply “YES” and I'll send your returning-patient
 </div>
 </div></section>
 
+<section aria-labelledby="hub-after-h"><div class="wrap">
+<p class="eyebrow">During the build &amp; after launch</p>
+<h2 id="hub-after-h">Updates while we build. Check-ins after you launch.</h2>
+<p class="lead" style="margin-top:14px">The same structured communication we pitch to other businesses runs here: milestone updates during the build, then post-launch check-ins at 7, 30 and 90 days — so enquiries, returning customers and small leaks are looked at on schedule, not by memory.</p>
+<div style="margin-top:36px">
+<div class="leak"><span class="n">01</span><div><h3>Milestone updates during the build</h3><p>At each agreed milestone you get the same three-part update in our WhatsApp or email thread: <b style="color:var(--ink)">Done</b> — what was finished, in plain language; <b style="color:var(--ink)">Next</b> — what happens now; <b style="color:var(--ink)">Anything needed from you</b> — photos, prices, feedback, or honestly “nothing”. If a date ever moves, you hear it from Iyanu first, with the new date and the reason — never as a surprise at deadline.</p></div></div>
+<div class="leak"><span class="n">02</span><div><h3>How quote follow-up works — stated plainly</h3><p>If you receive a written quote and go quiet, Iyanu follows up personally — never automated bulk messages. A gentle check around <b style="color:var(--ink)">day 2–3</b> that it landed and made sense; around <b style="color:var(--ink)">day 7</b>, a smaller phased first step if budget or timing is the issue; around <b style="color:var(--ink)">day 14</b>, a close-the-file note — then it stops. Reply “stop” at any point and the follow-up ends immediately, no hard feelings and no further chasing.</p></div></div>
+</div>
+<h3 style="font-size:clamp(24px,3.4vw,34px);font-weight:850;margin:48px 0 6px">After launch: the 7 / 30 / 90-day check-ins</h3>
+<div class="steps light three">
+<div class="pstep"><span class="n">DAY 7</span><h3>How enquiries are landing</h3><p>One week live: are enquiries reaching you the way we planned? Anything confusing, broken or slower than expected gets named and fixed — small in-scope fixes handled, anything bigger priced in writing first.</p></div>
+<div class="pstep"><span class="n">DAY 30</span><h3>First numbers, together</h3><p>A month in, we look at the first numbers in plain language — enquiries, bookings or orders, returning customers, and where people still drop off — and name the one next fix that protects income and brings more past customers back.</p></div>
+<div class="pstep"><span class="n">DAY 90</span><h3>Free audit refresh</h3><p>Three months on, your Free Revenue Audit is refreshed (insight only): what's working, where enquiries or past customers still leak, and the next system worth building. Any next piece is one relevant offer, scoped and priced in writing — members save 30%.</p></div>
+</div>
+<div class="who-grid">
+<article class="who"><h3>Leave an honest review</h3><p>After a confirmed happy moment, Iyanu may ask for a few honest words. Only with your permission, published exactly as you approve it — nothing invented, nothing edited into claims you didn't make, and you can withdraw permission at any time.</p><p style="margin-top:14px"><a href="#share-testimonial" data-nav="share-testimonial" style="color:var(--accent-text);font-weight:750">Share a testimonial →</a> &nbsp;·&nbsp; <a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20Here%27s%20my%20testimonial%3A" target="_blank" rel="noopener" style="color:var(--accent-text);font-weight:750">Send it on WhatsApp →</a></p></article>
+<article class="who"><h3>Refer a business you know</h3><p>Know a business losing enquiries or past customers? They get the same Free Revenue Audit — real value whether they become a client or not. Referral terms are agreed with you in writing before anyone is contacted, and nobody is approached cold in your name.</p><p style="margin-top:14px"><a href="#partner" data-nav="partner" style="color:var(--accent-text);font-weight:750">Partner &amp; referral page →</a></p></article>
+<article class="who"><h3>The natural next piece</h3><p>Recommendations follow what you already bought — a website leads to care and email follow-up, email leads to a lead magnet or automation, automation leads to a chatbot or analytics. One relevant offer at a time, never a stacked pitch.</p><p style="margin-top:14px"><a href="#services" data-nav="services" data-scroll="svcGrid" style="color:var(--accent-text);font-weight:750">See next pieces by service →</a></p></article>
+</div>
+</div></section>
+
 <section aria-labelledby="hub-pay-h"><div class="wrap">
 <p class="eyebrow">Payment</p>
 <h2 id="hub-pay-h">Simple, safe, agreed in writing first.</h2>
@@ -7754,6 +7812,10 @@ If you'd like to come back, reply “YES” and I'll send your returning-patient
 <details><summary>Do I need a login for the Client Hub?</summary><p>No — and that's deliberate. There is no password to forget or leak. Your project updates, files and decisions live in our WhatsApp and email thread, and this page explains how everything works. If a private client area is ever added, you'll be told directly.</p></details>
 <details><summary>How fast will I hear back?</summary><p>WhatsApp is fastest; email suits longer messages. Members get priority support. No reply-time is promised that can't be kept — what is promised is that Iyanu replies personally.</p></details>
 <details><summary>What if I want changes after launch?</summary><p>Small refinements and new ideas are scoped honestly: members save 30% on every project, and ongoing maintenance and retention work can run as a retainer so your system keeps earning.</p></details>
+<details><summary>What happens after my project launches?</summary><p>Structured check-ins at 7, 30 and 90 days: Day 7 — how enquiries are landing and anything to fix; Day 30 — your first numbers looked at together, with the one next fix named; Day 90 — a free audit refresh (insight only) showing what's working and where customers still leak. Anything broken before then, message Iyanu on WhatsApp.</p></details>
+<details><summary>How will I hear about progress during the build?</summary><p>At each agreed milestone, in our WhatsApp or email thread, in the same structure every time: Done, Next, and Anything needed from you. If a date moves, you hear it from Iyanu first, with the new date.</p></details>
+<details><summary>If I get a quote and don't reply, what happens?</summary><p>Personal follow-up only, never automated bulk: a gentle check around day 2–3, a phased smaller-step option around day 7, and a close-the-file note around day 14 — then it stops. Reply “stop” at any point and follow-up ends immediately.</p></details>
+<details><summary>How do reviews and referrals work?</summary><p>Reviews are honest and permission-only: published exactly as you approve them, nothing invented, withdrawable at any time via the testimonial form or WhatsApp. Referrals run through the partner page — terms agreed in writing before anyone is contacted, and nobody is approached cold in your name.</p></details>
 </div>
 </div></section>
 </div>
@@ -11645,9 +11707,10 @@ document.addEventListener("click",function(e){
  e.preventDefault();
  var id=link.dataset.nav;
  if(link.dataset.auditSource&&$("fMsg")){
-  window.__rsInterest=link.dataset.auditSource;try{sessionStorage.setItem("rs_interest_v1",link.dataset.auditSource);}catch(e){}
-  $("fMsg").value=(link.dataset.auditMsg||"Please include this in my free revenue audit.")+" (Source: "+link.dataset.auditSource+")";
-  if(typeof refreshBuilder==="function")refreshBuilder();
+  if(window.rsSetInterest)window.rsSetInterest(link.dataset.auditSource,(link.dataset.auditMsg||"Please include this in my free revenue audit.")+" (Source: "+link.dataset.auditSource+")");
+  else{window.__rsInterest=link.dataset.auditSource;try{sessionStorage.setItem("rs_interest_v1",link.dataset.auditSource);}catch(e){}
+  if($("fMsg"))$("fMsg").value=(link.dataset.auditMsg||"Please include this in my free revenue audit.")+" (Source: "+link.dataset.auditSource+")";
+  if(typeof refreshBuilder==="function")refreshBuilder();}
  }
  if(link.dataset.bookTopic&&$("bTopic"))$("bTopic").value=link.dataset.bookTopic;
  if(link.dataset.bookNote&&$("bNotes"))$("bNotes").value=link.dataset.bookNote;
@@ -11728,6 +11791,35 @@ function calc(){
 calc();
 
 /* ---------- services explorer: searchable, filterable, expandable ---------- */
+
+/* purchase-based next piece per category (one relevant offer, never stacked) */
+var NEXT_PIECE={
+ web:["a website","Website Maintenance & Support","Care keeps your site fast, secure and selling (income protected), and email follow-up turns its one-time buyers into returning customers (retention).","services","service-maint"],
+ maint:["website maintenance","Email Marketing","Your site stays earning; welcome and win-back emails bring past buyers back without new ad spend (income) and keep you first in mind between purchases (retention).","services","service-email"],
+ email:["email marketing","Lead Magnets","Your sequences bring people back; a lead magnet grows the list they work on, so more new enquiries arrive (income) and more past customers stay reachable (retention).","services","service-magnets"],
+ auto:["automation","Chatbots","Follow-up now runs itself; a labelled chat assistant answers common questions instantly and captures after-hours leads (income), then hands hot prospects to you with context (retention).","services","service-chatbots"],
+ seo:["SEO & visibility","Lead Generation & Conversion","More people can find you; the next leak is usually the enquiry path itself — quote and booking forms tied to each service turn found visitors into enquiries (income) you can follow up (retention).","services","service-lead"],
+ lead:["lead generation","Email Marketing","You capture named leads; follow-up sequences convert the undecided (income) and reactivate past buyers before they drift (retention).","services","service-email"],
+ analytics:["analytics & tracking","Business Automation","You can see what earns; automation acts on it — instant replies, reminders and routing recover sales (income) and stop customers being forgotten (retention).","services","service-auto"],
+ consult:["a consultation & plan","Your first Starter build","The plan is sequenced; the highest-impact fix built first starts earning (income) while the retention pieces are phased in honestly (retention). Starter from $250.","pricing",null],
+ chatbots:["a chatbot","Business Automation","Your assistant captures leads around the clock; automation follows every captured enquiry up until it books (income) and reminds customers back (retention).","services","service-auto"],
+ assistants:["business assistants","Business Automation","Assisted work gets faster; connected automation removes the repetitive chasing entirely (income recovered) and keeps every customer touchpoint consistent (retention).","services","service-auto"],
+ aivideo:["AI video ads","Social Media Management & Automation","The ads exist; a scheduled social system puts them in front of buyers daily (income) and gives past customers fresh reasons to return (retention).","services","service-social"],
+ social:["a social media system","Lead Magnets","Followers are rented reach; a lead magnet turns them into an owned email list you can sell to (income) and bring back (retention) without an algorithm's permission.","services","service-magnets"],
+ ghl:["a GoHighLevel (GHL) setup","Community Membership","You have the system; membership takes 30% off every future project with priority support — cheaper growth (income) and a community that keeps owners returning (retention). $150/mo, $600/6mo, $1,000/yr.","community",null],
+ kajabi:["a Kajabi setup","Email Marketing","Your courses are packaged; launch, onboarding and win-back sequences fill cohorts (income) and keep students progressing and renewing (retention).","services","service-email"],
+ magnets:["a lead magnet","Email Marketing","The magnet captures names; a welcome sequence turns downloads into buyers (income) and a win-back sequence brings lapsed customers home (retention).","services","service-email"],
+ digital:["a digital product or the Toolkit","Done-for-you Free Revenue Audit","You've seen the method; a free audit maps it onto your business specifically — where income leaks and where past customers drift — and implementation is quoted in writing. Free insight only; builds from $250.","contact","audit-builder"],
+ engineers:["the Hire-Engineers platform","Community Membership","You have the platform; membership takes 30% off every future build and optimisation, with priority support as it grows (income) and owners who stay (retention). $150/mo, $600/6mo, $1,000/yr.","community",null]
+};
+function nextPieceHTML(cat){
+ var nx=NEXT_PIECE[cat.id]; if(!nx)return "";
+ return '<div class="next-piece"><span class="np-label">Already bought '+esc(nx[0])+'?</span>'+
+  'The natural next piece is <b>'+esc(nx[1])+'</b>. '+esc(nx[2])+
+  ' Scoped and priced in writing before anything starts; members save 30% on paid work.'+
+  '<span class="np-links"><a href="#'+nx[3]+'" data-nav="'+nx[3]+'"'+(nx[4]?' data-scroll="'+nx[4]+'"':'')+'>See '+esc(nx[1])+' →</a>'+
+  '<a href="#contact" data-nav="contact" data-scroll="audit-builder">Or map it in your free audit →</a></span></div>';
+}
 var grid=$("svcGrid"),filtersEl=$("svcFilters"),searchEl=$("svcSearch"),countEl=$("svcCount"),noRes=$("noResults"),activeCat="all",wasSearching=false;
 var totalListed=0,coreListed=0,growthListed=0;
 SERVICES.forEach(function(cat,idx){
@@ -11742,6 +11834,7 @@ SERVICES.forEach(function(cat,idx){
   '<div class="svc-block"><b>The problem it solves</b><p>'+esc(cat.problem)+"</p></div>"+
   '<div class="svc-block"><b>How it earns more / keeps customers</b><p>'+esc(cat.money)+"</p></div>"+
   '<div class="ba"><div class="before"><b>Before</b>'+esc(cat.before)+'</div><div class="after"><b>After</b>'+esc(cat.after)+"</div></div>"+
+  nextPieceHTML(cat)+
   '<div class="svc-more" hidden><p class="svc-kind" style="margin:16px 0 2px">All '+cat.items.length+' services — tap a service to ask about it, or tap Proof beside it to open this category\'s proof project</p><ul class="chips">'+chips+"</ul></div>"+
   '<div class="svc-cta-row"><button type="button" class="svc-toggle" aria-expanded="false">See all '+cat.items.length+' services ↓</button><a class="svc-proof-link" href="#proof-by-service/proof-'+cat.id+'" data-nav="proof-by-service" data-scroll="proof-'+cat.id+'">See proof for this service →</a>'+
   '<a class="svc-cta" href="mailto:'+EMAIL+"?subject="+encodeURIComponent("Enquiry: "+cat.title)+"&body="+encodeURIComponent("Hi Iyanu, I found you through the Revenue System website.\n\nI'm interested in "+cat.title+" for my business.\n\nBusiness:\nWebsite (if any):\nWhat I need:\n\nThanks!")+'">Ask about '+esc(cat.title)+" →</a></div>";
@@ -11760,9 +11853,11 @@ grid.addEventListener("click",function(e){
  if(toggle){var card=toggle.closest(".svc-card");setCardOpen(card,card.querySelector(".svc-more").hidden);return;}
  var svc=e.target.closest("[data-service]");
  if(svc&&$("fMsg")){
-  window.__rsInterest=svc.dataset.service+" ("+svc.dataset.catTitle+")";try{sessionStorage.setItem("rs_interest_v1",window.__rsInterest);}catch(e){}
-  $("fMsg").value="I'm interested in "+svc.dataset.service+" ("+svc.dataset.catTitle+"). Please include it in my free revenue audit.";
-  if(typeof refreshBuilder==="function")refreshBuilder();
+  var svcInterest=svc.dataset.service+" ("+svc.dataset.catTitle+")";
+  if(window.rsSetInterest)window.rsSetInterest(svcInterest,"I'm interested in "+svcInterest+". Please include it in my free revenue audit.");
+  else{window.__rsInterest=svcInterest;try{sessionStorage.setItem("rs_interest_v1",svcInterest);}catch(e){}
+  $("fMsg").value="I'm interested in "+svcInterest+". Please include it in my free revenue audit.";
+  if(typeof refreshBuilder==="function")refreshBuilder();}
  }
 });
 [{id:"all",label:"All 17 categories"}].concat(SERVICES.map(function(c){return{id:c.id,label:c.title};})).forEach(function(f){
@@ -11942,6 +12037,25 @@ function leadTag(revenue,challenge){
 function rsUtm(){try{var u=sessionStorage.getItem("rs_utm_v1");if(u)return u;var q=new URLSearchParams(location.search),parts=[];["utm_source","utm_medium","utm_campaign"].forEach(function(k){if(q.get(k))parts.push(k+"="+q.get(k));});u=parts.join("&")||"-";sessionStorage.setItem("rs_utm_v1",u);return u;}catch(e){return "-";}}
 function leadCategory(lead){return "[RS-LEAD v1] tag="+leadTag(lead.revenue,lead.challenge)+"; need="+(((lead.help||[]).join("+"))||lead.need||"Free Revenue Audit")+"; interest="+(lead.interest||lead.source||"Revenue System website")+"; budget="+(lead.budget||lead.revenue||"Prefer not to say")+"; timeline="+(lead.timeline||"not stated")+"; source="+(lead.source||"Revenue System website")+"; utm="+rsUtm();}
 window.leadCategory=leadCategory;try{window.__rsInterest=sessionStorage.getItem("rs_interest_v1")||"";}catch(e){} rsUtm();
+/* Configurator capture: whatever a visitor configured (Path Chooser,
+   Upgrade Finder, calculator, demo, service) is organised into the lead
+   interest/category block, persisted for the session, and prefilled into
+   the audit form + WhatsApp/email fallback — like an inquiry organised by
+   type, options and buying interest. Nothing is sent by this alone. */
+window.rsSetInterest=function(interest,msg){
+ if(!interest)return;
+ window.__rsInterest=String(interest).slice(0,600);
+ try{sessionStorage.setItem("rs_interest_v1",window.__rsInterest);}catch(e){}
+ var f=document.getElementById("fMsg");
+ if(f&&!f.dataset.rsWatch){f.dataset.rsWatch="1";f.addEventListener("input",function(){f.dataset.rsAuto="";});}
+ if(f&&msg&&(!f.value.trim()||f.dataset.rsAuto==="1")){f.value=msg;f.dataset.rsAuto="1";}
+ if(typeof refreshBuilder==="function")refreshBuilder();
+ var wa=document.getElementById("aWhatsApp");
+ if(wa&&wa.closest("#auditThanks")&&document.getElementById("auditThanks").hidden){
+  wa.href="https://wa.me/2347040542213?text="+encodeURIComponent(
+   "Hi Iyanu, I found you through the Revenue System website. I'm interested in: "+window.__rsInterest+". I'd like my Free Revenue Audit.");
+ }
+};
 function validEmail(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v||"");}
 function postLead(lead){
  var params=new URLSearchParams();
@@ -12939,6 +13053,58 @@ function answerChat(raw){
   var sc=scoreOf(text,SERVICE_KEYWORDS[id]);
   if(sc>bestScore){bestScore=sc;bestService=id;}
  });
+
+ /* ----- batch6: purchase-based next step + client journey ----- */
+ var owns=/\b(i|we) (already )?(have|bought|purchased|got|own|use|using|run|built|paid for)\b|already (have|bought|got|using|own)|my (website|site|email|automation|seo|chatbot|store|crm|toolkit|social) (is|already|works)/.test(text);
+ function nextStepAnswer(bought,next,line,nav,scroll){
+  return function(){botSay("Since you already have "+bought+", the natural next piece is "+next+".\n\n"+line+"\n\nOne relevant offer at a time — scoped and priced in writing before anything starts; members save 30% on paid work. Want it mapped onto your business in a free audit refresh (insight only)?",
+   [{label:"See "+next,nav:nav,scroll:scroll||undefined,solid:true},
+    {label:"Free Revenue Audit",act:"lead",topic:"Next piece after "+bought},
+    whatsappAction("Ask Iyanu on WhatsApp")],
+   ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);};
+ }
+ if(owns){
+  add(/website|web ?site|landing page|online store|e-?commerce|shopify|wordpress/.test(text)?40:0,13,
+   nextStepAnswer("a website","Website Maintenance & Support plus email follow-up","Care keeps the site fast, secure and selling (income protected), and welcome + win-back emails turn one-time buyers into returning customers (retention).","services","service-maint"));
+  add(/email|newsletter|mailing list|customer list/.test(text)?40:0,13,
+   nextStepAnswer("email marketing","a lead magnet (with automation close behind)","Your sequences bring people back; a lead magnet grows the list they work on (income), and automation sends the right message without you remembering (retention).","services","service-magnets"));
+  add(/automation|crm|gohighlevel|ghl|zapier|make\.com|n8n|follow-?up system/.test(text)?40:0,13,
+   nextStepAnswer("automation","a chatbot, with analytics to prove it","Follow-up runs itself; a labelled chat assistant answers instantly and captures after-hours leads (income), and analytics shows which messages actually produce bookings (retention measured, not guessed).","services","service-chatbots"));
+  add(/seo|google (ranking|business)|visibility|rank(ing)? (on|in) google/.test(text)?40:0,13,
+   nextStepAnswer("SEO / visibility","website conversion and lead capture","More people can find you; the next leak is usually the enquiry path itself — quote and booking forms tied to each service turn found visitors into enquiries (income) you can follow up (retention).","services","service-lead"));
+  add(/toolkit|digital product|course|ebook|scorecard/.test(text)?40:0,13,
+   nextStepAnswer("a digital product","a done-for-you Free Revenue Audit","You've seen the method; the free audit maps it onto your business specifically — where income leaks and where past customers drift — and implementation is quoted in writing. Free means insight only; builds start from $250.","contact","audit-builder"));
+  add(/demo|system build|built (me|us)|kajabi|membership site/.test(text)?40:0,13,
+   nextStepAnswer("a system build","Community Membership","You have the system; membership ($150/mo, $600/6mo, $1,000/yr) takes 30% off every future project, with priority support — cheaper growth (income) inside a community of owners (retention).","community",null));
+  add(/chatbot|ai assistant|whatsapp bot/.test(text)?40:0,13,
+   nextStepAnswer("a chatbot","Business Automation","Your assistant captures leads around the clock; automation follows every captured enquiry up until it books (income) and reminds customers back (retention).","services","service-auto"));
+ }
+ add(scoreOf(text,["after launch","after i buy","after delivery","post-launch","post launch","check-in","check in","check-ins","7/30/90","day 7","day 30","day 90","what happens after","milestone update","project updates","progress updates"])+(/check-?ins?|after (launch|delivery)|7\/30\/90/.test(text)?30:0),12,function(){
+  botSay("After launch there are structured check-ins at 7, 30 and 90 days:\n\n• Day 7 — how enquiries are landing; anything confusing or broken gets named and fixed\n• Day 30 — your first numbers looked at together, with the one next fix named\n• Day 90 — a free audit refresh (insight only): what's working, where customers still leak\n\nDuring the build, every agreed milestone gets the same update: Done / Next / Anything needed from you — and if a date moves, you hear it from Iyanu first, with the new date.",
+   [{label:"Open Client Hub",nav:"client-hub",solid:true},whatsappAction("Message Iyanu")],
+   ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
+ add(scoreOf(text,["quote follow-up","follow up on my quote","follow-up on the quote","if i don't reply","if i dont reply","chase me","will you chase","close the file","quote reminder"])+(/quote/.test(text)&&/follow|chase|reply|reminder/.test(text)?30:0),12,function(){
+  botSay("Plainly: if you get a written quote and go quiet, Iyanu follows up personally — never automated bulk. A gentle check around day 2–3, a smaller phased option around day 7, and a close-the-file note around day 14 — then it stops. Reply “stop” any time and follow-up ends immediately.",
+   [{label:"Client Hub — how it runs",nav:"client-hub",solid:true},
+    {label:"Get Your Free Revenue Audit",act:"lead",topic:"Free Revenue Audit"}],
+   ["Pricing & packages","Talk to Iyanu"]);});
+ add(scoreOf(text,["leave a review","write a review","leave a testimonial","share a testimonial","refer a business","refer someone","referral","recommend you","send you a client"])+(/review|testimonial|refer/.test(text)?24:0),12,function(){
+  botSay("Thank you — both run honestly:\n\n• Review: only with your permission, published exactly as you approve it — nothing invented, withdrawable any time. Use the testimonial form or WhatsApp it over.\n• Referral: the business gets the same Free Revenue Audit, terms are agreed with you in writing before anyone is contacted, and nobody is approached cold in your name.",
+   [{label:"Share a testimonial",nav:"share-testimonial",solid:true},
+    {label:"Partner & referral page",nav:"partner"},whatsappAction("WhatsApp Iyanu")],
+   ["Free Revenue Audit","Talk to Iyanu"]);});
+ add(scoreOf(text,["not ready","not ready yet","just looking","just browsing","maybe later","not yet","think about it"])+(/not ready|just (looking|browsing)/.test(text)?30:0),12,function(){
+  botSay("No pressure at all. Start with free value: the Bring-Customers-Back Scorecard (3 minutes), Revenue Intelligence, or the free Welcome Circle. Anything you opt into carries an opt-out, honoured immediately — and the Free Revenue Audit is here whenever timing is right.",
+   [{label:"Free Scorecard",nav:"digital-products",scroll:"scorecard",solid:true},
+    {label:"Revenue Intelligence",nav:"revenue-intelligence"},
+    {label:"Free Welcome Circle",nav:"community",scroll:"welcome-circle"}],
+   ["Free Revenue Audit","Pricing & packages","Talk to Iyanu"]);});
+ add(scoreOf(text,["how long does it take","how long will it take","delivery time","timeline","how fast can you build","when will it be ready","process"])+(/how long|delivery|timeline/.test(text)?24:0),11,function(){
+  botSay("The process: Free Revenue Audit → written scope, price and timeline → build with milestone updates (Done / Next / Anything needed from you) → launch and handover → Day 7/30/90 check-ins.\n\nNo fixed delivery date is promised before scope is known — your timeline is agreed in writing for your build, and if a date moves you hear it from Iyanu first, with the new date.",
+   [{label:"Client Hub — full journey",nav:"client-hub",solid:true},
+    {label:"Get Your Free Revenue Audit",act:"lead",topic:"Free Revenue Audit"}],
+   ["Pricing & packages","Talk to Iyanu"]);});
+
   add(scoreOf(text,["savills","savills concept","concept website","estate agent","estate agency","estate agency website","real estate","real estate website","property website","postcode valuation","instant valuation","valuation","valuations","book a valuation","valuation slots","viewing","viewings","book a viewing","viewing requests","sell my house","lettings"])+(/savills/.test(text)?24:0),12,function(){
    botSay("Savills UK — Concept Website by Iyanu David is our newest concept website — an unofficial concept redesign, clearly CONCEPT-labelled (not affiliated with Savills, not client work, all listings and valuation ranges illustrative).\n\nInside: instant postcode valuation with a slot picker, guided sell and buy journeys, property search and filters, saved homes, detail dialogs, one-tap WhatsApp viewing requests, local office routing, a WhatsApp follow-up simulator, market insights, FAQ and a concept assistant.\n\nIncome angle: booked valuation slots and viewing requests captured on your own website. Retention: saved homes, insights and WhatsApp follow-up bring sellers and buyers back until they transact.\n\nPrice: $1,499 exact; members save 30%. Run an estate agency?",
     [{label:"Open the live Savills UK CONCEPT",href:"savills-concept-demo/",solid:true,external:true},
@@ -15888,6 +16054,12 @@ function renderIdeaMatches(){
     return {wants:wants,services:[],demos:[]};
   }
   var services=wants.map(function(w){return CATALOG[w];}).filter(Boolean);
+  if(window.rsSetInterest)window.rsSetInterest(
+    "Path Chooser — Has idea: "+services.map(function(s){return s.title;}).join(", ")+
+    (goal?"; goal: "+goal:"")+(industry?"; business type: "+industry:"")+
+    (val("pcABudget")?"; budget: "+val("pcABudget"):"")+(val("pcATimeline")?"; timeline: "+val("pcATimeline"):""),
+    "I used the Path Chooser. I want: "+services.map(function(s){return s.title;}).join(", ")+
+    (goal?". Goal: "+goal:"")+". Please include this in my free revenue audit.");
   var keys=[];services.forEach(function(s){keys=keys.concat(s.keys);});
   var demos=matchDemos(keys,goal,industry,3);
   var startFrom=services.reduce(function(a,s){return a+s.price;},0);
@@ -15939,6 +16111,8 @@ el("pcIdeaForm").addEventListener("submit",function(e){
       "Increase order value":"Other"}[val("pcAGoal")]||"Other",
     revenue:"Prefer not to say",
     help:m.services.map(function(s){return s.help;}).filter(function(v,i,a){return a.indexOf(v)===i;}),
+    need:val("pcAGoal")||"Has idea",interest:"Path Chooser — Has idea: "+serviceNames.join(", "),
+    budget:val("pcABudget")||"Prefer not to say",timeline:val("pcATimeline")||"not stated",
     source:"Path Chooser — Has idea — "+details
   };
   el("pcAFinal").hidden=false;
@@ -16124,8 +16298,14 @@ el("pcExploreForm").addEventListener("submit",function(e){
     site:val("pcBSite"),
     industry:cut(industry+" · Path B: Exploring · Health score "+a.score+"/100",240),
     challenge:val("pcBFrustration"),revenue:"Prefer not to say",
-    help:help,source:"Path Chooser — Exploring — "+details
+    help:help,need:"Free Revenue Audit — exploring",
+    interest:"Path Chooser — Exploring: Health score "+a.score+"/100; top leaks: "+(leakTitles.join(", ")||"none scored")+
+      "; past customers "+c.past+", AOV "+money(c.aov)+", recovery "+c.rate+"% = est. "+money(c.year)+"/yr",
+    budget:"Prefer not to say",timeline:"not stated",
+    source:"Path Chooser — Exploring — "+details
   };
+  if(window.rsSetInterest)window.rsSetInterest(lead.interest,
+    "I used the Path Chooser (exploring). "+lead.interest+". Please include this in my free revenue audit.");
   if(window.leadWhatsApp)el("pcBWhatsApp").href=
     window.leadWhatsApp("Hi Iyanu, here is my Free Revenue Audit from the Path Chooser. I'd like my strategy call.",lead);
   el("pcBResult").scrollIntoView({behavior:"smooth",block:"start"});
@@ -16505,6 +16685,12 @@ function finish(){
     (res.needed.length?"":'<p class="sub">Every system is in place — genuinely rare. These are your best refinements:</p>')+
     shown.map(function(r,i){return upgradeCard(r,i+1);}).join("");
   el("ufRoadmap").innerHTML=roadmapHTML(res);
+  if(window.rsSetInterest){var ufTop=(res.needed.length?res.needed:res.ranked).slice(0,3)
+    .map(function(r){return r.item.upgrade.title;});
+   window.rsSetInterest("Upgrade Finder: readiness "+res.readiness+"/100; goal: "+GOAL_LABEL[res.goal]+
+    "; next upgrades: "+ufTop.join(", "),
+    "I took the Upgrade Finder quiz (readiness "+res.readiness+"/100, goal: "+GOAL_LABEL[res.goal]+
+    "). My next upgrades: "+ufTop.join(", ")+". Please include this in my free revenue audit.");}
   el("ufResultPanel").scrollIntoView({behavior:"smooth",block:"start"});
   if(typeof window.rsTrack==="function")window.rsTrack("upgrade_finder_complete",{score:res.readiness,goal:res.goal});
 }
@@ -16597,7 +16783,9 @@ el("ufSaveForm").addEventListener("submit",function(e){
       "time":"Missed follow-ups and enquiries",
       "order":"Other","recurring":"No email marketing / retention system"}[res.goal]||"Other",
     revenue:"Prefer not to say",
-    help:help,
+    help:help,need:"Upgrade Finder — "+GOAL_LABEL[res.goal],
+    interest:"Upgrade Finder: readiness "+res.readiness+"/100; next upgrades: "+topNames.join(", "),
+    budget:"Prefer not to say",timeline:"Do now 30d / next 90d / later this year (roadmap)",
     source:"Upgrade Finder — "+details
   };
   if(typeof window.markEntered==="function")window.markEntered(lead);
@@ -19680,6 +19868,58 @@ render();
 <script>
 /* Repeated images are inlined once in the single-file export; copies share the first copy's source. */
 (function(){var map={};document.querySelectorAll('img[data-dup-key]').forEach(function(im){map[im.getAttribute('data-dup-key')]=im.getAttribute('src');});document.querySelectorAll('img[data-dup-src]').forEach(function(im){var s=map[im.getAttribute('data-dup-src')];if(s)im.src=s;});var root=document.documentElement.style;if(map['iyanu-lifestyle-studio'])root.setProperty('--bg-studio','url("'+map['iyanu-lifestyle-studio']+'")');if(map['iyanu-portrait'])root.setProperty('--bg-portrait','url("'+map['iyanu-portrait']+'")');})();
+</script>
+
+<script>
+/* Batch 6: purchase-based next piece on standalone service pages, and
+   Revenue Calculator selections organised into the lead interest block. */
+(function(){
+"use strict";
+var NEXT={
+ "maintenance":["website maintenance","Email Marketing","Your site stays fast, secure and selling; welcome and win-back emails bring past buyers back without new ad spend (income) and keep you first in mind between purchases (retention).","services","service-email"],
+ "seo-geo":["SEO & visibility","Lead Generation & Conversion","More people can find you; the next leak is usually the enquiry path itself — quote and booking forms tied to each service turn found visitors into enquiries (income) you can follow up (retention).","services","service-lead"],
+ "analytics":["analytics & tracking","Business Automation","You can see what earns; automation acts on it — instant replies, reminders and routing recover sales (income) and stop customers being forgotten (retention).","services","service-auto"],
+ "email-marketing":["email marketing","Lead Magnets","Your sequences bring people back; a lead magnet grows the list they work on, so more new enquiries arrive (income) and more past customers stay reachable (retention).","services","service-magnets"],
+ "chatbots":["a chatbot","Business Automation","Your assistant captures leads around the clock; automation follows every captured enquiry up until it books (income) and reminds customers back (retention).","services","service-auto"],
+ "lead-generation":["lead generation","Email Marketing","You capture named leads; follow-up sequences convert the undecided (income) and reactivate past buyers before they drift (retention).","services","service-email"],
+ "digital-products":["a digital product or the Toolkit","Done-for-you Free Revenue Audit","You've seen the method; a free audit maps it onto your business specifically — where income leaks and where past customers drift — and implementation is quoted in writing. Free insight only; builds from $250.","contact","audit-builder"],
+ "reactivation-toolkit":["the Reactivation Toolkit","Done-for-you Free Revenue Audit","You've seen the method; a free audit maps it onto your business specifically — where income leaks and where past customers drift — and implementation is quoted in writing. Free insight only; builds from $250.","contact","audit-builder"],
+ "web-design-process":["a website","Website Maintenance & Support","Care keeps your site fast, secure and selling (income protected), and email follow-up turns its one-time buyers into returning customers (retention).","services","service-maint"],
+ "social-media":["a social media system","Lead Magnets","Followers are rented reach; a lead magnet turns them into an owned email list you can sell to (income) and bring back (retention) without an algorithm's permission.","services","service-magnets"]
+};
+Object.keys(NEXT).forEach(function(page){
+ var el=document.querySelector('[data-page="'+page+'"]');
+ if(!el||el.querySelector("[data-batch6-next]"))return;
+ var nx=NEXT[page];
+ var sec=document.createElement("section");
+ sec.className="next-piece-sec";sec.setAttribute("data-batch6-next","1");
+ sec.setAttribute("aria-label","Natural next piece after "+nx[0]);
+ sec.innerHTML='<div class="wrap"><div class="next-piece"><span class="np-label">Already bought '+nx[0]+'?</span>'+
+  'The natural next piece is <b>'+nx[1]+'</b>. '+nx[2]+
+  ' Scoped and priced in writing before anything starts; members save 30% on paid work.'+
+  '<span class="np-links"><a href="#'+nx[3]+'" data-nav="'+nx[3]+'" data-scroll="'+nx[4]+'">See '+nx[1]+' →</a>'+
+  '<a href="#contact" data-nav="contact" data-scroll="audit-builder">Or map it in your free audit →</a></span></div></div>';
+ el.appendChild(sec);
+});
+/* Calculator: capture only when the visitor actually changes a number,
+   never the defaults — organised into interest + audit prefill. */
+function captureCalc(prefix,label){
+ var ids=[prefix+"Past",prefix+"Aov",prefix+"Rate",prefix+"Freq"];
+ if(!document.getElementById(ids[0]))return;
+ ids.forEach(function(id){
+  var n=document.getElementById(id);if(!n)return;
+  n.addEventListener("change",function(){
+   if(!window.rsSetInterest)return;
+   var v=function(i){var e=document.getElementById(ids[i]);return e?e.value:"";};
+   var interest=label+": "+v(0)+" past customers, $"+v(1)+" average order, "+
+    v(2)+"% recovery, "+v(3)+" purchases/year";
+   window.rsSetInterest(interest,"I used the "+label+" ("+interest+"). Please include this in my free revenue audit.");
+  });
+ });
+}
+captureCalc("calc","Revenue Calculator");
+captureCalc("pcCalc","Path Chooser Revenue Calculator");
+})();
 </script>
 </body>
 </html>
