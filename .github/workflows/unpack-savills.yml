@@ -11,10 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          rm -rf media savills-concept-demo
+          rm -rf savills-concept-demo
           unzip -o deploy/rs-savills.zip -d .
           rm -rf deploy .github/workflows/unpack-savills.yml
-          ls media | wc -l; ls savills-concept-demo
+          ls savills-concept-demo; ls media | wc -l
       - run: |
           git config user.name "iyanudavidstandardteckhome"
           git config user.email "iyanudaviddigitalrevenues@gmail.com"
