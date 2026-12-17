@@ -7,6 +7,14 @@
 <link rel="icon" href="data:,">
 <title>Torque &amp; Haul Motors — Cars &amp; Dump Trailers (DEMO)</title>
 <meta name="description" content="DEMO dealership website: searchable cars and dump trailers, finance and trade-in calculators, test-drive booking, ownership guide and buyer-retention system.">
+<link rel="canonical" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/torque-haul-motors-demo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Torque &amp; Haul Motors — Cars &amp; Dump Trailers (DEMO)">
+<meta property="og:description" content="DEMO dealership website: searchable cars and dump trailers, finance and trade-in calculators, test-drive booking, ownership guide and buyer-retention system.">
+<meta property="og:url" content="https://iyanudavidstandardteckhome.github.io/Revenue-System/torque-haul-motors-demo/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Torque &amp; Haul Motors — Cars &amp; Dump Trailers (DEMO)">
+<meta name="twitter:description" content="DEMO dealership website: searchable cars and dump trailers, finance and trade-in calculators, test-drive booking, ownership guide and buyer-retention system.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -171,9 +179,9 @@ details p{color:var(--muted)}
   bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(min-width:700px){.chat{left:auto;width:390px;bottom:96px;right:24px}}
 .chat.show{display:flex}
-.chat header{background:var(--navy);color:#fff;padding:15px 18px}
-.chat header b{font-family:Archivo}
-.chat header small{display:block;color:#bcd0ea}
+.chat .chat-head{background:var(--navy);color:#fff;padding:15px 18px}
+.chat .chat-head b{font-family:Archivo}
+.chat .chat-head small{display:block;color:#bcd0ea}
 .chat .log{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px;min-height:220px}
 .msg{max-width:88%;padding:10px 14px;border-radius:15px;font-size:.94rem}
 .msg.bot{background:var(--paper2);align-self:flex-start}
@@ -213,7 +221,7 @@ input[aria-invalid="true"]{border-color:#b42318}
 <main id="top" tabindex="-1">
 <!-- HERO -->
 <div class="hero">
-  <img class="bg" id="heroImg" src="data:," alt="Illustrated dealership forecourt with pickup trucks and dump trailers at golden hour">
+  <img class="bg" id="heroImg" src="data:," alt="Illustrated dealership forecourt with pickup trucks and dump trailers at golden hour" loading="eager" fetchpriority="high" decoding="async">
   <div class="shade"></div>
   <div class="wrap inner">
     <span class="eyebrow">Cars · Trucks · Dump Trailers</span>
@@ -572,7 +580,7 @@ input[aria-invalid="true"]{border-color:#b42318}
 <!-- chat -->
 <button class="chat-fab" id="chatFab" aria-label="Open automated chat assistant" aria-expanded="false" aria-controls="chatBox">💬</button>
 <div class="chat" id="chatBox" role="dialog" aria-label="Automated chat assistant">
-  <header><b>Torque &amp; Haul Assistant</b><small>Automated demo assistant — a human can take over anytime.</small></header>
+  <div class="chat-head"><b>Torque &amp; Haul Assistant</b><small>Automated demo assistant — a human can take over anytime.</small></div>
   <div class="log" id="chatLog" aria-live="polite"></div>
   <div class="quick">
     <button type="button" data-q="Show me dump trailers">Dump trailers</button>
@@ -638,7 +646,7 @@ function render(){
   grid.innerHTML=list.map(function(v){
     var monthly=payment(v.price,Math.round(v.price*0.1),60,7.9);
     return '<article class="vehicle">'+
-      '<div class="photo"><img src="'+v.img+'" alt="Illustrated demo image of '+esc(v.name)+'" style="filter:hue-rotate('+v.hue+'deg)" loading="lazy">'+
+      '<div class="photo"><img src="'+v.img+'" alt="Illustrated demo image of '+esc(v.name)+'" style="filter:hue-rotate('+v.hue+'deg)" loading="lazy" decoding="async">'+
       '<span class="badge">DEMO · '+esc(v.tag)+'</span><span class="badge type">'+(v.type==="car"?"Car / Truck":"Dump Trailer")+'</span>'+
       '<button class="fav" data-fav="'+v.id+'" aria-pressed="'+!!favs[v.id]+'" aria-label="Save '+esc(v.name)+' to favourites">'+(favs[v.id]?"♥":"♡")+'</button></div>'+
       '<div class="body"><h3>'+esc(v.name)+'</h3>'+
@@ -686,7 +694,7 @@ $("trayOpen").onclick=function(){
 function openDetail(id){
   var v=STOCK.filter(function(x){return x.id===id;})[0];
   $("detailBody").innerHTML=
-    '<img src="'+v.img+'" alt="Illustrated demo image of '+esc(v.name)+'" style="width:100%;height:260px;object-fit:cover;border-radius:16px;filter:hue-rotate('+v.hue+'deg)">'+
+    '<img src="'+v.img+'" alt="Illustrated demo image of '+esc(v.name)+'" style="width:100%;height:260px;object-fit:cover;border-radius:16px;filter:hue-rotate('+v.hue+'deg)" loading="lazy" decoding="async">'+
     '<p style="margin-top:16px"><strong style="background:var(--ink);color:var(--gold-bright);padding:5px 12px;border-radius:999px;font-size:.78rem;letter-spacing:.08em">DEMO STOCK</strong></p>'+
     '<h2>'+esc(v.name)+'</h2><p>'+esc(v.desc)+'</p>'+
     '<div class="tablewrap"><table class="cmp">'+
