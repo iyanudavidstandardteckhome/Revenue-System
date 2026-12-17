@@ -1,0 +1,22 @@
+name: unpack-batch7
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch7.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch7.zip -d .
+          rm -rf deploy .github/workflows/unpack-batch7.yml
+          ls media | wc -l
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 7 audience routing and seasonal nurture"
+          git push
