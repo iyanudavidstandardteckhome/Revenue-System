@@ -1,0 +1,24 @@
+name: unpack-batch3
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch3-3.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch3-1.zip -d .
+          unzip -o deploy/rs-batch3-2.zip -d .
+          unzip -o deploy/rs-batch3-3.zip -d .
+          rm -rf deploy .github/workflows/unpack-batch3.yml
+          ls media | wc -l; ls assets; ls 404.html sitemap.xml robots.txt
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Test and fix batch 3: anchors, meta, 404, chatbot, vault, a11y, performance"
+          git push
