@@ -1,0 +1,22 @@
+name: unpack-batch15
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch15.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch15.zip -d .
+          rm -f deploy/rs-batch15.zip .github/workflows/unpack-batch15.yml
+          ls assets/thumbs | wc -l; grep -c "rs-thumbs-js" index.html; grep -c "assets/thumbs/northgate.webp" index.html; ls media | wc -l; ls demos/savills-concept
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 15: thumbnails everywhere"
+          git push
