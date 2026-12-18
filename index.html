@@ -20668,5 +20668,31 @@ if("MutationObserver" in window)new MutationObserver(queue).observe(document.bod
 window.__rsThumbsScan=scan;
 })();
 </script>
+<style id="rs-batch16-css">
+/* Batch 16 monitor fixes: no desktop horizontal scrollbar, sidebar/header never clip sections */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.shell{width:100%}
+.shell>*,main,.wrap{min-width:0}
+.topbar-in{width:100%;min-width:0}
+.top-actions{min-width:0}
+.sidebar{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;height:calc(100vh - 62px);height:calc(100dvh - 62px)}
+section[id],div[id],article[id]{scroll-margin-top:82px}
+#audit-builder{scroll-margin-top:86px}
+#audit-builder:focus{outline:3px solid var(--gold,#F5C518);outline-offset:6px;border-radius:18px}
+img,video,iframe,table,pre{max-width:100%}
+@media(min-width:901px){body>footer{width:calc(min(1440px,100%) - 248px);margin-left:calc(max(0px,(100% - 1440px)/2) + 248px)}}
+@media(max-width:1180px) and (min-width:901px){.top-mail{display:none!important}.top-path{display:none!important}}
+</style>
+<script id="rs-batch16-js">
+(function(){"use strict";
+function landAudit(){var t=document.getElementById("audit-builder");if(!t)return;
+ t.setAttribute("tabindex","-1");
+ setTimeout(function(){t.scrollIntoView({behavior:"auto",block:"start"});t.focus({preventScroll:true});},180);}
+if(location.hash==="#contact/audit-builder"||location.hash==="#audit-builder"){
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",landAudit);else landAudit();}
+window.__rsLandAudit=landAudit;
+})();
+</script>
 </body>
 </html>
