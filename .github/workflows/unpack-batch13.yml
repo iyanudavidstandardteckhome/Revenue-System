@@ -1,0 +1,22 @@
+name: unpack-batch13
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch13.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch13.zip -d .
+          rm -f deploy/rs-batch13.zip .github/workflows/unpack-batch13.yml
+          ls media | wc -l; ls services demos vault audit work case-studies proof contact; ls -l favicon.ico
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 13: clean-URL redirect stubs and favicon"
+          git push
