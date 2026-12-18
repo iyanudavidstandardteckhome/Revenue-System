@@ -1,0 +1,23 @@
+name: unpack-batch12
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch12-2.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch12-1.zip -d .
+          unzip -o deploy/rs-batch12-2.zip -d .
+          rm -rf deploy .github/workflows/unpack-batch12.yml
+          ls media | wc -l
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 12 wellbeing: SEO schema favicon honeypot demo meta sitemap"
+          git push
