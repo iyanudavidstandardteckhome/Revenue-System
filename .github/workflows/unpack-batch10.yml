@@ -1,0 +1,22 @@
+name: unpack-batch10
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch10.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch10.zip -d .
+          rm -rf deploy .github/workflows/unpack-batch10.yml
+          ls media | wc -l
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 10: Revenue System Launch Box offer"
+          git push
