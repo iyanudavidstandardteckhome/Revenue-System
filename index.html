@@ -20580,5 +20580,93 @@ captureCalc("pcCalc","Path Chooser Revenue Calculator");
  calc();
 })();
 </script>
+<style id="rs-thumbs-css">
+.rs-thumb{margin:0;position:relative;overflow:hidden;border-radius:16px 16px 0 0;background:#0B2545;aspect-ratio:16/10;flex:none}
+.rs-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.rs-thumb figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,37,69,.88);color:#F8FAFC;font-size:11px;font-weight:750;letter-spacing:.02em;padding:4px 9px;border-radius:999px;border:1px solid rgba(110,231,183,.65)}
+.repo,.case-card,.svc-card,.vv-card,.b9-card,.demo-mini,.pc-match{overflow:hidden}
+.case-card .rs-thumb{margin:-22px -22px 14px;border-radius:0}
+.repo .rs-thumb,.svc-card .rs-thumb,.b9-card .rs-thumb{margin:-26px -26px 16px;border-radius:0}
+.vv-card .rs-thumb,.demo-mini .rs-thumb,.pc-match .rs-thumb{margin:-20px -20px 12px;border-radius:0}
+.vv-card .rs-thumb{aspect-ratio:16/7}
+.demo-card>.rs-thumb{border-radius:0}
+.demo-card:has(>.rs-thumb) .demo-visual{display:none}
+.post .rs-thumb{border-radius:16px;min-width:220px;max-width:300px;width:100%}
+@media(max-width:700px){.post .rs-thumb{max-width:none}}
+.service-proof-card>.rs-thumb{border-radius:16px;margin-bottom:16px}
+.proj>.rs-thumb{border-radius:20px;margin:18px 0;max-width:860px}
+.full-article>.rs-thumb{border-radius:18px;margin:18px 0;max-width:860px}
+.work-tile .rs-thumb{border-radius:0;height:100%}
+</style>
+<script id="rs-thumbs-js">
+(function(){
+"use strict";
+var CAP={savills:"CONCEPT — not affiliated with Savills",torque:"DEMO — invented dealership",northgate:"DEMO — invented clinic","bigfarmer-usa":"Portfolio demo — not a live store","bigfarmer-intl":"Portfolio demo — not a live store",pawkin:"Portfolio demo",commonthread:"Concept website",northstar:"Concept website",apoclu:"Real client work",peakflow:"Live SaaS landing page",monokai:"Premium product landing page",nexproto:"Agency website","fung-rui":"Inspection & sourcing website",agenticflow:"AI agents website",souverain:"Luxury packaging concept","meeting-api":"Design exploration",n8n:"Automation workflow",toolkit:"Digital product","remote-workflow":"Operations assessment","revenue-system":"Labelled demo imagery",founder:"Founder — Iyanu David"};
+function cap(k){return CAP[k]||"Labelled demo / concept imagery";}
+var RULES=[
+[/savills|estate agency/i,"savills"],[/torque|dump trailer|dealership/i,"torque"],[/northgate|private clinic/i,"northgate"],
+[/big farmer usa|farm-to-market/i,"bigfarmer-usa"],[/big farmer international/i,"bigfarmer-intl"],[/paw & kin|paw and kin/i,"pawkin"],
+[/commonthread/i,"commonthread"],[/northstar/i,"northstar"],[/apoclu/i,"apoclu"],[/peakflow/i,"peakflow"],[/monokai|camera/i,"monokai"],
+[/nexproto/i,"nexproto"],[/fung|inspection|sourcing/i,"fung-rui"],[/agenticflow|ai agents/i,"agenticflow"],[/souverain|luxury packaging/i,"souverain"],
+[/meeting api/i,"meeting-api"],[/n8n|order.*automation/i,"n8n"],[/reactivation toolkit|toolkit/i,"toolkit"],[/remote workflow/i,"remote-workflow"],
+[/dental|hygiene/i,"dental"],[/barber/i,"barber"],[/salon|glowchair/i,"salon"],[/restaurant|qr menu|saffron/i,"restaurant"],
+[/clinic|patient|physio|healthcare|medical/i,"clinic"],[/photograph|gallery/i,"photography"],[/events|venues|wedding/i,"events"],
+[/hospitality|hotel|direct-booking/i,"hospitality"],[/real estate|property|realtor/i,"realestate"],[/home services|trades|plumbing|hvac|roofing|maintenance plan/i,"homeservices"],
+[/automotive|auto |vehicle|car repair/i,"automotive"],[/logistics|franchise|multi-location/i,"logistics"],[/education|enrolment|tutor|school/i,"education"],
+[/nonprofit|donor/i,"nonprofit"],[/e-?commerce|cart|checkout|online store|shopify/i,"ecommerce"],[/retail|produce|marketplace/i,"retail"],
+[/coach|fitness|gym|trial-to-member/i,"coach"],[/membership|community|loyalty|vip/i,"membership"],[/course|kajabi/i,"course"],
+[/hire-engineers|engineers app/i,"engineers"],[/pet|dog|grooming/i,"pets"],[/perfume|fragrance|unboxing/i,"perfume"],[/product|serum|headphones/i,"product"],
+[/video|ugc|youtube|commercial ad/i,"video"],[/social|content calendar|tiktok/i,"social"],[/chatbot|ai assistant|ai support|ai co-worker/i,"chatbot"],
+[/gohighlevel|ghl|crm|lead scoring|pipeline/i,"crm"],[/analytics|dashboard|attribution|tracking/i,"analytics"],[/seo|geo|google business|visibility/i,"seo"],
+[/email|win-back|welcome sequence|reactivation|follow-up|reminder|missed-call|quote follow|birthday|anniversary|reorder|referral|gift card|failed-payment|cancellation|waitlist|off-peak|first visit/i,"email"],
+[/automation|workflow|assistant desk|onboarding/i,"automation"],[/lead magnet|scorecard|quiz|calculator|audit|roadmap|consult/i,"leadmagnet"],
+[/digital product/i,"digitalproduct"],[/maintenance|care report|website care/i,"maintenance"],[/consultation|consult/i,"consultation"],
+[/saas|software|app retention|activation|churn/i,"saas"],[/professional services|intake|law|accounting/i,"professional"],
+[/launch box/i,"revenue-system"],[/blog|article|insight|revenue intelligence/i,"founder"],[/website|sales page|booking|conversion|landing/i,"website"],
+[/service/i,"generic"]];
+function keyFor(text){for(var i=0;i<RULES.length;i++){if(RULES[i][0].test(text))return RULES[i][1];}return "generic";}
+function titleOf(el){var h=el.querySelector("h2,h3,h4");return h?h.textContent.trim():(el.textContent||"").trim().slice(0,90);}
+function addThumb(el,force){
+ if(!el||el.dataset.rsThumb)return;
+ if(!force&&el.querySelector(":scope > .rs-thumb, :scope > figure img, :scope > img")){el.dataset.rsThumb="existing";return;}
+ var text=(el.id||"")+" "+titleOf(el)+" "+(el.textContent||"").slice(0,500);
+ var k=keyFor(text),fig=document.createElement("figure");fig.className="rs-thumb";
+ var img=document.createElement("img");img.src="assets/thumbs/"+k+".webp";img.alt=titleOf(el)+" — thumbnail ("+cap(k)+")";
+ img.width=640;img.height=400;img.loading="lazy";img.decoding="async";
+ var fc=document.createElement("figcaption");fc.textContent=cap(k);
+ fig.appendChild(img);fig.appendChild(fc);el.insertBefore(fig,el.firstChild);el.dataset.rsThumb=k;
+}
+function fixDupSrc(root){
+ (root.querySelectorAll?root.querySelectorAll("img[data-dup-src]"):[]).forEach(function(img){
+  if(img.getAttribute("src"))return;var k=img.getAttribute("data-dup-src");
+  var srcEl=document.querySelector('[data-dup-key="'+k+'"],[data-asset-key="'+k+'"]');
+  var v=srcEl&&(srcEl.getAttribute("src")||srcEl.getAttribute("poster"));
+  if(v)img.src=v;else img.src="assets/thumbs/"+keyFor(k+" "+(img.alt||""))+".webp";
+ });
+}
+function scan(){
+ fixDupSrc(document);
+ document.querySelectorAll(".repo,.demo-card,.demo-mini,.case-card,.svc-card,.service-proof-card,.vv-card,.pc-match").forEach(function(el){addThumb(el);});
+ document.querySelectorAll(".post").forEach(function(el){addThumb(el);});
+ document.querySelectorAll(".b9-card,.way,.path-step").forEach(function(el){if(!el.querySelector("img"))addThumb(el);});
+ document.querySelectorAll("article.proj").forEach(function(el){if(!el.querySelector("img,video"))addThumb(el,true);});
+ document.querySelectorAll(".full-article").forEach(function(el){if(!el.querySelector("figure img,img"))addThumb(el,true);});
+ /* home work tiles: add the three newest flagships if absent */
+ var grid=document.querySelector(".work-tiles,.work-grid,#workTiles");
+ if(grid&&!grid.dataset.rsFlagships){grid.dataset.rsFlagships="1";
+  [["savills","Savills UK Concept","CONCEPT · $1,499 exact · not affiliated","savills-concept-demo"],
+   ["torque","Torque & Haul Motors","DEMO dealership — search, compare, reserve","torque-haul-motors-demo"],
+   ["northgate","Northgate Private Clinic","DEMO clinic — booking, care plans, reminders","northgate-private-clinic-demo"]].forEach(function(t){
+   var a=document.createElement("a");a.className="work-tile";a.href="#work";a.setAttribute("data-nav","work");a.setAttribute("data-scroll",t[3]);
+   a.innerHTML='<figure class="rs-thumb"><img src="assets/thumbs/'+t[0]+'.webp" alt="'+t[1]+' — thumbnail" width="640" height="400" loading="lazy" decoding="async"><figcaption>'+cap(t[0])+'</figcaption></figure><span class="wt-in"><b>'+t[1]+'</b><small>'+t[2]+'</small></span>';
+   grid.insertBefore(a,grid.firstChild);});}
+}
+var queued=false;
+function queue(){if(queued)return;queued=true;setTimeout(function(){queued=false;scan();},60);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",scan);else scan();
+if("MutationObserver" in window)new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});
+window.__rsThumbsScan=scan;
+})();
+</script>
 </body>
 </html>
