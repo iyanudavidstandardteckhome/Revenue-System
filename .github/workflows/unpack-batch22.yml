@@ -1,0 +1,26 @@
+name: unpack-batch22
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch22.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch22.zip -d .
+          rm -f deploy/rs-batch22.zip .github/workflows/unpack-batch22.yml
+          grep -c "coolcomfort-hvac-demo" index.html || true
+          grep -c "hvac-home-services" index.html || true
+          grep -c "75 clearly labelled demos" index.html || true
+          grep -c "github.com" index.html || true
+          grep -c "lovable.app" index.html || true
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 22: HVAC door CoolComfort demo 75 counts optimization"
+          git push
