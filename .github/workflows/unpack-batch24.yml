@@ -1,0 +1,25 @@
+name: unpack-batch24
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch24.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch24.zip -d .
+          rm -f deploy/rs-batch24.zip .github/workflows/unpack-batch24.yml
+          grep -c "dark .price{color:#fff}" coolcomfort-hvac-demo/index.html || true
+          grep -c "Batch 24: dark-on-dark" index.html || true
+          grep -c "booking-shell .sub" velvet-blade-salon-barber-demo/index.html || true
+          grep -c "1,066" index.html || true
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 24: CoolComfort plan price contrast AA, dark-on-dark sweep"
+          git push
