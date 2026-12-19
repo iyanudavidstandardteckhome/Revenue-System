@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0B2545">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<title>CoolComfort HVAC — Emergency Repair, Estimates &amp; Maintenance Plans (DEMO)</title>
+<meta name="description" content="DEMO fictional HVAC website: emergency booking, instant estimate calculator, maintenance plans from $19/mo, service prices, reviews proof slots, crew recruitment and retention follow-up. Built by Iyanu David Digital Revenue System.">
+<link rel="canonical" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/coolcomfort-hvac-demo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoolComfort HVAC DEMO">
+<meta property="og:title" content="CoolComfort HVAC — Emergency Repair &amp; Instant Estimates (DEMO)">
+<meta property="og:description" content="Fictional labelled DEMO: book emergency HVAC help, get an instant estimate range, compare maintenance plans and see how follow-up keeps customers coming back.">
+<meta property="og:url" content="https://iyanudavidstandardteckhome.github.io/Revenue-System/coolcomfort-hvac-demo/">
+<meta property="og:image" content="https://iyanudavidstandardteckhome.github.io/Revenue-System/coolcomfort-hvac-demo/assets/hero.webp">
+<meta property="og:image:alt" content="Demo illustration of a home with an outdoor air-conditioning unit, cool airflow and a 21-degree thermostat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoolComfort HVAC (DEMO)">
+<meta name="twitter:description" content="Emergency booking, instant estimates and maintenance plans — a labelled fictional demo by The Revenue System.">
+<meta name="twitter:image" content="https://iyanudavidstandardteckhome.github.io/Revenue-System/coolcomfort-hvac-demo/assets/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2545;--navy2:#12365f;--emerald:#10B981;--emerald-d:#067a55;--mint:#6EE7B7;--cloud:#F8FAFC;--ice:#e8f4f8;--ink:#17202b;--muted:#52606f;--line:#dbe5ec;--warm:#f59e0b;--warm-d:#92400e;--red:#dc2626;--radius:18px;--shadow:0 18px 45px rgba(11,37,69,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--cloud);color:var(--ink);line-height:1.6;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}h1{font-size:clamp(2.2rem,6vw,4.1rem);font-weight:900}h2{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800}h3{font-size:1.18rem}
+p{margin:0 0 1em}a{color:var(--navy)}button,input,select,textarea{font:inherit}button,select,input,summary{min-height:44px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 6px var(--mint)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.demo-bar{background:#111827;color:#e5e7eb;text-align:center;font-size:.86rem;font-weight:700;padding:9px 16px}.demo-bar b{color:var(--mint);letter-spacing:.08em}
+header.site{position:sticky;top:0;z-index:40;background:rgba(248,250,252,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-family:Archivo;font-weight:900;font-size:1.15rem}
+.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--emerald));color:#fff;display:grid;place-items:center;font-size:1.25rem}
+.brand small{display:block;font-family:Manrope;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--emerald-d)}
+.nav nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}.nav nav a{text-decoration:none;font-weight:700;font-size:.92rem;padding:10px;border-radius:9px}.nav nav a:hover{background:var(--ice)}
+@media(max-width:820px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:800;border-radius:12px;padding:13px 22px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn-emerald{background:var(--emerald);color:#04241a}.btn-navy{background:var(--navy);color:#fff}.btn-warm{background:var(--warm);color:#2b1600}.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}.btn-sm{padding:9px 15px;font-size:.9rem}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,26,48,.94),rgba(7,26,48,.72) 58%,rgba(7,26,48,.18))}
+.hero .inner{position:relative;padding:64px 0 58px;max-width:800px}.eyebrow{display:inline-block;background:rgba(110,231,183,.16);color:var(--mint);border:1px solid rgba(110,231,183,.55);font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.hero .lede{font-size:1.14rem;color:#e2eef6;max-width:620px}.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.trust{display:flex;gap:9px;flex-wrap:wrap}.trust span{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.28);padding:7px 13px;border-radius:999px;font-size:.86rem;font-weight:700}
+.symptoms{position:relative;background:#fff;color:var(--ink);border-radius:var(--radius);padding:20px;margin-top:30px;box-shadow:var(--shadow);max-width:760px}
+.symptoms h3{margin-bottom:6px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}.chip:hover,.chip[aria-pressed=true]{border-color:var(--emerald-d);background:#ecfdf5}
+section{padding:64px 0}section.alt{background:#eef5f8}section.dark{background:var(--navy);color:#e6f0f7}section.dark h2,section.dark h3{color:#fff}
+.kicker{color:var(--emerald-d);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}.dark .kicker{color:var(--mint)}
+.lede2{font-size:1.07rem;color:var(--muted);max-width:780px}.dark .lede2{color:#c7d8e6}
+.grid{display:grid;gap:20px}@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 6px 20px rgba(11,37,69,.05)}.dark .card{background:var(--navy2);border-color:#2b4d74;color:#e6f0f7}
+label{font-weight:800;font-size:.88rem;display:block;margin-bottom:5px}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{width:100%;padding:11px 13px;border:1.5px solid #b9c9d6;border-radius:11px;background:#fff;color:var(--ink)}
+textarea{min-height:88px;resize:vertical}.field{margin-bottom:14px}.hint{font-size:.85rem;color:var(--muted)}
+.filters{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:18px}
+@media(min-width:900px){.filters{grid-template-columns:2fr 1fr 1fr 1fr}}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.seg button{border:2px solid var(--navy);background:#fff;border-radius:999px;padding:9px 17px;font-weight:800;cursor:pointer}.seg button[aria-pressed=true]{background:var(--navy);color:var(--mint)}
+.svc{display:flex;flex-direction:column;gap:8px}.svc .cat{font-size:.74rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--emerald-d)}
+.price{font-family:Archivo;font-size:1.5rem;font-weight:900;color:var(--navy)}.price small{font-size:.82rem;color:var(--muted);font-family:Manrope}
+.meta{display:flex;gap:6px;flex-wrap:wrap}.meta span{background:var(--ice);padding:4px 9px;border-radius:999px;font-size:.82rem;font-weight:700}
+.svc .btn{margin-top:auto}.empty{border:2px dashed #b9c9d6;border-radius:var(--radius);padding:34px;text-align:center;color:var(--muted)}
+.result{background:#ecfdf5;border:1.5px solid var(--emerald);border-radius:var(--radius);padding:22px}.result .big{font-family:Archivo;font-size:2rem;font-weight:900;color:var(--navy)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.step-dot{flex:1;min-width:110px;padding:10px;border-radius:11px;background:var(--ice);font-weight:800;font-size:.88rem;text-align:center}.step-dot.on{background:var(--navy);color:var(--mint)}.step-dot.done{background:#d1fae5;color:#065f46}
+fieldset{border:0;padding:0;margin:0}legend{font-family:Archivo;font-weight:800;font-size:1.15rem;margin-bottom:14px}
+.radio-grid{display:grid;gap:10px}@media(min-width:640px){.radio-grid{grid-template-columns:1fr 1fr}}
+.radio-card{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:13px;padding:14px;cursor:pointer;font-weight:700}.radio-card:has(input:checked){border-color:var(--emerald-d);background:#ecfdf5}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.error{color:var(--red);font-weight:800;min-height:1.4em}
+.confirm{display:none;background:#ecfdf5;border:2px solid var(--emerald);border-radius:var(--radius);padding:24px;margin-top:20px}.confirm.show{display:block}
+.ref{font-family:Archivo;font-size:1.35rem;font-weight:900;color:var(--navy);letter-spacing:.03em}
+.plan{position:relative;display:flex;flex-direction:column}.plan.pop{border:2.5px solid var(--emerald);box-shadow:var(--shadow)}
+.pop-tag{position:absolute;top:-14px;left:22px;background:var(--emerald);color:#04241a;font-weight:900;font-size:.75rem;padding:5px 12px;border-radius:999px}
+.plan ul{padding-left:20px;margin:0 0 18px}.plan .btn{margin-top:auto}
+.toggle{display:inline-flex;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:4px;margin-bottom:24px}.toggle button{border:0;background:transparent;border-radius:999px;padding:9px 20px;font-weight:800;cursor:pointer}.toggle button[aria-pressed=true]{background:var(--navy);color:var(--mint)}
+.stars{color:var(--warm);letter-spacing:2px}.demo-tag{display:inline-block;background:#fef3c7;color:var(--warm-d);border:1px solid #fcd34d;font-size:.72rem;font-weight:900;letter-spacing:.08em;padding:3px 9px;border-radius:999px;text-transform:uppercase}
+.proof-slot{border:2px dashed #9fb6c8;background:#f3f8fb;text-align:center;padding:28px}.proof-slot .icon{font-size:2rem}
+.timeline{display:grid;gap:14px}@media(min-width:900px){.timeline{grid-template-columns:repeat(5,1fr)}}
+.tl{background:#fff;border-top:5px solid var(--emerald);border-radius:13px;padding:18px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tl b.when{color:var(--emerald-d);text-transform:uppercase;font-size:.76rem;letter-spacing:.1em}
+details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:6px 20px;margin-bottom:12px}summary{font-weight:800;cursor:pointer;padding:12px 0}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(11,37,69,.97);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:center}
+.sticky-cta .label{color:#fff;font-weight:800;display:none}@media(min-width:760px){.sticky-cta .label{display:block}}
+.sticky-cta .btn{flex:1;max-width:280px;padding:12px 16px}
+.chat-btn{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:60;width:60px;height:60px;border-radius:50%;border:0;background:var(--emerald);color:#04241a;font-size:1.55rem;cursor:pointer;box-shadow:var(--shadow)}
+.chat-panel{position:fixed;right:16px;bottom:calc(162px + env(safe-area-inset-bottom,0px));z-index:61;width:min(380px,calc(100vw - 32px));max-height:min(560px,70vh);display:none;flex-direction:column;background:#fff;border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.chat-panel.open{display:flex}.chat-head{background:var(--navy);color:#fff;padding:16px}.chat-head b{display:block}.chat-head span{font-size:.83rem;color:var(--mint)}
+.chat-log{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px;background:var(--cloud)}
+.msg{max-width:86%;padding:10px 14px;border-radius:14px;font-size:.94rem}.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}.msg.me{background:var(--navy);color:#fff;align-self:flex-end}
+.quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 12px;background:var(--cloud)}.quick button{border:1.5px solid var(--emerald-d);background:#fff;color:var(--emerald-d);border-radius:999px;padding:7px 13px;font-weight:800;cursor:pointer;font-size:.86rem}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.chat-form input{flex:1}
+footer{background:#081a30;color:#b9cbdc;padding:48px 0 32px;font-size:.94rem}footer a{color:var(--mint)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>DEMO</b> — CoolComfort HVAC is a fictional company created to show what your HVAC website could do. No real bookings, prices or reviews.</div>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true">❄</span><span>CoolComfort HVAC<small>Demo · Heating &amp; Cooling</small></span></a>
+<nav aria-label="Main">
+<a href="#services">Services &amp; prices</a><a href="#estimate">Instant estimate</a><a href="#plans">Maintenance plans</a><a href="#reviews">Reviews</a><a href="#careers">Join the crew</a><a href="#faq">FAQ</a>
+</nav>
+<a class="btn btn-warm btn-sm" href="#book">🚨 Emergency booking</a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+<img class="bg" src="assets/hero.webp" alt="Demo illustration of a home with an outdoor air-conditioning unit, cool airflow waves and a thermostat showing 21 degrees" width="1600" height="1000">
+<div class="shade"></div>
+<div class="wrap inner">
+<span class="eyebrow">Fictional demo · Emergency HVAC</span>
+<h1>No cooling? No heating?<br>Book help in under two minutes.</h1>
+<p class="lede">CoolComfort shows how an HVAC company can turn urgent searches into booked jobs — emergency booking, instant estimate ranges and maintenance plans that keep customers coming back season after season.</p>
+<div class="cta-row">
+<a class="btn btn-warm" href="#book">🚨 Book emergency repair</a>
+<a class="btn btn-emerald" href="#estimate">Get my instant estimate</a>
+</div>
+<div class="trust"><span>⏱ Same-day slots (demo)</span><span>💲 Upfront price ranges</span><span>🛡 Licensed &amp; insured proof slot</span><span>⭐ Review proof slots</span></div>
+<div class="symptoms">
+<h3>What is happening right now?</h3>
+<p class="hint">Tap a symptom — we will pre-fill your emergency booking. Demo only, nothing is sent.</p>
+<div class="chips" id="symptomChips">
+<button type="button" class="chip" data-issue="AC not cooling">🥵 AC not cooling</button>
+<button type="button" class="chip" data-issue="No heating">🥶 No heating</button>
+<button type="button" class="chip" data-issue="Strange noise or smell">⚠️ Noise / smell</button>
+<button type="button" class="chip" data-issue="Water leaking from unit">💧 Water leaking</button>
+<button type="button" class="chip" data-issue="Thermostat not working">🌡 Thermostat fault</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="wrap">
+<p class="kicker">Services &amp; demo prices</p>
+<h2>Clear services. Clear starting prices.</h2>
+<p class="lede2">Search and filter sample services. Every price is a labelled DEMO starting price — a real company would replace these with its own checked rates.</p>
+<div class="filters" role="search">
+<div><label for="svcSearch">Search services</label><input id="svcSearch" type="text" placeholder="Try “tune-up”, “duct”, “thermostat”…"></div>
+<div><label for="svcMax">Max starting price</label><select id="svcMax"><option value="99999">Any price</option><option value="100">Up to $100</option><option value="300">Up to $300</option><option value="1000">Up to $1,000</option><option value="5000">Up to $5,000</option></select></div>
+<div><label for="svcSort">Sort by</label><select id="svcSort"><option value="pop">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="fast">Fastest visit</option></select></div>
+<div><label for="svcSpeed">Visit speed</label><select id="svcSpeed"><option value="any">Any speed</option><option value="same">Same-day (demo)</option><option value="next">Next-day</option></select></div>
+</div>
+<div class="seg" id="svcCats" role="group" aria-label="Service category">
+<button type="button" data-cat="All" aria-pressed="true">All</button>
+<button type="button" data-cat="Cooling" aria-pressed="false">❄ Cooling</button>
+<button type="button" data-cat="Heating" aria-pressed="false">🔥 Heating</button>
+<button type="button" data-cat="Air quality" aria-pressed="false">🍃 Air quality</button>
+<button type="button" data-cat="Maintenance" aria-pressed="false">🔧 Maintenance</button>
+<button type="button" data-cat="Install" aria-pressed="false">🏠 New systems</button>
+</div>
+<p id="svcCount" class="hint" aria-live="polite"></p>
+<div class="grid c3" id="svcGrid"></div>
+<div class="empty" id="svcEmpty" hidden>No demo services match that filter. <button type="button" class="btn btn-ghost btn-sm" id="svcReset">Reset filters</button></div>
+</div>
+</section>
+
+<section id="estimate" class="alt">
+<div class="wrap">
+<p class="kicker">Instant estimate calculator</p>
+<h2>A ballpark in 30 seconds — then a human confirms it.</h2>
+<p class="lede2">Estimates are illustrative DEMO ranges, not quotes. The point is the system: visitors get a useful number, and the company gets a qualified lead with home size, system type and urgency attached.</p>
+<div class="grid c2">
+<form class="card" id="estForm">
+<div class="field"><label for="estJob">What do you need?</label>
+<select id="estJob"><option value="repair">Repair my current system</option><option value="ac">New air conditioner</option><option value="heat">New furnace / heating</option><option value="full">Full heating + cooling system</option><option value="ductless">Ductless mini-split</option></select></div>
+<div class="field"><label for="estSize">Home size: <output id="estSizeOut">1,600</output> sq ft</label>
+<input id="estSize" type="range" min="600" max="5000" step="100" value="1600" style="width:100%"></div>
+<div class="field"><label for="estEff">Efficiency level</label>
+<select id="estEff"><option value="1">Standard efficiency</option><option value="1.22">High efficiency (lower bills)</option><option value="1.45">Premium / variable speed</option></select></div>
+<div class="field"><label for="estDuct">Ductwork</label>
+<select id="estDuct"><option value="0">Existing ducts are fine</option><option value="900">Some duct repairs likely</option><option value="2400">New ductwork needed</option></select></div>
+<div class="field"><label for="estUrgency">How urgent?</label>
+<select id="estUrgency"><option value="1">Planning ahead</option><option value="1.08">This week</option><option value="1.18">Emergency — system down</option></select></div>
+<button class="btn btn-navy" type="submit" style="width:100%">Calculate my demo estimate</button>
+<p class="hint" style="margin-top:10px">No details leave this page. Sending the estimate to Iyanu only happens if you tap a WhatsApp or email button.</p>
+</form>
+<div class="result" id="estResult" aria-live="polite">
+<span class="demo-tag">Demo estimate</span>
+<p style="margin-top:12px">Your illustrative range</p>
+<p class="big" id="estRange">$—</p>
+<p id="estMonthly"></p>
+<ul id="estBreak" style="padding-left:20px"></ul>
+<div class="form-actions">
+<a class="btn btn-emerald" id="estWhats" href="#" target="_blank" rel="noopener">Send estimate on WhatsApp</a>
+<a class="btn btn-ghost" id="estEmail" href="#">Email this estimate</a>
+</div>
+<p class="hint">A real install would add financing pre-checks, rebates and a booked home survey here.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="book">
+<div class="wrap">
+<p class="kicker">Emergency booking</p>
+<h2>Book an emergency visit — multi-step, no phone queue.</h2>
+<p class="lede2">Three short steps, a booking reference on screen, and a pre-filled WhatsApp/email handoff. In this demo nothing is dispatched and nothing is submitted anywhere.</p>
+<div class="card">
+<div class="steps" aria-hidden="true">
+<div class="step-dot on" data-dot="1">1 · The problem</div>
+<div class="step-dot" data-dot="2">2 · When &amp; where</div>
+<div class="step-dot" data-dot="3">3 · Your details</div>
+<div class="step-dot" data-dot="4">✓ Confirmed</div>
+</div>
+<form id="bookForm" novalidate>
+<fieldset data-step="1"><legend>Step 1 — What is wrong?</legend>
+<div class="radio-grid" id="issueGrid">
+<label class="radio-card"><input type="radio" name="issue" value="AC not cooling"> 🥵 AC not cooling</label>
+<label class="radio-card"><input type="radio" name="issue" value="No heating"> 🥶 No heating</label>
+<label class="radio-card"><input type="radio" name="issue" value="Strange noise or smell"> ⚠️ Strange noise or smell</label>
+<label class="radio-card"><input type="radio" name="issue" value="Water leaking from unit"> 💧 Water leaking</label>
+<label class="radio-card"><input type="radio" name="issue" value="Thermostat not working"> 🌡 Thermostat fault</label>
+<label class="radio-card"><input type="radio" name="issue" value="New system estimate visit"> 🏠 New system estimate visit</label>
+</div>
+<div class="field" style="margin-top:16px"><label for="bookUrgency">Urgency</label>
+<select id="bookUrgency"><option>Emergency — today if possible</option><option>Urgent — within 24 hours</option><option>Soon — this week</option><option>Planning — no rush</option></select></div>
+<div class="field"><label for="bookNotes">Anything the technician should know? (optional)</label>
+<textarea id="bookNotes" placeholder="e.g. Unit is 9 years old, filter changed last month, dog on site…"></textarea></div>
+</fieldset>
+
+<fieldset data-step="2" hidden><legend>Step 2 — When and where?</legend>
+<div class="grid c2">
+<div class="field"><label for="bookDate">Preferred date</label><input id="bookDate" type="date"></div>
+<div class="field"><label for="bookWindow">Arrival window</label>
+<select id="bookWindow"><option>8–10am</option><option>10am–12pm</option><option>12–2pm</option><option>2–4pm</option><option>4–6pm</option><option>First available</option></select></div>
+<div class="field"><label for="bookArea">Town / area</label><input id="bookArea" type="text" placeholder="e.g. Riverside" autocomplete="address-level2"></div>
+<div class="field"><label for="bookZip">ZIP / postcode</label><input id="bookZip" type="text" placeholder="e.g. 92501" autocomplete="postal-code"></div>
+</div>
+<p class="hint">Demo availability only — a live version checks the real diary and service area before confirming.</p>
+</fieldset>
+
+<fieldset data-step="3" hidden><legend>Step 3 — Who do we contact?</legend>
+<div class="grid c2">
+<div class="field"><label for="bookName">Full name *</label><input id="bookName" type="text" autocomplete="name" placeholder="Your name"></div>
+<div class="field"><label for="bookPhone">Phone / WhatsApp *</label><input id="bookPhone" type="tel" autocomplete="tel" placeholder="+1 …"></div>
+<div class="field"><label for="bookEmail">Email (optional)</label><input id="bookEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="bookContact">Preferred contact</label><select id="bookContact"><option>WhatsApp</option><option>Phone call</option><option>Text message</option><option>Email</option></select></div>
+</div>
+<label class="radio-card"><input type="checkbox" id="bookRemind" checked> Send me appointment + seasonal service reminders (demo preference)</label>
+</fieldset>
+
+<p class="error" id="bookError" aria-live="polite"></p>
+<div class="form-actions">
+<button type="button" class="btn btn-ghost" id="bookBack" hidden>← Back</button>
+<button type="button" class="btn btn-navy" id="bookNext">Continue →</button>
+<button type="submit" class="btn btn-warm" id="bookSubmit" hidden>Confirm demo booking</button>
+</div>
+</form>
+<div class="confirm" id="bookConfirm" aria-live="polite">
+<span class="demo-tag">Demo confirmation — no technician dispatched</span>
+<h3 style="margin-top:12px">You are booked in (demo).</h3>
+<p>Booking reference: <span class="ref" id="bookRef"></span></p>
+<p id="bookSummary"></p>
+<p class="hint">Next in a live system: instant text/email confirmation, technician name and photo, live arrival tracking, and a reminder the day before.</p>
+<div class="form-actions">
+<a class="btn btn-emerald" id="bookWhats" href="#" target="_blank" rel="noopener">Send booking on WhatsApp</a>
+<a class="btn btn-ghost" id="bookEmailBtn" href="#">Email this booking</a>
+<button type="button" class="btn btn-ghost" id="bookAgain">Make another demo booking</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="plans" class="dark">
+<div class="wrap">
+<p class="kicker">Maintenance plans · demo pricing</p>
+<h2>Plans that turn one repair into a customer for years.</h2>
+<p class="lede2">Recurring tune-ups, priority booking and member pricing — the retention engine of an HVAC business. Prices below are DEMO examples.</p>
+<div class="toggle" role="group" aria-label="Billing period">
+<button type="button" id="billMonthly" aria-pressed="true">Monthly</button>
+<button type="button" id="billAnnual" aria-pressed="false">Annual (2 months free)</button>
+</div>
+<div class="grid c3">
+<article class="card plan"><h3>Essential</h3><p class="price" data-monthly="19">$19<small>/month demo</small></p>
+<ul><li>1 seasonal tune-up / year</li><li>Filter reminder service</li><li>10% off repairs (demo)</li><li>Standard booking queue</li></ul>
+<button type="button" class="btn btn-ghost plan-btn" data-plan="Essential">Choose Essential</button></article>
+<article class="card plan pop"><span class="pop-tag">Most popular (demo)</span><h3>Comfort Plus</h3><p class="price" data-monthly="59">$59<small>/month demo</small></p>
+<ul><li>2 tune-ups / year (cooling + heating)</li><li>Priority emergency booking</li><li>15% off repairs, no call-out fee (demo)</li><li>Annual safety + efficiency report</li></ul>
+<button type="button" class="btn btn-emerald plan-btn" data-plan="Comfort Plus">Choose Comfort Plus</button></article>
+<article class="card plan"><h3>Total Care</h3><p class="price" data-monthly="89">$89<small>/month demo</small></p>
+<ul><li>Everything in Comfort Plus</li><li>20% off repairs + parts cover (demo)</li><li>Same-day priority guarantee slot</li><li>Free thermostat check + air-quality test</li></ul>
+<button type="button" class="btn btn-ghost plan-btn" data-plan="Total Care">Choose Total Care</button></article>
+</div>
+<div class="confirm" id="planConfirm" aria-live="polite" style="color:var(--ink)">
+<span class="demo-tag">Demo plan selection</span>
+<h3 style="margin-top:10px;color:var(--navy)" id="planTitle"></h3>
+<p id="planText"></p>
+<div class="form-actions">
+<a class="btn btn-emerald" id="planWhats" href="#" target="_blank" rel="noopener">Ask about this plan on WhatsApp</a>
+<a class="btn btn-ghost" id="planEmail" href="#">Email about this plan</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="reviews">
+<div class="wrap">
+<p class="kicker">Reviews &amp; proof slots</p>
+<h2>Proof, ready for real reviews — never invented ones.</h2>
+<p class="lede2">These are labelled DEMO slots. A real HVAC company replaces them with verified reviews, licence details and before/after photos. We never fabricate testimonials.</p>
+<div class="grid c3">
+<article class="card"><span class="demo-tag">Demo review slot</span><p class="stars" aria-label="Sample five star rating">★★★★★</p><p>“Sample review text goes here — replaced with a verified customer review before launch.”</p><p class="hint">— Customer name, town, service (to be added)</p></article>
+<article class="card"><span class="demo-tag">Demo review slot</span><p class="stars" aria-label="Sample five star rating">★★★★★</p><p>“Emergency repair review slot: response time, technician name and outcome, with the customer's permission.”</p><p class="hint">— Customer name, town, service (to be added)</p></article>
+<article class="card"><span class="demo-tag">Demo review slot</span><p class="stars" aria-label="Sample five star rating">★★★★★</p><p>“Maintenance-plan member review slot: seasons covered and savings the member actually saw.”</p><p class="hint">— Member since (to be added)</p></article>
+<article class="card proof-slot"><div class="icon" aria-hidden="true">🪪</div><h3>Licence &amp; insurance slot</h3><p class="hint">Real licence number, insurer and coverage — verified before publishing.</p></article>
+<article class="card proof-slot"><div class="icon" aria-hidden="true">📸</div><h3>Before / after slot</h3><p class="hint">Real install photos with customer permission. Demo imagery is always labelled.</p></article>
+<article class="card proof-slot"><div class="icon" aria-hidden="true">🏅</div><h3>Rating &amp; awards slot</h3><p class="hint">Live Google rating link and any genuine accreditations — no invented badges.</p></article>
+</div>
+</div>
+</section>
+
+<section id="retention" class="alt">
+<div class="wrap">
+<p class="kicker">Estimate follow-up &amp; retention</p>
+<h2>Most estimates die in silence. This system follows up.</h2>
+<p class="lede2">Income generation gets the estimate requested; retention wins the job and the next ten years of servicing. Here is the follow-up rhythm this demo is built around.</p>
+<div class="timeline">
+<div class="tl"><b class="when">Day 0</b><h3>Instant estimate</h3><p>Range on screen, copy sent by WhatsApp/email, survey slot offered while intent is hot.</p></div>
+<div class="tl"><b class="when">Day 2</b><h3>Helpful check-in</h3><p>“Any questions on the estimate?” plus financing and rebate answers — no pressure.</p></div>
+<div class="tl"><b class="when">Day 7</b><h3>Value reminder</h3><p>Efficiency savings, warranty terms and a seasonal slot before the rush.</p></div>
+<div class="tl"><b class="when">Day 30</b><h3>Last call, kindly</h3><p>Price-hold expiry notice and a smaller repair/plan alternative if budget is tight.</p></div>
+<div class="tl"><b class="when">Every season</b><h3>Stay their company</h3><p>Tune-up reminders, filter alerts, plan renewals and referral offers keep customers back.</p></div>
+</div>
+<div class="grid c2" style="margin-top:24px">
+<form class="card" id="remindForm">
+<h3>Try the reminder signup (demo)</h3>
+<div class="field"><label for="remName">Name</label><input id="remName" type="text" autocomplete="name" placeholder="Your name"></div>
+<div class="field"><label for="remContact">WhatsApp number or email</label><input id="remContact" type="text" placeholder="+1 … or you@example.com"></div>
+<div class="field"><label for="remType">Remind me about</label><select id="remType"><option>Seasonal tune-up</option><option>Filter changes</option><option>Estimate follow-up</option><option>Maintenance plan renewal</option></select></div>
+<button class="btn btn-navy" type="submit">Save my demo reminder</button>
+<p class="hint" style="margin-top:10px">Demo only — stored nowhere, sent nowhere.</p>
+</form>
+<div class="confirm" id="remindConfirm" aria-live="polite" style="margin-top:0">
+<span class="demo-tag">Demo reminder saved on screen</span>
+<h3 style="margin-top:10px">You are on the list (demo).</h3>
+<p id="remindText"></p>
+<div class="form-actions"><a class="btn btn-emerald" id="remindWhats" href="#" target="_blank" rel="noopener">Confirm on WhatsApp instead</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="careers">
+<div class="wrap">
+<p class="kicker">Crew recruitment</p>
+<h2>Good technicians are hard to hire. Make applying easy.</h2>
+<p class="lede2">A recruitment form on the same website that wins customers — because growth needs a crew. Demo roles and form; nothing is submitted.</p>
+<div class="grid c3" style="margin-bottom:24px">
+<article class="card"><span class="demo-tag">Demo role</span><h3 style="margin-top:10px">HVAC Service Technician</h3><p>Diagnose and repair cooling/heating systems. Demo perks: van, tools, training budget.</p></article>
+<article class="card"><span class="demo-tag">Demo role</span><h3 style="margin-top:10px">Install Lead</h3><p>Lead residential system installs and mentor apprentices. Demo perks: bonus per install.</p></article>
+<article class="card"><span class="demo-tag">Demo role</span><h3 style="margin-top:10px">Apprentice Technician</h3><p>Earn while you learn with a named mentor. Demo perks: paid certification path.</p></article>
+</div>
+<form class="card" id="crewForm" novalidate>
+<h3>Apply in two minutes (demo)</h3>
+<div class="grid c2">
+<div class="field"><label for="crewName">Full name *</label><input id="crewName" type="text" autocomplete="name"></div>
+<div class="field"><label for="crewRole">Role</label><select id="crewRole"><option>HVAC Service Technician</option><option>Install Lead</option><option>Apprentice Technician</option><option>Office / dispatch</option></select></div>
+<div class="field"><label for="crewExp">Years of experience</label><select id="crewExp"><option>0–1 (apprentice)</option><option>2–4 years</option><option>5–9 years</option><option>10+ years</option></select></div>
+<div class="field"><label for="crewContact">Phone / WhatsApp or email *</label><input id="crewContact" type="text"></div>
+<div class="field"><label for="crewLicence">Licences / certifications (optional)</label><input id="crewLicence" type="text" placeholder="e.g. EPA 608, state licence…"></div>
+<div class="field"><label for="crewStart">Earliest start</label><input id="crewStart" type="date"></div>
+</div>
+<div class="field"><label for="crewWhy">Why CoolComfort? (optional)</label><textarea id="crewWhy" placeholder="A sentence or two is plenty."></textarea></div>
+<p class="error" id="crewError" aria-live="polite"></p>
+<button class="btn btn-navy" type="submit">Submit demo application</button>
+<div class="confirm" id="crewConfirm" aria-live="polite">
+<span class="demo-tag">Demo application — not sent</span>
+<h3 style="margin-top:10px">Application ready (demo).</h3>
+<p>Reference: <span class="ref" id="crewRef"></span></p>
+<p id="crewSummary"></p>
+<div class="form-actions">
+<a class="btn btn-emerald" id="crewWhats" href="#" target="_blank" rel="noopener">Send application on WhatsApp</a>
+<a class="btn btn-ghost" id="crewEmail" href="#">Email this application</a>
+</div>
+</div>
+</form>
+</div>
+</section>
+
+<section id="faq" class="alt">
+<div class="wrap">
+<p class="kicker">FAQ</p><h2>Questions, answered before the phone rings.</h2>
+<details><summary>Is CoolComfort a real company?</summary><p>No. CoolComfort HVAC is a fictional, clearly labelled DEMO built by Iyanu David Digital Revenue System to show HVAC owners what their website could do. Prices, reviews and availability are samples.</p></details>
+<details><summary>How fast can an emergency visit happen?</summary><p>In a live version, the booking form checks the real diary and service area and only offers slots the company can honour — same-day where genuinely available. This demo shows the flow, not real availability.</p></details>
+<details><summary>Is the instant estimate a fixed quote?</summary><p>No — it is an illustrative range from home size, system type and urgency. A technician survey confirms the fixed price before any work starts.</p></details>
+<details><summary>What do maintenance plans include?</summary><p>The demo plans ($19 / $59 / $89 per month) show the structure: seasonal tune-ups, priority booking and repair discounts. A real company sets its own inclusions and prices.</p></details>
+<details><summary>What happens to my details in this demo?</summary><p>Nothing leaves this page. Forms confirm on screen only. WhatsApp and email buttons open a pre-filled message to Iyanu that you choose whether to send.</p></details>
+<details><summary>Can I get a website like this for my HVAC business?</summary><p>Yes — see the build pricing below, or message Iyanu on WhatsApp for a Free Revenue Audit of your current online presence.</p></details>
+</div>
+</section>
+
+<section class="dark">
+<div class="wrap grid c2" style="align-items:center">
+<div>
+<p class="kicker">Want this for your HVAC business?</p>
+<h2>Websites like this start at $1,500.</h2>
+<p class="lede2">Emergency booking, instant estimates, maintenance-plan sales, follow-up and recruitment — built around your real services, prices and proof. <strong style="color:#fff">Revenue System members save 30%</strong> on every project, so members start from $1,050.</p>
+<p class="hint" style="color:#9fc0d8">Starting-from pricing; final price by scope after agreement. The Free Revenue Audit is free — insight only, no free websites.</p>
+</div>
+<div class="card">
+<h3>Start with the Free Revenue Audit</h3>
+<p>See exactly where enquiries, estimates and repeat customers are leaking — then decide.</p>
+<div class="form-actions">
+<a class="btn btn-emerald" id="ctaWhats" href="#" target="_blank" rel="noopener">WhatsApp Iyanu</a>
+<a class="btn btn-ghost" id="ctaEmail" href="#">Email Iyanu</a>
+<a class="btn btn-warm" href="../audit/">Get the Free Revenue Audit</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p><strong style="color:#fff">CoolComfort HVAC — DEMO.</strong> Fictional company, demo prices, demo reviews slots and labelled demo imagery. Not a client of The Revenue System.</p>
+<p>Built by <a href="../">Iyanu David Digital Revenue System</a> · Bring customers back. Earn more. · <a href="../demos/">More demos</a> · <a href="../audit/">Free Revenue Audit</a></p>
+</div></footer>
+
+<div class="sticky-cta" role="region" aria-label="Quick actions">
+<span class="label">No cooling or heating?</span>
+<a class="btn btn-warm" href="#book">🚨 Emergency booking</a>
+<a class="btn btn-emerald" href="#estimate">Instant estimate</a>
+</div>
+
+<button type="button" class="chat-btn" id="chatBtn" aria-label="Open automated demo chat assistant" aria-expanded="false">💬</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Automated demo chat assistant">
+<div class="chat-head"><b>CoolComfort Assistant</b><span>Automated demo assistant — not a human, no real dispatch</span></div>
+<div class="chat-log" id="chatLog" aria-live="polite"></div>
+<div class="quick" id="chatQuick">
+<button type="button" data-q="emergency">🚨 Emergency</button>
+<button type="button" data-q="estimate">💲 Estimate</button>
+<button type="button" data-q="plans">🔧 Plans</button>
+<button type="button" data-q="human">🙋 Talk to Iyanu</button>
+</div>
+<form class="chat-form" id="chatForm">
+<label class="sr-only" for="chatInput">Type your message</label>
+<input id="chatInput" type="text" placeholder="Ask about booking, prices, plans…" autocomplete="off">
+<button class="btn btn-navy btn-sm" type="submit">Send</button>
+</form>
+</div>
+
+<script>
+"use strict";
+var WA="2347040542213", EMAIL="iyanudaviddigitalrevenues@gmail.com";
+var PREFIX="Hi Iyanu, I found you through the Revenue System website.";
+function waLink(msg){return "https://wa.me/"+WA+"?text="+encodeURIComponent(PREFIX+" "+msg);}
+function mailLink(subject,body){return "mailto:"+EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(PREFIX+"\n\n"+body);}
+function $(id){return document.getElementById(id);}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function refCode(p){return p+"-DEMO-"+Math.random().toString(36).slice(2,7).toUpperCase();}
+
+/* ---------- Services ---------- */
+var SERVICES=[
+{name:"Emergency AC repair visit",cat:"Cooling",price:129,mins:60,speed:"same",pop:98,desc:"Diagnosis, safety check and repair options with upfront pricing before work starts."},
+{name:"AC tune-up & deep clean",cat:"Maintenance",price:89,mins:75,speed:"next",pop:92,desc:"Coils, drain, refrigerant check and efficiency report for the cooling season."},
+{name:"Furnace repair visit",cat:"Heating",price:129,mins:60,speed:"same",pop:90,desc:"Ignition, heat-exchanger safety and airflow diagnosis with fixed repair options."},
+{name:"Heating tune-up",cat:"Maintenance",price:89,mins:75,speed:"next",pop:85,desc:"Burner clean, safety controls test and winter-readiness report."},
+{name:"New air conditioner install",cat:"Install",price:4200,mins:480,speed:"next",pop:88,desc:"Sized to your home, installed, tested and registered for warranty (demo price)."},
+{name:"Full heating + cooling system",cat:"Install",price:7800,mins:600,speed:"next",pop:80,desc:"Matched furnace and AC replacement with thermostat and commissioning."},
+{name:"Ductless mini-split install",cat:"Cooling",price:3400,mins:360,speed:"next",pop:76,desc:"Room-by-room comfort without ductwork — ideal for extensions and garages."},
+{name:"Duct cleaning & sealing check",cat:"Air quality",price:299,mins:180,speed:"next",pop:70,desc:"Duct inspection, cleaning and leakage report with sealing options."},
+{name:"Smart thermostat install",cat:"Air quality",price:249,mins:60,speed:"same",pop:84,desc:"Supplied, fitted, connected to your phone and set to a savings schedule."},
+{name:"Indoor air-quality package",cat:"Air quality",price:549,mins:120,speed:"next",pop:66,desc:"Filtration and purification options matched to allergies and pets."},
+{name:"Heat pump service & repair",cat:"Heating",price:149,mins:75,speed:"same",pop:82,desc:"Defrost, reversing valve and refrigerant checks for year-round systems."},
+{name:"Annual maintenance plan visit",cat:"Maintenance",price:19,mins:60,speed:"next",pop:95,desc:"Included in plans from $19/month demo — tune-up, report and priority booking."}
+];
+var svcCat="All";
+function renderServices(){
+  var q=$("svcSearch").value.trim().toLowerCase(), max=+$("svcMax").value, sort=$("svcSort").value, speed=$("svcSpeed").value;
+  var list=SERVICES.filter(function(s){
+    return (svcCat==="All"||s.cat===svcCat)&&s.price<=max&&(speed==="any"||s.speed===speed)&&
+      (!q||(s.name+" "+s.cat+" "+s.desc).toLowerCase().indexOf(q)>-1);
+  });
+  list.sort(function(a,b){return sort==="low"?a.price-b.price:sort==="high"?b.price-a.price:sort==="fast"?a.mins-b.mins:b.pop-a.pop;});
+  $("svcGrid").innerHTML=list.map(function(s){
+    return '<article class="card svc"><span class="cat">'+s.cat+' · demo</span><h3>'+s.name+'</h3><p>'+s.desc+'</p>'+
+    '<div class="meta"><span>⏱ ~'+(s.mins>=120?(s.mins/60)+" hrs":s.mins+" mins")+'</span><span>'+(s.speed==="same"?"Same-day slot (demo)":"Next-day")+'</span></div>'+
+    '<p class="price">from '+money(s.price)+' <small>demo starting price</small></p>'+
+    '<button type="button" class="btn btn-navy book-svc" data-service="'+s.name+'">Book this service</button></article>';
+  }).join("");
+  $("svcEmpty").hidden=list.length>0;
+  $("svcCount").textContent=list.length+" of "+SERVICES.length+" demo services shown.";
+  Array.prototype.forEach.call(document.querySelectorAll(".book-svc"),function(b){
+    b.addEventListener("click",function(){prefillBooking(b.getAttribute("data-service"));});
+  });
+}
+["svcSearch","svcMax","svcSort","svcSpeed"].forEach(function(id){$(id).addEventListener("input",renderServices);$(id).addEventListener("change",renderServices);});
+$("svcCats").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-cat]"); if(!b)return; svcCat=b.getAttribute("data-cat");
+  Array.prototype.forEach.call(this.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+  renderServices();
+});
+$("svcReset").addEventListener("click",function(){
+  $("svcSearch").value="";$("svcMax").value="99999";$("svcSort").value="pop";$("svcSpeed").value="any";svcCat="All";
+  Array.prototype.forEach.call($("svcCats").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x.getAttribute("data-cat")==="All"?"true":"false");});
+  renderServices();
+});
+renderServices();
+
+/* ---------- Estimate calculator ---------- */
+var BASE={repair:[180,650],ac:[3800,6500],heat:[3400,5800],full:[7200,11800],ductless:[3200,5200]};
+var JOB_LABEL={repair:"Repair my current system",ac:"New air conditioner",heat:"New furnace / heating",full:"Full heating + cooling system",ductless:"Ductless mini-split"};
+function calcEstimate(){
+  var job=$("estJob").value,size=+$("estSize").value,eff=+$("estEff").value,duct=+$("estDuct").value,urg=+$("estUrgency").value;
+  $("estSizeOut").textContent=size.toLocaleString("en-US");
+  var sizeFactor=job==="repair"?1:0.72+(size/1600)*0.28;
+  var lo=(BASE[job][0]*sizeFactor*eff+duct)*urg, hi=(BASE[job][1]*sizeFactor*eff+duct)*urg;
+  lo=Math.round(lo/10)*10; hi=Math.round(hi/10)*10;
+  $("estRange").textContent=money(lo)+" – "+money(hi);
+  var mid=(lo+hi)/2, monthly=mid*0.019;
+  $("estMonthly").innerHTML=job==="repair"
+    ?"Most demo repairs land in this range; a technician confirms the fixed price on site before work starts."
+    :"Illustrative finance: about <strong>"+money(monthly)+"/month</strong> over 60 months (demo figure, subject to approval).";
+  $("estBreak").innerHTML=
+    "<li>Job: "+JOB_LABEL[job]+"</li><li>Home size: "+size.toLocaleString("en-US")+" sq ft</li>"+
+    "<li>Efficiency: "+$("estEff").selectedOptions[0].text+"</li>"+
+    "<li>Ductwork allowance: "+money(duct)+"</li><li>Urgency: "+$("estUrgency").selectedOptions[0].text+"</li>";
+  var msg="I tried the CoolComfort HVAC demo estimate: "+JOB_LABEL[job]+", "+size.toLocaleString("en-US")+" sq ft, demo range "+money(lo)+"–"+money(hi)+". I would like a website / estimate system like this for my business.";
+  $("estWhats").href=waLink(msg);
+  $("estEmail").href=mailLink("CoolComfort HVAC demo estimate",msg);
+  return {lo:lo,hi:hi};
+}
+$("estForm").addEventListener("submit",function(e){e.preventDefault();calcEstimate();$("estResult").scrollIntoView({behavior:"smooth",block:"nearest"});});
+["estJob","estSize","estEff","estDuct","estUrgency"].forEach(function(id){$(id).addEventListener("input",calcEstimate);$(id).addEventListener("change",calcEstimate);});
+calcEstimate();
+
+/* ---------- Emergency booking multi-step ---------- */
+var step=1;
+function showStep(n){
+  step=n;
+  Array.prototype.forEach.call(document.querySelectorAll("#bookForm fieldset"),function(f){f.hidden=+f.getAttribute("data-step")!==n;});
+  Array.prototype.forEach.call(document.querySelectorAll(".step-dot"),function(d){
+    var i=+d.getAttribute("data-dot");
+    d.className="step-dot"+(i===n?" on":i<n?" done":"");
+  });
+  $("bookBack").hidden=n===1;
+  $("bookNext").hidden=n===3;
+  $("bookSubmit").hidden=n!==3;
+  $("bookError").textContent="";
+}
+function selectedIssue(){var r=document.querySelector('input[name="issue"]:checked');return r?r.value:"";}
+function validateStep(){
+  if(step===1&&!selectedIssue())return "Please choose what is wrong so the right technician is sent (demo).";
+  if(step===2&&!$("bookArea").value.trim())return "Please add your town/area so we can check coverage (demo).";
+  if(step===3&&(!$("bookName").value.trim()||!$("bookPhone").value.trim()))return "Please add your name and phone/WhatsApp so we can confirm (demo).";
+  return "";
+}
+$("bookNext").addEventListener("click",function(){
+  var err=validateStep(); if(err){$("bookError").textContent=err;return;} showStep(step+1);
+});
+$("bookBack").addEventListener("click",function(){showStep(step-1);});
+function prefillBooking(service){
+  var map={"Emergency AC repair visit":"AC not cooling","Furnace repair visit":"No heating","Heat pump service & repair":"No heating","Smart thermostat install":"Thermostat not working"};
+  var issue=map[service]||"New system estimate visit";
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="issue"]'),function(r){r.checked=r.value===issue;});
+  $("bookNotes").value="Interested in: "+service+" (demo service).";
+  showStep(1);
+  document.getElementById("book").scrollIntoView({behavior:"smooth"});
+}
+$("symptomChips").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-issue]"); if(!b)return;
+  Array.prototype.forEach.call(this.querySelectorAll(".chip"),function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="issue"]'),function(r){r.checked=r.value===b.getAttribute("data-issue");});
+  $("bookUrgency").value="Emergency — today if possible";
+  showStep(1);
+  document.getElementById("book").scrollIntoView({behavior:"smooth"});
+});
+$("bookForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var err=validateStep(); if(err){$("bookError").textContent=err;return;}
+  var ref=refCode("CC");
+  var date=$("bookDate").value||"first available";
+  var summary=selectedIssue()+" · "+$("bookUrgency").value+" · "+date+", "+$("bookWindow").value+" · "+$("bookArea").value.trim()+($("bookZip").value.trim()?" "+$("bookZip").value.trim():"")+" · for "+$("bookName").value.trim()+" ("+$("bookContact").value+": "+$("bookPhone").value.trim()+")"+($("bookRemind").checked?" · reminders on":"");
+  $("bookRef").textContent=ref;
+  $("bookSummary").textContent=summary;
+  var msg="I tried the CoolComfort HVAC demo emergency booking. Reference "+ref+": "+summary+". I would like a booking system like this for my business.";
+  $("bookWhats").href=waLink(msg);
+  $("bookEmailBtn").href=mailLink("CoolComfort HVAC demo booking "+ref,msg);
+  $("bookConfirm").classList.add("show");
+  Array.prototype.forEach.call(document.querySelectorAll(".step-dot"),function(d){d.className="step-dot done";});
+  document.querySelector('[data-dot="4"]').className="step-dot on";
+  $("bookConfirm").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("bookAgain").addEventListener("click",function(){
+  $("bookForm").reset();$("bookConfirm").classList.remove("show");showStep(1);
+});
+showStep(1);
+
+/* ---------- Maintenance plans ---------- */
+var billing="monthly";
+function renderPlans(){
+  Array.prototype.forEach.call(document.querySelectorAll(".plan .price"),function(p){
+    var m=+p.getAttribute("data-monthly");
+    p.innerHTML=billing==="monthly"?money(m)+"<small>/month demo</small>":money(m*10)+"<small>/year demo (2 months free)</small>";
+  });
+  $("billMonthly").setAttribute("aria-pressed",billing==="monthly"?"true":"false");
+  $("billAnnual").setAttribute("aria-pressed",billing==="annual"?"true":"false");
+}
+$("billMonthly").addEventListener("click",function(){billing="monthly";renderPlans();});
+$("billAnnual").addEventListener("click",function(){billing="annual";renderPlans();});
+Array.prototype.forEach.call(document.querySelectorAll(".plan-btn"),function(b){
+  b.addEventListener("click",function(){
+    var plan=b.getAttribute("data-plan");
+    var priceEl=b.closest(".plan").querySelector(".price").textContent;
+    $("planTitle").textContent=plan+" — "+priceEl;
+    $("planText").textContent="Demo selection only: no payment taken and no plan started. In a live system this step takes payment, books the first tune-up and starts seasonal reminders automatically.";
+    var msg="I looked at the CoolComfort HVAC demo maintenance plans and chose "+plan+" ("+priceEl+"). I would like a plan/retention system like this for my business.";
+    $("planWhats").href=waLink(msg);
+    $("planEmail").href=mailLink("CoolComfort HVAC demo plan: "+plan,msg);
+    $("planConfirm").classList.add("show");
+    $("planConfirm").scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+});
+renderPlans();
+
+/* ---------- Reminder signup ---------- */
+$("remindForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("remName").value.trim()||"there", type=$("remType").value, contact=$("remContact").value.trim();
+  $("remindText").textContent="Thanks, "+name+". Demo "+type.toLowerCase()+" reminder noted"+(contact?" for "+contact:"")+". Nothing was stored or sent — a live system would confirm by WhatsApp/email and message you at the right season.";
+  $("remindWhats").href=waLink("I tried the CoolComfort HVAC demo reminder signup ("+type+"). I would like follow-up/retention automation like this for my business.");
+  $("remindConfirm").classList.add("show");
+});
+
+/* ---------- Crew recruitment ---------- */
+$("crewForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!$("crewName").value.trim()||!$("crewContact").value.trim()){
+    $("crewError").textContent="Please add your name and a phone/WhatsApp or email (demo).";return;
+  }
+  $("crewError").textContent="";
+  var ref=refCode("CREW");
+  var summary=$("crewName").value.trim()+" · "+$("crewRole").value+" · "+$("crewExp").value+" experience · contact: "+$("crewContact").value.trim()+($("crewLicence").value.trim()?" · "+$("crewLicence").value.trim():"")+($("crewStart").value?" · earliest start "+$("crewStart").value:"");
+  $("crewRef").textContent=ref;
+  $("crewSummary").textContent=summary+". Demo only — nothing was submitted. A live system would notify the hiring manager and auto-reply to the applicant.";
+  var msg="I tried the CoolComfort HVAC demo crew application. Reference "+ref+": "+summary;
+  $("crewWhats").href=waLink(msg);
+  $("crewEmail").href=mailLink("CoolComfort HVAC demo crew application "+ref,msg);
+  $("crewConfirm").classList.add("show");
+  $("crewConfirm").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- CTA handoffs ---------- */
+$("ctaWhats").href=waLink("I saw the CoolComfort HVAC demo and would like a website like this (from $1,500, members save 30%) / a Free Revenue Audit.");
+$("ctaEmail").href=mailLink("HVAC website like the CoolComfort demo","I saw the CoolComfort HVAC demo and would like a website like this (from $1,500, members save 30%) / a Free Revenue Audit.");
+
+/* ---------- Automated chat (labelled demo) ---------- */
+var chatOpened=false;
+function addMsg(text,who){
+  var d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+  $("chatLog").appendChild(d);$("chatLog").scrollTop=$("chatLog").scrollHeight;return d;
+}
+function botReply(q){
+  var t=q.toLowerCase(), reply, link=null, linkText=null;
+  if(/emergency|urgent|not cooling|no heat|broken|leak/.test(t)){
+    reply="Sorry you are dealing with that. In this demo, use the emergency booking form — three steps and you get a reference instantly. A live version would check the real diary and dispatch.";
+    link="#book";linkText="Open emergency booking →";
+  }else if(/estimate|price|cost|quote|how much/.test(t)){
+    reply="Try the instant estimate calculator: pick the job, home size and urgency for an illustrative demo range in 30 seconds. A technician survey confirms the fixed price.";
+    link="#estimate";linkText="Open instant estimate →";
+  }else if(/plan|maintenance|tune/.test(t)){
+    reply="Demo maintenance plans are Essential $19/mo, Comfort Plus $59/mo and Total Care $89/mo — tune-ups, priority booking and repair discounts. Annual billing gives 2 months free in the demo.";
+    link="#plans";linkText="Compare plans →";
+  }else if(/job|career|hiring|work|apply|crew/.test(t)){
+    reply="We are showing demo crew roles: Service Technician, Install Lead and Apprentice. The application form takes two minutes and confirms with a reference.";
+    link="#careers";linkText="See crew roles →";
+  }else if(/human|iyan|whatsapp|talk|call|contact/.test(t)){
+    reply="I am an automated demo assistant, not a human. To talk to Iyanu about a website like this, use WhatsApp — the message is pre-filled for you.";
+    link=waLink("I used the CoolComfort HVAC demo chat and would like to talk about a website like this.");linkText="WhatsApp Iyanu →";
+  }else if(/website|build|demo|real/.test(t)){
+    reply="CoolComfort is fictional and labelled DEMO. Websites like this start at $1,500 and Revenue System members save 30%. Start with the Free Revenue Audit.";
+    link="../audit/";linkText="Free Revenue Audit →";
+  }else{
+    reply="I can help with emergency booking, instant estimates, maintenance plans and crew roles in this demo. For anything else, Iyanu on WhatsApp is the human handoff.";
+    link=waLink("I used the CoolComfort HVAC demo chat and have a question.");linkText="WhatsApp Iyanu →";
+  }
+  var d=addMsg(reply,"bot");
+  if(link){
+    var a=document.createElement("a");a.href=link;a.textContent=linkText;
+    if(link.indexOf("http")===0){a.target="_blank";a.rel="noopener";}
+    a.style.cssText="display:block;margin-top:8px;font-weight:800";
+    a.addEventListener("click",function(){if(link.charAt(0)==="#")toggleChat(false);});
+    d.appendChild(a);
+  }
+}
+function toggleChat(open){
+  var panel=$("chatPanel"), willOpen=typeof open==="boolean"?open:!panel.classList.contains("open");
+  panel.classList.toggle("open",willOpen);
+  $("chatBtn").setAttribute("aria-expanded",willOpen?"true":"false");
+  if(willOpen&&!chatOpened){
+    chatOpened=true;
+    addMsg("Hi! I am the CoolComfort automated demo assistant — not a human and no real dispatch. Ask me about emergency booking, estimates or maintenance plans.","bot");
+  }
+  if(willOpen)$("chatInput").focus();
+}
+$("chatBtn").addEventListener("click",function(){toggleChat();});
+$("chatQuick").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-q]");if(!b)return;
+  var label=b.textContent.trim();addMsg(label,"me");botReply(b.getAttribute("data-q")+" "+label);
+});
+$("chatForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("chatInput").value.trim();if(!v)return;
+  addMsg(v,"me");$("chatInput").value="";botReply(v);
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")toggleChat(false);});
+</script>
+</body>
+</html>
