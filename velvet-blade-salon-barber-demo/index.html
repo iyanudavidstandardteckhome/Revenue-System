@@ -272,7 +272,7 @@ footer h3{color:#fff;margin-top:0}
         <p class="sub">On a live site this is where the client would get a confirmation message, a calendar invite, and a reminder before the appointment — the follow-up that stops chairs sitting empty. Here, nothing was sent and nothing was charged.</p>
         <div class="booking-nav">
           <button type="button" class="btn btn-ghost" id="book-again">Make another demo booking</button>
-          <a class="btn btn-primary" id="confirm-whatsapp" href="#" target="_blank" rel="noopener">Send this demo booking to Iyanu on WhatsApp</a>
+          <a class="btn btn-primary" id="confirm-whatsapp" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website." target="_blank" rel="noopener">Send this demo booking to Iyanu on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -330,7 +330,7 @@ footer h3{color:#fff;margin-top:0}
       <div class="bag-total"><span>Demo subtotal</span><span id="bag-total">$0.00</span></div>
       <p style="color:#C7D6E8;font-size:.9rem">Demo prices in USD. On a live site this connects to real stock, payment and collection/delivery options.</p>
       <div style="display:flex;gap:.7rem;flex-wrap:wrap">
-        <a class="btn btn-primary" id="bag-whatsapp" href="#" target="_blank" rel="noopener">Request this bag via WhatsApp (demo)</a>
+        <a class="btn btn-primary" id="bag-whatsapp" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website." target="_blank" rel="noopener">Request this bag via WhatsApp (demo)</a>
         <button type="button" class="btn btn-ghost" id="bag-clear">Clear bag</button>
       </div>
       <p class="error" id="bag-error" role="alert" style="color:var(--gold-l)"></p>
@@ -365,8 +365,8 @@ footer h3{color:#fff;margin-top:0}
       <h2>Want this working for your real chairs?</h2>
       <p style="max-width:42rem">This demo starts from <strong>$1,500</strong> (members save 30%). Start with a <strong>Free Revenue Audit</strong> — insight into where bookings and repeat visits are leaking, before you spend anything on a build. Free means insight only; no free websites or mockups.</p>
       <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem">
-        <a class="btn btn-navy" href="../#contact">Get my Free Revenue Audit</a>
-        <a class="btn btn-ghost" id="audit-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp Iyanu about this demo</a>
+        <a class="btn btn-navy" href="../#contact/audit-builder">Get my Free Revenue Audit</a>
+        <a class="btn btn-ghost" id="audit-whatsapp" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website." target="_blank" rel="noopener">WhatsApp Iyanu about this demo</a>
       </div>
     </div>
   </div>
@@ -386,7 +386,7 @@ footer h3{color:#fff;margin-top:0}
     </div>
     <div>
       <h3>Get a site like this</h3>
-      <p>Starting from $1,500 · members save 30%<br><a href="../#contact">Free Revenue Audit</a><br><a id="footer-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp Iyanu</a><br><a id="footer-email" href="#">Email Iyanu</a></p>
+      <p>Starting from $1,500 · members save 30%<br><a href="../#contact/audit-builder">Free Revenue Audit</a><br><a id="footer-whatsapp" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website." target="_blank" rel="noopener">WhatsApp Iyanu</a><br><a id="footer-email" href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Revenue%20System%20enquiry">Email Iyanu</a></p>
     </div>
   </div>
 </footer>
@@ -408,14 +408,14 @@ footer h3{color:#fff;margin-top:0}
     <button class="btn btn-primary btn-small" type="submit">Send</button>
   </form>
   <div class="chat-handoff">
-    <a class="btn btn-primary btn-small" id="chat-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp Iyanu</a>
-    <a class="btn btn-ghost btn-small" id="chat-email" href="#">Email Iyanu</a>
+    <a class="btn btn-primary btn-small" id="chat-whatsapp" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website." target="_blank" rel="noopener">WhatsApp Iyanu</a>
+    <a class="btn btn-ghost btn-small" id="chat-email" href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Revenue%20System%20enquiry">Email Iyanu</a>
   </div>
 </div>
 
 <nav class="sticky-cta" aria-label="Quick actions">
   <a class="btn btn-primary" href="#book">Book a chair</a>
-  <a class="btn btn-gold" href="../#contact">Free Revenue Audit</a>
+  <a class="btn btn-gold" href="../#contact/audit-builder">Free Revenue Audit</a>
 </nav>
 
 <script>
@@ -809,5 +809,6 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-q]"),function(btn)
 });
 })();
 </script>
+<script>document.getElementById("booking-form")&&document.getElementById("booking-form").addEventListener("submit",function(e){e.preventDefault();});</script>
 </body>
 </html>
