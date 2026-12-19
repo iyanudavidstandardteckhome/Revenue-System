@@ -1,0 +1,26 @@
+name: unpack-batch21
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch21.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch21.zip -d .
+          rm -f deploy/rs-batch21.zip .github/workflows/unpack-batch21.yml
+          grep -c "batch21: bare cancel" index.html || true
+          grep -c "Cancellation Rescue DEMO #66" index.html || true
+          grep -c "74 clearly labelled demos" index.html || true
+          grep -c "github.com" index.html || true
+          grep -c "lovable.app" index.html || true
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 21: chatbot cancel intents blog read times internal article links"
+          git push
