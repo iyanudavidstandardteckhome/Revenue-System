@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velvet &amp; Blade Salon &amp; Barber Studio — DEMO | The Revenue System</title>
+<meta name="description" content="Fictional DEMO salon and barber studio website built by Iyanu David Digital Revenue System. Invented business, demo prices and demo reviews — not a real client.">
+<style>
+:root{--navy:#0B2545;--emerald:#10B981;--emerald-d:#047857;--mint:#6EE7B7;--gold:#C9A227;--gold-l:#F3D97A;--charcoal:#23272F;--ink:#1B2430;--muted:#526173;--off:#FFFBF2;--cloud:#F8FAFC;--line:#E2E8F0;--radius:18px;--shadow:0 18px 45px rgba(11,37,69,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--off);line-height:1.55}
+a{color:var(--emerald-d)}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.7rem 1rem;z-index:99}.skip:focus{left:1rem;top:1rem}
+.demo-banner{background:var(--charcoal);color:#fff;text-align:center;padding:.65rem 1rem;font-size:.92rem}
+.demo-banner strong{color:var(--gold-l);letter-spacing:.08em}
+.sale-banner{background:linear-gradient(90deg,var(--navy),#123a66);color:#fff;text-align:center;padding:.8rem 1rem}
+.sale-banner b{color:var(--mint)}.sale-banner a{color:var(--gold-l);font-weight:700}
+header.site{position:sticky;top:0;z-index:40;background:rgba(255,251,242,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.8rem 1.1rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--navy);font-weight:900;font-size:1.15rem}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:var(--navy);color:var(--gold-l);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.15rem}
+.logo small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--emerald-d);font-weight:800}
+nav.links{margin-left:auto;display:flex;gap:1rem;flex-wrap:wrap}nav.links a{color:var(--ink);text-decoration:none;font-weight:650;font-size:.95rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:0;cursor:pointer;text-decoration:none;font-weight:800;border-radius:999px;padding:.82rem 1.35rem;font-size:1rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--emerald);color:var(--navy)}.btn-navy{background:var(--navy);color:#fff}.btn-gold{background:var(--gold);color:#201a00}.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}.btn-small{padding:.55rem 1rem;font-size:.92rem}
+.wrap{max-width:1180px;margin:auto;padding:0 1.1rem}
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(16,185,129,.35),transparent 60%),linear-gradient(160deg,var(--navy) 0%,#0e2f57 58%,#123a4a 100%);color:#fff;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;padding:3.2rem 0 3.6rem}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:900;color:var(--mint)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.3rem,5.2vw,4rem);line-height:1.05;margin:.6rem 0 1rem}
+h1 em{color:var(--gold-l);font-style:italic}
+.hero p.lead{font-size:1.13rem;color:#E6EEF7;max-width:36rem}
+.hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0 1rem}
+.hero-note{font-size:.9rem;color:#C7D6E8}
+.hero-media{position:relative}
+.hero-media figure{margin:0;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:3px solid rgba(255,255,255,.18)}
+.hero-media img{width:100%;height:430px;object-fit:cover}
+.hero-card{position:absolute;left:-14px;bottom:22px;background:#fff;color:var(--ink);border-radius:16px;padding:.9rem 1.1rem;box-shadow:var(--shadow);max-width:270px}
+.hero-card b{color:var(--navy)}.hero-card span{display:block;font-size:.86rem;color:var(--muted)}
+figcaption{font-size:.8rem;color:var(--muted);padding:.45rem .2rem 0}
+.hero-media figcaption{color:#C7D6E8}
+section{padding:3.4rem 0}section.alt{background:var(--cloud)}section.dark{background:var(--navy);color:#fff}
+h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.12;margin:.35rem 0 .7rem;color:var(--navy)}
+.dark h2{color:#fff}.kicker{letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;font-weight:900;color:var(--emerald-d)}
+.dark .kicker{color:var(--mint)}
+.sub{color:var(--muted);max-width:44rem}.dark .sub{color:#D7E4F2}
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0}
+.chip{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:.55rem 1.1rem;font-weight:800;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--mint)}
+.grid{display:grid;gap:1.15rem}.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:0 6px 22px rgba(11,37,69,.06)}
+.card h3{margin:.2rem 0 .45rem;color:var(--navy);font-size:1.12rem}
+.tag{display:inline-block;background:#ECFDF5;color:var(--emerald-d);border:1px solid var(--mint);font-size:.74rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:.18rem .6rem}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:.9rem}
+.price{font-size:1.45rem;font-weight:900;color:var(--navy)}.dur{color:var(--muted);font-size:.9rem}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.6rem}
+.gallery figure{margin:0}.gallery img{width:100%;height:230px;object-fit:cover;border-radius:var(--radius)}
+.team-card{text-align:left}.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--navy),var(--emerald-d));margin-bottom:.8rem}
+.team-card .role{color:var(--emerald-d);font-weight:800;font-size:.9rem}
+.stars{color:var(--gold);letter-spacing:.12em;font-size:1.05rem}
+/* Booking */
+.booking-shell{background:#fff;color:var(--ink);border-radius:24px;padding:1.6rem;box-shadow:var(--shadow);margin-top:1.6rem}
+.steps{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 1.4rem;counter-reset:step}
+.steps li{flex:1;min-width:118px;text-align:center;padding:.6rem .3rem;border-radius:12px;background:var(--cloud);border:1px solid var(--line);font-size:.86rem;font-weight:750;color:var(--muted)}
+.steps li.active{background:var(--navy);color:var(--mint);border-color:var(--navy)}
+.steps li.done{background:#ECFDF5;color:var(--emerald-d);border-color:var(--mint)}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:900;color:var(--navy);font-size:1.15rem;margin-bottom:.9rem}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.choice{border:2px solid var(--line);background:#fff;border-radius:14px;padding:.95rem;text-align:left;cursor:pointer;font:inherit}
+.choice:hover{border-color:var(--emerald)}.choice[aria-pressed="true"]{border-color:var(--emerald);background:#ECFDF5;box-shadow:0 0 0 2px var(--mint) inset}
+.choice b{color:var(--navy);display:block}.choice span{font-size:.88rem;color:var(--muted);display:block}
+label{font-weight:750;color:var(--navy);display:block;margin:.9rem 0 .35rem}
+input,select,textarea{width:100%;padding:.8rem .9rem;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--emerald);outline:3px solid rgba(110,231,183,.55)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.error{color:#B91C1C;font-size:.9rem;font-weight:700;min-height:1.2em;margin-top:.5rem}
+.summary{background:var(--cloud);border:1px dashed var(--gold);border-radius:14px;padding:1rem 1.15rem;margin:1.1rem 0}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:0}.summary dt{font-weight:800;color:var(--navy)}.summary dd{margin:0;text-align:right}
+.booking-nav{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:1.3rem}
+.confirm-badge{display:inline-block;background:#ECFDF5;border:1px solid var(--mint);color:var(--emerald-d);font-weight:900;border-radius:999px;padding:.35rem .9rem}
+.ref{font-family:ui-monospace,Menlo,monospace;font-size:1.3rem;font-weight:900;color:var(--navy);letter-spacing:.04em}
+/* Forms / shop */
+.form-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:0 6px 22px rgba(11,37,69,.06)}
+.form-card h3{margin-top:0;color:var(--navy);font-family:Georgia,serif;font-size:1.4rem}
+.success{background:#ECFDF5;border:1px solid var(--mint);border-radius:12px;padding:.9rem 1rem;margin-top:1rem;color:#065F46;font-weight:650}
+.product img{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:.9rem}
+.bag{background:var(--navy);color:#fff;border-radius:var(--radius);padding:1.4rem;margin-top:1.6rem}
+.bag h3{margin-top:0;font-family:Georgia,serif}.bag-empty{color:#C7D6E8}
+.bag-line{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.bag-line .grow{flex:1;min-width:160px}.qty{display:inline-flex;align-items:center;gap:.45rem}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--mint);background:transparent;color:var(--mint);font-size:1.1rem;cursor:pointer;font-weight:900}
+.remove-btn{background:transparent;border:0;color:var(--gold-l);font-weight:800;cursor:pointer;text-decoration:underline}
+.bag-total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:900;padding-top:1rem}
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:#fff;border:0;padding:1.05rem 1.2rem;font:inherit;font-weight:850;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;gap:1rem}
+.faq-a{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* Chat */
+.chat-fab{position:fixed;right:1.1rem;bottom:5.6rem;z-index:60;background:var(--navy);color:#fff;border:2px solid var(--mint);border-radius:999px;padding:.8rem 1.2rem;font-weight:900;cursor:pointer;box-shadow:var(--shadow)}
+.chat-panel{position:fixed;right:1.1rem;bottom:9.4rem;z-index:61;width:min(370px,calc(100vw - 2.2rem));background:#fff;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.chat-head{background:var(--navy);color:#fff;padding:1rem 1.15rem}.chat-head b{display:block}.chat-head span{font-size:.82rem;color:var(--mint)}
+.chat-body{padding:1rem;max-height:300px;overflow:auto;background:var(--cloud)}
+.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;margin-bottom:.6rem;font-size:.94rem}
+.msg.me{background:#ECFDF5;border-color:var(--mint);margin-left:2rem}
+.chat-quick{display:flex;gap:.45rem;flex-wrap:wrap;padding:.7rem 1rem 0}
+.chat-quick button{border:1.5px solid var(--emerald-d);color:var(--emerald-d);background:#fff;border-radius:999px;padding:.4rem .8rem;font-weight:750;cursor:pointer;font-size:.86rem}
+.chat-form{display:flex;gap:.5rem;padding:.8rem 1rem}.chat-form input{flex:1}
+.chat-handoff{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:0 1rem 1rem}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(11,37,69,.97);padding:.65rem .9rem;display:none;gap:.6rem}
+.sticky-cta a{flex:1;text-align:center}
+footer{background:var(--charcoal);color:#E5E7EB;padding:2.8rem 0 6.5rem}
+footer a{color:var(--mint)}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;margin-top:0}
+.audit-cta{background:linear-gradient(120deg,var(--emerald),var(--mint));border-radius:24px;padding:2.2rem;color:var(--navy)}
+.audit-cta h2{color:var(--navy)}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.grid-3,.grid-4,.gallery,.choice-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}nav.links{display:none}}
+@media(max-width:620px){.grid-3,.grid-4,.grid-2,.gallery,.choice-grid,.field-row,.chat-handoff{grid-template-columns:1fr}.hero-media img{height:300px}.hero-card{left:12px}.sticky-cta{display:flex}.chat-fab{bottom:5rem}.chat-panel{bottom:8.8rem}section{padding:2.5rem 0}.steps li{min-width:30%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="demo-banner" role="note"><strong>DEMO</strong> — Velvet &amp; Blade is a fictional, invented business created to show what this website could do. It is not a real client, and no real bookings or payments are taken here.</div>
+<div class="sale-banner">Want a salon &amp; barber website like this? <b>Starting from $1,500</b> — members save 30%. <a href="../#contact">Talk to The Revenue System →</a></div>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="Velvet and Blade demo home"><span class="logo-mark" aria-hidden="true">V&amp;B</span><span>Velvet &amp; Blade<small>Salon &amp; Barber Studio · DEMO</small></span></a>
+    <nav class="links" aria-label="Demo page sections">
+      <a href="#services">Services</a><a href="#team">Stylists</a><a href="#book">Book</a><a href="#shop">Shop</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#book">Book a chair</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Hair · Barbering · Colour · Treatments</p>
+      <h1>Look sharp. Feel looked after. <em>Come back sooner.</em></h1>
+      <p class="lead">A demo studio website built to do two jobs for a real salon: turn visitors into booked appointments, and bring happy clients back before they drift to the shop down the road — with rebooking reminders and a bring-back offer built in.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#book">Book an appointment</a>
+        <a class="btn btn-ghost" href="#services">See services &amp; prices</a>
+      </div>
+      <p class="hero-note">Demo opening hours: Tue–Sat, 9:00–19:00 · Demo address: 14 Example Lane (fictional) · Prices shown are demo prices in USD.</p>
+    </div>
+    <div class="hero-media">
+      <figure>
+        <img src="assets/hero.webp" alt="Demo imagery of a bright modern hair salon interior" width="800" height="600" fetchpriority="high">
+        <figcaption>Demo imagery — illustrative salon photo, not a real Velvet &amp; Blade premises.</figcaption>
+      </figure>
+      <div class="hero-card"><b>Next demo chairs</b><span>Pick a service, stylist and time below — the full booking flow works in your browser. No payment is taken.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <p class="kicker">Services &amp; demo prices</p>
+    <h2>Every service, priced up front</h2>
+    <p class="sub">Clear prices remove the “how much will this cost?” hesitation that loses bookings. Filter by category, then book straight from the service you want.</p>
+    <div class="filters" role="group" aria-label="Filter services by category">
+      <button type="button" class="chip" data-filter="All" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="Hair" aria-pressed="false">Hair</button>
+      <button type="button" class="chip" data-filter="Barber" aria-pressed="false">Barber</button>
+      <button type="button" class="chip" data-filter="Colour" aria-pressed="false">Colour</button>
+      <button type="button" class="chip" data-filter="Treatments" aria-pressed="false">Treatments</button>
+    </div>
+    <p id="service-count" aria-live="polite" class="sub"></p>
+    <div class="grid grid-3" id="service-grid"></div>
+
+    <div class="gallery" aria-label="Demo imagery gallery">
+      <figure><img src="../assets/thumbs/barber.webp" alt="Demo imagery of a barber at work in a barbershop" loading="lazy" width="800" height="600"><figcaption>Demo imagery — barbering, illustrative only.</figcaption></figure>
+      <figure><img src="../assets/thumbs/product.webp" alt="Demo imagery of hair and grooming products on a shelf" loading="lazy" width="800" height="600"><figcaption>Demo imagery — retail products, illustrative only.</figcaption></figure>
+      <figure><img src="../assets/thumbs/perfume.webp" alt="Demo imagery of a fragrance bottle used as a finishing-touch visual" loading="lazy" width="800" height="600"><figcaption>Demo imagery — finishing touches, illustrative only.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="alt">
+  <div class="wrap">
+    <p class="kicker">The demo team</p>
+    <h2>Choose your stylist or barber</h2>
+    <p class="sub">Invented team members for this demo. On a live site, real photos, specialties and each person’s own booking column help clients rebook with the person they trust.</p>
+    <div class="grid grid-4" id="team-grid" style="margin-top:1.6rem"></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book" class="dark">
+  <div class="wrap">
+    <p class="kicker">Online booking — working demo</p>
+    <h2>Book in four steps, no phone tag</h2>
+    <p class="sub">Service → stylist → date &amp; time → your details. A 20% demo deposit is shown so clients see exactly how a real deposit policy would reduce no-shows — <strong>no payment is taken on this demo page.</strong></p>
+
+    <div class="booking-shell">
+      <ol class="steps" id="steps" aria-label="Booking progress">
+        <li data-step-ind="1" class="active">1 · Service</li>
+        <li data-step-ind="2">2 · Stylist</li>
+        <li data-step-ind="3">3 · Date &amp; time</li>
+        <li data-step-ind="4">4 · Your details</li>
+        <li data-step-ind="5">Done</li>
+      </ol>
+
+      <form id="booking-form" novalidate>
+        <fieldset data-step="1">
+          <legend>Step 1 — Choose a service</legend>
+          <div class="choice-grid" id="book-services"></div>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend>Step 2 — Choose a stylist or barber</legend>
+          <div class="choice-grid" id="book-stylists"></div>
+        </fieldset>
+
+        <fieldset data-step="3" hidden>
+          <legend>Step 3 — Pick a date and time</legend>
+          <div class="field-row">
+            <div>
+              <label for="book-date">Appointment date</label>
+              <input type="date" id="book-date" name="date" required>
+            </div>
+            <div>
+              <label for="book-time">Available demo times</label>
+              <select id="book-time" name="time" required>
+                <option value="">Choose a date first</option>
+              </select>
+            </div>
+          </div>
+          <p class="sub" style="margin-top:.8rem">Demo diary: a few slots are shown as taken so you can see how a live diary would look. Closed Sundays and Mondays in this demo.</p>
+        </fieldset>
+
+        <fieldset data-step="4" hidden>
+          <legend>Step 4 — Your details</legend>
+          <div class="field-row">
+            <div><label for="book-name">Full name *</label><input id="book-name" name="name" autocomplete="name" required placeholder="e.g. Alex Morgan"></div>
+            <div><label for="book-phone">Mobile / WhatsApp number *</label><input id="book-phone" name="phone" type="tel" autocomplete="tel" required placeholder="e.g. +1 555 010 2030"></div>
+          </div>
+          <label for="book-email">Email (for your demo confirmation summary)</label>
+          <input id="book-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          <label for="book-notes">Anything your stylist should know? (optional)</label>
+          <textarea id="book-notes" name="notes" rows="3" placeholder="Allergies, inspiration, parking needs…"></textarea>
+          <label style="display:flex;gap:.6rem;align-items:flex-start;font-weight:650"><input type="checkbox" id="book-remind" style="width:auto;margin-top:.3rem"> Also sign me up for a rebooking reminder before my next visit is due (demo — nothing is sent).</label>
+        </fieldset>
+
+        <div class="summary" id="booking-summary" aria-live="polite"></div>
+        <p class="error" id="booking-error" role="alert"></p>
+
+        <div class="booking-nav">
+          <button type="button" class="btn btn-ghost" id="book-back" hidden>← Back</button>
+          <span></span>
+          <button type="button" class="btn btn-navy" id="book-next">Continue →</button>
+        </div>
+      </form>
+
+      <div id="booking-done" hidden tabindex="-1">
+        <p><span class="confirm-badge">✓ Demo booking confirmed — no payment taken</span></p>
+        <h3 style="color:var(--navy);font-family:Georgia,serif;font-size:1.6rem;margin:.6rem 0">You’re in the demo diary.</h3>
+        <p>Your demo booking reference is <span class="ref" id="confirm-ref"></span></p>
+        <div class="summary" id="confirm-summary"></div>
+        <p class="sub">On a live site this is where the client would get a confirmation message, a calendar invite, and a reminder before the appointment — the follow-up that stops chairs sitting empty. Here, nothing was sent and nothing was charged.</p>
+        <div class="booking-nav">
+          <button type="button" class="btn btn-ghost" id="book-again">Make another demo booking</button>
+          <a class="btn btn-primary" id="confirm-whatsapp" href="#" target="_blank" rel="noopener">Send this demo booking to Iyanu on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RETENTION -->
+<section id="retention">
+  <div class="wrap">
+    <p class="kicker">Bring customers back</p>
+    <h2>Retention is where the second income lives</h2>
+    <p class="sub">A new client costs far more to win than a returning one costs to keep. These two working demo forms show how a live site would keep chairs full between visits.</p>
+    <div class="grid grid-2" style="margin-top:1.6rem">
+      <form class="form-card" id="reminder-form" novalidate>
+        <h3>Rebooking reminder</h3>
+        <p class="sub">Tell us when you last visited and how often you like to come in — a live site would nudge you just before you’re due, with your usual stylist’s next openings.</p>
+        <label for="rem-name">Your name *</label><input id="rem-name" autocomplete="name" required>
+        <label for="rem-contact">Email or WhatsApp number *</label><input id="rem-contact" required placeholder="you@example.com or +1 555…">
+        <div class="field-row">
+          <div><label for="rem-last">Last visit</label><input type="date" id="rem-last"></div>
+          <div><label for="rem-every">Remind me every</label>
+            <select id="rem-every"><option value="3">3 weeks</option><option value="4" selected>4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option></select></div>
+        </div>
+        <p class="error" id="reminder-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit" style="margin-top:.6rem">Set my demo reminder</button>
+        <div class="success" id="reminder-success" hidden></div>
+      </form>
+
+      <form class="form-card" id="bringback-form" novalidate>
+        <h3>Bring-back offer</h3>
+        <p class="sub">Haven’t visited in a while? A live salon could offer a welcome-back treat — here it’s a demo <strong>15% off your next service</strong> claim form, so you can see the flow. No real voucher is issued.</p>
+        <label for="bb-name">Your name *</label><input id="bb-name" autocomplete="name" required>
+        <label for="bb-contact">Email or WhatsApp number *</label><input id="bb-contact" required placeholder="you@example.com or +1 555…">
+        <label for="bb-service">Service you’d come back for</label>
+        <select id="bb-service"></select>
+        <p class="error" id="bringback-error" role="alert"></p>
+        <button class="btn btn-gold" type="submit" style="margin-top:.6rem">Claim demo 15% bring-back offer</button>
+        <div class="success" id="bringback-success" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="alt">
+  <div class="wrap">
+    <p class="kicker">Retail — demo shop</p>
+    <h2>Take the finish home</h2>
+    <p class="sub">Demo products with a working bag: add, change quantities, remove, and see totals update. Checkout is a WhatsApp handoff in this demo — no payment is taken and no order is placed.</p>
+    <div class="grid grid-4" id="shop-grid" style="margin-top:1.6rem"></div>
+
+    <div class="bag" aria-live="polite">
+      <h3>Your demo bag <span id="bag-count" class="tag">0 items</span></h3>
+      <div id="bag-lines"><p class="bag-empty">Your bag is empty — add a product above to see totals work.</p></div>
+      <div class="bag-total"><span>Demo subtotal</span><span id="bag-total">$0.00</span></div>
+      <p style="color:#C7D6E8;font-size:.9rem">Demo prices in USD. On a live site this connects to real stock, payment and collection/delivery options.</p>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+        <a class="btn btn-primary" id="bag-whatsapp" href="#" target="_blank" rel="noopener">Request this bag via WhatsApp (demo)</a>
+        <button type="button" class="btn btn-ghost" id="bag-clear">Clear bag</button>
+      </div>
+      <p class="error" id="bag-error" role="alert" style="color:var(--gold-l)"></p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <p class="kicker">Reviews — DEMO</p>
+    <h2>What demo clients say</h2>
+    <p class="sub">These reviews are invented and labelled DEMO to show layout and trust-building placement. A live site would show real, verifiable reviews only — never fabricated ones.</p>
+    <div class="grid grid-3" id="review-grid" style="margin-top:1.6rem"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <p class="kicker">Good to know</p>
+    <h2>Frequently asked questions</h2>
+    <div id="faq-list" style="margin-top:1.4rem;max-width:820px"></div>
+  </div>
+</section>
+
+<!-- AUDIT CTA -->
+<section>
+  <div class="wrap">
+    <div class="audit-cta">
+      <p class="kicker" style="color:var(--navy)">For salon &amp; barber owners</p>
+      <h2>Want this working for your real chairs?</h2>
+      <p style="max-width:42rem">This demo starts from <strong>$1,500</strong> (members save 30%). Start with a <strong>Free Revenue Audit</strong> — insight into where bookings and repeat visits are leaking, before you spend anything on a build. Free means insight only; no free websites or mockups.</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem">
+        <a class="btn btn-navy" href="../#contact">Get my Free Revenue Audit</a>
+        <a class="btn btn-ghost" id="audit-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp Iyanu about this demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <h3>Velvet &amp; Blade Salon &amp; Barber Studio — DEMO</h3>
+      <p><strong style="color:var(--gold-l)">DEMO:</strong> Velvet &amp; Blade is a fictional, invented business. It is not a real client of The Revenue System, its team, prices and reviews are invented, and no bookings, orders or payments are processed on this page.</p>
+      <p>Demo built by <a href="../">Iyanu David Digital Revenue System</a> — websites that generate income and bring customers back.</p>
+    </div>
+    <div>
+      <h3>Explore the demo</h3>
+      <p><a href="#services">Services &amp; prices</a><br><a href="#team">Stylists &amp; barbers</a><br><a href="#book">Book an appointment</a><br><a href="#shop">Shop</a><br><a href="#faq">FAQ</a></p>
+    </div>
+    <div>
+      <h3>Get a site like this</h3>
+      <p>Starting from $1,500 · members save 30%<br><a href="../#contact">Free Revenue Audit</a><br><a id="footer-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp Iyanu</a><br><a id="footer-email" href="#">Email Iyanu</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- CHAT -->
+<button type="button" class="chat-fab" id="chat-fab" aria-expanded="false" aria-controls="chat-panel">💬 Chat (automated demo)</button>
+<div class="chat-panel" id="chat-panel" hidden role="dialog" aria-label="Automated demo chat assistant">
+  <div class="chat-head"><b>Velvet &amp; Blade assistant</b><span>Automated demo chat — not a human. For a real conversation, use WhatsApp or email below.</span></div>
+  <div class="chat-body" id="chat-body" aria-live="polite"></div>
+  <div class="chat-quick" aria-label="Quick questions">
+    <button type="button" data-q="How much is a haircut?">Prices</button>
+    <button type="button" data-q="How do I book?">Booking</button>
+    <button type="button" data-q="What are your opening hours?">Hours</button>
+    <button type="button" data-q="I want a website like this">Get this website</button>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <label class="skip" for="chat-input" style="position:absolute">Type your message</label>
+    <input id="chat-input" placeholder="Ask about prices, booking, hours…" autocomplete="off">
+    <button class="btn btn-primary btn-small" type="submit">Send</button>
+  </form>
+  <div class="chat-handoff">
+    <a class="btn btn-primary btn-small" id="chat-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp Iyanu</a>
+    <a class="btn btn-ghost btn-small" id="chat-email" href="#">Email Iyanu</a>
+  </div>
+</div>
+
+<nav class="sticky-cta" aria-label="Quick actions">
+  <a class="btn btn-primary" href="#book">Book a chair</a>
+  <a class="btn btn-gold" href="../#contact">Free Revenue Audit</a>
+</nav>
+
+<script>
+(function(){
+"use strict";
+var WA_NUMBER="2347040542213";
+var EMAIL="iyanudaviddigitalrevenues@gmail.com";
+var WA_INTRO="Hi Iyanu, I found you through the Revenue System website. I was looking at the Velvet & Blade Salon & Barber Studio DEMO and I would like to talk about a website like this for my business.";
+function waLink(msg){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg);}
+function mailLink(subject,body){return "mailto:"+EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}
+function money(n){return "$"+n.toFixed(2);}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* Handoffs */
+$("audit-whatsapp").href=waLink(WA_INTRO);
+$("footer-whatsapp").href=waLink(WA_INTRO);
+$("chat-whatsapp").href=waLink(WA_INTRO);
+var mailHref=mailLink("Velvet & Blade DEMO — website enquiry","Hi Iyanu,\n\nI found you through the Revenue System website. I was looking at the Velvet & Blade Salon & Barber Studio DEMO and I would like to talk about a website like this.\n\nThanks.");
+$("footer-email").href=mailHref;
+$("chat-email").href=mailHref;
+
+/* Data */
+var SERVICES=[
+ {id:"cut-finish",cat:"Hair",name:"Cut & Finish",price:55,dur:60,desc:"Consultation, precision cut, wash and styled finish."},
+ {id:"blowout",cat:"Hair",name:"Blowout & Style",price:40,dur:45,desc:"Wash, volume blow-dry and heat styling for any occasion."},
+ {id:"kids-cut",cat:"Hair",name:"Kids Cut (under 12)",price:30,dur:30,desc:"Patient, friendly cuts for younger clients."},
+ {id:"skin-fade",cat:"Barber",name:"Skin Fade",price:35,dur:40,desc:"Sharp fade blended to your head shape, finished with a razor line-up."},
+ {id:"beard-sculpt",cat:"Barber",name:"Beard Sculpt & Hot Towel",price:28,dur:30,desc:"Shape, detail and hot-towel finish with beard oil."},
+ {id:"cut-beard",cat:"Barber",name:"Cut + Beard Combo",price:58,dur:70,desc:"The full works: cut, beard sculpt and hot towel."},
+ {id:"balayage",cat:"Colour",name:"Balayage / Lived-in Colour",price:145,dur:150,desc:"Hand-painted dimension with toner and finish. Patch test required."},
+ {id:"full-colour",cat:"Colour",name:"Full Colour & Gloss",price:95,dur:105,desc:"Root-to-tip colour, gloss treatment and blow-dry."},
+ {id:"root-touch",cat:"Colour",name:"Root Touch-Up",price:70,dur:75,desc:"Regrowth coverage matched to your existing shade."},
+ {id:"keratin",cat:"Treatments",name:"Keratin Smoothing",price:160,dur:150,desc:"Frizz-reducing smoothing treatment for easier styling at home."},
+ {id:"scalp",cat:"Treatments",name:"Scalp Reset & Massage",price:45,dur:40,desc:"Exfoliating scalp treatment, massage and conditioning mask."},
+ {id:"repair",cat:"Treatments",name:"Bond Repair Ritual",price:60,dur:50,desc:"Deep repair for colour-treated or heat-stressed hair."}
+];
+var TEAM=[
+ {id:"maya",name:"Maya Chen",role:"Senior Stylist · Colour specialist",bio:"Demo stylist. Balayage, lived-in colour and cuts that grow out gracefully.",cats:["Hair","Colour","Treatments"]},
+ {id:"darius",name:"Darius Cole",role:"Master Barber",bio:"Demo barber. Skin fades, beard sculpting and sharp line-ups.",cats:["Barber","Hair"]},
+ {id:"sofia",name:"Sofia Reyes",role:"Stylist · Treatments",bio:"Demo stylist. Keratin smoothing, repair rituals and blowouts.",cats:["Hair","Treatments","Colour"]},
+ {id:"jay",name:"Jay Okafor",role:"Barber · Grooming",bio:"Demo barber. Classic cuts, hot-towel shaves and grooming combos.",cats:["Barber","Treatments"]}
+];
+var PRODUCTS=[
+ {id:"clay",name:"Matte Styling Clay (demo)",price:18,img:"../assets/thumbs/product.webp",alt:"Demo imagery of grooming products",desc:"Strong hold, matte finish. Demo product."},
+ {id:"oil",name:"Beard & Hair Oil (demo)",price:22,img:"../assets/thumbs/barber.webp",alt:"Demo imagery of a barber at work",desc:"Lightweight shine without grease. Demo product."},
+ {id:"mask",name:"Repair Hair Mask (demo)",price:26,img:"assets/hero.webp",alt:"Demo imagery of a salon interior",desc:"Weekly deep-conditioning mask. Demo product."},
+ {id:"mist",name:"Finishing Mist (demo)",price:24,img:"../assets/thumbs/perfume.webp",alt:"Demo imagery of a fragrance bottle",desc:"A light finishing fragrance mist. Demo product."}
+];
+var REVIEWS=[
+ {name:"Demo client — Priya",service:"Balayage (demo)",text:"Invented demo review: booking took a minute, the reminder meant I never missed my colour slot, and my stylist remembered exactly how I like it."},
+ {name:"Demo client — Marcus",service:"Skin Fade (demo)",text:"Invented demo review: picked my barber, picked my time, deposit explained up front. In and out looking sharp."},
+ {name:"Demo client — Elena",service:"Keratin Smoothing (demo)",text:"Invented demo review: the bring-back offer got me through the door again after six months away. Glad it did."}
+];
+var FAQS=[
+ {q:"Is Velvet & Blade a real salon?",a:"No. Velvet & Blade Salon & Barber Studio is a fictional DEMO invented by Iyanu David Digital Revenue System to show what a salon website can do. The team, prices and reviews are invented and labelled demo."},
+ {q:"How does the 20% deposit work?",a:"On this demo, the 20% deposit is only shown in the summary — no payment is taken. On a live site, a deposit policy like this is a proven way to cut no-shows, with the balance paid at the appointment."},
+ {q:"Can I choose my stylist or barber?",a:"Yes — step 2 of the booking flow lets you pick a team member, or choose “first available” in a live version. Rebooking with the same person is how salons keep clients coming back."},
+ {q:"What happens after I book on a live site?",a:"The client receives a confirmation, a reminder before the appointment, and later a rebooking nudge when they are due again. That follow-up is what turns one visit into a habit."},
+ {q:"How much does a website like this cost?",a:"This demo starts from $1,500, and Revenue System members save 30%. Start with the Free Revenue Audit (insight only) via the contact section to see where your bookings and repeat visits are leaking."},
+ {q:"Do you take payment in the demo shop?",a:"No. The bag, quantities and totals work in your browser, and checkout is a WhatsApp handoff for demonstration. No order is placed and no payment is taken."}
+];
+
+/* Services render + filter */
+var grid=$("service-grid");
+function renderServices(filter){
+  var list=SERVICES.filter(function(s){return filter==="All"||s.cat===filter;});
+  $("service-count").textContent="Showing "+list.length+" demo service"+(list.length===1?"":"s")+(filter==="All"?" across Hair, Barber, Colour and Treatments.":" in "+filter+".");
+  grid.innerHTML=list.map(function(s){
+    return '<article class="card"><span class="tag">'+esc(s.cat)+' · DEMO</span><h3>'+esc(s.name)+'</h3><p class="sub">'+esc(s.desc)+'</p>'+
+    '<div class="price-row"><span class="price">'+money(s.price)+'</span><span class="dur">'+s.dur+' min</span></div>'+
+    '<button type="button" class="btn btn-primary btn-small" data-book-service="'+s.id+'" style="margin-top:.8rem">Book this service</button></article>';
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-book-service]"),function(btn){
+    btn.addEventListener("click",function(){selectService(btn.getAttribute("data-book-service"));document.getElementById("book").scrollIntoView({behavior:"smooth"});});
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(chip){
+  chip.addEventListener("click",function(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(c){c.setAttribute("aria-pressed","false");});
+    chip.setAttribute("aria-pressed","true");
+    renderServices(chip.getAttribute("data-filter"));
+  });
+});
+renderServices("All");
+
+/* Team */
+$("team-grid").innerHTML=TEAM.map(function(t){
+  var initials=t.name.split(" ").map(function(w){return w[0];}).join("");
+  return '<article class="card team-card"><div class="avatar" aria-hidden="true">'+esc(initials)+'</div><span class="tag">DEMO team</span><h3>'+esc(t.name)+'</h3><p class="role">'+esc(t.role)+'</p><p class="sub">'+esc(t.bio)+'</p>'+
+  '<button type="button" class="btn btn-ghost btn-small" data-book-stylist="'+t.id+'">Book with '+esc(t.name.split(" ")[0])+'</button></article>';
+}).join("");
+Array.prototype.forEach.call(document.querySelectorAll("[data-book-stylist]"),function(btn){
+  btn.addEventListener("click",function(){selectStylist(btn.getAttribute("data-book-stylist"));document.getElementById("book").scrollIntoView({behavior:"smooth"});});
+});
+
+/* Reviews + FAQ */
+$("review-grid").innerHTML=REVIEWS.map(function(r){
+  return '<article class="card"><span class="tag">DEMO review</span><p class="stars" aria-label="5 out of 5 demo stars">★★★★★</p><p>“'+esc(r.text)+'”</p><p class="sub"><strong>'+esc(r.name)+'</strong><br>'+esc(r.service)+'</p></article>';
+}).join("");
+$("faq-list").innerHTML=FAQS.map(function(f,i){
+  return '<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-'+i+'" id="faq-q-'+i+'"><span>'+esc(f.q)+'</span><span aria-hidden="true">+</span></button>'+
+  '<div class="faq-a" id="faq-a-'+i+'" role="region" aria-labelledby="faq-q-'+i+'" hidden><p>'+esc(f.a)+'</p></div></div>';
+}).join("");
+Array.prototype.forEach.call(document.querySelectorAll(".faq-q"),function(btn){
+  btn.addEventListener("click",function(){
+    var panel=$(btn.getAttribute("aria-controls"));
+    var open=btn.getAttribute("aria-expanded")==="true";
+    btn.setAttribute("aria-expanded",String(!open));
+    panel.hidden=open;
+    btn.lastElementChild.textContent=open?"+":"−";
+  });
+});
+
+/* Booking */
+var booking={service:null,stylist:null,step:1};
+function serviceById(id){return SERVICES.filter(function(s){return s.id===id;})[0]||null;}
+function stylistById(id){return TEAM.filter(function(t){return t.id===id;})[0]||null;}
+
+$("book-services").innerHTML=SERVICES.map(function(s){
+  return '<button type="button" class="choice" data-choice-service="'+s.id+'" aria-pressed="false"><b>'+esc(s.name)+'</b><span>'+esc(s.cat)+' · '+s.dur+' min · '+money(s.price)+'</span></button>';
+}).join("");
+$("book-stylists").innerHTML=TEAM.map(function(t){
+  return '<button type="button" class="choice" data-choice-stylist="'+t.id+'" aria-pressed="false"><b>'+esc(t.name)+'</b><span>'+esc(t.role)+'</span></button>';
+}).join("")+
+ '<button type="button" class="choice" data-choice-stylist="any" aria-pressed="false"><b>First available</b><span>Fastest demo chair, any team member</span></button>';
+
+function selectService(id){
+  booking.service=id;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-choice-service]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-choice-service")===id));});
+  updateSummary();
+}
+function selectStylist(id){
+  booking.stylist=id;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-choice-stylist]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-choice-stylist")===id));});
+  updateSummary();
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-choice-service]"),function(b){b.addEventListener("click",function(){selectService(b.getAttribute("data-choice-service"));clearError();});});
+Array.prototype.forEach.call(document.querySelectorAll("[data-choice-stylist]"),function(b){b.addEventListener("click",function(){selectStylist(b.getAttribute("data-choice-stylist"));clearError();});});
+
+var dateInput=$("book-date"),timeSelect=$("book-time");
+var today=new Date();var iso=today.toISOString().slice(0,10);
+dateInput.min=iso;
+var maxD=new Date(today.getTime()+60*86400000);dateInput.max=maxD.toISOString().slice(0,10);
+dateInput.addEventListener("change",function(){
+  clearError();
+  if(!dateInput.value){timeSelect.innerHTML='<option value="">Choose a date first</option>';updateSummary();return;}
+  var d=new Date(dateInput.value+"T12:00:00");
+  var day=d.getDay();
+  if(day===0||day===1){
+    timeSelect.innerHTML='<option value="">Closed Sundays &amp; Mondays (demo)</option>';
+    setError("The demo studio is closed Sundays and Mondays — please pick Tuesday to Saturday.");
+    updateSummary();return;
+  }
+  var slots=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
+  /* Deterministic demo diary: some slots taken based on the date */
+  var seed=d.getDate()+d.getMonth()*31;
+  var opts='<option value="">Choose a time</option>';
+  slots.forEach(function(t,i){
+    var taken=((seed+i*3)%5===0);
+    opts+='<option value="'+t+'"'+(taken?" disabled":"")+'>'+t+(taken?" — taken (demo diary)":"")+'</option>';
+  });
+  timeSelect.innerHTML=opts;
+  updateSummary();
+});
+timeSelect.addEventListener("change",function(){clearError();updateSummary();});
+
+function stylistLabel(){
+  if(!booking.stylist)return "Not chosen yet";
+  if(booking.stylist==="any")return "First available";
+  var t=stylistById(booking.stylist);return t?t.name:"Not chosen yet";
+}
+function summaryHTML(){
+  var s=serviceById(booking.service);
+  var price=s?s.price:0,deposit=price*0.2;
+  var dateTxt=dateInput.value?new Date(dateInput.value+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"Not chosen yet";
+  return '<dl>'+
+   '<dt>Service</dt><dd>'+(s?esc(s.name)+" ("+esc(s.cat)+", "+s.dur+" min)":"Not chosen yet")+'</dd>'+
+   '<dt>Stylist / barber</dt><dd>'+esc(stylistLabel())+'</dd>'+
+   '<dt>Date</dt><dd>'+esc(dateTxt)+'</dd>'+
+   '<dt>Time</dt><dd>'+esc(timeSelect.value||"Not chosen yet")+'</dd>'+
+   '<dt>Demo price</dt><dd>'+money(price)+'</dd>'+
+   '<dt>Demo deposit (20%)</dt><dd><strong>'+money(deposit)+'</strong> — shown only, no payment taken</dd>'+
+   '<dt>Balance at appointment</dt><dd>'+money(price-deposit)+'</dd></dl>';
+}
+function updateSummary(){$("booking-summary").innerHTML=summaryHTML();}
+function setError(m){$("booking-error").textContent=m;}
+function clearError(){setError("");}
+
+function showStep(n){
+  booking.step=n;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-step]"),function(fs){fs.hidden=Number(fs.getAttribute("data-step"))!==n;});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-step-ind]"),function(li){
+    var i=Number(li.getAttribute("data-step-ind"));
+    li.className=i===n?"active":(i<n?"done":"");
+  });
+  $("book-back").hidden=n===1;
+  $("book-next").textContent=n===4?"Confirm demo booking ✓":"Continue →";
+  updateSummary();
+}
+$("book-back").addEventListener("click",function(){clearError();showStep(Math.max(1,booking.step-1));});
+$("book-next").addEventListener("click",function(){
+  clearError();
+  if(booking.step===1){
+    if(!booking.service){setError("Please choose a service to continue.");return;}
+    showStep(2);return;
+  }
+  if(booking.step===2){
+    if(!booking.stylist){setError("Please choose a stylist, barber, or “First available”.");return;}
+    showStep(3);return;
+  }
+  if(booking.step===3){
+    if(!dateInput.value){setError("Please pick an appointment date.");dateInput.focus();return;}
+    var d=new Date(dateInput.value+"T12:00:00");
+    if(d.getDay()===0||d.getDay()===1){setError("The demo studio is closed Sundays and Mondays — please pick Tuesday to Saturday.");return;}
+    if(!timeSelect.value){setError("Please choose an available time.");timeSelect.focus();return;}
+    showStep(4);return;
+  }
+  if(booking.step===4){
+    var name=$("book-name").value.trim(),phone=$("book-phone").value.trim(),email=$("book-email").value.trim();
+    if(name.length<2){setError("Please enter your full name.");$("book-name").focus();return;}
+    if(phone.replace(/[^0-9]/g,"").length<7){setError("Please enter a valid mobile / WhatsApp number.");$("book-phone").focus();return;}
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setError("That email does not look complete — check it or leave it blank.");$("book-email").focus();return;}
+    confirmBooking(name,phone,email);
+  }
+});
+function confirmBooking(name,phone,email){
+  var s=serviceById(booking.service);
+  var ref="VB-DEMO-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  $("booking-form").hidden=true;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-step-ind]"),function(li){
+    var i=Number(li.getAttribute("data-step-ind"));li.className=i===5?"active":"done";
+  });
+  $("confirm-ref").textContent=ref;
+  $("confirm-summary").innerHTML=summaryHTML()+
+    '<p style="margin:.8rem 0 0"><strong>'+esc(name)+'</strong> · '+esc(phone)+(email?" · "+esc(email):"")+
+    ($("book-remind").checked?"<br>Rebooking reminder: demo signup noted (nothing will be sent).":"")+'</p>';
+  var msg=WA_INTRO+"\n\nI just tried the demo booking flow:\nReference: "+ref+"\nService: "+s.name+" ("+money(s.price)+", 20% demo deposit "+money(s.price*0.2)+", no payment taken)\nStylist: "+stylistLabel()+"\nWhen: "+dateInput.value+" at "+timeSelect.value+"\nName: "+name;
+  $("confirm-whatsapp").href=waLink(msg);
+  var done=$("booking-done");done.hidden=false;done.focus();
+}
+$("book-again").addEventListener("click",function(){
+  $("booking-done").hidden=true;
+  $("booking-form").hidden=false;
+  booking.service=null;booking.stylist=null;
+  selectService("__none__");booking.service=null;
+  selectStylist("__none__");booking.stylist=null;
+  dateInput.value="";timeSelect.innerHTML='<option value="">Choose a date first</option>';
+  $("booking-form").reset();
+  showStep(1);
+});
+showStep(1);
+
+/* Retention forms */
+function validContact(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||v.replace(/[^0-9]/g,"").length>=7;}
+$("reminder-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("rem-name").value.trim(),contact=$("rem-contact").value.trim();
+  var err=$("reminder-error");err.textContent="";
+  if(name.length<2){err.textContent="Please enter your name.";$("rem-name").focus();return;}
+  if(!validContact(contact)){err.textContent="Please enter a valid email or WhatsApp number.";$("rem-contact").focus();return;}
+  var weeks=Number($("rem-every").value);
+  var base=$("rem-last").value?new Date($("rem-last").value+"T12:00:00"):new Date();
+  var due=new Date(base.getTime()+weeks*7*86400000);
+  var dueTxt=due.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  var box=$("reminder-success");box.hidden=false;
+  box.innerHTML="<strong>Demo reminder set, "+esc(name.split(" ")[0])+".</strong> On a live site we would message "+esc(contact)+" around <strong>"+esc(dueTxt)+"</strong> ("+weeks+" weeks after your last visit) with your stylist’s next openings. Nothing has been sent from this demo.";
+});
+$("bb-service").innerHTML=SERVICES.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' — '+money(s.price)+' (demo)</option>';}).join("");
+$("bringback-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("bb-name").value.trim(),contact=$("bb-contact").value.trim();
+  var err=$("bringback-error");err.textContent="";
+  if(name.length<2){err.textContent="Please enter your name.";$("bb-name").focus();return;}
+  if(!validContact(contact)){err.textContent="Please enter a valid email or WhatsApp number.";$("bb-contact").focus();return;}
+  var s=serviceById($("bb-service").value);
+  var code="BACK15-DEMO-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  var box=$("bringback-success");box.hidden=false;
+  box.innerHTML="<strong>Demo bring-back offer claimed, "+esc(name.split(" ")[0])+".</strong> Demo code <strong>"+esc(code)+"</strong> would take 15% off "+esc(s.name)+" ("+money(s.price)+" → "+money(s.price*0.85)+") on a live site. No real voucher has been issued and nothing was sent to "+esc(contact)+".";
+});
+
+/* Shop + bag */
+var bag={};
+$("shop-grid").innerHTML=PRODUCTS.map(function(p){
+  return '<article class="card product"><img src="'+p.img+'" alt="'+esc(p.alt)+' — demo imagery" loading="lazy" width="800" height="600"><span class="tag">DEMO product</span><h3>'+esc(p.name)+'</h3><p class="sub">'+esc(p.desc)+'</p>'+
+  '<div class="price-row"><span class="price">'+money(p.price)+'</span></div>'+
+  '<button type="button" class="btn btn-navy btn-small" data-add="'+p.id+'" style="margin-top:.8rem">Add to bag</button></article>';
+}).join("");
+Array.prototype.forEach.call(document.querySelectorAll("[data-add]"),function(btn){
+  btn.addEventListener("click",function(){
+    var id=btn.getAttribute("data-add");
+    bag[id]=(bag[id]||0)+1;
+    $("bag-error").textContent="";
+    renderBag();
+    btn.textContent="Added ✓";
+    setTimeout(function(){btn.textContent="Add to bag";},1200);
+  });
+});
+function bagEntries(){return Object.keys(bag).filter(function(id){return bag[id]>0;}).map(function(id){return{product:PRODUCTS.filter(function(p){return p.id===id;})[0],qty:bag[id]};});}
+function renderBag(){
+  var entries=bagEntries();
+  var count=entries.reduce(function(a,e){return a+e.qty;},0);
+  var total=entries.reduce(function(a,e){return a+e.qty*e.product.price;},0);
+  $("bag-count").textContent=count+" item"+(count===1?"":"s");
+  $("bag-total").textContent=money(total);
+  if(!entries.length){
+    $("bag-lines").innerHTML='<p class="bag-empty">Your bag is empty — add a product above to see totals work.</p>';
+  }else{
+    $("bag-lines").innerHTML=entries.map(function(e){
+      return '<div class="bag-line"><span class="grow"><strong>'+esc(e.product.name)+'</strong><br><span style="color:#C7D6E8">'+money(e.product.price)+' each</span></span>'+
+      '<span class="qty"><button type="button" data-dec="'+e.product.id+'" aria-label="Decrease quantity of '+esc(e.product.name)+'">−</button><strong aria-label="Quantity">'+e.qty+'</strong><button type="button" data-inc="'+e.product.id+'" aria-label="Increase quantity of '+esc(e.product.name)+'">+</button></span>'+
+      '<strong>'+money(e.qty*e.product.price)+'</strong>'+
+      '<button type="button" class="remove-btn" data-remove="'+e.product.id+'">Remove</button></div>';
+    }).join("");
+    Array.prototype.forEach.call($("bag-lines").querySelectorAll("[data-inc]"),function(b){b.addEventListener("click",function(){bag[b.getAttribute("data-inc")]++;renderBag();});});
+    Array.prototype.forEach.call($("bag-lines").querySelectorAll("[data-dec]"),function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-dec");bag[id]--;if(bag[id]<=0)delete bag[id];renderBag();});});
+    Array.prototype.forEach.call($("bag-lines").querySelectorAll("[data-remove]"),function(b){b.addEventListener("click",function(){delete bag[b.getAttribute("data-remove")];renderBag();});});
+  }
+  var lines=entries.map(function(e){return "• "+e.qty+" × "+e.product.name+" — "+money(e.qty*e.product.price);}).join("\n");
+  $("bag-whatsapp").href=waLink(WA_INTRO+"\n\nI tried the demo shop bag:\n"+(lines||"(bag was empty)")+"\nDemo subtotal: "+money(total)+" (no payment taken, no order placed).");
+}
+$("bag-clear").addEventListener("click",function(){bag={};renderBag();$("bag-error").textContent="Bag cleared.";});
+$("bag-whatsapp").addEventListener("click",function(e){
+  if(!bagEntries().length){e.preventDefault();$("bag-error").textContent="Your demo bag is empty — add a product first, then request it via WhatsApp.";}
+});
+renderBag();
+
+/* Chat */
+var fab=$("chat-fab"),panel=$("chat-panel"),chatBody=$("chat-body"),greeted=false;
+function addMsg(text,me){
+  var div=document.createElement("div");
+  div.className="msg"+(me?" me":"");
+  div.textContent=text;
+  chatBody.appendChild(div);
+  chatBody.scrollTop=chatBody.scrollHeight;
+}
+function botReply(q){
+  var t=q.toLowerCase();
+  if(/price|cost|how much|haircut|fade|colour|color|balayage/.test(t)){
+    return "Demo prices: Cut & Finish $55, Skin Fade $35, Cut + Beard Combo $58, Balayage $145, Keratin Smoothing $160. Use the filters in Services to see all 12 demo services, then tap “Book this service”.";
+  }
+  if(/book|appointment|chair|reserve/.test(t)){
+    return "Booking is four steps: service → stylist/barber → date & time → your details. A 20% demo deposit is shown in the summary, but no payment is taken on this demo. Scroll to “Book” or tap Book a chair.";
+  }
+  if(/hour|open|close|when|sunday|monday/.test(t)){
+    return "Demo opening hours are Tuesday to Saturday, 9:00–19:00. The demo studio is closed Sundays and Mondays.";
+  }
+  if(/deposit|pay|payment|card/.test(t)){
+    return "No payment is taken anywhere on this demo page. The 20% deposit is shown only to demonstrate how a live salon would reduce no-shows.";
+  }
+  if(/website|site like|build|audit|revenue|owner|my salon|my barber/.test(t)){
+    return "This demo starts from $1,500 and Revenue System members save 30%. Start with a Free Revenue Audit (insight only) from the contact section, or tap “WhatsApp Iyanu” below for a real conversation.";
+  }
+  if(/product|shop|buy|oil|clay|mask/.test(t)){
+    return "The demo shop has four products with a working bag and totals. Checkout is a WhatsApp handoff for demonstration — no order is placed.";
+  }
+  if(/remind|rebook|come back|offer|discount/.test(t)){
+    return "Two retention demos are on this page: a rebooking reminder signup and a 15% bring-back offer claim form, under “Bring customers back”. Both work in your browser; nothing is sent.";
+  }
+  if(/real|fictional|demo|client/.test(t)){
+    return "Velvet & Blade is fictional — an invented DEMO by Iyanu David Digital Revenue System, not a real client. Team, prices and reviews are invented and labelled.";
+  }
+  if(/hello|hi|hey/.test(t)){
+    return "Hello! I’m the automated demo assistant. Ask me about prices, booking, hours, the shop, or getting a website like this.";
+  }
+  return "I’m an automated demo assistant, so I only cover prices, booking, hours, deposits, the shop and getting a site like this. For anything else, tap “WhatsApp Iyanu” or “Email Iyanu” below.";
+}
+function ask(q){
+  if(!q.trim())return;
+  addMsg(q,true);
+  setTimeout(function(){addMsg(botReply(q),false);},250);
+}
+fab.addEventListener("click",function(){
+  var open=panel.hidden;
+  panel.hidden=!open;
+  fab.setAttribute("aria-expanded",String(open));
+  if(open&&!greeted){
+    greeted=true;
+    addMsg("Hi! I’m the automated Velvet & Blade demo assistant — not a human, and this is a fictional salon. Ask about demo prices, booking, hours, or getting a website like this for your real business.",false);
+  }
+  if(open)$("chat-input").focus();
+});
+$("chat-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=$("chat-input");
+  ask(input.value);
+  input.value="";
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-q]"),function(btn){
+  btn.addEventListener("click",function(){ask(btn.getAttribute("data-q"));});
+});
+})();
+</script>
+</body>
+</html>
