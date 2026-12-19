@@ -1,0 +1,26 @@
+name: unpack-batch25
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch25.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch25.zip -d .
+          rm -f deploy/rs-batch25.zip .github/workflows/unpack-batch25.yml
+          grep -c "rs-app-25.js" index.html || true
+          grep -c "rs-site-25.css" index.html || true
+          grep -c "Batch 25: mobile UX" assets/rs-site-25.css || true
+          grep -c "1,066" index.html || true
+          test -s assets/rs-app-25.js && test -s assets/rs-site-25.css
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 25: speed split deferred JS/CSS, CTA audit, mobile UX"
+          git push
