@@ -1971,6 +1971,134 @@ document.addEventListener("keydown",function(e){
 /* Chat opens on click only — no auto-opening teaser or badge over content. */
 
 
+
+/* ----- shared qualification context (Batch 41) -----
+   Every qualification path (2-question finder, action-chat qualify flow,
+   niche recommendation, prefill command) writes here, and both the
+   in-chat details form and the main Free Revenue Audit form read from
+   here. Prefill only: the visitor reviews and submits themselves. */
+var rsQualification={biz:"",businessName:"",industry:"",goal:"",challenge:"",website:"",service:"",project:"",budget:"",timeline:"",source:""};
+function rsQualChallengeForGoal(goal){
+ if(/bring back/i.test(goal||""))return "Customers buy once and never return";
+ if(/more enquiries|more bookings|more leads/i.test(goal||""))return "Not enough leads / enquiries";
+ if(/more online sales/i.test(goal||""))return "Not enough leads / enquiries";
+ if(/automate/i.test(goal||""))return "Missed follow-ups and enquiries";
+ if(/new or redesigned website/i.test(goal||""))return "Website doesn't convert visitors";
+ if(/email marketing/i.test(goal||""))return "No email marketing / retention system";
+ if(/content|video|social/i.test(goal||""))return "Need content, videos or social media";
+ return "Other";
+}
+function rsQualGoalForChallenge(challenge){
+ if(/never return/i.test(challenge||""))return "Bring back past customers";
+ if(/not enough leads/i.test(challenge||""))return "More enquiries / bookings";
+ if(/doesn't convert|does not convert/i.test(challenge||""))return "A new or redesigned website";
+ if(/missed follow|manual work/i.test(challenge||""))return "Automate follow-ups & reminders";
+ if(/slow or outdated/i.test(challenge||""))return "A new or redesigned website";
+ if(/no email/i.test(challenge||""))return "Email marketing that sells";
+ if(/content|video|social/i.test(challenge||""))return "AI videos / chatbot / social growth";
+ return "Not sure — advise me";
+}
+function rsQualServiceForChallenge(challenge,fallback){
+ if(/never return|no email/i.test(challenge||""))return "Email Marketing";
+ if(/not enough leads/i.test(challenge||""))return "Lead Generation & Conversion";
+ if(/doesn't convert|slow or outdated/i.test(challenge||""))return "Website Design & Development";
+ if(/missed follow|manual work/i.test(challenge||""))return "Business Automation";
+ if(/content|video|social/i.test(challenge||""))return "Faceless UGC / Commercial AI Videos";
+ return fallback||"Free Revenue Audit";
+}
+function rsQualBudgetRange(budget){
+ var known=["Under $250","$250 – $1,500","$1,500 – $3,000","$3,000 – $5,000","Over $5,000","Not sure yet"];
+ if(known.indexOf(budget)>-1)return budget;
+ var m=String(budget||"").match(/[0-9][0-9,]*/);var n=m?parseInt(m[0].replace(/,/g,""),10):0;
+ if(!n)return budget?"Not sure yet":"";
+ if(n<250)return "Under $250";
+ if(n<=1500)return "$250 – $1,500";
+ if(n<=3000)return "$1,500 – $3,000";
+ if(n<=5000)return "$3,000 – $5,000";
+ return "Over $5,000";
+}
+function rsQualSummary(q){
+ q=q||rsQualification;var bits=[];
+ if(q.industry||q.biz)bits.push("Business / industry: "+(q.industry||q.biz));
+ if(q.goal)bits.push("Goal: "+q.goal);
+ if(q.challenge)bits.push("Biggest challenge: "+q.challenge);
+ if(q.website)bits.push("Website: "+q.website);
+ if(q.service)bits.push("Service: "+q.service);
+ if(q.budget)bits.push("Budget: "+q.budget);
+ if(q.timeline)bits.push("Timeline: "+q.timeline);
+ if(q.project)bits.push("Project: "+q.project);
+ return bits.join("\n");
+}
+function rsQualProject(q){
+ if(q.project)return q.project;
+ return "I run a "+(q.industry||q.biz||"business")+". Main goal: "+(q.goal||"advise me")+
+  ". Biggest challenge: "+(q.challenge||"not stated yet")+". Website: "+(q.website||"not shared yet")+
+  ". Budget: "+(q.budget||"not sure yet")+". Timeline: "+(q.timeline||"not sure yet")+
+  ". Please review what would help us earn more and bring customers back.";
+}
+function rsSetField(el,val){
+ if(!el||val===undefined||val===null||val==="")return;
+ if(el.tagName==="SELECT"){
+  var ok=false;for(var i=0;i<el.options.length;i++){if(el.options[i].value===val||el.options[i].text===val){ok=true;break;}}
+  if(!ok)return;
+ }
+ el.value=val;
+ el.dispatchEvent(new Event("input",{bubbles:true}));
+ el.dispatchEvent(new Event("change",{bubbles:true}));
+}
+function rsApplyQualificationToMain(){
+ var q=rsQualification;if(!rsQualSummary(q))return;
+ rsSetField(document.getElementById("fIndustry"),q.industry||q.biz);
+ rsSetField(document.getElementById("fGoal"),q.goal);
+ var pain=q.challenge;
+ if(pain==="Manual work eating hours")pain="Other";
+ rsSetField(document.getElementById("fPain"),pain);
+ rsSetField(document.getElementById("fSite"),q.website);
+ var svc=q.service;
+ var mainServices=["Website Design & Development","Email Marketing","Business Automation","Lead Generation & Conversion","Website Maintenance & Support","SEO & Online Visibility","Free Revenue Audit"];
+ if(mainServices.indexOf(svc)===-1)svc="Free Revenue Audit";
+ rsSetField(document.getElementById("fService"),svc);
+ rsSetField(document.getElementById("fProject"),rsQualProject(q));
+ rsSetField(document.getElementById("fBudget"),rsQualBudgetRange(q.budget));
+ rsSetField(document.getElementById("fTimeline"),q.timeline);
+ rsSetField(document.getElementById("fMsg"),"Prepared from my chat answers — summary:\n"+rsQualSummary(q)+"\nI reviewed this before submitting.");
+ if(typeof refreshBuilder==="function")refreshBuilder();
+}
+function rsApplyQualificationToChatForm(form){
+ if(!form)return;var q=rsQualification;
+ function f(name){return form.querySelector("[name="+name+"]");}
+ rsSetField(f("industry"),q.industry||q.biz);
+ rsSetField(f("goal"),q.goal);
+ rsSetField(f("challenge"),q.challenge);
+ rsSetField(f("website"),q.website);
+ rsSetField(f("service"),q.service||"Free Revenue Audit");
+ rsSetField(f("project"),rsQualProject(q));
+ rsSetField(f("budget"),rsQualBudgetRange(q.budget));
+ rsSetField(f("timeline"),q.timeline);
+ var box=form.querySelector(".chat-qual-summary");
+ if(box){
+  var summary=rsQualSummary(q);
+  box.hidden=!summary;
+  box.textContent=summary?("Your answers so far — check and edit anything:\n"+summary):"";
+ }
+}
+function rsSetQualification(patch,source){
+ patch=patch||{};
+ Object.keys(patch).forEach(function(k){if(patch[k])rsQualification[k]=patch[k];});
+ if(source)rsQualification.source=source;
+ if(rsQualification.goal&&!rsQualification.challenge)rsQualification.challenge=rsQualChallengeForGoal(rsQualification.goal);
+ if(rsQualification.challenge&&!rsQualification.goal)rsQualification.goal=rsQualGoalForChallenge(rsQualification.challenge);
+ if(!rsQualification.service)rsQualification.service=rsQualServiceForChallenge(rsQualification.challenge,"Free Revenue Audit");
+ rsApplyQualificationToMain();
+ if(window.__rsChatLeadForm)rsApplyQualificationToChatForm(window.__rsChatLeadForm);
+ return rsQualification;
+}
+window.__rsQualification=rsQualification;
+window.__rsSetQualification=rsSetQualification;
+window.__rsQualSummary=rsQualSummary;
+window.__rsQualChallengeForGoal=rsQualChallengeForGoal;
+window.__rsApplyQualificationToMain=rsApplyQualificationToMain;
+
 /* ----- service finder: business type -> challenge -> recommendation ----- */
 var finder=null;
 var FINDER_BIZ=["Clinic / physio / rehab","Fitness coach","SaaS / AI / software",
@@ -2003,14 +2131,28 @@ function finderAnswer(text){
    auditActions(),CHIPS_HOME);return true;}
  if(finder.step==="biz"&&FINDER_BIZ.indexOf(text)!==-1){
   finder.biz=text;finder.step="challenge";
+  rsSetQualification({biz:text,industry:text},"chat service finder");
   botSay("Got it — "+text.toLowerCase()+".\n\nSecond question: what's your biggest challenge right now?",
    null,FINDER_CHALLENGES.concat(["Cancel finder"]));return true;}
  if(finder.step==="challenge"&&FINDER_CHALLENGES.indexOf(text)!==-1){
   var biz=finder.biz;finder=null;
   var proof=FINDER_PROOF[biz];
+  var challengeMap={"Customers buy once, never return":"Customers buy once and never return",
+   "Website doesn't convert":"Website doesn't convert visitors",
+   "Missed follow-ups":"Missed follow-ups and enquiries",
+   "Need content / video / social":"Need content, videos or social media"};
+  var challenge=challengeMap[text]||text;
+  var q=rsSetQualification({biz:biz,industry:biz,challenge:challenge,
+   goal:rsQualGoalForChallenge(challenge),
+   service:rsQualServiceForChallenge(challenge,"Free Revenue Audit"),
+   project:"I run a "+biz.toLowerCase()+". Biggest challenge: "+text.toLowerCase()+
+    ". Recommended starting services: "+FINDER_SERVICES[text]+
+    ". Please review what would help us earn more and bring customers back."},
+   "chat service finder");
   botSay("For a "+biz.toLowerCase()+" whose biggest challenge is “"+text.toLowerCase()+"”, here's where I'd start:\n\n"+
    "Recommended services: "+FINDER_SERVICES[text]+".\n\n"+
    "Matching proof: "+proof.note+"\n\n"+
+   "Your answers — already prefilled into both audit forms for your review (nothing submitted):\n"+rsQualSummary(q)+"\n\n"+
    "Two honest next steps: the free audit (Iyanu reviews your real numbers), or book a call and talk it through. The 2-minute Revenue Leak Quiz scores your leaks first if you'd rather self-diagnose.",
    [{label:proof.label,nav:proof.nav,scroll:proof.scroll,solid:true},
     {label:"Get Your Free Revenue Audit",act:"lead",topic:"Free Revenue Audit"},
@@ -2045,30 +2187,60 @@ function helpForTopic(topic){
 }
 function startLeadCapture(topic){
  topic=topic||"Free Revenue Audit";
- if(chatLeadOpen){chatScroll();return;}
+ if(chatLeadOpen){
+  if(window.__rsChatLeadForm)rsApplyQualificationToChatForm(window.__rsChatLeadForm);
+  rsApplyQualificationToMain();chatScroll();return;
+ }
  chatLeadOpen=true;
- botSay("Perfect — leave your details right here for your "+topic.toLowerCase()+". Nothing is saved until you tick the consent line and press send; then Iyanu replies personally. No spam, ever.",
+ botSay("Perfect — leave your details right here for your "+topic.toLowerCase()+"."+(rsQualSummary()?" Your chat answers are prefilled below and in the main audit form — check and edit anything.":"")+" Nothing is saved until you tick the consent line and press send; then Iyanu replies personally. No spam, ever.",
   null,
   ["Pricing & packages","Membership — 30% off","All 17 services"],function(){
   var prev=storedLead()||{};
   var card=document.createElement("div");card.className="chat-lead";
   card.innerHTML="<h4>Your details</h4><p>Sent straight to Iyanu from this chat — no other form to fill in.</p>"+
    '<form novalidate>'+
+   '<p class="chat-qual-summary" role="status" style="white-space:pre-line;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.45);border-radius:12px;padding:10px 12px;margin:8px 0" hidden></p>'+
    '<label>Full name *<input name="name" autocomplete="name" placeholder="Your name" value="'+esc(prev.name||"")+'"></label>'+
    '<label>Email *<input name="email" type="email" autocomplete="email" placeholder="you@business.com" value="'+esc(prev.email||"")+'"></label>'+
    '<label>Phone / WhatsApp *<input name="phone" type="tel" autocomplete="tel" placeholder="+1 …" value="'+esc(prev.phone||"")+'"></label>'+
    '<label>Business name *<input name="biz" autocomplete="organization" placeholder="Your business" value="'+esc(prev.biz||"")+'"></label>'+
-   '<label>Industry<input name="industry" placeholder="e.g. Physiotherapy clinic"></label>'+
+   '<label>Industry / business type<input name="industry" placeholder="e.g. Physiotherapy clinic"></label>'+
+   '<label>Website<input name="website" autocomplete="url" placeholder="www… or none yet"></label>'+
+   '<label>Main goal<select name="goal">'+
+   "<option value=''>Choose one…</option>"+
+   "<option>Bring back past customers</option>"+
+   "<option>More enquiries / bookings</option>"+
+   "<option>More online sales</option>"+
+   "<option>A new or redesigned website</option>"+
+   "<option>Better Google / AI visibility</option>"+
+   "<option>Email marketing that sells</option>"+
+   "<option>Automate follow-ups &amp; reminders</option>"+
+   "<option>AI videos / chatbot / social growth</option>"+
+   "<option>Not sure — advise me</option></select></label>"+
    '<label>Biggest challenge *<select name="challenge">'+
    "<option value=''>Choose one…</option>"+
    "<option>Customers buy once and never return</option>"+
    "<option>Not enough leads / enquiries</option>"+
    "<option>Website doesn't convert visitors</option>"+
    "<option>Missed follow-ups and enquiries</option>"+
+   "<option>Manual work eating hours</option>"+
    "<option>Slow or outdated website</option>"+
    "<option>No email marketing / retention system</option>"+
    "<option>Need content, videos or social media</option>"+
    "<option>Other</option></select></label>"+
+   '<label>Service you need<select name="service">'+
+   HELP_OPTIONS.map(function(h){return "<option>"+esc(h)+"</option>";}).join("")+
+   "</select></label>"+
+   '<label>Project description<textarea name="project" rows="4" maxlength="900" placeholder="What are you trying to improve?"></textarea></label>'+
+   '<label>Budget range<select name="budget">'+
+   "<option value=''>Choose one…</option><option>Under $250</option>"+
+   "<option>$250 – $1,500</option><option>$1,500 – $3,000</option>"+
+   "<option>$3,000 – $5,000</option><option>Over $5,000</option>"+
+   "<option>Not sure yet</option></select></label>"+
+   '<label>Timeline<select name="timeline">'+
+   "<option value=''>Choose one…</option><option>As soon as possible</option>"+
+   "<option>This month</option><option>Next 1–3 months</option>"+
+   "<option>Just researching</option></select></label>"+
    '<label style="display:flex;gap:10px;align-items:flex-start;min-height:44px"><input name="consent" type="checkbox" style="width:20px;height:20px;flex:none;margin-top:2px"><span>I consent to Iyanu saving these details privately and contacting me about my '+esc(topic.toLowerCase())+'. I can opt out or ask for deletion any time by WhatsApp or email.</span></label>'+
    (prev.name||prev.email?'<p style="color:var(--muted);font-size:13.5px;margin:6px 0">Pre-filled from your last visit on this device — edit anything that has changed.</p>':'')+
    '<p class="form-error" role="alert"></p>'+
@@ -2078,6 +2250,9 @@ function startLeadCapture(topic){
   chatMessages.appendChild(card);
   chatMessages.scrollTop=Math.max(0,chatMessages.scrollHeight-card.offsetHeight-24);
   var form=card.querySelector("form");
+  window.__rsChatLeadForm=form;
+  rsApplyQualificationToChatForm(form);
+  rsApplyQualificationToMain();
   var nameInput=form.querySelector("[name=name]");
   if(window.innerWidth>640)nameInput.focus();
   form.addEventListener("submit",function(e){
@@ -2087,6 +2262,12 @@ function startLeadCapture(topic){
        phone=form.querySelector("[name=phone]").value.trim(),
        biz=form.querySelector("[name=biz]").value.trim(),
        industry=form.querySelector("[name=industry]").value.trim(),
+       website=form.querySelector("[name=website]").value.trim(),
+       goal=form.querySelector("[name=goal]").value,
+       service=form.querySelector("[name=service]").value,
+       project=form.querySelector("[name=project]").value.trim(),
+       budget=form.querySelector("[name=budget]").value,
+       timeline=form.querySelector("[name=timeline]").value,
        challenge=form.querySelector("[name=challenge]").value,
        err=form.querySelector(".form-error");
    if(!name||!validEmail(email)||phone.replace(/[^0-9]/g,"").length<7||!biz||!challenge){
@@ -2098,9 +2279,16 @@ function startLeadCapture(topic){
     chatScroll();return;
    }
    err.textContent="";
-   var lead={source:"Live chat — "+topic,name:name,email:email,phone:phone,biz:biz,site:"",
-    industry:industry||"Not provided — chat lead",challenge:challenge,
-    revenue:"Prefer not to say",help:helpForTopic(topic)};
+   rsSetQualification({businessName:biz,industry:industry,goal:goal,challenge:challenge,
+    website:website,service:service,project:project,budget:budget,timeline:timeline},
+    "in-chat details form");
+   var lead={source:"Live chat — "+topic,name:name,email:email,phone:phone,biz:biz,site:website,
+    industry:(industry||"Not provided — chat lead")+" · Goal: "+(goal||"not stated")+
+     " · Service: "+(service||topic)+" · Project: "+(project||"not stated").slice(0,500),
+    challenge:challenge,revenue:"Prefer not to say",
+    help:service?[service]:helpForTopic(topic),need:project||goal||topic,
+    budget:budget||"Prefer not to say",timeline:timeline||"not stated",
+    interest:rsQualSummary()||topic};
    form.querySelectorAll("input,select,button").forEach(function(el){el.disabled=true;});
    markEntered(lead);
    chatLeadOpen=false;
@@ -2975,10 +3163,11 @@ function answerCalculator(){
   ["Bring customers back","Pricing & packages","Talk to Iyanu"]);
 }
 function answerHuman(){
- botSay("Of course — I'm automated; Iyanu is the human and replies personally. Fastest is WhatsApp +234 704 054 2213, or email "+EMAIL+". Prefer a platform? Hire him on Contra. What would you like to ask him?",
-  [whatsappAction(),{label:"Email Iyanu",href:"mailto:"+EMAIL},
+ botSay("Of course — I'm automated; Iyanu is the human and replies personally. Fastest is WhatsApp +234 704 054 2213, or email "+EMAIL+". Prefer a platform? Hire him on Contra.\n\nChoose a channel and I'll show the prepared message for your confirmation first — nothing opens or sends until you tap Confirm.",
+  [{label:"Prepare WhatsApp message",act:"ask",topic:"prepare a WhatsApp message to Iyanu",solid:true},
+   {label:"Prepare email",act:"ask",topic:"prepare an email to Iyanu"},
+   {label:"Prepare Contra message",act:"ask",topic:"prepare a Contra message to Iyanu"},
    {label:"Leave my details",act:"lead",topic:"Talk to Iyanu"},
-   {label:"Hire me on Contra",href:SITE_CONFIG.contraLink,external:true},
    {label:"Contact page",nav:"contact"}],
   ["Free Revenue Audit","Pricing & packages","All 17 services"]);
 }
@@ -2990,7 +3179,7 @@ function sendChat(text){
  if(finder)finder=null;
  answerChat(text);
 }
-window.__rsChatCore={botSay:botSay,addMsg:addMsg,setChips:setChips,refreshBuilder:refreshBuilder};
+window.__rsChatCore={botSay:botSay,addMsg:addMsg,setChips:setChips,refreshBuilder:refreshBuilder,startLeadCapture:startLeadCapture};
 $("chatForm").addEventListener("submit",function(e){
  e.preventDefault();
  var v=chatInput.value;chatInput.value="";sendChat(v);
@@ -9418,7 +9607,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-40.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-41.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9499,7 +9688,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-40.js",openRemi,function(){
+ loadAsset("remi-guide-41.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -9627,7 +9816,7 @@ window.addEventListener("resize",function(){
 });
 })();
 
-/* ===== Batch 40: Revenue Assistant action chatbot =====
+/* ===== Batch 40/41: Revenue Assistant action chatbot =====
    Honest scope: acts inside this website only. No payments, no card
    details, no external actions, no auto-submit of any form. WhatsApp /
    email open only after an explicit confirmation tap. Context is kept
@@ -9637,7 +9826,7 @@ window.addEventListener("resize",function(){
 var panel=document.getElementById("chatPanel"),input=document.getElementById("chatInput");
 var core=window.__rsChatCore;if(!panel||!core)return;
 var botSay=core.botSay,addMsg=core.addMsg,setChips=core.setChips,refreshBuilder=core.refreshBuilder;
-var ctx={biz:"",niche:"",goal:"",budget:"",timeline:"",service:"",website:""};
+var ctx={biz:"",niche:"",goal:"",challenge:"",budget:"",timeline:"",service:"",website:"",project:""};
 var flow=null,tour=null,pending=null;
 var CHIPS40=["Show me around","Help me choose","Open Demo Library","Pricing & packages","Free Revenue Audit","Talk to Iyanu"];
 function testMode(){return !!window.__rsChat40Test;}
@@ -9696,16 +9885,35 @@ function extractContext(raw,t){
  var url=String(raw).match(/https?:\/\/[^\s]+|www\.[^\s]+/i);
  if(url)ctx.website=url[0];
  if(has(t,"no website","don't have a website","dont have a website","no site yet"))ctx.website="none yet";
+ if(ctx.biz||ctx.goal||ctx.website||ctx.budget||ctx.timeline)syncQualification("chat context");
 }
 function contextSummary(){
  var bits=[];
  if(ctx.biz)bits.push("Business: "+ctx.biz);
  if(ctx.goal)bits.push("Goal: "+ctx.goal);
+ if(ctx.challenge)bits.push("Biggest challenge: "+ctx.challenge);
  if(ctx.website)bits.push("Website: "+ctx.website);
  if(ctx.budget)bits.push("Budget: "+ctx.budget);
  if(ctx.timeline)bits.push("Timeline: "+ctx.timeline);
  if(ctx.service)bits.push("Service: "+ctx.service);
  return bits.length?bits.join("\n"):"Nothing remembered yet this session.";
+}
+function syncQualification(source){
+ if(!window.__rsSetQualification)return;
+ window.__rsSetQualification({biz:ctx.biz,industry:ctx.biz,goal:ctx.goal,
+  challenge:ctx.challenge,website:ctx.website,service:ctx.service,
+  project:ctx.project,budget:ctx.budget,timeline:ctx.timeline},source||"action chat qualification");
+}
+function pullQualification(){
+ var q=window.__rsQualification;if(!q)return;
+ if(q.biz&&!ctx.biz)ctx.biz=q.industry||q.biz;
+ if(q.goal&&!ctx.goal)ctx.goal=q.goal;
+ if(q.challenge&&!ctx.challenge)ctx.challenge=q.challenge;
+ if(q.website&&!ctx.website)ctx.website=q.website;
+ if(q.service&&!ctx.service)ctx.service=q.service;
+ if(q.project&&!ctx.project)ctx.project=q.project;
+ if(q.budget&&!ctx.budget)ctx.budget=q.budget;
+ if(q.timeline&&!ctx.timeline)ctx.timeline=q.timeline;
 }
 var NAV_ALIASES=[
  [["demo library","all demo","browse demo"],"demos","","Demo Library (77 labelled demos)"],
@@ -9811,7 +10019,17 @@ function demoFilter(query,priceLabelText){
  if(s){s.value=query||"";s.dispatchEvent(new Event("input",{bubbles:true}));}
  if(priceLabelText){
   var pf=document.getElementById("demoFPrice");
-  if(pf){pf.value=priceLabelText;pf.dispatchEvent(new Event("input",{bubbles:true}));}
+  if(pf){
+   var exists=false;
+   for(var i=0;i<pf.options.length;i++){if(pf.options[i].value===priceLabelText)exists=true;}
+   if(!exists){
+    var cap=priceLabelText.split("-")[1];
+    var opt=document.createElement("option");
+    opt.value=priceLabelText;opt.textContent="Up to $"+Number(cap).toLocaleString("en-US");
+    pf.appendChild(opt);
+   }
+   pf.value=priceLabelText;pf.dispatchEvent(new Event("input",{bubbles:true}));
+  }
  }
  var dest=typeof destHash==="function"?destHash("demos","demo-browse-h"):"#demos/demo-browse-h";
  if(location.hash!==dest)history.pushState(null,"",dest);
@@ -9826,24 +10044,16 @@ function recommendPackage(){
  return "Scale ($3,000–$5,000) fits that budget for a larger system. Members save 30%.";
 }
 function prefillAudit(){
- function set(id,val){var el=document.getElementById(id);if(el&&val){el.value=val;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));}}
- set("fIndustry",ctx.biz);
- set("fGoal",ctx.goal);
- set("fSite",ctx.website);
- set("fService",ctx.service||"Free Revenue Audit");
- var budgetSel=["Under $250","$250 – $1,500","$1,500 – $3,000","$3,000 – $5,000","Over $5,000","Not sure yet"].indexOf(ctx.budget)>-1?ctx.budget:"";
- var bm=String(ctx.budget||"").match(/[0-9][0-9,]*/);var n=bm?parseInt(bm[0].replace(/,/g,""),10):0;
- if(!budgetSel&&n&&n<250)budgetSel="Under $250";else if(!budgetSel&&n&&n<=1500)budgetSel="$250 – $1,500";
- else if(!budgetSel&&n&&n<=3000)budgetSel="$1,500 – $3,000";else if(!budgetSel&&n&&n<=5000)budgetSel="$3,000 – $5,000";
- else if(!budgetSel&&n>5000)budgetSel="Over $5,000";else if(!budgetSel&&ctx.budget)budgetSel="Not sure yet";
- set("fBudget",budgetSel);
- set("fTimeline",ctx.timeline);
- set("fProject","I run a "+(ctx.biz||"business")+". Main goal: "+(ctx.goal||"advise me")+". Website: "+(ctx.website||"not shared yet")+". Budget: "+(ctx.budget||"not sure yet")+". Timeline: "+(ctx.timeline||"not sure yet")+". Please review what would help us earn more and bring customers back.");
- set("fMsg","Prepared with the Revenue Assistant in chat. I reviewed this before submitting.");
- if(typeof refreshBuilder==="function")refreshBuilder();
+ syncQualification("action chat qualification");
+ if(window.__rsApplyQualificationToMain)window.__rsApplyQualificationToMain();
+ if(window.__rsChatLeadForm&&window.__rsSetQualification){
+  /* re-apply so an already-open in-chat form updates too */
+  window.__rsSetQualification({},"action chat qualification");
+ }
 }
 function qualifyStep(){
  if(!flow||flow.type!=="qualify")return;
+ syncQualification("action chat qualification");
  if(flow.step==="biz"){
   say("Let's find your fit. I'm an automated assistant — I can prepare everything here, and Iyanu confirms scope and price personally.\n\nFirst: what kind of business do you run? (For example: salon, physio clinic, HVAC, trades, restaurant, online shop.)",
    null,["Salon / barber","Physio clinic","HVAC","Trades","Restaurant","Online shop","Other business"]);
@@ -9860,16 +10070,20 @@ function qualifyStep(){
   say("When would you like this working?",
    null,["As soon as possible","This month","Next 1–3 months","Just researching"]);
  }else if(flow.step==="summary"){
+  if(!ctx.challenge&&window.__rsQualification)ctx.challenge=window.__rsQualification.challenge||"";
+  syncQualification("action chat qualification");
+  pullQualification();
   var n=detectNiche(" "+ctx.biz+" ");
   var proof=n?("\n\nClosest honest proof: "+n.proof+" ("+n.price+")."):"";
-  say("Here's what I have:\n\n"+contextSummary()+proof+"\n\nRecommendation: "+recommendPackage()+"\n\nIncome: clearer capture and follow-up turn interest into bookings/sales. Retention: reminders and re-engagement bring customers back.\n\nI can prefill the Free Revenue Audit form with this. You review it and press submit yourself — I never submit for you. Shall I prefill it?",
-   [{label:"Yes — prefill my audit form",b40:{k:"prefill"},solid:true},
+  say("Here's what I have:\n\n"+contextSummary()+proof+"\n\nRecommendation: "+recommendPackage()+"\n\nIncome: clearer capture and follow-up turn interest into bookings/sales. Retention: reminders and re-engagement bring customers back.\n\nThese answers are already prefilled into both the in-chat details form and the main Free Revenue Audit form. You review, edit and press submit yourself — I never submit for you.",
+   [{label:"Review prefilled details in chat",act:"lead",topic:"Free Revenue Audit",solid:true},
+    {label:"Open main prefilled audit form",b40:{k:"prefill"}},
     {label:"Change my answers",b40:{k:"qualify"}},
     {label:"WhatsApp Iyanu instead",b40:{k:"confirm-contact",channel:"whatsapp"}}],
    ["Pricing & packages","Show me around","Talk to Iyanu"]);
  }
 }
-function startQualify(){flow={type:"qualify",step:ctx.biz?"goal":"biz"};qualifyStep();}
+function startQualify(){pullQualification();flow={type:"qualify",step:ctx.biz?"goal":"biz"};qualifyStep();}
 function handleQualify(raw,t){
  if(has(t,"cancel","stop","never mind")){flow=null;say("No problem — stopped. Nothing was saved or submitted.",null,CHIPS40);return true;}
  if(flow.step==="biz"){
@@ -9883,7 +10097,8 @@ function handleQualify(raw,t){
   else if(has(t,"past","bring","return","retention"))ctx.goal="Bring back past customers";
   else if(has(t,"sales","sell"))ctx.goal="More online sales";
   else ctx.goal="Not sure — advise me";
-  flow.step="website";qualifyStep();return true;
+  ctx.challenge=window.__rsQualChallengeForGoal?window.__rsQualChallengeForGoal(ctx.goal):"";
+  flow.step="website";qualifyStep();pullQualification();return true;
  }
  if(flow.step==="website"){
   if(has(t,"no website","none","skip"))ctx.website="none yet";
@@ -9918,17 +10133,28 @@ function tourSay(){
    {label:"Stop tour",b40:{k:"tour-stop"}}],
   ["Help me choose","Pricing & packages","Talk to Iyanu"]);
 }
+function preparedContactText(){
+ pullQualification();
+ var summary=contextSummary();
+ return "Hi Iyanu, I found you through the Revenue System website."+
+  (summary.indexOf("Nothing")!==0?"\n\nChat summary:\n"+summary:"");
+}
 function contactUrl(channel){
- var summary=contextSummary().replace(/\n/g,"; ");
- var msg="Hi Iyanu, I found you through the Revenue System website."+(summary.indexOf("Nothing")!==0?" Chat summary: "+summary:"");
+ var msg=preparedContactText();
  if(channel==="whatsapp")return "https://wa.me/2347040542213?text="+encodeURIComponent(msg);
+ if(channel==="contra")return "https://contra.com/iyanu_standard_teck_hom_55jlld3v";
  return "mailto:iyanudaviddigitalrevenues@gmail.com?subject="+encodeURIComponent("Revenue System website enquiry")+"&body="+encodeURIComponent(msg);
 }
-function askContact(channel){
- pending={channel:channel};
- say("I won't open "+(channel==="whatsapp"?"WhatsApp":"your email app")+" without your OK.\n\nMessage prepared:\n“Hi Iyanu, I found you through the Revenue System website.”"+(contextSummary().indexOf("Nothing")!==0?"\nPlus your chat summary: "+contextSummary().replace(/\n/g,"; "):"")+"\n\nOpen it now?",
-  [{label:"Yes — open "+(channel==="whatsapp"?"WhatsApp":"email"),b40:{k:"open-contact",channel:channel},solid:true},
-   {label:"Not now",b40:{k:"cancel-pending"}}],
+function askContact(channel,url,prepared){
+ channel=channel||"whatsapp";
+ var text=prepared||preparedContactText();
+ pending={channel:channel,url:url||contactUrl(channel),text:text};
+ var dest=channel==="whatsapp"?"WhatsApp":channel==="contra"?"Contra":"your email app";
+ say("Confirm before anything opens — I never send for you.\n\nPrepared message:\n“"+text+"”\n\n"+
+  (channel==="contra"?"Confirm opens Iyanu's Contra profile; paste the prepared message there yourself. ":"Confirm opens "+dest+" with this message ready; you review and press send yourself. ")+
+  "Cancel opens nothing.",
+  [{label:"Confirm — open "+dest,b40:{k:"open-contact",channel:channel},solid:true},
+   {label:"Cancel",b40:{k:"cancel-pending"}}],
   CHIPS40);
 }
 function parseNums(t){return (t.match(/[0-9][0-9,]*(?:\.[0-9]+)?/g)||[]).map(function(x){return parseFloat(x.replace(/,/g,""));});}
@@ -10007,7 +10233,8 @@ function route(raw){
  }
  if(flow&&flow.type==="qualify")return handleQualify(raw,t);
  if(has(t,"clear context","reset chat","forget that","start over","clear my answers")){
-  ctx={biz:"",niche:"",goal:"",budget:"",timeline:"",service:"",website:""};flow=null;tour=null;pending=null;
+  ctx={biz:"",niche:"",goal:"",challenge:"",budget:"",timeline:"",service:"",website:"",project:""};flow=null;tour=null;pending=null;
+  if(window.__rsQualification){Object.keys(window.__rsQualification).forEach(function(k){window.__rsQualification[k]="";});}
   say("Cleared. I remember nothing from this chat session now — and nothing was saved or submitted. What would you like to do?",null,CHIPS40);
   return true;
  }
@@ -10023,7 +10250,7 @@ function route(raw){
   tour={i:0};tourSay();return true;
  }
  if(has(t,"what can you do","your capabilities","help menu","commands","options")||t.trim()==="help"){
-  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 302 indexed items\n• Filter the 77 demos (“show HVAC demos under $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
+  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 302 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
    [{label:"Show me around",b40:{k:"tour"},solid:true},{label:"Help me choose",b40:{k:"qualify"}}],CHIPS40);
   return true;
  }
@@ -10056,12 +10283,15 @@ function route(raw){
   else say("Sharing isn't supported in this browser. Copy this link instead: "+location.href,null,CHIPS40);
   return true;
  }
- /* contact with confirmation */
- if(has(t,"whatsapp iyanu","message iyanu","chat on whatsapp","open whatsapp","talk to iyanu on whatsapp")){
-  askContact("whatsapp");return true;
- }
- if(has(t,"email iyanu","send email","open email","mail iyanu")){
-  askContact("email");return true;
+ /* contact with confirmation — prepare/message/contact intents first,
+    so they never fall through to direct contact buttons */
+ var contactIntent=has(t,"prepare","draft","write a message","write an email","message iyanu","contact iyanu","talk to iyanu","reach iyanu","chat with iyanu","whatsapp iyanu","email iyanu","mail iyanu","open whatsapp","chat on whatsapp","send email","open email","hire iyanu","contra")||
+  ((has(t,"whatsapp","email","contra"))&&has(t,"message","contact","talk","reach","prepare","draft","write","send","open"));
+ if(contactIntent){
+  if(has(t,"contra"))askContact("contra");
+  else if(has(t,"email","mail")&&!has(t,"whatsapp"))askContact("email");
+  else askContact("whatsapp");
+  return true;
  }
  /* calculator */
  if(has(t,"calculate","calculator","how much could","estimate my","commission","past customers,","visitors,")||(/\d/.test(t)&&has(t,"past customer","visitor","conversion","orders a week","orders per week"))){
@@ -10096,20 +10326,20 @@ function route(raw){
   }
  }
  /* demo filtering */
- if(has(t,"demo")&&(has(t,"show","filter","find","under","below","cheap","salon","clinic","hvac","trades","restaurant","shop","physio","barber","booking","email","automation"))){
+ if(has(t,"demo")&&(has(t,"show","filter","find","under","below","up to","cheap","salon","clinic","hvac","trades","restaurant","shop","physio","barber","booking","email","automation"))){
   var n2=detectNiche(t);
   var query=n2?n2.k:"";
   if(has(t,"booking"))query="booking";
   if(has(t,"email"))query="email";
   if(has(t,"automation"))query="automation";
   var priceRange="",priceText="";
-  var pm=t.match(/under \$?\s*([0-9,]+)/)||t.match(/below \$?\s*([0-9,]+)/)||t.match(/max \$?\s*([0-9,]+)/);
+  var pm=t.match(/up to \$?\s*([0-9,]+)/)||t.match(/under \$?\s*([0-9,]+)/)||
+   t.match(/below \$?\s*([0-9,]+)/)||t.match(/max(?:imum)? \$?\s*([0-9,]+)/)||
+   t.match(/<=\s*\$?\s*([0-9,]+)/);
   if(pm){
    var cap=parseInt(pm[1].replace(/,/g,""),10);
-   if(cap<=400)priceRange="0-400";else if(cap<=500)priceRange="401-500";
-   else if(cap<=750)priceRange="501-750";else if(cap<=1500)priceRange="751-1500";
-   else if(cap<=2499)priceRange="1501-2499";else priceRange="2500-999999";
-   priceText=" priced up to about "+money(cap);
+   priceRange="0-"+cap;
+   priceText=" priced up to "+money(cap)+" (inclusive — "+money(cap)+" demos are included)";
   }
   say("Filtering the 77 labelled demos"+(query?" for “"+query+"”":"")+priceText+". Opening the Demo Library now — tap the chat button to come back and refine.",
    [navBtn("Open Demo Library","demos","demo-browse-h",true)],CHIPS40);
@@ -10121,6 +10351,7 @@ function route(raw){
  var niche=detectNiche(t);
  if(niche&&has(t,"i run","i own","we run","we are","i am","i'm","my business","for my","show me","recommend","help")){
   ctx.niche=niche.k;ctx.biz=niche.label;ctx.service=niche.service;if(!ctx.goal)ctx.goal=niche.goal;
+  syncQualification("niche recommendation");pullQualification();
   var acts2=[];
   if(niche.demo)acts2.push({label:"Open "+niche.proof.split(" (")[0]+" DEMO",href:niche.demo,external:true,solid:true});
   acts2.push(navBtn("See your industry page",niche.nav,niche.scroll||""));
@@ -10172,11 +10403,11 @@ document.getElementById("chatMessages").addEventListener("click",function(e){
  }
  else if(data.k==="confirm-contact")askContact(data.channel||"whatsapp");
  else if(data.k==="open-contact"){
-  var url=contactUrl(data.channel||"whatsapp");pending=null;
+  var url=(pending&&pending.url)||contactUrl(data.channel||"whatsapp");pending=null;
   window.open(url,"_blank","noopener");
   say("Opened for you — you review and press send there yourself. Nothing was sent by me.",null,CHIPS40);
  }
- else if(data.k==="cancel-pending"){pending=null;say("No problem — nothing opened, nothing sent.",null,CHIPS40);}
+ else if(data.k==="cancel-pending"){pending=null;say("Cancelled — nothing opened, nothing sent.",null,CHIPS40);}
 });
 /* confirm before any WhatsApp/email/Contra link inside chat opens */
 panel.addEventListener("click",function(e){
@@ -10184,10 +10415,17 @@ panel.addEventListener("click",function(e){
  var href=a.getAttribute("href")||"";
  if(/^(https:\/\/wa\.me\/|mailto:|https:\/\/contra\.com\/)/.test(href)){
   e.preventDefault();e.stopPropagation();
-  var channel=href.indexOf("mailto:")===0?"email":"whatsapp";
-  pending={channel:channel,url:href};
-  say("Before I open that: it leaves this website"+(channel==="email"?" and opens your email app":" and opens WhatsApp")+". You review and press send yourself — I never send for you.\n\nOpen it now?",
-   [{label:"Yes — open it",b40:{k:"open-pending"},solid:true},{label:"Not now",b40:{k:"cancel-pending"}}],CHIPS40);
+  var channel=href.indexOf("mailto:")===0?"email":href.indexOf("contra.com")>-1?"contra":"whatsapp";
+  var prepared="";
+  try{
+   var u=new URL(href,location.href);
+   prepared=u.searchParams.get("text")||u.searchParams.get("body")||"";
+  }catch(err){}
+  if(!prepared||prepared.indexOf("Hi Iyanu, I found you through the Revenue System website.")!==0){
+   prepared=preparedContactText()+(prepared?"\n\n"+prepared:"");
+   href=contactUrl(channel);
+  }
+  askContact(channel,href,prepared);
  }
 },true);
 document.getElementById("chatMessages").addEventListener("click",function(e){
@@ -10195,7 +10433,7 @@ document.getElementById("chatMessages").addEventListener("click",function(e){
  var data;try{data=JSON.parse(b.dataset.topic||"{}");}catch(err){return;}
  if(data.k==="open-pending"&&pending&&pending.url){
   window.open(pending.url,"_blank","noopener");pending=null;
-  say("Opened for you — you review and press send there yourself.",null,CHIPS40);
+  say("Opened for you — you review and press send there yourself. Nothing was sent by me.",null,CHIPS40);
  }
 });
 /* header controls: minimise, text, contrast, motion, voice */
@@ -10255,5 +10493,6 @@ document.addEventListener("keydown",function(e){
    The scoped sendChat adds the user bubble, then calls this hook. */
 window.__rsChat40Route=route;
 window.__rsChat40={route:route,context:function(){return ctx;},search:searchSite,
- reset:function(){ctx={biz:"",niche:"",goal:"",budget:"",timeline:"",service:"",website:""};flow=null;tour=null;pending=null;}};
+ reset:function(){ctx={biz:"",niche:"",goal:"",challenge:"",budget:"",timeline:"",service:"",website:"",project:""};flow=null;tour=null;pending=null;
+  if(window.__rsQualification){Object.keys(window.__rsQualification).forEach(function(k){window.__rsQualification[k]="";});}}};
 })();
