@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="DEMO private clinic website by The Revenue System — online booking, insurance checker, care plans, reminders and a complete patient guide.">
+<meta name="description" content="DEMO private clinic website by The Revenue System — physiotherapy and rehab condition finder, booking enquiry, demo prices, follow-up reminders and patient guide. No real clinic, credentials, insurers or reviews.">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/northgate-private-clinic-demo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Revenue System">
 <meta property="og:title" content="Northgate Private Clinic — DEMO Website by The Revenue System">
-<meta property="og:description" content="DEMO private clinic website by The Revenue System — online booking, insurance checker, care plans, reminders and a complete patient guide.">
+<meta property="og:description" content="DEMO private clinic website — physio and rehab condition finder, booking enquiry, demo prices, follow-up and reactivation system. Illustrative only.">
 <meta property="og:url" content="https://iyanudavidstandardteckhome.github.io/Revenue-System/northgate-private-clinic-demo/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Northgate Private Clinic — DEMO Website by The Revenue System">
-<meta name="twitter:description" content="DEMO private clinic website by The Revenue System — online booking, insurance checker, care plans, reminders and a complete patient guide.">
+<meta name="twitter:description" content="DEMO private clinic website — physio and rehab condition finder, booking enquiry, demo prices, follow-up and reactivation system. Illustrative only.">
 <link rel="icon" type="image/png" href="../media/favicon.png">
 <title>Northgate Private Clinic — DEMO Website by The Revenue System</title>
+<meta property="og:image:alt" content="Northgate Private Clinic DEMO website by The Revenue System">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Northgate Private Clinic — DEMO Website by The Revenue System","url":"https://iyanudavidstandardteckhome.github.io/Revenue-System/northgate-private-clinic-demo/","description":"Illustrative DEMO of a private clinic website with physiotherapy and rehab condition finder, booking enquiry, demo prices and follow-up system. Northgate is an invented sample clinic: no real patients, practitioners, credentials, insurer recognition, reviews, prices or appointments.","isPartOf":{"@type":"WebSite","name":"The Revenue System","url":"https://iyanudavidstandardteckhome.github.io/Revenue-System/"},"about":["private clinic website demo","physiotherapy and rehabilitation service pages (demo)","booking enquiry and follow-up system (demo)"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -271,6 +276,18 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:12px 18px;z-index:100;border-radius:0 0 12px 0}
 .skip:focus{left:0}
+
+/* physio / rehab (prompt pack) */
+.cond-card{display:flex;flex-direction:column;gap:10px}.cond-card p{color:var(--muted);flex:1}
+.redflag{margin-top:22px;border:2px solid var(--danger);border-radius:var(--radius);padding:22px;background:var(--surface)}
+.redflag h3{color:var(--danger);margin-bottom:8px}
+.how-grid{display:grid;gap:16px;margin-top:22px}@media(min-width:860px){.how-grid{grid-template-columns:repeat(3,1fr)}}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-weight:600}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.sticky-cta .btn{min-width:0;padding-left:8px;padding-right:8px}
+.price-table{width:100%;border-collapse:collapse;margin-top:16px}.price-table th,.price-table td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+@media(max-width:640px){header.site .btn-ghost{display:none}}
 </style>
 <meta property="og:image" content="https://iyanudavidstandardteckhome.github.io/Revenue-System/assets/og-share.jpg">
 <meta name="twitter:image" content="https://iyanudavidstandardteckhome.github.io/Revenue-System/assets/og-share.jpg">
@@ -290,27 +307,29 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
     <span><b>Northgate</b><span class="logo-sub">Private Clinic · Demo</span></span>
   </a>
   <nav class="main" aria-label="Main">
-    <a href="#services">Services</a><a href="#providers">Providers</a><a href="#guide">Patient Guide</a>
-    <a href="#plans">Care Plans</a><a href="#faq">FAQ</a>
+    <a href="#conditions">Conditions</a><a href="#services">Services</a><a href="#providers">Team (demo)</a>
+    <a href="#guide">Patient Guide</a><a href="#plans">Care Plans</a><a href="#faq">FAQ</a>
   </nav>
-  <a class="btn btn-primary btn-sm" href="#book" style="white-space:nowrap;flex:none">Book a visit</a>
+  <a class="btn btn-ghost btn-sm" href="tel:+2347040542213" aria-label="Call Iyanu at The Revenue System about this demo (not a clinic number)" style="white-space:nowrap;flex:none">Call</a>
+  <a class="btn btn-primary btn-sm" href="#book" style="white-space:nowrap;flex:none">Book assessment</a>
 </div></header>
 
 <main id="top" tabindex="-1">
 <!-- HERO -->
 <div class="hero"><div class="wrap hero-grid">
   <div>
-    <span class="eyebrow">Private primary &amp; preventive care · Austin, TX (demo)</span>
-    <h1 style="margin-top:16px">Healthcare that respects your <em>time</em> — and remembers you between visits.</h1>
-    <p class="lede">Book online in under two minutes, see your price before you arrive, message a care team that knows your name, and get reminded before small things become big ones. This is a fully working <b>DEMO</b> of the clinic website The Revenue System builds for private practices.</p>
+    <span class="eyebrow">Private clinic · physiotherapy &amp; rehab · Austin, TX (demo location)</span>
+    <h1 style="margin-top:16px">In pain, recovering, or returning to sport? Start with a clear <em>assessment</em>.</h1>
+    <p class="lede">Northgate is an invented <b>DEMO</b> private clinic in a demo Austin location, showing how a real clinic site explains who it helps, what a first physiotherapy or rehab assessment involves, demo prices, and how to book — without cure promises or invented credentials, insurers or reviews.</p>
     <div class="hero-ctas">
-      <a class="btn btn-primary" href="#book">Book an appointment</a>
-      <a class="btn btn-ghost" href="#finder">Find the right service</a>
+      <a class="btn btn-primary" href="#book">Book an assessment</a>
+      <a class="btn btn-ghost" href="#conditions">What are you dealing with?</a>
+      <a class="btn btn-ghost" href="tel:+2347040542213" aria-label="Call Iyanu at The Revenue System about this demo (not a clinic number)">Call (demo builder)</a>
     </div>
     <ul class="hero-points">
-      <li><span class="tick" aria-hidden="true">✓</span><span><b>Transparent starting-from prices</b> on every service — no surprise bills.</span></li>
-      <li><span class="tick" aria-hidden="true">✓</span><span><b>Insurance checked before your visit</b>, with a plain-English estimate.</span></li>
-      <li><span class="tick" aria-hidden="true">✓</span><span><b>Follow-ups, refills &amp; annual checks</b> scheduled automatically, so care never lapses.</span></li>
+      <li><span class="tick" aria-hidden="true">✓</span><span><b>Demo starting-from prices</b> shown before booking; a live clinic publishes only prices it agrees to honour.</span></li>
+      <li><span class="tick" aria-hidden="true">✓</span><span><b>Referral &amp; insurance explained honestly</b> — no insurer recognition is claimed in this demo.</span></li>
+      <li><span class="tick" aria-hidden="true">✓</span><span><b>Follow-up, reminders &amp; review requests</b> with consent and an easy opt-out.</span></li>
     </ul>
   </div>
   <div class="hero-media">
@@ -322,6 +341,59 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
     </div>
   </div>
 </div></div>
+
+
+<!-- PHYSIO / REHAB CONDITION FINDER (Prompts 1-3, adapted as DEMO) -->
+<section id="conditions" aria-labelledby="cond-h"><div class="wrap">
+  <div class="section-head">
+    <span class="eyebrow">Physiotherapy &amp; rehab · DEMO</span>
+    <h2 id="cond-h">What are you dealing with?</h2>
+    <p class="lede">Choose the closest starting point. This finder gives general information and routes you to an assessment type — it does <b>not diagnose you</b>, promise a cure, or give a recovery timeline. Outcomes vary by person; a live clinic lists only conditions it genuinely treats.</p>
+  </div>
+  <div class="grid cols3">
+    <article class="card cond-card"><span class="chip">Back pain</span><h3>Back pain physiotherapy (demo)</h3><p>What it can feel like: stiffness, ache with sitting or lifting, or pain that comes and goes. An assessment explores movement, strength, daily demands and red-flag screening, then agrees a rehab plan and review point.</p><button type="button" class="btn btn-primary btn-sm" data-static-book="physio-assess" style="align-self:flex-start">Book physio assessment</button></article>
+    <article class="card cond-card"><span class="chip">Neck &amp; shoulder</span><h3>Neck and shoulder rehab (demo)</h3><p>Desk-related stiffness, overhead-sport soreness or reduced reach are common reasons people seek assessment. The clinician checks movement and load tolerance and explains treatment and exercise options.</p><button type="button" class="btn btn-primary btn-sm" data-static-book="physio-assess" style="align-self:flex-start">Book physio assessment</button></article>
+    <article class="card cond-card"><span class="chip">Knee &amp; lower limb</span><h3>Knee injury rehab (demo)</h3><p>Running, gym or team-sport knee problems need a careful history and strength testing. Rehab planning may include progressive loading and return-to-activity criteria — never a guaranteed return date.</p><button type="button" class="btn btn-primary btn-sm" data-static-book="sports-assess" style="align-self:flex-start">Book sports assessment</button></article>
+    <article class="card cond-card"><span class="chip">Running injuries</span><h3>Running injury assessment (demo)</h3><p>Training load, footwear, strength and movement are reviewed together. The plan explains what to modify, what to keep doing, and how progress will be reviewed.</p><button type="button" class="btn btn-primary btn-sm" data-static-book="sports-assess" style="align-self:flex-start">Book sports assessment</button></article>
+    <article class="card cond-card"><span class="chip">Post-op rehab</span><h3>Post-operative rehabilitation (demo)</h3><p>After surgery, rehab follows the operating team&rsquo;s protocol and your surgeon&rsquo;s guidance. Bring your operation notes and any restrictions to the first appointment.</p><button type="button" class="btn btn-primary btn-sm" data-static-book="postop-rehab" style="align-self:flex-start">Book post-op rehab</button></article>
+    <article class="card cond-card"><span class="chip">Strength &amp; return</span><h3>Strength and return to activity (demo)</h3><p>For people rebuilding confidence after injury or time away from training: baseline testing, a progressive programme, and honest review of what is — and is not — ready yet.</p><button type="button" class="btn btn-primary btn-sm" data-static-book="strength-return" style="align-self:flex-start">Book return-to-activity</button></article>
+  </div>
+
+  <div class="redflag" role="note" aria-labelledby="redflag-h">
+    <h3 id="redflag-h">Get urgent medical help first for red-flag symptoms</h3>
+    <p>Do not book routine physiotherapy first if you have: new loss of bladder or bowel control, numbness around the saddle area, rapidly worsening leg weakness, fever with severe back pain, major trauma, unexplained weight loss with new pain, a hot swollen joint with fever, chest pain, or difficulty breathing. In this demo&rsquo;s Austin setting call <b>911</b> or seek urgent care. A live clinic localises this guidance (for example 999 / NHS 111 in the UK). This is general guidance, not a diagnosis.</p>
+  </div>
+
+  <h3 style="font-size:1.7rem;margin-top:36px">How it works</h3>
+  <div class="how-grid">
+    <article class="card"><span class="chip">Step 1</span><h3 style="margin:10px 0 6px">Book an assessment</h3><p class="small" style="font-size:.98rem">Pick a service, demo team member and time, or send the short enquiry. No medical history or insurance policy numbers in the web form.</p></article>
+    <article class="card"><span class="chip">Step 2</span><h3 style="margin:10px 0 6px">Assessment and plan</h3><p class="small" style="font-size:.98rem">History, movement and strength checks, red-flag screening, then treatment options, rehab planning, likely costs and a review point explained in plain language.</p></article>
+    <article class="card"><span class="chip">Step 3</span><h3 style="margin:10px 0 6px">Treatment, rehab and review</h3><p class="small" style="font-size:.98rem">Follow-ups progress the plan. How many sessions you need is reviewed with you — it is not guaranteed in advance.</p></article>
+  </div>
+
+  <div class="split" style="margin-top:22px">
+    <article class="panel"><h3 style="margin-top:0">Demo physio prices</h3>
+      <p class="small">Illustrative USD demo prices only. A live clinic replaces these with its agreed self-pay prices, session lengths and what is included.</p>
+      <table class="price-table"><thead><tr><th scope="col">Service (demo)</th><th scope="col">Length</th><th scope="col">From</th></tr></thead><tbody>
+      <tr><td>Initial physiotherapy assessment</td><td>45 min</td><td>$119</td></tr>
+      <tr><td>Physiotherapy follow-up</td><td>30 min</td><td>$79</td></tr>
+      <tr><td>Sports injury assessment</td><td>45 min</td><td>$129</td></tr>
+      <tr><td>Post-op rehab session</td><td>45 min</td><td>$89</td></tr>
+      <tr><td>Strength &amp; return to activity</td><td>45 min</td><td>$99</td></tr>
+      </tbody></table>
+      <p style="margin-top:16px"><a class="btn btn-navy btn-sm" href="#services">See all services &amp; prices</a></p>
+    </article>
+    <article class="panel"><h3 style="margin-top:0">Before your first visit</h3>
+      <ul class="check-list" style="grid-template-columns:1fr">
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>Wear / bring:</b> comfortable clothing you can move in; shorts for knee or hip assessment; operation notes or referral letter if you have them.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>Referral:</b> demo wording only — a live clinic states whether self-referral is accepted and when a GP or consultant referral is required.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>Insurance:</b> no insurer recognition is claimed here. Ask the live clinic to verify cover before booking; never send policy numbers in a public form.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><b>Cancellation:</b> demo placeholder — a live clinic publishes its real notice period and any fee before you book (see FAQ).</span></li>
+      </ul>
+    </article>
+  </div>
+  <p class="small" style="margin-top:18px"><b>About this demo (factual summary):</b> Northgate Private Clinic is an invented sample clinic at a demo Austin, TX location demonstrating a Revenue System website. Demo services include private primary care, physiotherapy assessment, sports injury assessment, post-op rehab and strength/return-to-activity sessions at illustrative prices. Booking is a demo enquiry handing off to Iyanu at The Revenue System. No practitioner credentials (including HCPC/CSP), insurer recognition, reviews, outcomes or appointments are claimed.</p>
+</div></section>
 
 <!-- INCOME + RETENTION -->
 <section class="revenue" aria-labelledby="rev-h"><div class="wrap">
@@ -336,7 +408,7 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
       <h3>Turn searches into booked, paid visits</h3>
       <ul>
         <li><span class="num">1</span><span><b>Two-minute online booking</b> captures patients at 9pm, not just office hours.</span></li>
-        <li><span class="num">2</span><span><b>Upfront prices + insurance checker</b> remove the #1 reason patients hesitate to book.</span></li>
+        <li><span class="num">2</span><span><b>Upfront demo prices + honest insurance guidance</b> answer cost questions before the first call.</span></li>
         <li><span class="num">3</span><span><b>Service finder quiz</b> routes unsure visitors to the right visit instead of losing them.</span></li>
         <li><span class="num">4</span><span><b>Care-plan memberships</b> convert one-off visits into predictable monthly revenue.</span></li>
         <li><span class="num">5</span><span><b>Long-form patient guide</b> ranks on Google and pre-sells trust before the first call.</span></li>
@@ -391,23 +463,23 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
 
     <article class="panel" aria-labelledby="ins-h">
       <span class="chip">Insurance checker <span class="demo-tag">DEMO</span></span>
-      <h3 id="ins-h">Will my plan cover this?</h3>
-      <p class="small">Pick your insurer and visit type for a sample coverage estimate. A live clinic verifies your exact benefits before the appointment — this demo shows how that flow feels.</p>
+      <h3 id="ins-h">Self-pay or insurance?</h3>
+      <p class="small">This demo claims <b>no insurer recognition</b> and names no insurers. Choose self-pay to see the demo price, or ask how a live clinic verifies cover before booking. Never enter policy numbers here.</p>
       <form id="insForm" novalidate>
-        <label class="f">Insurer
+        <label class="f">How would you pay?
           <select id="insurer" required>
-            <option value="">Choose your insurer…</option>
-            <option>Blue Cross Blue Shield</option><option>Aetna</option><option>Cigna</option>
-            <option>UnitedHealthcare</option><option>Humana</option><option>Medicare</option>
-            <option>Self-pay (no insurance)</option><option>Other / not listed</option>
+            <option value="">Choose one…</option>
+            <option>Self-pay (no insurance)</option>
+            <option>I have insurance — clinic to verify</option>
+            <option>Not sure yet</option>
           </select></label>
-        <label class="f">Plan type
+        <label class="f">Referral status
           <select id="planType">
-            <option>PPO</option><option>HMO</option><option>EPO</option><option>High-deductible (HDHP)</option><option>Not sure</option>
+            <option>Self-referral</option><option>Referred by a clinician</option><option>Not sure</option>
           </select></label>
         <label class="f">Visit type
           <select id="insService"></select></label>
-        <button class="btn btn-navy" type="submit" style="margin-top:20px;width:100%">Check my coverage (demo)</button>
+        <button class="btn btn-navy" type="submit" style="margin-top:20px;width:100%">See demo price / next step</button>
       </form>
       <div id="insResult" aria-live="polite"></div>
     </article>
@@ -419,7 +491,7 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
   <div class="section-head">
     <span class="eyebrow">Meet the team</span>
     <h2 id="prov-h">The same faces, visit after visit.</h2>
-    <p class="lede">Continuity is the private-clinic advantage: your provider knows your history, your family and your goals. All profiles below are <b>sample DEMO providers</b> — a live site carries your real team, credentials and photos.</p>
+    <p class="lede">All profiles below are <b>labelled DEMO roles with sample names</b> — no qualifications, registrations (including HCPC/CSP), insurer recognition or specialisms are claimed. A live site publishes only verified names, roles, credentials and photos supplied by the clinic.</p>
   </div>
   <div class="grid cols3" id="provGrid"></div>
 </div></section>
@@ -429,7 +501,7 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
   <div class="section-head">
     <span class="eyebrow">Online booking</span>
     <h2 id="book-h">Book in five short steps.</h2>
-    <p class="lede">Service → provider → date &amp; time → your details → confirmation. Try the full flow — it works end to end. In this demo, the confirmation hands off to Iyanu at The Revenue System on WhatsApp/email; in your live clinic it goes to your front desk and calendar.</p>
+    <p class="lede">Service → team member → date &amp; time → your details → confirmation. This is a <b>booking enquiry demo</b>: it collects no medical history or policy numbers, requires consent, and hands off to Iyanu at The Revenue System on WhatsApp/email. A live clinic connects it to its real diary, inbox or CRM.</p>
   </div>
   <div class="steps" id="bookSteps" aria-label="Booking progress"></div>
   <div class="book-panel" id="bookPanel" aria-live="polite"></div>
@@ -602,24 +674,31 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
       <p class="small">Choose a reminder and date. You'll get an on-screen confirmation with WhatsApp/email handoff — in a live clinic this schedules automatically in the patient system.</p>
       <form id="remForm" novalidate>
         <label class="f">Reminder type
-          <select id="remType"><option>Follow-up visit</option><option>Annual physical</option><option>Prescription refill</option><option>Lab results review</option><option>Vaccination / screening</option></select></label>
+          <select id="remType"><option>Physio follow-up</option><option>Rehab review</option><option>Follow-up visit</option><option>Annual physical</option><option>Prescription refill</option><option>Lab results review</option><option>Vaccination / screening</option></select></label>
         <label class="f">Remind me on<input id="remDate" type="date" required></label>
         <label class="f">Your name<input id="remName" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" required></label>
         <label class="f">Email or phone<input id="remContact" type="text" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="consent"><input id="remConsent" type="checkbox" required><span>I consent to this demo reminder enquiry being handed to Iyanu. In a live clinic, reminders and any reactivation messages need a lawful basis, clear sender identity and an easy opt-out in every message.</span></label>
         <button class="btn btn-primary" type="submit" style="margin-top:20px;width:100%">Set my reminder</button>
         <p class="err" id="remErr" role="alert"></p>
       </form>
       <div id="remResult" aria-live="polite"></div>
     </div>
   </div>
+
+  <div class="grid cols3" style="margin-top:22px">
+    <article class="card cond-card"><span class="chip">Follow-up</span><h3>Reminders &amp; missed-call reply</h3><p>Appointment reminders with a reschedule/cancel route, a post-assessment summary, and a missed-call text-back offering booking — sent only through the clinic&rsquo;s approved systems.</p><a class="btn btn-ghost btn-sm" href="#book" style="align-self:flex-start">Try booking enquiry</a></article>
+    <article class="card cond-card"><span class="chip">Reviews</span><h3>Honest review requests</h3><p>After discharge or a completed episode, patients may be asked for an honest review with a direct link. No incentives, no gating unhappy patients away from public reviews, no invented ratings.</p><a class="btn btn-ghost btn-sm" href="#faq" style="align-self:flex-start">Review policy FAQ</a></article>
+    <article class="card cond-card"><span class="chip">Reactivation</span><h3>Lawful past-patient check-ins</h3><p>Check-ins, maintenance classes or seasonal services only where there is consent or another lawful basis, with sender identity, no health condition in the subject line, and opt-out honoured immediately.</p><a class="btn btn-ghost btn-sm" href="#build-yours" style="align-self:flex-start">Build this system</a></article>
+  </div>
 </div></section>
 
 <!-- TESTIMONIALS -->
 <section style="background:var(--surface2)" aria-labelledby="testi-h"><div class="wrap">
   <div class="section-head">
-    <span class="eyebrow">Patient stories</span>
-    <h2 id="testi-h">What patients value most.</h2>
-    <p class="lede">Sample testimonials for layout demonstration — clearly labelled, never presented as real reviews. Your live site carries your verified patient feedback.</p>
+    <span class="eyebrow">Trust &amp; reviews</span>
+    <h2 id="testi-h">No real reviews in this demo — on purpose.</h2>
+    <p class="lede">Northgate has no patients, so it has no reviews, star ratings or patient stories. A live clinic shows only real reviews with source and date, published with consent and never edited to change their meaning.</p>
   </div>
   <div class="grid cols3" id="testiGrid"></div>
 </div></section>
@@ -654,8 +733,21 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
       <a class="btn btn-gold" id="saleMail" href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Private%20Clinic%20website%20%E2%80%94%20build%20enquiry&amp;body=Hi%20Iyanu%2C%20I%20explored%20the%20Private%20Clinic%20DEMO%20website%20%28booking%2C%20insurance%20checker%2C%20care%20plans%2C%20patient%20guide%29.%20I%27d%20like%20one%20built%20for%20my%20clinic.%20Please%20send%20details%20and%20a%20starting-from%20quote.">Email Iyanu</a>
       <a class="btn btn-ghost" href="#book" style="color:#fff;border-color:rgba(255,255,255,.4)">Try the booking again</a>
     </div>
+    <div class="sale-grid" style="margin-top:8px">
+      <article class="sale-card"><span class="chip">Clinic visibility audit</span><p style="margin-top:10px">A paid Clinic Visibility &amp; Patient-Reactivation Audit can check local search, condition/service pages, booking friction, review process and lawful reactivation readiness — top fixes ranked, no guaranteed rankings or bookings.</p></article>
+      <article class="sale-card"><span class="chip">Before a live launch</span><p style="margin-top:10px">The clinic supplies and approves: real team names, roles and verified credentials, insurers recognised, prices, hours, accessibility, cancellation policy, privacy/terms, review consent and real photos. Nothing is invented to fill gaps.</p></article>
+      <article class="sale-card"><span class="chip">Personalised demo</span><p style="margin-top:10px">A concept version can be prepared for one clinic and labelled as a concept in header and footer — never using its logo, team photos or patient stories without permission, and never implying it is already a client.</p></article>
+    </div>
     <p class="small" style="color:#9fb4cf;margin-top:18px">Free Revenue Audit available — insight only, no obligation. Payment by bank transfer, crypto, or card via secure invoice after agreement. No card details are ever collected on this page.</p>
   </div>
+</div></section>
+
+<section id="legal" aria-labelledby="legal-h" style="padding-top:0"><div class="wrap">
+  <h2 id="legal-h" style="font-size:1.7rem">Legal placeholders for a live clinic</h2>
+  <p class="lede" style="margin:12px 0 18px">This demo collects no patient data. Before launch the clinic owner and clinical lead must supply and approve the real documents below; placeholders must never be presented as completed policies.</p>
+  <details><summary>Privacy policy — placeholder</summary><p>Live version: what enquiry and patient data is collected, lawful basis, retention, processors (booking/CRM), patient rights and contact for privacy requests.</p></details>
+  <details><summary>Terms &amp; cancellation policy — placeholder</summary><p>Live version: booking terms, notice period, late-cancellation or no-show fees if any, refund terms and how to reschedule.</p></details>
+  <details><summary>Cookie / analytics notice — placeholder</summary><p>Live version: analytics only with appropriate consent, events limited to book/call/WhatsApp/form clicks with no patient-identifiable or health data.</p></details>
 </div></section>
 </main>
 
@@ -669,7 +761,7 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
     <div>
       <h3>Explore</h3>
       <a href="#services">Services &amp; prices</a><br><a href="#providers">Providers</a><br>
-      <a href="#guide">Patient guide</a><br><a href="#plans">Care plans</a><br><a href="#book">Book a visit</a>
+      <a href="#conditions">Conditions</a><br><a href="#guide">Patient guide</a><br><a href="#plans">Care plans</a><br><a href="#book">Book assessment</a><br><a href="#legal">Legal placeholders</a>
     </div>
     <div>
       <h3>Built by The Revenue System</h3>
@@ -686,8 +778,9 @@ footer a{color:var(--gold-soft);display:inline-block;padding:5px 0}
 </div></footer>
 
 <div class="sticky-cta" aria-label="Quick actions">
-  <a class="btn btn-primary" href="#book">Book a visit</a>
-  <a class="btn btn-navy" id="stickyWa" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%27m%20on%20the%20Private%20Clinic%20DEMO%20website%20and%20I%27d%20like%20to%20talk%20about%20building%20one%20for%20my%20clinic." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-ghost" href="tel:+2347040542213" aria-label="Call Iyanu at The Revenue System about this demo (not a clinic number)">Call</a>
+  <a class="btn btn-primary" href="#book">Book</a>
+  <a class="btn btn-navy" id="stickyWa" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%27m%20on%20the%20Private%20Clinic%20DEMO%20website%20and%20I%27d%20like%20to%20talk%20about%20building%20one%20for%20my%20clinic." target="_blank" rel="noopener" aria-label="WhatsApp Iyanu at The Revenue System about this demo">WhatsApp</a>
 </div>
 
 <button class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-expanded="false">
@@ -761,22 +854,41 @@ var SERVICES = [
   includes:"Draw + explained results"},
  {id:"tele", name:"Telehealth Follow-Up", cat:"Primary Care", price:65, mins:20, icon:"▣",
   desc:"Video follow-ups for results, medication checks and minor concerns — from home, office or wherever you are.",
-  includes:"Video visit + summary"}
+  includes:"Video visit + summary"},
+ {id:"physio-assess", name:"Initial Physiotherapy Assessment", cat:"Physio & Rehab", price:119, mins:45, icon:"◐",
+  desc:"Demo assessment: history, red-flag screening, movement and strength checks, treatment options and a rehab plan with a review point. No outcome or timeline is guaranteed.",
+  includes:"Assessment + plan + review point"},
+ {id:"physio-follow", name:"Physiotherapy Follow-Up", cat:"Physio & Rehab", price:79, mins:30, icon:"◑",
+  desc:"Demo follow-up to progress treatment and exercises, re-test key measures and adjust the plan with you.",
+  includes:"Treatment + exercise progression"},
+ {id:"sports-assess", name:"Sports Injury Assessment", cat:"Physio & Rehab", price:129, mins:45, icon:"▲",
+  desc:"Demo assessment for running, gym and team-sport injuries: load history, strength testing and return-to-activity criteria — never a guaranteed return date.",
+  includes:"Testing + return criteria"},
+ {id:"postop-rehab", name:"Post-Op Rehab Session", cat:"Physio & Rehab", price:89, mins:45, icon:"✚",
+  desc:"Demo rehabilitation session following the operating team protocol. Bring operation notes and restrictions to the first visit.",
+  includes:"Protocol-based rehab session"},
+ {id:"strength-return", name:"Strength & Return to Activity", cat:"Physio & Rehab", price:99, mins:45, icon:"◆",
+  desc:"Demo progressive strength programme after injury or time away from training, with baseline testing and honest readiness review.",
+  includes:"Baseline tests + programme"}
 ];
-var CATS = ["All","Primary Care","Preventive","Chronic Care","Women's Health","Men's Health"];
+var CATS = ["All","Physio & Rehab","Primary Care","Preventive","Chronic Care","Women's Health","Men's Health"];
 var PROVIDERS = [
  {id:"any", name:"First available", role:"Fastest appointment", color:"#565d66", initials:"FA",
   bio:"See whoever can see you soonest. Your record and follow-up stay with the clinic either way.", langs:"—", focus:"All services"},
- {id:"okafor", name:"Dr. Amara Okafor, MD", role:"Family Medicine", color:"#0b2545", initials:"AO",
+ {id:"okafor", name:"Amara Okafor (sample name)", role:"Demo role: Family medicine", color:"#0b2545", initials:"AO",
   bio:"Sample provider profile. In a live site: real photo, credentials, training and a short personal note from your clinician.", langs:"English · Spanish", focus:"Preventive & chronic care"},
- {id:"reyes", name:"Dr. Daniel Reyes, DO", role:"Internal Medicine", color:"#0a7a5c", initials:"DR",
+ {id:"reyes", name:"Daniel Reyes (sample name)", role:"Demo role: Internal medicine", color:"#0a7a5c", initials:"DR",
   bio:"Sample provider profile. Focus areas, languages and patient approach would appear here for your real team.", langs:"English · Spanish", focus:"Diabetes & heart health"},
- {id:"chen", name:"Dr. Mei Chen, MD", role:"Women's Health", color:"#8a6410", initials:"MC",
-  bio:"Sample provider profile. Board certifications and special interests listed clearly so patients choose with confidence.", langs:"English · Mandarin", focus:"Women's preventive care"},
- {id:"patel", name:"Priya Patel, FNP-BC", role:"Nurse Practitioner", color:"#12335c", initials:"PP",
-  bio:"Sample provider profile. Nurse practitioners handle much of day-to-day primary care — named and credited properly here.", langs:"English · Hindi · Gujarati", focus:"Same-week & telehealth"},
- {id:"johnson", name:"Marcus Johnson, PA-C", role:"Physician Assistant", color:"#23272e", initials:"MJ",
-  bio:"Sample provider profile. Sports physicals, minor injuries and men's health with same-week availability.", langs:"English", focus:"Sports & men's health"}
+ {id:"chen", name:"Mei Chen (sample name)", role:"Demo role: Women's health", color:"#8a6410", initials:"MC",
+  bio:"Sample demo profile. No credentials are claimed; a live site lists only verified qualifications and registrations supplied by the clinic.", langs:"English · Mandarin", focus:"Women's preventive care"},
+ {id:"patel", name:"Priya Patel (sample name)", role:"Demo role: Nurse practitioner", color:"#12335c", initials:"PP",
+  bio:"Sample demo profile. A live site names the real clinician, verified role and scope of practice here.", langs:"English · Hindi · Gujarati", focus:"Same-week & telehealth"},
+ {id:"johnson", name:"Marcus Johnson (sample name)", role:"Demo role: Physician assistant", color:"#23272e", initials:"MJ",
+  bio:"Sample demo profile. Availability, scope and credentials are confirmed by the live clinic before publishing.", langs:"English", focus:"Sports & men's health"},
+ {id:"physio-a", name:"Demo Physiotherapist A", role:"Demo role: Physiotherapist (placeholder)", color:"#0a7a5c", initials:"PA",
+  bio:"Placeholder role only — no HCPC/CSP status, qualifications, specialisms or insurer recognition are claimed. A live clinic replaces this with a verified practitioner profile and real photo.", langs:"Languages to confirm", focus:"Physio assessment (demo)"},
+ {id:"rehab-b", name:"Demo Rehab Clinician B", role:"Demo role: Rehab clinician (placeholder)", color:"#12335c", initials:"RB",
+  bio:"Placeholder role only for post-op and strength rehab sessions. Verified credentials, scope and supervision arrangements must be supplied before a live launch.", langs:"Languages to confirm", focus:"Post-op & strength rehab (demo)"}
 ];
 var PROS = [
  ["Time that respects yours","Longer appointments, on-time starts, and online booking that confirms instantly — no phone tag, no waiting-room hour."],
@@ -826,17 +938,23 @@ var RETENTION = {
          ["Quarterly","Medication review","Full list reviewed with your provider — nothing stale, nothing duplicated."]]}
 };
 var TESTIMONIALS = [
- ["Booked at 10pm, seen Thursday, knew the price before I arrived. That's how healthcare should feel.","Sample Patient A","Annual physical"],
- ["My blood pressure check-ins take 20 minutes with the same doctor who knows my history. Refills just… happen.","Sample Patient B","Chronic care"],
- ["They explained my lab results in words I understood and already booked my follow-up. I actually go now.","Sample Patient C","Family plan"]
+ ["Verified review placeholder","In a live clinic this card shows a real review exactly as written, with its source, date and the patient consent to publish it.","No rating claimed"],
+ ["Review request process","After a completed episode of care, the clinic may send one polite request for an honest review — with no incentive and no filtering of unhappy patients.","No gating"],
+ ["Patient story placeholder","A real story is published only with explicit written consent, without identifiable health details beyond what the patient agreed to share.","Consent first"]
 ];
 var FAQS = [
  ["Is this a real clinic?","No — Northgate Private Clinic is an invented DEMO by The Revenue System. Every provider, price, slot and testimonial is sample content showing how your live clinic website would work. Nothing you enter here books real medical care."],
  ["How does booking work in a live clinic?","The same five steps you can try above, connected to your real schedule: patients pick a service, provider, date and time, enter details, and receive instant confirmation. Your front desk gets the booking by email/WhatsApp and it lands in your calendar or practice system."],
- ["Do you take my insurance?","In this demo, use the insurance checker for a sample estimate. A live clinic verifies your exact plan benefits before the visit and confirms your expected cost in writing — including out-of-network options if applicable."],
+ ["Do you take my insurance?","No insurer recognition is claimed in this demo. A live clinic verifies exact benefits, referral rules and expected cost before the visit, in writing — without asking for policy numbers in a public form."],
  ["What if I don't have insurance?","Self-pay prices are published as starting-from figures on every service card, and care plans cap routine costs monthly. No surprise bills: anything beyond the quoted scope is agreed with you first."],
  ["What should I do in an emergency?","Call 911 or go to the nearest emergency room. Chest pain, difficulty breathing, stroke signs (face/arm/speech), severe bleeding, head injury or allergic reaction are emergencies — never wait for an online booking or a chat reply."],
  ["Can the chat assistant diagnose me?","No. The automated assistant answers questions about booking, prices, insurance and services, and hands off to a human. It never diagnoses, prescribes or replaces clinical judgement."],
+ ["Do I need a referral for physiotherapy?","Demo wording only: a live clinic states here whether you can self-refer, when a GP or consultant referral is required, and what to bring. Post-op rehab normally follows the operating team's protocol and restrictions."],
+ ["Will insurance cover physiotherapy?","No insurer recognition is claimed in this demo and no insurers are named. In a live clinic, cover, referral rules, session limits and any excess are verified with the insurer before booking — and you are never asked for policy numbers in a public web form."],
+ ["What is the cancellation policy?","Demo placeholder: a live clinic publishes its real notice period and any late-cancellation fee here before you book, with a simple reschedule/cancel route in every reminder. Do not treat this demo text as a real clinic policy."],
+ ["What happens at a first physio assessment, and what should I wear?","History and red-flag screening, movement and strength checks, then treatment options, rehab planning, costs and a review point. Wear comfortable clothing you can move in; bring shorts for knee/hip assessment and any operation notes or referral letter."],
+ ["How many sessions will I need — and will it hurt?","Nobody can honestly guarantee a number of sessions, a pain-free result or a recovery timeline before assessing you. A live clinician explains the likely plan, what discomfort to expect, and reviews progress with you; outcomes vary by person."],
+ ["Are the practitioners HCPC/CSP registered?","No registration is claimed in this demo — every team profile is a labelled demo role. A UK live clinic would publish each physiotherapist's verified HCPC registration (and CSP membership only if true) before launch."],
  ["How much does this website cost for my clinic?","Starting-from pricing by scope: Starter from $250, Growth from $1,500, Scale $3,000–$5,000. Revenue System members save 30% on all projects (membership from $150/month). Message Iyanu on WhatsApp for a free Revenue Audit and an exact quote."]
 ];
 
@@ -953,25 +1071,19 @@ $("#insForm").addEventListener("submit", function(e){
   var insurer = $("#insurer").value, plan = $("#planType").value;
   var svc = SERVICES.filter(function(s){ return s.id===$("#insService").value; })[0];
   var box = $("#insResult");
-  if(!insurer){ box.innerHTML = '<div class="result warn"><h4>Choose your insurer first</h4><p>Pick from the list — or "Self-pay" to see cash pricing.</p></div>'; return; }
+  if(!insurer){ box.innerHTML = '<div class="result warn" role="alert"><h4>Choose how you would pay first</h4><p>Pick self-pay to see the demo price, or the insurance option to see the verification next step.</p></div>'; return; }
   var html;
   if(insurer.indexOf("Self-pay")===0){
     html = '<div class="result"><span class="chip">Self-pay · DEMO estimate</span><h4>'+esc(svc.name)+': from $'+svc.price+'</h4>'+
       '<p>Published starting-from price, agreed before treatment. Care-plan members pay member pricing — often less than a single visit copay over a year.</p>';
-  } else if(insurer.indexOf("Other")===0){
-    html = '<div class="result warn"><span class="chip">Verification needed · DEMO</span><h4>We\'d verify this plan for you</h4>'+
-      '<p>Your insurer isn\'t in the demo list. In a live clinic, the team checks your exact benefits before the visit and confirms your cost in writing — no obligation to book.</p>';
   } else {
-    var low = Math.max(15, Math.round(svc.price*0.15)), high = Math.round(svc.price*0.35);
-    html = '<div class="result warn"><span class="chip">Coverage varies · DEMO estimate</span>'+
-      '<h4>'+esc(insurer)+' '+esc(plan)+' — '+esc(svc.name)+'</h4>'+
-      '<p>Coverage varies by plan/network — verify with insurer; demo estimate only. '+
-      (plan==="HMO" ? 'HMO plans may also need a referral and a strict network match. ' : '')+
-      'If this visit is covered, the sample estimated patient cost is <b>$'+low+'–$'+high+'</b> after deductible, versus $'+svc.price+' self-pay.</p>'+
-      '<p class="small">Illustrative demo figures only — not a coverage guarantee. Exact benefits are always verified before a real visit.</p>';
+    html = '<div class="result warn"><span class="chip">Verify before booking · DEMO</span>'+
+      '<h4>'+esc(svc.name)+' — insurance next step</h4>'+
+      '<p>No insurer recognition is claimed in this demo. A live clinic confirms whether it is recognised by your insurer, whether a referral is required ('+esc(plan.toLowerCase())+'), session limits and any excess — then confirms your expected cost in writing before you book.</p>'+
+      '<p class="small">Demo self-pay comparison: from $'+svc.price+'. Never send policy numbers through a public web form.</p>';
   }
   html += '<div class="row"><button class="btn btn-primary btn-sm" id="insBook">Book this visit</button>'+
-    '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+waLink("Hi Iyanu, I tried the Private Clinic DEMO insurance checker ("+insurer+", "+plan+", "+svc.name+"). I'd like this built for my clinic.")+'">Ask on WhatsApp</a></div></div>';
+    '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+waLink("Hi Iyanu, I tried the Private Clinic DEMO self-pay/insurance guidance ("+insurer+", "+plan+", "+svc.name+"). I'd like this built for my clinic.")+'">Ask on WhatsApp</a></div></div>';
   box.innerHTML = html;
   $("#insBook").addEventListener("click", function(){ startBooking({service:svc.id}); });
 });
@@ -983,7 +1095,7 @@ $("#provGrid").innerHTML = PROVIDERS.slice(1).map(function(p){
     '<div><h3>'+esc(p.name)+'</h3><p class="small" style="font-weight:700">'+esc(p.role)+' <span class="demo-tag">DEMO</span></p></div></div>'+
     '<p>'+esc(p.bio)+'</p>'+
     '<div class="meta" style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">'+esc(p.focus)+'</span><span class="chip">'+esc(p.langs)+'</span></div>'+
-    '<button class="btn btn-navy btn-sm" data-book-provider="'+p.id+'" style="align-self:flex-start">Book with '+esc(p.name.split(",")[0].replace("Dr. ","Dr. "))+'</button></article>';
+    '<button class="btn btn-navy btn-sm" data-book-provider="'+p.id+'" style="align-self:flex-start">Book with '+esc(p.name.split(" (")[0])+'</button></article>';
 }).join("");
 Array.prototype.forEach.call(document.querySelectorAll("[data-book-provider]"), function(b){
   b.addEventListener("click", function(){ startBooking({provider:b.getAttribute("data-book-provider")}); });
@@ -1002,13 +1114,13 @@ $("#consGrid").innerHTML = CONS.map(function(c){
 <script>
 "use strict";
 /* ---------- BOOKING FLOW ---------- */
-var booking = { step:1, service:null, provider:null, date:null, time:null, name:"", contact:"", notes:"", ref:null };
+var booking = { step:1, service:null, provider:null, date:null, time:null, name:"", contact:"", funding:"Self-pay", pref:"WhatsApp", heard:"Search", consent:false, followup:false, ref:null };
 var STEP_NAMES = ["Service","Provider","Date & time","Your details","Confirmation"];
 function svcById(id){ return SERVICES.filter(function(s){return s.id===id;})[0]; }
 function provById(id){ return PROVIDERS.filter(function(p){return p.id===id;})[0]; }
 function startBooking(prefill){
   booking = { step:1, service:(prefill&&prefill.service)||null, provider:(prefill&&prefill.provider)||null,
-              date:null, time:(prefill&&prefill.time)||null, name:"", contact:"", notes:"", ref:null };
+              date:null, time:(prefill&&prefill.time)||null, name:"", contact:"", funding:"Self-pay", pref:"WhatsApp", heard:"Search", consent:false, followup:false, ref:null };
   if(booking.service && booking.provider) booking.step = 3;
   else if(booking.service) booking.step = 2;
   else if(booking.provider) booking.step = 1;
@@ -1072,24 +1184,30 @@ function renderBooking(focusHeading){
         return '<button class="opt" data-b-day="'+esc(label)+'" aria-pressed="'+(booking.date===label)+'"><span><b>'+esc(label)+'</b><br><span class="small">'+slotsFor(label,booking.provider).length+' demo slots</span></span></button>';
       }).join("") + '</div><div id="timeArea"></div>' + summaryHTML();
   } else if(booking.step===4){
-    html = '<h3 tabindex="-1" style="font-size:1.6rem">Your details</h3><p class="small">Demo only — nothing is stored or sent anywhere until you choose WhatsApp or email handoff on the next step.</p>'+
+    html = '<h3 tabindex="-1" style="font-size:1.6rem">Your details</h3><p class="small">Short enquiry only — <b>do not enter medical history, symptoms in detail, or insurance policy numbers</b>. Demo only: nothing is stored or sent until you choose WhatsApp or email handoff on the next step.</p>'+
       '<form id="bookForm" novalidate><div class="form-grid">'+
       '<label class="f">Full name<input id="bkName" type="text" autocomplete="name" aria-describedby="bkErr" placeholder="e.g. Jordan Lee" value="'+esc(booking.name)+'" required></label>'+
       '<label class="f">Email or mobile<input id="bkContact" type="text" autocomplete="email" aria-describedby="bkErr" placeholder="you@example.com or +1 512…" value="'+esc(booking.contact)+'" required></label>'+
-      '</div><label class="f">Anything we should know? (optional)<textarea id="bkNotes" rows="3" placeholder="e.g. First visit, bringing records, insurance question…">'+esc(booking.notes)+'</textarea></label>'+
+      '<label class="f">Self-pay or insurance?<select id="bkFunding"><option'+(booking.funding==="Self-pay"?" selected":"")+'>Self-pay</option><option'+(booking.funding==="Insurance — verify first"?" selected":"")+'>Insurance — verify first</option><option'+(booking.funding==="Not sure"?" selected":"")+'>Not sure</option></select></label>'+
+      '<label class="f">Preferred contact method<select id="bkPref"><option'+(booking.pref==="WhatsApp"?" selected":"")+'>WhatsApp</option><option'+(booking.pref==="Phone call"?" selected":"")+'>Phone call</option><option'+(booking.pref==="Email"?" selected":"")+'>Email</option></select></label>'+
+      '<label class="f">How did you hear about the clinic?<select id="bkHeard"><option'+(booking.heard==="Search"?" selected":"")+'>Search</option><option'+(booking.heard==="Recommendation"?" selected":"")+'>Recommendation</option><option'+(booking.heard==="Referral"?" selected":"")+'>Referral</option><option'+(booking.heard==="Social media"?" selected":"")+'>Social media</option><option'+(booking.heard==="Other"?" selected":"")+'>Other</option></select></label>'+
+      '</div><label class="hp" aria-hidden="true">Leave this field empty<input id="bkCompany" type="text" tabindex="-1" autocomplete="off"></label>'+
+      '<label class="consent"><input id="bkConsent" type="checkbox" aria-describedby="bkErr"'+(booking.consent?" checked":"")+'><span>I consent to this demo enquiry being handed to Iyanu at The Revenue System by WhatsApp or email. I understand this is not a real clinic booking.</span></label>'+
+      '<label class="consent"><input id="bkFollowup" type="checkbox"'+(booking.followup?" checked":"")+'><span>Optional: in a live clinic, send me appointment reminders and follow-up / review requests. I can opt out in any message. (Reactivation marketing needs its own lawful basis.)</span></label>'+
       '<p class="err" id="bkErr" role="alert"></p></form>' + summaryHTML();
   } else {
     var s=svcById(booking.service), p=provById(booking.provider);
     var msg = "Hi Iyanu, I completed a DEMO booking on the Private Clinic website.\n"+
       "Ref: "+booking.ref+"\nService: "+s.name+" (from $"+s.price+", "+s.mins+" min)\nProvider: "+p.name+
       "\nWhen: "+booking.date+" at "+booking.time+"\nName: "+booking.name+"\nContact: "+booking.contact+
-      (booking.notes?"\nNotes: "+booking.notes:"")+
+      "\nFunding: "+booking.funding+"\nPreferred contact: "+booking.pref+"\nHeard via: "+booking.heard+
+      "\nConsent to handoff: yes\nReminders/follow-up opt-in: "+(booking.followup?"yes":"no")+
       "\n\nI'd like a website like this for my clinic.";
     html = '<div class="confirm"><span class="big-check" aria-hidden="true">✓</span>'+
       '<h3 tabindex="-1" style="font-size:1.8rem">Demo booking confirmed</h3>'+
       '<p>Reference <span class="ref-code">'+esc(booking.ref)+'</span> · <span class="demo-tag">DEMO</span></p>'+
       '<p><b>'+esc(s.name)+'</b> with <b>'+esc(p.name)+'</b><br>'+esc(booking.date)+' at '+esc(booking.time)+' · '+s.mins+' minutes · from $'+s.price+' self-pay (demo)</p>'+
-      '<p class="small">In a live clinic, '+esc(booking.name.split(" ")[0]||"the patient")+' would now receive confirmation and reminders automatically, and the front desk would see this in the schedule. Here, hand the demo booking to Iyanu to start your own build:</p>'+
+      '<p class="small">Next step in a live clinic: instant confirmation explaining location, what to wear/bring, the real cancellation policy and a reschedule route — plus reminders only with consent. Here, hand the demo enquiry to Iyanu to start your own build:</p>'+
       '<div style="display:flex;flex-wrap:wrap;gap:12px">'+
       '<a class="btn btn-primary" target="_blank" rel="noopener" href="'+waLink(msg)+'">Send via WhatsApp</a>'+
       '<a class="btn btn-ghost" href="'+mailLink("Private Clinic DEMO booking "+booking.ref, msg)+'">Send via email</a>'+
@@ -1123,13 +1241,18 @@ function renderBooking(focusHeading){
     });
   }
   function saveDetails(){ if(booking.step===4&&$("#bkName")){
-    booking.name=$("#bkName").value; booking.contact=$("#bkContact").value; booking.notes=$("#bkNotes").value; } }
-  if(booking.step===4){ ["#bkName","#bkContact","#bkNotes"].forEach(function(sel){
-    var el=$(sel); if(el) el.addEventListener("input", saveDetails); }); }
+    booking.name=$("#bkName").value; booking.contact=$("#bkContact").value;
+    booking.funding=$("#bkFunding").value; booking.pref=$("#bkPref").value; booking.heard=$("#bkHeard").value;
+    booking.consent=$("#bkConsent").checked; booking.followup=$("#bkFollowup").checked; } }
+  if(booking.step===4){ ["#bkName","#bkContact","#bkFunding","#bkPref","#bkHeard","#bkConsent","#bkFollowup"].forEach(function(sel){
+    var el=$(sel); if(el){ el.addEventListener("input", saveDetails); el.addEventListener("change", saveDetails); } }); }
   var back=$("#bkBack"); if(back) back.addEventListener("click", function(){ saveDetails(); booking.step--; renderBooking(); });
   var again=$("#bookAgain"); if(again) again.addEventListener("click", function(){ startBooking({}); });
   function confirmBooking(){
-    booking.name=$("#bkName").value.trim(); booking.contact=$("#bkContact").value.trim(); booking.notes=$("#bkNotes").value.trim();
+    booking.name=$("#bkName").value.trim(); booking.contact=$("#bkContact").value.trim();
+    booking.funding=$("#bkFunding").value; booking.pref=$("#bkPref").value; booking.heard=$("#bkHeard").value;
+    booking.consent=$("#bkConsent").checked; booking.followup=$("#bkFollowup").checked;
+    if($("#bkCompany").value){ $("#bkErr").textContent="This enquiry could not be accepted. Please use WhatsApp or email instead."; return; }
     if(booking.name.length<2){ $("#bkErr").textContent="Please enter your full name."; $("#bkName").setAttribute("aria-invalid","true"); $("#bkName").focus(); return; }
     $("#bkName").removeAttribute("aria-invalid");
     if(!validContact(booking.contact)){
@@ -1137,6 +1260,8 @@ function renderBooking(focusHeading){
       $("#bkContact").setAttribute("aria-invalid","true"); $("#bkContact").focus(); return;
     }
     $("#bkContact").removeAttribute("aria-invalid");
+    if(!booking.consent){ $("#bkErr").textContent="Please tick the consent box so this demo enquiry can be handed to Iyanu."; $("#bkConsent").setAttribute("aria-invalid","true"); $("#bkConsent").focus(); return; }
+    $("#bkConsent").removeAttribute("aria-invalid");
     booking.ref = "NG-DEMO-" + (Math.random().toString(36).slice(2,7).toUpperCase()+"00000").slice(0,5);
     booking.step=5; renderBooking(true); toast("Demo booking confirmed: "+booking.ref);
     panel.scrollIntoView({behavior:"smooth",block:"center"});
@@ -1177,7 +1302,7 @@ renderBooking();
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-hero-slot]"), function(b){
     b.addEventListener("click", function(){
-      booking = { step:1, service:null, provider:"any", date:label, time:b.getAttribute("data-hero-slot"), name:"", contact:"", notes:"", ref:null };
+      booking = { step:1, service:null, provider:"any", date:label, time:b.getAttribute("data-hero-slot"), name:"", contact:"", funding:"Self-pay", pref:"WhatsApp", heard:"Search", consent:false, followup:false, ref:null };
       renderBooking();
       document.getElementById("book").scrollIntoView({behavior:"smooth"});
       toast("Time held in demo: "+label+" "+booking.time+" — now choose a service");
@@ -1258,12 +1383,13 @@ $("#remForm").addEventListener("submit", function(e){
   if(name.length<2){ err.textContent="Please enter your name."; $("#remName").focus(); return; }
   if(!validContact(contact)){ err.textContent="Enter a valid email address, or a phone number (at least 7 digits, phone characters only), for the reminder."; $("#remContact").setAttribute("aria-invalid","true"); $("#remContact").focus(); return; }
   $("#remContact").removeAttribute("aria-invalid");
+  if(!$("#remConsent").checked){ err.textContent="Please tick the consent box for this demo reminder enquiry."; $("#remConsent").focus(); return; }
   err.textContent="";
   var nice = new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
   var msg="Hi Iyanu, I set a DEMO care reminder on the Private Clinic website.\nType: "+type+"\nDate: "+nice+"\nName: "+name+"\nContact: "+contact+"\n\nI'd like reminders like this for my clinic's patients.";
   $("#remResult").innerHTML = '<div class="result"><h4>✓ Reminder set (demo)</h4>'+
     '<p><b>'+esc(type)+'</b> reminder for <b>'+esc(name)+'</b> on <b>'+esc(nice)+'</b>, via '+esc(contact)+'.</p>'+
-    '<p class="small">Demo only — nothing was stored. In a live clinic this schedules automatically and the patient can snooze or rebook in one tap.</p>'+
+    '<p class="small">Demo only — nothing was stored. In a live clinic reminders are sent only with consent or another lawful basis, identify the sender, and include reschedule/cancel and opt-out routes.</p>'+
     '<div class="row"><a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="'+waLink(msg)+'">Send via WhatsApp</a>'+
     '<a class="btn btn-ghost btn-sm" href="'+mailLink("Demo care reminder — "+type, msg)+'">Send via email</a></div></div>';
   toast("Demo reminder set for "+nice);
@@ -1271,16 +1397,16 @@ $("#remForm").addEventListener("submit", function(e){
 
 /* ---------- TESTIMONIALS / FAQ ---------- */
 $("#testiGrid").innerHTML = TESTIMONIALS.map(function(t){
-  return '<article class="card"><div class="stars" aria-label="Sample five star rating">★★★★★</div>'+
-    '<p style="margin:14px 0;font-size:1.05rem">“'+esc(t[0])+'”</p>'+
-    '<p class="small"><b>'+esc(t[1])+'</b> · '+esc(t[2])+' <span class="demo-tag">DEMO</span></p></article>';
+  return '<article class="card"><span class="chip">'+esc(t[2])+'</span>'+
+    '<h3 style="margin:14px 0 8px">'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p>'+
+    '<p class="small" style="margin-top:12px"><span class="demo-tag">DEMO</span> No real reviews exist for this invented clinic.</p></article>';
 }).join("");
 $("#faqList").innerHTML = FAQS.map(function(f){
   return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';
 }).join("");
 
 /* ---------- SALE / CONTACT LINKS ---------- */
-var saleMsg = "Hi Iyanu, I explored the Private Clinic DEMO website (booking, insurance checker, care plans, patient guide). I'd like one built for my clinic. Please send details and a starting-from quote.";
+var saleMsg = "Hi Iyanu, I explored the Private Clinic DEMO website (physio condition finder, booking enquiry, demo prices, follow-up system). I'd like one built for my clinic. Please send details and a starting-from quote.";
 $("#saleWa").href = waLink(saleMsg);
 $("#saleMail").href = mailLink("Private Clinic website — build enquiry", saleMsg);
 $("#footWa").href = waLink(saleMsg);
@@ -1296,20 +1422,22 @@ function botReply(qRaw){
   var q = qRaw.toLowerCase(), r;
   if(/emergency|chest pain|breath|stroke|bleeding|911|suicid/.test(q)){
     r = "⚠️ If this is an emergency, please call <b>911</b> or go to the nearest ER now. I can't assess symptoms, and online booking isn't the right route for emergencies.";
+  } else if(/physio|rehab|back pain|knee|shoulder|running|post-op|sports injury/.test(q)){
+    r = "Start with <a href='#conditions'>What are you dealing with?</a> — general information and assessment routes only, no diagnosis or cure promise. Red-flag symptoms need urgent medical help first.";
   } else if(/diagnos|what do i have|is it serious|symptom|pain|fever|sick|ill/.test(q)){
     r = "I can't diagnose or assess symptoms — I'm an automated demo assistant. For feeling unwell, a <a href='#book'>same-week sick visit</a> is the right step, or try the <a href='#finder'>service finder</a>. Severe or worsening symptoms: urgent care / 911.";
   } else if(/book|appointment|schedule|visit|slot|time/.test(q)){
     r = "Booking takes five short steps: service → provider → date &amp; time → details → confirmation. <a href='#book'>Start booking here</a> — demo slots show the next 7 clinic days.";
   } else if(/price|cost|how much|fee|pay/.test(q)){
-    r = "Demo self-pay prices start from <b>$49</b> (vaccinations) to <b>$149</b> (annual physical), shown on every <a href='#services'>service card</a>. Care plans start at $39/month demo. For building this website: Starter from $250, Growth from $1,500 — members save 30%.";
-  } else if(/insurance|cover|aetna|cigna|blue cross|united|medicare|copay/.test(q)){
-    r = "Try the <a href='#finder'>insurance checker</a> for a sample estimate by insurer and visit type. In a live clinic your exact benefits are verified before the visit, in writing.";
+    r = "Demo self-pay prices: physio assessment from <b>$119</b>, follow-up from $79, other services from $49 — all illustrative, on every <a href='#services'>service card</a>. For building this website: Starter from $250, Growth from $1,500 — members save 30%.";
+  } else if(/insurance|cover|copay|referral|hcpc|csp|credential/.test(q)){
+    r = "No insurer recognition is claimed in this demo. See <a href='#finder'>self-pay / insurance guidance</a> — a live clinic verifies cover and referral rules before booking, without policy numbers in a web form.";
   } else if(/plan|member|membership|family/.test(q)){
     r = "Demo care plans: Essential $39/mo, Family $89/mo, Complete $149/mo — annual billing is 2 months free, cancel anytime. See <a href='#plans'>care plans</a> for inclusions.";
   } else if(/refill|prescription|medication|reminder|follow/.test(q)){
     r = "The retention system sends follow-up, annual-check and refill reminders automatically. See how each journey works — and set a demo reminder — in <a href='#retention'>Reminders</a>.";
   } else if(/provider|doctor|team|who/.test(q)){
-    r = "Five sample demo providers are listed under <a href='#providers'>Providers</a> — family medicine, internal medicine, women's health and more. A live site carries your real team.";
+    r = "Labelled demo roles are listed under <a href='#providers'>Team (demo)</a> — no credentials or registrations are claimed. A live site carries the verified real team.";
   } else if(/hour|open|where|location|address|parking/.test(q)){
     r = "Demo hours: Mon–Fri 7am–7pm, Sat 8am–2pm, closed Sundays. Demo address: 1200 Congress Ave, Austin, TX. (Sample details — your live site shows your real location.)";
   } else if(/build|website|buy|sale|clinic owner|revenue/.test(q)){
@@ -1329,7 +1457,7 @@ function openChat(){
   if(!chatOpened){
     chatOpened = true;
     addMsg("Hi, I'm the <b>automated clinic assistant</b> (DEMO). I answer questions about booking, prices, insurance and care plans — I don't diagnose or give medical advice. Emergencies: call <b>911</b>.","bot");
-    $("#chatQuick").innerHTML = ["How do I book?","What does it cost?","Check my insurance","Care plans","Talk to a human"].map(function(q){
+    $("#chatQuick").innerHTML = ["How do I book?","What does it cost?","Physio & rehab","Insurance & referral","Talk to a human"].map(function(q){
       return '<button type="button" data-quick="'+esc(q)+'">'+esc(q)+'</button>';
     }).join("");
     Array.prototype.forEach.call(document.querySelectorAll("[data-quick]"), function(b){
@@ -1348,6 +1476,13 @@ $("#chatForm").addEventListener("submit", function(e){
   e.preventDefault();
   var v = $("#chatInput").value.trim(); if(!v) return;
   addMsg(esc(v),"me"); $("#chatInput").value=""; botReply(v);
+});
+</script>
+<script>
+"use strict";
+/* condition-finder cards -> booking enquiry */
+Array.prototype.forEach.call(document.querySelectorAll("[data-static-book]"), function(b){
+  b.addEventListener("click", function(){ startBooking({service:b.getAttribute("data-static-book")}); });
 });
 </script>
 </body>
