@@ -1,0 +1,26 @@
+name: unpack-batch29
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch29.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch29.zip -d .
+          rm -f deploy/rs-batch29.zip .github/workflows/unpack-batch29.yml
+          grep -c "rs-app-29.min.js" index.html
+          grep -c "How are you feeling so far" assets/remi-guide-29.js
+          grep -c "Before you go, help us get better" assets/magnetic-review-28.js
+          grep -c "1,066" index.html
+          test -s assets/remi-guide.webp && test -s assets/rs-app-29.min.js
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 29: Remi friendly cartoon guide mood reactions"
+          git push
