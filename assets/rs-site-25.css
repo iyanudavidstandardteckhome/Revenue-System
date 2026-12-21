@@ -2929,3 +2929,50 @@ html[data-theme="dark"] .b37-final,html[data-theme="dark"] .b37-legend dt{color:
  body.nav-open .sidebar{transition:none}
 }
 @media print{.menu-btn,.nav-backdrop,.drawer-head{display:none!important}}
+
+/* Batch 40: Revenue Assistant action chatbot */
+.chat-panel{width:min(420px,calc(100vw - 36px));max-height:min(720px,calc(100dvh - 96px))}
+.chat-tools{display:flex;gap:4px;margin-left:auto;flex:none}
+.chat-tool{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--hero-line);background:transparent;color:var(--hero-ink);font-size:14px;font-weight:800;cursor:pointer}
+.chat-tool:focus-visible,.chat-mic:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.chat-head .chat-close{margin-left:4px}
+.chat-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-width:thin}
+.chat-chip{flex:none;min-height:44px}
+.msg-action{min-height:44px;display:inline-flex;align-items:center}
+.chat-mic{flex:none;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:19px;cursor:pointer}
+body.chat-open .remi-wrap{display:none!important}
+html.rs-large-text{font-size:112.5%}
+html.rs-large-text .msg,html.rs-large-text .chat-chip{font-size:16px}
+html.rs-high-contrast{--muted:#243447;--line:#5b6b7f;--accent-text:#065f46}
+html.rs-high-contrast .chat-panel{border:2px solid #0b2545}
+html.rs-high-contrast .msg.bot{border:1.5px solid #5b6b7f}
+html.rs-reduce-motion *,html.rs-reduce-motion *::before,html.rs-reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:640px){
+ .chat-panel{left:8px;right:8px;width:auto;top:calc(62px + env(safe-area-inset-top,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));height:auto;max-height:none;border-radius:18px}
+ .chat-messages{min-height:0;flex:1}
+ .chat-head{padding:10px 12px;gap:8px}
+ .chat-avatar{display:none}
+ .chat-head h3{font-size:16px}
+ .chat-status{font-size:11.5px}
+ .chat-tool{min-width:40px;min-height:44px;padding:0 6px}
+ .chat-close{width:44px;height:44px}
+ .chat-form{padding:8px 10px}
+ .chat-form input{min-height:50px;font-size:16px}
+ .chat-handoff{overflow-x:auto;flex-wrap:nowrap}
+ .chat-handoff .msg-action{flex:none}
+ .chat-note{display:none}
+}
+@media print{.chat-panel,.chat-teaser{display:none!important}}
+
+/* Batch 40: REAL hero skyline photograph (Pexels 1336403, Hong Kong
+   night skyline) replacing the fake SVG towers/moon. Responsive crops:
+   desktop wide, mobile portrait keeping the tall tower. Navy/emerald
+   overlay keeps hero text AA-readable; photo is decorative. */
+.hero-photo{position:absolute;inset:0;z-index:0;display:block;overflow:hidden;pointer-events:none}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:82% 84%;display:block}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(4,18,36,.70) 0%,rgba(6,26,51,.38) 42%,rgba(6,26,51,.08) 74%,rgba(6,26,51,.04) 100%),linear-gradient(to top,rgba(4,18,36,.55) 0%,rgba(4,18,36,.05) 45%,rgba(16,185,129,.04) 100%)}
+.hero>.hero-in{position:relative;z-index:2}
+@media(max-width:640px){
+ .hero-photo img{object-position:72% 62%}
+ .hero-photo::after{background:linear-gradient(to bottom,rgba(4,18,36,.58) 0%,rgba(6,26,51,.34) 36%,rgba(4,18,36,.62) 78%,rgba(4,18,36,.88) 100%),linear-gradient(100deg,rgba(4,18,36,.42),rgba(16,185,129,.05))}
+}
