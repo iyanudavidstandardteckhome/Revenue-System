@@ -1,0 +1,48 @@
+name: unpack-batch33
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch33.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch33.zip -d .
+          rm -f deploy/rs-batch33.zip .github/workflows/unpack-batch33.yml
+          test -s index.html
+          test -s 404.html
+          test -s demos/index.html
+          test -s assets/rs-app-25.js
+          test -s assets/rs-app-33.min.js
+          grep -q "Newest first: StrideWell Physiotherapy" index.html
+          grep -q "Case Studies (31 Entries)" index.html
+          grep -q "rs-app-33.min.js" index.html
+          grep -q "77 labelled" index.html
+          grep -q "1,072" index.html
+          grep -q "77 labelled" 404.html
+          grep -q "Browse 77 demos" 404.html
+          grep -q "StrideWell Physiotherapy, Fix & Flourish" demos/index.html
+          grep -q "31 case-study entries" assets/rs-app-33.min.js
+          grep -q "Open the portfolio (29 pieces)" assets/rs-app-33.min.js
+          grep -q "twenty-one articles" assets/rs-app-33.min.js
+          ! grep -q "Newest first: CoolComfort" index.html
+          ! grep -q "Case Studies (29 Entries)" index.html
+          ! grep -q "75 labelled" 404.html
+          ! grep -q "Browse 75 demos" 404.html
+          ! grep -q "29 case-study entries" assets/rs-app-33.min.js
+          ! grep -q "27 pieces" assets/rs-app-33.min.js
+          ! grep -q "nineteen articles" assets/rs-app-33.min.js
+          ! grep -q "1,066" index.html
+          test ! -e resources/prompt-packs/trades-home-services-website-prompt-pack.pdf
+          test ! -e resources/prompt-packs/physio-clinic-website-prompt-pack.pdf
+          ! grep -q "resources/prompt-packs" index.html
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 33: stale-copy fix newest demos, 31 case entries, 77 demos on 404"
+          git push
