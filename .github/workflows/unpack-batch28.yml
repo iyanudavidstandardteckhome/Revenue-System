@@ -1,0 +1,26 @@
+name: unpack-batch28
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch28.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch28.zip -d .
+          rm -f deploy/rs-batch28.zip .github/workflows/unpack-batch28.yml
+          grep -c "rs-app-28.min.js" index.html
+          grep -c "rs-site-28.min.css" index.html
+          grep -c "Before you go, help us get better" assets/magnetic-review-28.js
+          grep -c "1,066" index.html
+          test -s assets/rs-app-28.min.js && test -s assets/rs-site-28.min.css && test -s assets/magnetic-review-28.js
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 28: Magnetic Review exit-intent feedback modal"
+          git push
