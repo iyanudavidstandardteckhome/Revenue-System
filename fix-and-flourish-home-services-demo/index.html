@@ -1,100 +1,166 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fix &amp; Flourish Home Services — DEMO | Home repairs &amp; refresh in Bristol (demo)</title>
-<meta name="description" content="Fictional DEMO home-services website by Iyanu David Digital Revenue System: searchable services, indicative calculator, multi-step quote flow and follow-up system.">
+<title>Handyperson &amp; Home Repairs in Bristol (Demo) | Fix &amp; Flourish Home Services — DEMO</title>
+<meta name="description" content="Fictional DEMO handyperson and home repairs website for Bristol (demo) by Iyanu David Digital Revenue System: searchable services, sample prices, indicative calculator, multi-step quote flow and follow-up system.">
+<!-- Indexing decision: Fix & Flourish is a fictional demo business, so this page is noindex,follow to avoid presenting invented services, sample prices or placeholder areas as a real Bristol trades business in search results. The canonical points to the real Revenue System work page. A live client version would remove noindex, use its own verified domain/canonical, and only then publish real service and area pages. -->
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#work">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Fix & Flourish Home Services — fictional DEMO","description":"Fictional demo handyperson and home repairs website for Bristol (demo). Not a real trading business; no ratings, reviews or accreditations are claimed.","url":"https://iyanudavidstandardteckhome.github.io/Revenue-System/#work","isPartOf":{"@type":"WebSite","name":"Iyanu David Digital Revenue System","url":"https://iyanudavidstandardteckhome.github.io/Revenue-System/"}}
+</script>
 <style>
-:root{--cream:#fff6e9;--paper:#fffdf8;--terra:#c65d3a;--terra2:#a84a2c;--green:#174a3a;--green2:#0f3529;--sage:#dce8d8;--gold:#e9b44c;--ink:#2b2118;--muted:#6b5d4f;--line:#ecdcc8;--radius:20px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.55}
-a{color:var(--terra2)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:99}
+:root{--cream:#fff6e9;--paper:#fffdf8;--terra:#9c3f21;--terra2:#8a3519;--green:#174a3a;--green2:#0f3529;--sage:#dce8d8;--gold:#e9b44c;--ink:#2b2118;--muted:#5d4f42;--line:#e3cfae;--radius:20px;--sticky-h:76px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px;scroll-padding-bottom:120px}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:var(--terra2)}:focus-visible{outline:3px solid var(--green2);outline-offset:3px;box-shadow:0 0 0 6px var(--gold)}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:12px;top:12px;background:#fff;color:var(--green2);padding:10px 14px;z-index:200;border-radius:10px;font-family:Arial,sans-serif;font-weight:bold}
 .demo-banner{background:var(--green2);color:#fff;text-align:center;padding:10px 16px;font-family:Arial,sans-serif;font-size:.92rem}
-.demo-banner strong{background:var(--gold);color:#222;padding:2px 8px;border-radius:999px;margin-right:8px}
-header{position:sticky;top:0;z-index:40;background:rgba(255,246,233,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.demo-banner strong{background:var(--gold);color:#1d1503;padding:2px 8px;border-radius:999px;margin-right:8px}
+header{position:sticky;top:0;z-index:40;background:rgba(255,246,233,.97);border-bottom:1px solid var(--line)}
 .nav{max-width:1180px;margin:auto;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:14px 20px}
 .logo{font-size:1.35rem;font-weight:bold;color:var(--green);text-decoration:none}.logo span{color:var(--terra)}
 .logo small{display:block;font-family:Arial,sans-serif;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 nav.links{display:flex;gap:16px;font-family:Arial,sans-serif;font-size:.95rem}nav.links a{color:var(--ink);text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none;cursor:pointer;min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none;cursor:pointer;min-height:48px;font-size:1rem;text-align:center}
 .btn-primary{background:var(--terra);color:#fff}.btn-primary:hover{background:var(--terra2)}
-.btn-green{background:var(--green);color:#fff}.btn-ghost{background:#fff;color:var(--green);border:2px solid var(--green)}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green2)}
+.btn-ghost{background:#fff;color:var(--green);border:2px solid var(--green)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
 .wrap{max-width:1180px;margin:auto;padding:0 20px}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:56px 0 44px}
 .eyebrow{font-family:Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--terra2);font-weight:bold;font-size:.8rem}
-h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:.98;margin:.2em 0;color:var(--green)}h1 em{color:var(--terra);font-style:italic}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.02;margin:.2em 0;color:var(--green)}h1 em{color:var(--terra);font-style:italic}
 h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.05;color:var(--green);margin:.2em 0 .4em}h3{color:var(--green)}
-.lead{font-size:1.18rem;color:#4a3d31}.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.lead{font-size:1.18rem;color:#42352a}.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-family:Arial,sans-serif;font-size:.9rem}
-.trust div{background:#fff;border:1px dashed #c9a87c;border-radius:14px;padding:12px}.trust b{display:block;color:var(--green)}
-.hero-art{background:linear-gradient(160deg,var(--green),#256b52);border-radius:32px;padding:28px;color:#fff;box-shadow:0 24px 50px rgba(23,74,58,.25);position:relative;overflow:hidden}
-.hero-art:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:var(--gold);opacity:.28;right:-90px;top:-90px}
-.house{font-size:5rem;line-height:1}.hero-art .card{background:rgba(255,255,255,.96);color:var(--ink);border-radius:18px;padding:18px;margin-top:18px;position:relative}
-.pill{display:inline-block;background:var(--sage);color:var(--green);border-radius:999px;padding:4px 10px;font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold}
-section{padding:52px 0}.alt{background:var(--paper);border-block:1px solid var(--line)}.dark{background:var(--green);color:#fff}.dark h2,.dark h3{color:#fff}
+.trust div,.slot{background:#fff;border:1px dashed #a97e4f;border-radius:14px;padding:12px}.trust b,.slot b{display:block;color:var(--green)}
+.policy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;font-family:Arial,sans-serif;font-size:.92rem;margin:18px 0}
+.hero-art{background:linear-gradient(160deg,var(--green2),#1e5c46);border-radius:32px;padding:28px;color:#fff;box-shadow:0 24px 50px rgba(23,74,58,.25);position:relative;overflow:hidden}
+.hero-art:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:var(--gold);opacity:.22;right:-90px;top:-90px}
+.hero-art .card{background:#fff;color:var(--ink);border-radius:18px;padding:18px;margin-top:18px;position:relative}
+.hero-art svg{position:relative;max-width:100%;height:auto}
+.pill{display:inline-block;background:var(--sage);color:var(--green2);border-radius:999px;padding:4px 10px;font-family:Arial,sans-serif;font-size:.8rem;font-weight:bold}
+section{padding:52px 0;scroll-margin-top:90px}.alt{background:var(--paper);border-block:1px solid var(--line)}.dark{background:var(--green);color:#fff}.dark h2,.dark h3{color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 24px rgba(90,60,30,.06)}
-.card .icon{font-size:2rem}.price{font-family:Arial,sans-serif;font-weight:bold;color:var(--terra2)}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.toolbar input{flex:1;min-width:220px}
-input,select,textarea{width:100%;padding:13px 14px;border:2px solid #d8c3a5;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 24px rgba(90,60,30,.06);color:var(--ink)}
+.card h3{color:var(--green)}
+.service-badge{width:52px;height:52px;border-radius:16px;background:var(--sage);color:var(--green2);display:grid;place-items:center;font-family:Arial,sans-serif;font-weight:bold;font-size:1.05rem}
+.price{font-family:Arial,sans-serif;font-weight:bold;color:var(--terra2);font-size:1.08rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;align-items:end}.toolbar .search-wrap{flex:1;min-width:220px}.toolbar label{margin-top:0}
+input,select,textarea{width:100%;padding:13px 14px;border:2px solid #a98a63;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#9b1c1c;box-shadow:0 0 0 3px #f3c2c2}
 label{font-family:Arial,sans-serif;font-weight:bold;display:block;margin:14px 0 6px}
-.filter-btn{border:2px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:10px 16px;font-family:Arial,sans-serif;font-weight:bold;cursor:pointer}
+.filter-btn{border:2px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:10px 16px;font-family:Arial,sans-serif;font-weight:bold;cursor:pointer;min-height:48px}
 .filter-btn[aria-pressed="true"]{background:var(--green);color:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.result{background:var(--sage);border-radius:16px;padding:18px;margin-top:16px;font-family:Arial,sans-serif}
+.result{background:var(--sage);color:var(--ink);border:2px solid var(--green);border-radius:16px;padding:18px;margin-top:16px;font-family:Arial,sans-serif}
+.result a{color:var(--terra2);font-weight:bold}
+#calcResult{background:var(--green2);color:#fff;border-color:var(--gold)}
+#calcResult a{color:var(--gold)}
+#calcResult .btn{margin-top:12px}
+.notice{background:#fff3d6;color:var(--ink);border:2px solid #a97e4f;border-left:8px solid var(--terra);border-radius:16px;padding:18px;margin:20px 0;font-family:Arial,sans-serif}
+.notice strong{color:var(--terra2)}
+.currency-box{background:#eef6ee;color:var(--ink);border:2px solid var(--green);border-radius:16px;padding:18px;margin:20px 0;font-family:Arial,sans-serif}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.step-num{width:42px;height:42px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-family:Arial,sans-serif;font-weight:bold}
-.qstep{display:none}.qstep.active{display:block}.progress{height:12px;background:#eee0cc;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;background:var(--terra);width:25%;transition:width .3s}
-.error{color:#9b1c1c;font-family:Arial,sans-serif;font-weight:bold;min-height:1.4em}.hp{position:absolute;left:-9999px;opacity:0}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:normal}.check input{width:auto;margin-top:5px}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}summary{cursor:pointer;font-weight:bold;color:var(--green)}
+.qstep{display:none}.qstep.active{display:block}.progress{height:12px;background:#e8d5b5;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;background:var(--terra);width:25%;transition:width .3s}
+.error{color:#8f1717;font-family:Arial,sans-serif;font-weight:bold;min-height:1.4em}.hp{position:absolute;left:-9999px;opacity:0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:normal}.check input{width:auto;margin-top:5px;flex:0 0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;color:var(--ink)}summary{cursor:pointer;font-weight:bold;color:var(--green);min-height:32px}
 .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.timeline .card{border-top:6px solid var(--gold)}
-footer{background:var(--green2);color:#e9f2ec;padding:44px 0 110px}footer a{color:var(--gold)}
+figure.slot-figure{margin:0;background:#fff;border:1px dashed #a97e4f;border-radius:var(--radius);padding:16px}
+figure.slot-figure svg{width:100%;height:auto;display:block;border-radius:14px;background:#f3ead9}
+figcaption{font-family:Arial,sans-serif;font-size:.92rem;color:var(--muted);margin-top:10px}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mock-url{display:inline-block;background:var(--green2);color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;padding:5px 10px;border-radius:8px;overflow-wrap:anywhere}
+.module-tag{display:inline-block;background:var(--gold);color:#1d1503;border-radius:999px;padding:3px 10px;font-family:Arial,sans-serif;font-size:.78rem;font-weight:bold;text-transform:uppercase;letter-spacing:.06em}
+.slot-picker{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.slot-btn{border:2px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:10px 14px;font-family:Arial,sans-serif;font-weight:bold;cursor:pointer;min-height:48px}
+.slot-btn[aria-pressed="true"]{background:var(--green);color:#fff}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.pipe-col{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:110px}
+.pipe-col h4{margin:0 0 8px;color:var(--green);font-family:Arial,sans-serif;font-size:.9rem}
+.pipe-card{background:#fff;border:1px solid #c9a87c;border-radius:10px;padding:10px;font-family:Arial,sans-serif;font-size:.88rem}
+.bar-row{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;font-family:Arial,sans-serif;font-size:.9rem;margin:8px 0}
+.bar{height:18px;background:#e8d5b5;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}
+table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:.92rem}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:var(--sage);color:var(--green2)}
+code{overflow-wrap:anywhere}
+.quote-chip{background:#eef6ee;border:2px solid var(--green);color:var(--ink);border-radius:14px;padding:12px 14px;font-family:Arial,sans-serif;margin-bottom:14px}
+.quote-chip:empty{display:none}
+footer{background:var(--green2);color:#e9f2ec;padding:44px 0 150px}footer a{color:var(--gold)}
 .sticky-bar{display:none}
-.chat-btn{position:fixed;right:18px;bottom:92px;z-index:60;background:var(--terra);color:#fff;border:0;border-radius:999px;padding:14px 18px;font-family:Arial,sans-serif;font-weight:bold;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.25)}
-.chat-panel{position:fixed;right:18px;bottom:150px;z-index:61;width:min(370px,calc(100vw - 36px));background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.28);padding:18px;display:none}
-.chat-panel.open{display:block}.chat-log{max-height:240px;overflow:auto;background:var(--cream);border-radius:14px;padding:12px;margin:12px 0;font-family:Arial,sans-serif;font-size:.94rem}
-.chat-log p{margin:8px 0}.quick{display:flex;flex-wrap:wrap;gap:8px}.quick button{border:1px solid var(--green);background:#fff;border-radius:999px;padding:8px 11px;cursor:pointer}
-.note{font-family:Arial,sans-serif;font-size:.92rem;color:var(--muted)}.dark .note{color:#d7e6dc}
-@media(max-width:820px){.hero,.two{grid-template-columns:1fr}nav.links{display:none}.trust{grid-template-columns:1fr}
-.sticky-bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:10px;gap:8px}
-.sticky-bar a{text-align:center;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;border-radius:999px;padding:13px 6px;background:var(--sage);color:var(--green)}
-.sticky-bar a:last-child{background:var(--terra);color:#fff}.chat-btn{bottom:86px}.chat-panel{bottom:142px}}
+.chat-btn{position:fixed;right:18px;bottom:24px;z-index:60;background:var(--terra);color:#fff;border:2px solid #fff;border-radius:999px;padding:14px 18px;font-family:Arial,sans-serif;font-weight:bold;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.3);min-height:52px;transition:opacity .2s,transform .2s}
+.chat-panel{position:fixed;right:18px;bottom:88px;z-index:61;width:min(370px,calc(100vw - 36px));max-height:min(560px,calc(100dvh - 120px));overflow:auto;background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.28);padding:18px;display:none}
+.chat-panel.open{display:block}.chat-log{max-height:240px;overflow:auto;background:var(--cream);color:var(--ink);border-radius:14px;padding:12px;margin:12px 0;font-family:Arial,sans-serif;font-size:.94rem}
+.chat-log p{margin:8px 0}.quick{display:flex;flex-wrap:wrap;gap:8px}.quick button{border:2px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:8px 11px;cursor:pointer;font-family:Arial,sans-serif;font-weight:bold;min-height:44px}
+.note{font-family:Arial,sans-serif;font-size:.92rem;color:var(--muted)}.dark .note{color:#e3efe6}.dark .card .note{color:var(--muted)}
+body.chat-near-footer .chat-btn,body.chat-near-footer .chat-panel{opacity:0;pointer-events:none;transform:translateY(10px)}
+@media(max-width:820px){
+.hero,.two{grid-template-columns:1fr}nav.links{display:none}.trust{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr 1fr}
+body{padding-bottom:calc(var(--sticky-h) + env(safe-area-inset-bottom,0px))}
+main{padding-bottom:24px}
+footer{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
+.sticky-bar{display:grid;grid-template-columns:1fr 1.2fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:2px solid var(--line);padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));gap:8px}
+.sticky-bar a{text-align:center;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;border-radius:999px;padding:13px 6px;background:var(--sage);color:var(--green2);min-height:52px;display:flex;align-items:center;justify-content:center}
+.sticky-bar a:last-child{background:var(--terra);color:#fff}
+.chat-btn{bottom:calc(var(--sticky-h) + 18px + env(safe-area-inset-bottom,0px));right:12px}
+.chat-panel{bottom:calc(var(--sticky-h) + 82px + env(safe-area-inset-bottom,0px));right:12px;max-height:calc(100dvh - var(--sticky-h) - 110px)}
+body.chat-near-quote .chat-btn,body.chat-near-quote .chat-panel{opacity:0;pointer-events:none;transform:translateY(10px)}
+.before-after{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress span,.chat-btn{transition:none}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="demo-banner"><strong>DEMO</strong> Fictional concept website — Fix &amp; Flourish is not a real trading business. Built by Iyanu David Digital Revenue System.</div>
 <header><div class="nav"><a class="logo" href="#top">Fix <span>&amp;</span> Flourish<small>Home Services · Demo</small></a>
-<nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#areas">Areas</a><a href="#calculator">Calculator</a><a href="#plans">Plans</a><a href="#faq">FAQ</a></nav>
+<nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#areas">Areas</a><a href="#calculator">Calculator</a><a href="#quote">Quote</a><a href="#plans">Plans</a><a href="#faq">FAQ</a></nav>
 <a class="btn btn-primary" href="#quote">Get a quote</a></div></header>
 
 <main id="main"><div class="wrap" id="top">
 <div class="hero"><div>
-<p class="eyebrow">Home repairs &amp; refresh · Bristol (demo town)</p>
-<h1>Small jobs fixed. <em>Whole home flourishing.</em></h1>
+<p class="eyebrow">Handyperson &amp; home repairs · Bristol (demo)</p>
+<h1>Handyperson &amp; home repairs in Bristol <em>(demo)</em></h1>
 <p class="lead">A warm, local-feeling home-services concept for Bristol (demo): tell us what needs doing, see sample starting prices, get an indicative range, and request a quote in four short steps — no phone tag, no vague “we’ll get back to you”.</p>
-<div class="cta-row">
-<a class="btn btn-green" href="tel:+2347040542213">☎ Call demo builder</a>
-<a class="btn btn-primary" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo.%20I%20want%20a%20website%20like%20this." target="_blank" rel="noopener">WhatsApp Iyanu</a>
-<a class="btn btn-ghost" href="#quote">Get a quote →</a></div>
-<p class="note">Demo contact note: the call/WhatsApp number above reaches the website builder, Iyanu David Digital Revenue System — not a fictional trades team.</p>
+<div class="cta-row" aria-label="Main actions">
+<a class="btn btn-primary" href="#quote">Get a quote</a>
+<a class="btn btn-ghost" href="tel:+2347040542213">Call — Talk to Iyanu (demo builder)</a>
+<a class="btn btn-ghost" data-wa-context="current" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo.%20I%20want%20a%20website%20like%20this." target="_blank" rel="noopener">WhatsApp — Talk to Iyanu (demo builder)</a></div>
+<p class="note">Demo contact note: the call/WhatsApp number above reaches the website builder, Iyanu David Digital Revenue System — not a fictional trades team. When you pick a service, plan or quote below, the WhatsApp message updates with that context.</p>
+<div class="currency-box"><strong>Two currencies, explained:</strong> demo home-service prices on this page are in <strong>GBP (£)</strong> because the fictional business is set in Bristol. The price to build a website and enquiry system like this is in <strong>USD ($)</strong> — from <strong>$1,500</strong>, with Revenue System members saving <strong>30%</strong>. GBP figures are sample service prices only; USD is the website build pricing.</div>
 <div class="trust" aria-label="Trust placeholders">
-<div><b>Reviews slot</b>Real reviews would appear here. None invented for this demo.</div>
-<div><b>Accreditations slot</b>Only verified badges a real business supplies.</div>
-<div><b>Guarantee slot</b>Only a real written guarantee — none claimed here.</div></div>
+<div><b>Reviews slot</b>Verified, permissioned customer reviews would appear here. None invented for this demo.</div>
+<div><b>Accreditations slot</b>Only verified badges, registrations and insurance details a real business supplies and can evidence.</div>
+<div><b>Guarantee slot</b>Only a real written guarantee with its terms — none claimed here.</div></div>
+<div class="policy-grid" aria-label="Policy placeholders near the main call to action">
+<div class="slot"><b>Opening hours slot</b>A live business states its real hours here. No hours are claimed for this fictional demo.</div>
+<div class="slot"><b>Response expectation slot</b>A live business states a realistic reply window here, e.g. what happens on working days vs weekends.</div>
+<div class="slot"><b>Payment / deposit slot</b>A live business states accepted payment methods, any deposit, and when the balance is due — before booking.</div>
+<div class="slot"><b>Parking / access slot</b>A live business explains parking, permits, keys, pets and access needs here so visits start smoothly.</div>
 </div>
-<div class="hero-art" aria-label="Illustrated demo summary"><div class="house" aria-hidden="true">🏡🌿</div>
+</div>
+<div class="hero-art" aria-label="Illustrated demo summary">
+<svg viewBox="0 0 420 190" role="img" aria-label="Illustrative placeholder drawing of a house with a roof, door and garden — not a photograph of real work">
+<rect x="70" y="82" width="220" height="88" rx="10" fill="#fff6e9"/><path d="M52 88 L180 24 L308 88 Z" fill="#e9b44c"/>
+<rect x="158" y="118" width="44" height="52" rx="6" fill="#174a3a"/><rect x="92" y="102" width="38" height="34" rx="5" fill="#dce8d8"/><rect x="228" y="102" width="38" height="34" rx="5" fill="#dce8d8"/>
+<path d="M20 172 Q110 148 200 170 T400 168 L400 190 L20 190 Z" fill="#2e7d5b"/><circle cx="338" cy="58" r="24" fill="#e9b44c"/>
+</svg>
 <h2 style="color:#fff">One visit, a list sorted.</h2><p>Leaky tap, tired paint, sticking door, overgrown path — bundle the jobs, see an indicative range, and keep the home cared for all year.</p>
-<div class="card"><span class="pill">Sample starting prices</span><p><strong>Handyperson visit</strong> from £65 · <strong>Room refresh</strong> from £240<br><span class="note">Demo figures only. A real business sets and confirms its own prices after seeing the job.</span></p>
+<div class="card"><span class="pill">Sample starting prices (GBP, demo)</span><p><strong>Handyperson visit</strong> from £65 · <strong>Room refresh</strong> from £240<br><span class="note">Demo figures only, before the assumptions below. A real business sets and confirms its own prices after seeing the job. Website build pricing is separate and in USD.</span></p>
 <a class="btn btn-primary" href="#calculator">Try the indicative calculator</a></div></div>
 </div></div>
 
 <section class="alt" id="services"><div class="wrap">
 <p class="eyebrow">Services catalogue</p><h2>What can we fix or refresh?</h2>
-<p class="lead">Search or filter the demo catalogue. Every card shows what is included and a clearly labelled sample starting price.</p>
-<div class="toolbar"><input id="serviceSearch" type="search" placeholder="Search services — try “paint”, “tap”, “garden”…" aria-label="Search services">
-<button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-<button class="filter-btn" data-filter="repair" aria-pressed="false">Repairs</button>
-<button class="filter-btn" data-filter="refresh" aria-pressed="false">Refresh</button>
-<button class="filter-btn" data-filter="exterior" aria-pressed="false">Exterior</button>
-<button class="filter-btn" data-filter="care" aria-pressed="false">Home care</button></div>
-<p id="serviceCount" class="note" role="status"></p>
+<p class="lead">Search or filter the demo catalogue. Every card shows what is included and a clearly labelled sample starting price in GBP.</p>
+<div class="notice" role="note"><strong>Regulated-work boundary:</strong> gas work, major electrical work, structural alterations and other regulated work must only be carried out by appropriately qualified and, where required, registered professionals. This fictional demo claims no certification, registration or accreditation, and a live site must state exactly which work the real business is qualified to do — and signpost regulated jobs to qualified specialists.</div>
+<div class="currency-box" id="price-assumptions"><strong>Sample-price assumptions (demo, GBP):</strong> prices are indicative starting points, never a fixed quote. A live business would state beside every price whether <strong>VAT</strong> is included or added, whether <strong>materials/parts</strong> are included or charged separately, any <strong>call-out / minimum charge</strong>, and how <strong>parking, permits and difficult access</strong> (stairs, ladders, locked gates, tenant access) affect the price. Final price is confirmed in writing after scope, condition and access are checked. Website build pricing remains USD ($1,500 starting point, members save 30%) and is not a home-service price.</div>
+<div class="toolbar"><div class="search-wrap"><label for="serviceSearch">Search services</label><input id="serviceSearch" type="search" placeholder="Try “paint”, “tap”, “garden”…" autocomplete="off"></div>
+<div role="group" aria-label="Filter services by category">
+<button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+<button class="filter-btn" type="button" data-filter="repair" aria-pressed="false">Repairs</button>
+<button class="filter-btn" type="button" data-filter="refresh" aria-pressed="false">Refresh</button>
+<button class="filter-btn" type="button" data-filter="exterior" aria-pressed="false">Exterior</button>
+<button class="filter-btn" type="button" data-filter="care" aria-pressed="false">Home care</button></div></div>
+<p id="serviceCount" class="note" role="status" aria-live="polite"></p>
 <div class="grid" id="serviceGrid"></div>
 <p id="noServices" class="result" hidden>No demo service matches that search yet — try “repair” or <a href="#quote">describe the job in the quote flow</a>.</p>
 </div></section>
@@ -103,40 +169,56 @@ footer{background:var(--green2);color:#e9f2ec;padding:44px 0 110px}footer a{colo
 <div class="steps">
 <div class="card"><div class="step-num">1</div><h3>Tell us the job</h3><p>Use the 4-step quote flow, call, or WhatsApp. Photos can be shared in the handoff message — nothing is uploaded or stored by this demo page.</p></div>
 <div class="card"><div class="step-num">2</div><h3>See the range first</h3><p>Sample starting prices and an indicative calculator set honest expectations before anyone visits. Never a fixed quote sight-unseen.</p></div>
-<div class="card"><div class="step-num">3</div><h3>Confirm, then book</h3><p>A real business would confirm scope, price and timing in writing before work starts, then follow up after completion.</p></div>
+<div class="card"><div class="step-num">3</div><h3>Confirm, then book</h3><p>A real business would confirm scope, price, payment/deposit terms, parking/access needs and timing in writing before work starts, then follow up after completion.</p></div>
 </div></div></section>
 
 <section class="alt" id="areas"><div class="wrap two"><div>
 <p class="eyebrow">Areas we cover (demo)</p><h2>Check your area</h2>
-<p class="lead">Demo placeholders around Bristol. A live site would list only areas the real business genuinely serves.</p>
-<label for="postcode">Postcode or area name</label><input id="postcode" placeholder="e.g. BS6, Clifton, Bedminster">
+<p class="lead">Demo placeholders around Bristol. A live site would list only areas the real business genuinely serves, with travel and parking notes.</p>
+<label for="postcode">Postcode or area name</label><input id="postcode" placeholder="e.g. BS6, Clifton, Bedminster" autocomplete="postal-code">
 <button class="btn btn-green" id="checkArea" type="button" style="margin-top:14px">Check area</button>
-<div id="areaResult" class="result" role="status">Try BS1–BS9, Clifton, Redland, Bedminster or Southville (all demo placeholders).</div></div>
+<div id="areaResult" class="result" role="status" aria-live="polite">Try BS1–BS9, Clifton, Redland, Bedminster or Southville (all demo placeholders). Lowercase works — “bs1” is shown back as “BS1”.</div></div>
 <div class="grid">
-<div class="card"><h3>📍 Clifton &amp; Redland</h3><p>Demo area card — period homes, painting, carpentry and repairs.</p></div>
-<div class="card"><h3>📍 Bedminster &amp; Southville</h3><p>Demo area card — terraces, bathrooms, flooring and garden refreshes.</p></div>
-<div class="card"><h3>📍 Bishopston &amp; Horfield</h3><p>Demo area card — family homes, handyperson lists and maintenance plans.</p></div>
-<div class="card"><h3>📍 Your area here</h3><p>Placeholder for a real service area, travel note and local proof.</p></div>
+<div class="card"><h3>Clifton &amp; Redland (demo area)</h3><p>Demo area card — period homes, painting, carpentry and repairs. A live card adds verified local proof and parking/access notes.</p><p><a href="#mock-clifton">See the mock Clifton area page</a></p></div>
+<div class="card"><h3>Bedminster &amp; Southville (demo area)</h3><p>Demo area card — terraces, bathrooms, flooring and garden refreshes. A live card adds verified local proof and travel notes.</p><p><a href="#mock-bedminster">See the mock Bedminster area page</a></p></div>
+<div class="card"><h3>Bishopston &amp; Horfield (demo area)</h3><p>Demo area card — family homes, handyperson lists and maintenance plans.</p></div>
+<div class="card"><h3>Your area here (slot)</h3><p>Placeholder for a real service area, travel note, parking/access guidance and local proof the business can evidence.</p></div>
 </div></div></section>
 
 <section><div class="wrap"><p class="eyebrow">Recent work</p><h2>Recent work — demo placeholders</h2>
-<p class="lead">No invented projects, photos or results. A real business replaces these slots with its own before/after photos and job notes.</p>
+<p class="lead">No invented projects, photos, reviews or results. A real business replaces these slots with its own verified, permissioned before/after photos, job notes and customer words.</p>
 <div class="grid">
-<div class="card"><div class="icon">🖼️</div><h3>Kitchen refresh — placeholder</h3><p>Photo, scope, timeframe and customer words would sit here once real and permissioned.</p></div>
-<div class="card"><div class="icon">🖼️</div><h3>Bathroom repair — placeholder</h3><p>Photo, scope, timeframe and customer words would sit here once real and permissioned.</p></div>
-<div class="card"><div class="icon">🖼️</div><h3>Garden &amp; path — placeholder</h3><p>Photo, scope, timeframe and customer words would sit here once real and permissioned.</p></div>
+<figure class="slot-figure">
+<svg viewBox="0 0 320 180" role="img" aria-label="Illustrative placeholder image slot for a kitchen refresh photograph"><rect width="320" height="180" fill="#dce8d8"/><rect x="36" y="92" width="248" height="54" rx="8" fill="#fff6e9"/><rect x="52" y="42" width="62" height="42" rx="6" fill="#174a3a"/><rect x="128" y="42" width="62" height="42" rx="6" fill="#9c3f21"/><rect x="204" y="42" width="62" height="42" rx="6" fill="#e9b44c"/><text x="160" y="166" text-anchor="middle" font-family="Arial" font-size="15" fill="#0f3529">Kitchen photo slot</text></svg>
+<figcaption><strong>Illustrative image — not our work.</strong> Kitchen refresh placeholder: verified photo, scope, timeframe and permissioned customer words go here on a live site.</figcaption></figure>
+<figure class="slot-figure">
+<svg viewBox="0 0 320 180" role="img" aria-label="Illustrative placeholder image slot for a bathroom repair photograph"><rect width="320" height="180" fill="#e8f0f2"/><ellipse cx="160" cy="112" rx="104" ry="38" fill="#ffffff"/><rect x="70" y="42" width="180" height="18" rx="9" fill="#174a3a"/><circle cx="238" cy="72" r="14" fill="#e9b44c"/><text x="160" y="166" text-anchor="middle" font-family="Arial" font-size="15" fill="#0f3529">Bathroom photo slot</text></svg>
+<figcaption><strong>Illustrative image — not our work.</strong> Bathroom repair placeholder: verified photo, scope, timeframe and permissioned customer words go here on a live site.</figcaption></figure>
+<figure class="slot-figure">
+<svg viewBox="0 0 320 180" role="img" aria-label="Illustrative placeholder image slot for a garden and path photograph"><rect width="320" height="180" fill="#dce8d8"/><path d="M126 180 L152 84 L176 84 L212 180 Z" fill="#fff6e9"/><circle cx="74" cy="72" r="34" fill="#2e7d5b"/><circle cx="252" cy="66" r="40" fill="#174a3a"/><rect x="66" y="96" width="14" height="48" fill="#8a5a33"/><rect x="244" y="94" width="14" height="50" fill="#8a5a33"/><text x="160" y="28" text-anchor="middle" font-family="Arial" font-size="15" fill="#0f3529">Garden photo slot</text></svg>
+<figcaption><strong>Illustrative image — not our work.</strong> Garden &amp; path placeholder: verified photo, scope, timeframe and permissioned customer words go here on a live site.</figcaption></figure>
+</div>
+<h3 style="margin-top:34px">Before / after slot (illustrative only)</h3>
+<div class="before-after">
+<figure class="slot-figure">
+<svg viewBox="0 0 320 180" role="img" aria-label="Illustrative before-image placeholder slot, showing a plain room outline"><rect width="320" height="180" fill="#e7ded2"/><rect x="58" y="38" width="204" height="104" fill="#f7f1e6" stroke="#a98a63" stroke-width="4"/><path d="M58 142 L262 38" stroke="#c9b391" stroke-width="4"/><text x="160" y="166" text-anchor="middle" font-family="Arial" font-size="15" fill="#5d4f42">Before — photo slot</text></svg>
+<figcaption><strong>Illustrative image — not our work.</strong> “Before” slot: a live site uses the real, dated, permissioned before photo for the same job.</figcaption></figure>
+<figure class="slot-figure">
+<svg viewBox="0 0 320 180" role="img" aria-label="Illustrative after-image placeholder slot, showing a bright room outline"><rect width="320" height="180" fill="#dce8d8"/><rect x="58" y="38" width="204" height="104" fill="#fffdf8" stroke="#174a3a" stroke-width="4"/><rect x="92" y="64" width="54" height="54" fill="#e9b44c"/><rect x="176" y="64" width="54" height="78" fill="#174a3a"/><text x="160" y="166" text-anchor="middle" font-family="Arial" font-size="15" fill="#0f3529">After — photo slot</text></svg>
+<figcaption><strong>Illustrative image — not our work.</strong> “After” slot: a live site pairs it with the matching real after photo, scope and customer permission — never a stock transformation presented as a result.</figcaption></figure>
 </div></div></section>
 
 <section class="dark" id="calculator"><div class="wrap two"><div>
 <p class="eyebrow" style="color:var(--gold)">Indicative calculator</p><h2>A sensible range, before the visit</h2>
-<p class="lead" style="color:#e9f2ec">Pick a job, size and urgency. You get an indicative demo range — never a fixed quote. Final price depends on access, materials, condition and the confirmed scope.</p>
-<p class="note">This honesty is the point: visitors who understand the likely range enquire with confidence, and the business spends less time on mismatched quotes.</p></div>
+<p class="lead" style="color:#fff">Pick a job, size and urgency. You get an indicative demo range in GBP — never a fixed quote. Final price depends on VAT treatment, materials, call-out, parking/access, condition and the confirmed scope.</p>
+<p class="note">This honesty is the point: visitors who understand the likely range enquire with confidence, and the business spends less time on mismatched quotes. Your range is carried into the quote summary when you quote the same job.</p></div>
 <div class="card">
 <label for="calcService">Service</label><select id="calcService"></select>
 <label for="calcSize">Job size</label><select id="calcSize"><option value="1">Small — one item / one room corner</option><option value="1.8">Medium — a room / several items</option><option value="3">Large — multiple rooms / full list</option></select>
 <label for="calcUrgency">Urgency</label><select id="calcUrgency"><option value="1">Planning ahead</option><option value="1.15">This week if possible</option><option value="1.35">Urgent (demo uplift)</option></select>
 <button class="btn btn-primary" id="calcBtn" type="button" style="margin-top:16px;width:100%">Calculate indicative range</button>
-<div id="calcResult" class="result" role="status">Your indicative demo range will appear here.</div>
+<p class="error" id="calcError" role="alert"></p>
+<div id="calcResult" class="result" role="status" aria-live="polite" tabindex="-1">Your indicative demo range will appear here.</div>
 </div></div></section>
 
 <section class="alt" id="quote"><div class="wrap two"><div>
@@ -144,22 +226,31 @@ footer{background:var(--green2);color:#e9f2ec;padding:44px 0 110px}footer a{colo
 <p class="lead">Service and urgency → postcode/area and property → job details → contact and consent. You get a reference and a ready-to-send WhatsApp or email summary.</p>
 <ul><li>Nothing is falsely “submitted” — this demo hands the summary to you to send to Iyanu.</li>
 <li>Photo note included; no upload storage on this page.</li>
-<li>Honeypot spam field and step validation built in.</li></ul>
-<div class="card"><h3>Prefer to talk?</h3><p><a href="tel:+2347040542213">Call demo builder: +234 704 054 2213</a><br><a href="mailto:iyanudaviddigitalrevenues@gmail.com">iyanudaviddigitalrevenues@gmail.com</a></p></div>
+<li>Honeypot spam field and step validation built in.</li>
+<li>Picking “Quote this job” anywhere preselects that service and a sensible urgency, returns you to Step 1, and keeps your calculator range in the summary.</li></ul>
+<div class="policy-grid" aria-label="Policy placeholders near the quote form">
+<div class="slot"><b>Hours slot</b>Real opening / visit hours go here on a live site.</div>
+<div class="slot"><b>Response slot</b>Realistic reply expectation goes here — no invented response-time promise.</div>
+<div class="slot"><b>Payment / deposit slot</b>Deposit, payment methods and balance timing go here before booking.</div>
+<div class="slot"><b>Parking / access slot</b>Parking, permits, keys, pets and access instructions go here.</div>
+</div>
+<div class="card"><h3>Prefer to talk?</h3><p><a href="tel:+2347040542213">Call — Talk to Iyanu (demo builder): +234 704 054 2213</a><br><a href="mailto:iyanudaviddigitalrevenues@gmail.com">iyanudaviddigitalrevenues@gmail.com</a><br><a data-wa-context="current" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo." target="_blank" rel="noopener">WhatsApp — Talk to Iyanu (demo builder)</a></p></div>
 </div>
 <form class="card" id="quoteForm" novalidate>
+<div class="quote-chip" id="quoteChip" role="status" aria-live="polite"></div>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-<p class="note" id="stepLabel">Step 1 of 4 — Service &amp; urgency</p>
+<p class="note" id="stepLabel" tabindex="-1">Step 1 of 4 — Service &amp; urgency</p>
 <div class="qstep active" data-step="1">
 <label for="qService">What do you need?</label><select id="qService" required></select>
 <label for="qUrgency">How urgent is it?</label><select id="qUrgency"><option>Planning ahead</option><option>This week</option><option>Urgent — problem getting worse</option></select>
+<p class="note">Regulated work (gas, major electrical, structural) needs a qualified/registered specialist — note it in Step 3 and a live business would signpost you rather than quote beyond its competence.</p>
 </div>
 <div class="qstep" data-step="2">
 <label for="qPostcode">Postcode / area</label><input id="qPostcode" placeholder="e.g. BS6 / Redland" autocomplete="postal-code">
 <label for="qProperty">Property type</label><select id="qProperty"><option>House</option><option>Flat / apartment</option><option>Rental property</option><option>Commercial premises</option></select>
 </div>
 <div class="qstep" data-step="3">
-<label for="qDetails">Job details</label><textarea id="qDetails" rows="4" placeholder="What needs doing? Sizes, access, anything broken or leaking…"></textarea>
+<label for="qDetails">Job details</label><textarea id="qDetails" rows="4" placeholder="What needs doing? Sizes, access, parking, anything broken or leaking…"></textarea>
 <label for="qPhoto">Photo note (no upload stored here)</label><input id="qPhoto" placeholder="e.g. I can send 3 photos on WhatsApp">
 </div>
 <div class="qstep" data-step="4">
@@ -171,15 +262,22 @@ footer{background:var(--green2);color:#e9f2ec;padding:44px 0 110px}footer a{colo
 <p class="error" id="quoteError" role="alert"></p>
 <div class="cta-row"><button class="btn btn-ghost" id="backBtn" type="button" hidden>← Back</button>
 <button class="btn btn-primary" id="nextBtn" type="button">Continue →</button></div>
-<div id="quoteSuccess" class="result" hidden></div>
+<div id="quoteSuccess" class="result" role="status" aria-live="polite" tabindex="-1" hidden></div>
 </form></div></section>
 
-<section id="plans"><div class="wrap"><p class="eyebrow">Maintenance plans (sample)</p><h2>Keep the home cared for, all year</h2>
+<section id="plans"><div class="wrap"><p class="eyebrow">Maintenance plans (sample, GBP)</p><h2>Keep the home cared for, all year</h2>
+<p class="lead">Demo-labelled sample plans in GBP. A real business defines its own scope, visit length, exclusions, VAT treatment, materials, parking/access terms, cancellation terms and price before anyone joins. These are not the USD website-build prices.</p>
 <div class="grid">
-<div class="card"><h3>🌱 Essential Care</h3><p class="price">Sample £29/month</p><ul><li>Seasonal home check list</li><li>Priority booking slot (demo)</li><li>Reminder before small jobs grow</li></ul><a class="btn btn-ghost" href="#quote">Ask about Essential</a></div>
-<div class="card"><h3>🌿 Flourish Care</h3><p class="price">Sample £59/month</p><ul><li>Quarterly handyperson visit (demo scope)</li><li>Gutter/path seasonal tidy slot</li><li>Members-first seasonal offers</li></ul><a class="btn btn-primary" href="#quote">Ask about Flourish</a></div>
-<div class="card"><h3>🏡 Landlord Care</h3><p class="price">Sample £89/month</p><ul><li>Between-tenancy refresh checks</li><li>Photo report after each visit</li><li>One contact for the whole list</li></ul><a class="btn btn-ghost" href="#quote">Ask about Landlord</a></div>
-</div><p class="note">Sample plan names, prices and inclusions for demonstration only — a real business defines its own scope and terms.</p></div></section>
+<div class="card"><span class="module-tag">Demo plan</span><h3>Essential Care</h3><p class="price">Sample £29/month (GBP, demo)</p><ul><li>Seasonal home check list</li><li>Priority booking slot (demo wording — live terms must define it)</li><li>Reminder before small jobs grow</li></ul>
+<div class="cta-row"><button class="btn btn-ghost" type="button" data-plan-quote="Essential Care" data-plan-price="Sample £29/month">Ask about Essential</button>
+<a class="btn btn-ghost" data-wa-context="plan:Essential Care (demo sample £29/month)" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo.%20I%27m%20asking%20about%20the%20Essential%20Care%20demo%20plan." target="_blank" rel="noopener">WhatsApp Iyanu about Essential</a></div></div>
+<div class="card"><span class="module-tag">Demo plan</span><h3>Flourish Care</h3><p class="price">Sample £59/month (GBP, demo)</p><ul><li>Quarterly handyperson visit (demo scope)</li><li>Gutter/path seasonal tidy slot</li><li>Members-first seasonal offers (live terms must define eligibility)</li></ul>
+<div class="cta-row"><button class="btn btn-primary" type="button" data-plan-quote="Flourish Care" data-plan-price="Sample £59/month">Ask about Flourish</button>
+<a class="btn btn-ghost" data-wa-context="plan:Flourish Care (demo sample £59/month)" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo.%20I%27m%20asking%20about%20the%20Flourish%20Care%20demo%20plan." target="_blank" rel="noopener">WhatsApp Iyanu about Flourish</a></div></div>
+<div class="card"><span class="module-tag">Demo plan</span><h3>Landlord Care</h3><p class="price">Sample £89/month (GBP, demo)</p><ul><li>Between-tenancy refresh checks</li><li>Photo report after each visit (with tenant/landlord permission)</li><li>One contact for the whole list</li></ul>
+<div class="cta-row"><button class="btn btn-ghost" type="button" data-plan-quote="Landlord Care" data-plan-price="Sample £89/month">Ask about Landlord</button>
+<a class="btn btn-ghost" data-wa-context="plan:Landlord Care (demo sample £89/month)" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo.%20I%27m%20asking%20about%20the%20Landlord%20Care%20demo%20plan." target="_blank" rel="noopener">WhatsApp Iyanu about Landlord</a></div></div>
+</div><p class="note">Sample plan names, prices and inclusions for demonstration only — a real business defines its own scope and terms. GBP = fictional Bristol service pricing; USD = website build pricing from $1,500, members save 30%.</p></div></section>
 
 <section class="alt"><div class="wrap"><p class="eyebrow">Follow-up system</p><h2>No enquiry left hanging</h2>
 <div class="timeline">
@@ -187,143 +285,438 @@ footer{background:var(--green2);color:#e9f2ec;padding:44px 0 110px}footer a{colo
 <div class="card"><h3>Day 1 — Helpful nudge</h3><p>Short check-in if no reply: still need it done, want a different time, or shall we close the enquiry?</p></div>
 <div class="card"><h3>Day 3 — Quote follow-up</h3><p>Answer questions, restate scope and next step. No pressure, no fake scarcity.</p></div>
 <div class="card"><h3>Day 7 — Polite close / keep warm</h3><p>Close the loop kindly and, only with consent, add them to seasonal reactivation reminders with a clear opt-out.</p></div>
-<div class="card"><h3>After the job — Review request</h3><p>Thank-you first, then one easy review link. Real reviews then fill the trust slots on this page.</p></div>
+<div class="card"><h3>After the job — Review request</h3><p>Thank-you first, then one easy review link. Real, permissioned reviews then fill the trust slots on this page.</p></div>
 <div class="card"><h3>Seasonal reactivation</h3><p>Gutter season, spring refresh, winter-proofing — consent-based, useful, and every message carries an opt-out.</p></div>
 </div></div></section>
 
 <section class="dark"><div class="wrap"><p class="eyebrow" style="color:var(--gold)">Why this system earns</p>
 <h2>Income generation + customer retention, built in</h2>
 <div class="two">
-<div class="card"><h3>💷 Income generation</h3><p>Searchable services with sample starting prices, an indicative calculator and a four-step quote flow turn “just browsing” into qualified enquiries with service, area, urgency and details already captured. Sticky Call / WhatsApp / Quote buttons keep the next step one tap away, and Day 0/1/3/7 follow-up plus missed-call text-back rescue enquiries that would otherwise go to the next firm on the list.</p></div>
-<div class="card"><h3>🔁 Customer retention</h3><p>Maintenance plans, consent-based seasonal reactivation, post-job review requests and a polite Day 7 close keep past customers coming back for the next job instead of starting from zero each season — repeat work from people who already trust the business.</p></div>
+<div class="card"><h3>Income generation</h3><p>Searchable services with sample starting prices, an indicative calculator and a four-step quote flow turn “just browsing” into qualified enquiries with service, area, urgency and details already captured. Sticky Call / WhatsApp / Quote buttons keep the next step one tap away, and Day 0/1/3/7 follow-up plus missed-call text-back rescue enquiries that would otherwise go to the next firm on the list.</p></div>
+<div class="card"><h3>Customer retention</h3><p>Maintenance plans, consent-based seasonal reactivation, post-job review requests and a polite Day 7 close keep past customers coming back for the next job instead of starting from zero each season — repeat work from people who already trust the business.</p></div>
+</div></div></section>
+
+<section id="sitemap"><div class="wrap">
+<p class="eyebrow">Demo sitemap — mock pages</p><h2>How a live site would grow: service &amp; area pages</h2>
+<p class="lead">Clearly labelled <strong>mock URLs</strong> for demonstration. These are not real pages and this fictional demo is <code>noindex</code>. On a live site each URL becomes a real page with unique, evidenced copy — never doorway duplicates with only the place name swapped.</p>
+<div class="grid">
+<article class="card" id="mock-handyperson"><span class="mock-url">/handyperson-bristol/ (mock URL)</span>
+<h3>Handyperson in Bristol (demo page)</h3><p>The “list” page: shelves, sealant, door adjustments, picture hanging and the small jobs that never quite get done, bundled into one visit with a sample from-£65 starting point and clear VAT/materials/call-out assumptions.</p>
+<details><summary>FAQ: Can I bundle several small jobs?</summary><p>Yes — that is the point of this mock page. List them in the quote flow and a live business confirms what fits one visit.</p></details>
+<p><button class="btn btn-ghost" type="button" data-quote-service="Handyperson visit" data-quote-urgency="Planning ahead">Quote this job</button> <a href="#mock-clifton">Mock Clifton area page</a> · <a href="#calculator">Calculator</a></p></article>
+
+<article class="card" id="mock-plumbing"><span class="mock-url">/plumbing-repairs-bristol/ (mock URL)</span>
+<h3>Plumbing repairs in Bristol (demo page)</h3><p>Leaky taps, running cisterns and waste renewals, with diagnosis-first wording and a sample from-£85 starting point. Regulated boundary stated plainly: gas and major work go to qualified/registered specialists; this demo claims no certification.</p>
+<details><summary>FAQ: What if it is an emergency leak?</summary><p>Turn off the stopcock if you can do so safely, then contact a real qualified plumber. This fictional demo cannot attend emergencies.</p></details>
+<p><button class="btn btn-ghost" type="button" data-quote-service="Plumbing repairs" data-quote-urgency="This week">Quote this job</button> <a href="#mock-bathroom">Mock bathroom page</a> · <a href="#services">All services</a></p></article>
+
+<article class="card" id="mock-clifton"><span class="mock-url">/areas/clifton/ (mock URL)</span>
+<h3>Home repairs in Clifton (demo area page)</h3><p>Period-home angle: high ceilings, sash-window draught notes, careful painting prep and parking/permit guidance for Clifton streets — written from verified local jobs on a live site, not copied from another area page.</p>
+<details><summary>FAQ: Do you cover BS8?</summary><p>In this demo, BS8 is a placeholder. A live page confirms the real postcode coverage and any parking/permit arrangements.</p></details>
+<p><a class="btn btn-ghost" href="#areas">Check your area</a> <a href="#mock-handyperson">Mock handyperson page</a> · <a href="#mock-bedminster">Mock Bedminster page</a></p></article>
+
+<article class="card" id="mock-painting"><span class="mock-url">/painting-decorating-bristol/ (mock URL)</span>
+<h3>Painting &amp; decorating in Bristol (demo page)</h3><p>Room-refresh page: preparation, filling, protection, two-coat guidance and tidy finish, sample from £240, with paint/materials and access assumptions stated before enquiry.</p>
+<details><summary>FAQ: Do I supply the paint?</summary><p>A live business states whether paint is included or supplied by the customer, and how colour matching is handled. This demo makes no such promise.</p></details>
+<p><button class="btn btn-ghost" type="button" data-quote-service="Painting &amp; decorating" data-quote-urgency="Planning ahead">Quote this job</button> <a href="#mock-clifton">Mock Clifton page</a> · <a href="#plans">Care plans</a></p></article>
+
+<article class="card" id="mock-bathroom"><span class="mock-url">/bathroom-repairs-bristol/ (mock URL)</span>
+<h3>Bathroom repairs in Bristol (demo page)</h3><p>Resealing, grout refresh and fitting repairs, sample from £120, with mould/ventilation notes and a clear line between cosmetic refresh and regulated plumbing/electrical work.</p>
+<details><summary>FAQ: Can you just reseal my bath?</summary><p>That is the core offer of this mock page: old sealant removal, preparation and reseal, confirmed after photos or a visit on a live site.</p></details>
+<p><button class="btn btn-ghost" type="button" data-quote-service="Bathroom repair &amp; reseal" data-quote-urgency="This week">Quote this job</button> <a href="#mock-plumbing">Mock plumbing page</a> · <a href="#quote">Quote flow</a></p></article>
+
+<article class="card" id="mock-bedminster"><span class="mock-url">/areas/bedminster/ (mock URL)</span>
+<h3>Home repairs in Bedminster (demo area page)</h3><p>Terrace-home angle: bathroom reseals, flooring refresh, garden paths and between-tenancy tidy-ups, with Southville/Bedminster access and parking notes evidenced on a live site.</p>
+<details><summary>FAQ: Do you cover BS3?</summary><p>In this demo, BS3 is a placeholder. A live page confirms real coverage, travel and parking arrangements.</p></details>
+<p><a class="btn btn-ghost" href="#areas">Check your area</a> <a href="#mock-bathroom">Mock bathroom page</a> · <a href="#faq">FAQ</a></p></article>
+</div></div></section>
+
+<section class="alt" id="upgrade-modules"><div class="wrap">
+<p class="eyebrow">Demo-safe upgrade modules</p><h2>Upgrade modules — labelled mocks, no real data collection</h2>
+<p class="lead">Each module below shows how a live system could work. Nothing here uploads, stores, charges or sends real customer data; sample records are fictional and labelled.</p>
+<div class="grid">
+
+<div class="card"><span class="module-tag">Mock — photo upload</span><h3>Photo upload with consent</h3>
+<p>Live wording slot: “Photos are used only to assess this enquiry, kept for [retention period the real business sets], never published without separate permission, and deleted on request.” This demo accepts no files.</p>
+<label class="check"><input type="checkbox" id="photoConsentMock"><span>I understand this is a mock and no photo will be uploaded or stored.</span></label>
+<label for="photoUploadMock">Job photos (disabled in demo)</label>
+<input id="photoUploadMock" type="file" accept="image/*" disabled aria-describedby="photoMockStatus">
+<p class="note" id="photoMockStatus" role="status" aria-live="polite">Upload disabled in demo — share photos in the WhatsApp handoff instead.</p></div>
+
+<div class="card"><span class="module-tag">Mock — calendar</span><h3>Calendar slot picker</h3>
+<p>Demo visit windows only. A live picker syncs the real diary, travel time and parking/access notes, and confirms in writing.</p>
+<div class="slot-picker" role="group" aria-label="Choose a demo visit slot">
+<button class="slot-btn" type="button" aria-pressed="false" data-slot="Demo Tuesday 09:00–11:00">Tue 09:00</button>
+<button class="slot-btn" type="button" aria-pressed="false" data-slot="Demo Tuesday 13:00–15:00">Tue 13:00</button>
+<button class="slot-btn" type="button" aria-pressed="false" data-slot="Demo Thursday 10:00–12:00">Thu 10:00</button>
+<button class="slot-btn" type="button" aria-pressed="false" data-slot="Demo Friday 15:00–17:00">Fri 15:00</button></div>
+<p class="note" id="slotStatus" role="status" aria-live="polite">No demo slot selected.</p></div>
+
+<div class="card"><span class="module-tag">Slot — payments</span><h3>Deposit / payment-link slot</h3>
+<p>A live business inserts its own payment provider link here, states the deposit amount, refund/cancellation terms and balance timing, and never collects card details on this page.</p>
+<button class="btn btn-ghost" type="button" disabled aria-describedby="depositNote">Pay deposit (disabled in demo)</button>
+<p class="note" id="depositNote">No payment is taken by this fictional demo.</p></div>
+
+<div class="card"><span class="module-tag">Mock — CRM</span><h3>CRM pipeline view</h3>
+<p>Fictional sample enquiry only. Try moving it through the pipeline a live business would use for Day 0/1/3/7 follow-up.</p>
+<div class="pipeline" aria-label="Mock CRM pipeline columns">
+<div class="pipe-col" data-pipe="New"><h4>New</h4><div class="pipe-card" id="pipeCard"><strong>Sample enquiry (fictional)</strong><br>Painting · BS6 (demo)<br>Ref FF-DEMO-SAMPLE</div></div>
+<div class="pipe-col" data-pipe="Quoted"><h4>Quoted</h4></div>
+<div class="pipe-col" data-pipe="Booked"><h4>Booked</h4></div>
+<div class="pipe-col" data-pipe="Done / review"><h4>Done / review</h4></div></div>
+<button class="btn btn-ghost" type="button" id="pipeMove">Move sample enquiry to next stage</button>
+<p class="note" id="pipeStatus" role="status" aria-live="polite">Sample enquiry is in: New.</p></div>
+
+<div class="card"><span class="module-tag">Mock — missed call</span><h3>Missed-call text-back</h3>
+<p>When a live business misses a call, an instant polite text invites a reply instead of losing the job to the next firm.</p>
+<button class="btn btn-ghost" type="button" id="missedCallMock" aria-pressed="false">Preview missed-call text</button>
+<p class="result" id="missedCallText" role="status" aria-live="polite" hidden>Mock text: “Sorry we missed your call — this is [real business name]. Reply with the job and your postcode, or tap [quote link], and we will reply in [stated hours]. Reply STOP to opt out.”</p></div>
+
+<div class="card"><span class="module-tag">Mock — reviews</span><h3>Review automation</h3>
+<ol><li>Thank-you message after completion.</li><li>One easy link to the business’s real review profile.</li><li>Private feedback route first if something went wrong.</li><li>Only real, permissioned reviews fill the trust slots above.</li></ol>
+<p class="note">No reviews, ratings or testimonials are invented anywhere on this demo.</p></div>
+
+<div class="card"><span class="module-tag">Mock — reactivation</span><h3>Seasonal reactivation</h3>
+<p>Consent-based seasonal prompts — gutter season, spring refresh, winter-proofing — sent only to opted-in past customers, each with a clear opt-out and a useful checklist, never fake scarcity.</p>
+<p class="note">Live slot: segments, consent source and opt-out handling are defined by the real business.</p></div>
+
+<div class="card"><span class="module-tag">Notes — tracking</span><h3>UTM &amp; call-tracking notes</h3>
+<table><caption class="note">Example tracking labels for a live site (demo values)</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Example label</th></tr></thead>
+<tbody>
+<tr><td>Google profile</td><td><code>utm_source=google&amp;utm_medium=profile</code></td></tr>
+<tr><td>Van / leaflet QR</td><td><code>utm_source=leaflet&amp;utm_medium=qr</code></td></tr>
+<tr><td>Call tracking</td><td>Separate tracked number per channel, with call-recording consent wording where used</td></tr>
+</tbody></table>
+<p class="note">This demo page runs no analytics and sets no tracking cookies.</p></div>
+
+<div class="card"><span class="module-tag">Mock — analytics</span><h3>Quote expiry &amp; reminder analytics</h3>
+<p>Illustrative layout numbers only — not results, not performance claims. A live dashboard shows real quote age, expiry dates and reminder outcomes.</p>
+<div role="img" aria-label="Illustrative mock bar chart: 8 sample quotes awaiting reply, 5 sample reminders sent, 3 sample quotes expiring this week. Layout example only.">
+<div class="bar-row"><span>Awaiting reply</span><span class="bar"><span style="width:80%"></span></span><span>8*</span></div>
+<div class="bar-row"><span>Reminders sent</span><span class="bar"><span style="width:50%"></span></span><span>5*</span></div>
+<div class="bar-row"><span>Expiring soon</span><span class="bar"><span style="width:30%"></span></span><span>3*</span></div></div>
+<p class="note">* Fictional sample counts for layout only. Live quotes carry a stated expiry date and Day 1/3/7 reminders.</p></div>
+
 </div></div></section>
 
 <section id="faq"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Questions homeowners ask first</h2>
-<details><summary>Is Fix &amp; Flourish a real business?</summary><p>No — it is a fictional DEMO concept built by Iyanu David Digital Revenue System to show how a trades/home-services website and enquiry system can work. Prices, areas and plans are samples.</p></details>
-<details><summary>How much will my job cost?</summary><p>Use the sample starting prices and indicative calculator for a range. A real quote follows a proper look at scope, access, materials and condition — the calculator is never a fixed quote.</p></details>
-<details><summary>Which areas are covered?</summary><p>This demo shows placeholder areas around Bristol. A live version lists only the areas the real business serves, with a postcode checker matched to them.</p></details>
-<details><summary>What happens after I request a quote?</summary><p>In this demo you receive a reference (FF-DEMO-XXXXXX) and a summary to send by WhatsApp or email to Iyanu. A live business would reply, confirm scope and timing, then follow up on Day 1, 3 and 7 if needed.</p></details>
-<details><summary>Can I send photos of the job?</summary><p>Yes — note it in step 3 and attach photos in the WhatsApp handoff. This demo page stores no uploads.</p></details>
-<details><summary>What would a website like this cost?</summary><p>A website and enquiry system like this starts at $1,500, and Revenue System members save 30%. Final scope is agreed before any build starts.</p></details>
+<details><summary>Is Fix &amp; Flourish a real business?</summary><p>No — it is a fictional DEMO concept built by Iyanu David Digital Revenue System to show how a trades/home-services website and enquiry system can work. Prices, areas and plans are samples, and this page is set to <code>noindex</code> so it is not presented as a real Bristol business in search.</p></details>
+<details><summary>How much will my job cost?</summary><p>Use the sample starting prices and indicative calculator for a GBP range. A real quote follows a proper look at scope, VAT treatment, materials, call-out, parking/access and condition — the calculator is never a fixed quote.</p></details>
+<details><summary>Why are service prices in GBP but the website price in USD?</summary><p>The fictional Bristol business would charge for home services in GBP (£). Building a website and enquiry system like this is priced separately in USD ($) — from $1,500, with Revenue System members saving 30%.</p></details>
+<details><summary>Do you do gas, major electrical or structural work?</summary><p>This demo claims no certification. Gas work, major electrical work, structural alterations and other regulated work must only be done by appropriately qualified and, where required, registered professionals. A live site states exactly what the real business is qualified to do and signposts the rest.</p></details>
+<details><summary>Which areas are covered?</summary><p>This demo shows placeholder areas around Bristol. A live version lists only the areas the real business serves, with a postcode checker matched to them, plus a waitlist/referral path for areas not yet covered.</p></details>
+<details><summary>What happens after I request a quote?</summary><p>In this demo you receive a reference (FF-DEMO-XXXXXX) and a summary to send by WhatsApp or email to Iyanu. A live business would reply within its stated hours, confirm scope, price, payment/deposit and parking/access, then follow up on Day 1, 3 and 7 if needed.</p></details>
+<details><summary>Can I send photos of the job?</summary><p>Yes — note it in step 3 and attach photos in the WhatsApp handoff. This demo page stores no uploads; the photo-upload module above is a disabled mock with example consent/retention wording.</p></details>
+<details><summary>What would a website like this cost?</summary><p>A website and enquiry system like this starts at $1,500 (USD), and Revenue System members save 30%. Final scope is agreed before any build starts.</p></details>
 </div></section>
 
 <section class="alt"><div class="wrap" style="text-align:center">
 <h2>Want a website like this for your trade?</h2>
-<p class="lead">Starting at <strong>$1,500</strong> · Members save <strong>30%</strong> · Start with a free look at what your current presence is missing.</p>
+<p class="lead">Starting at <strong>$1,500 (USD)</strong> · Members save <strong>30%</strong> · Start with a free look at what your current presence is missing. (Demo home-service prices above are GBP samples for the fictional Bristol business.)</p>
 <div class="cta-row" style="justify-content:center">
 <a class="btn btn-primary" href="../#contact/audit-builder">Get Your Free Revenue Audit</a>
-<a class="btn btn-green" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo.%20I%20want%20a%20website%20like%20this." target="_blank" rel="noopener">WhatsApp Iyanu</a>
-<a class="btn btn-ghost" href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Website%20like%20Fix%20%26%20Flourish%20demo">Email Iyanu</a></div>
+<a class="btn btn-green" data-wa-context="generic" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo.%20I%20want%20a%20website%20like%20this." target="_blank" rel="noopener">WhatsApp — Talk to Iyanu (demo builder)</a>
+<a class="btn btn-ghost" href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Website%20like%20Fix%20%26%20Flourish%20demo">Email Iyanu (demo builder)</a></div>
 </div></section>
 </main>
 
-<footer><div class="wrap"><h3 style="color:#fff">Fix &amp; Flourish Home Services — DEMO</h3>
-<p>Fictional concept. No real reviews, accreditations, guarantees, years trading, ratings or results are claimed. Sample prices, areas and plans must be replaced with a real business’s verified details before launch.</p>
-<p>Built by <strong>Iyanu David Digital Revenue System</strong> · <a href="https://wa.me/2347040542213" target="_blank" rel="noopener">WhatsApp +234 704 054 2213</a> · <a href="mailto:iyanudaviddigitalrevenues@gmail.com">iyanudaviddigitalrevenues@gmail.com</a> · <a href="../#contact/audit-builder">Free Revenue Audit</a></p>
-<p class="note">Privacy/terms placeholders: a live business adds its own company details, privacy policy and terms before taking enquiries.</p></div></footer>
+<footer id="siteFooter"><div class="wrap"><h3 style="color:#fff">Fix &amp; Flourish Home Services — DEMO</h3>
+<p>Fictional concept. No real reviews, ratings, testimonials, accreditations, guarantees, years trading or results are claimed. Sample GBP prices, areas and plans must be replaced with a real business’s verified details before launch; website build pricing is USD from $1,500, members save 30%.</p>
+<p>Built by <strong>Iyanu David Digital Revenue System</strong> · Talk to Iyanu (demo builder): <a href="https://wa.me/2347040542213" target="_blank" rel="noopener">WhatsApp +234 704 054 2213</a> · <a href="mailto:iyanudaviddigitalrevenues@gmail.com">iyanudaviddigitalrevenues@gmail.com</a> · <a href="../#contact/audit-builder">Free Revenue Audit</a></p>
+<p class="note" style="color:#d7e6dc">Privacy/terms placeholders: a live business adds its own company details, opening hours, response expectations, payment/deposit terms, parking/access guidance, privacy policy and terms before taking enquiries.</p></div></footer>
 
-<div class="sticky-bar"><a href="tel:+2347040542213">☎ Call</a><a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo." target="_blank" rel="noopener">WhatsApp</a><a href="#quote">Get quote</a></div>
+<div class="sticky-bar" aria-label="Quick actions"><a href="tel:+2347040542213" aria-label="Call Talk to Iyanu, demo builder">Call Iyanu</a><a id="stickyWa" data-wa-context="current" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo." target="_blank" rel="noopener" aria-label="WhatsApp Talk to Iyanu, demo builder">WhatsApp</a><a href="#quote">Get quote</a></div>
 
-<button class="chat-btn" id="chatBtn" aria-expanded="false">💬 Ask the demo assistant</button>
+<button class="chat-btn" id="chatBtn" type="button" aria-expanded="false" aria-controls="chatPanel">Ask the demo assistant</button>
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Demo chat assistant">
 <strong>Fix &amp; Flourish assistant (labelled demo)</strong>
+<button class="btn btn-ghost" id="chatClose" type="button" style="float:right;padding:8px 14px;min-height:44px">Close</button>
 <p class="note">Answers about services, sample prices, demo areas and quotes — then hands you to Iyanu.</p>
-<div class="chat-log" id="chatLog"><p><b>Assistant:</b> Hi! Ask me about services, prices, areas, or getting a quote.</p></div>
+<div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Chat messages"><p><b>Assistant:</b> Hi! Ask me about services, prices, areas, or getting a quote.</p></div>
 <div class="quick"><button type="button" data-q="services">Services</button><button type="button" data-q="prices">Prices</button><button type="button" data-q="areas">Areas</button><button type="button" data-q="quote">Get a quote</button></div>
 <label for="chatInput">Your question</label><input id="chatInput" placeholder="e.g. How much is painting?">
 <button class="btn btn-primary" id="chatSend" type="button" style="margin-top:10px;width:100%">Send</button>
-<p class="note"><a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo." target="_blank" rel="noopener">Talk to Iyanu on WhatsApp →</a></p>
+<p class="note"><a data-wa-context="current" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Fix%20%26%20Flourish%20demo." target="_blank" rel="noopener">Talk to Iyanu (demo builder) on WhatsApp →</a></p>
 </div>
 
 <script>
 var SERVICES=[
-{name:"Handyperson visit",cat:"repair",icon:"🛠️",price:65,desc:"Bundle the small list: shelves, hooks, sealant, adjustments.",inc:"Up to 2 hours, fixings check, tidy finish"},
-{name:"Plumbing repairs",cat:"repair",icon:"🚰",price:85,desc:"Leaky taps, running cisterns, waste and seal renewals.",inc:"Diagnosis, standard parts guidance, leak test"},
-{name:"Bathroom repair & reseal",cat:"repair",icon:"🛁",price:120,desc:"Resealing, grout refresh, fittings and small repairs.",inc:"Old sealant removal, mould treatment note, reseal"},
-{name:"Kitchen refresh",cat:"refresh",icon:"🍳",price:450,desc:"Door/drawer refresh, handles, worktop and splashback tidy.",inc:"Scope visit, sample finishes, staged plan"},
-{name:"Painting & decorating",cat:"refresh",icon:"🎨",price:240,desc:"Room refresh with prep, filling and clean edges.",inc:"Prep, two-coat guide, protection and tidy-up"},
-{name:"Carpentry & doors",cat:"repair",icon:"🚪",price:95,desc:"Sticking doors, locks, skirting and made-to-measure shelves.",inc:"Measure, adjust/fit, finish check"},
-{name:"Flooring refresh",cat:"refresh",icon:"🪵",price:320,desc:"Laminate/vinyl refresh for kitchens, halls and bedrooms.",inc:"Measure, underlay guidance, trim finish"},
-{name:"Garden & exterior tidy",cat:"exterior",icon:"🌿",price:110,desc:"Paths, fences, gutters note, pressure-wash ready areas.",inc:"Clear, cut back, waste-bagging guidance"},
-{name:"Seasonal home care visit",cat:"care",icon:"🏡",price:75,desc:"Checklist visit before winter or spring: seals, gutters, alarms note.",inc:"Checklist, photo notes, priority job list"}];
-var grid=document.getElementById('serviceGrid'),search=document.getElementById('serviceSearch'),activeFilter='all';
+{name:"Handyperson visit",cat:"repair",badge:"H",price:65,urgency:"Planning ahead",desc:"Bundle the small list: shelves, hooks, sealant, adjustments.",inc:"Up to 2 hours, fixings check, tidy finish"},
+{name:"Plumbing repairs",cat:"repair",badge:"P",price:85,urgency:"This week",desc:"Leaky taps, running cisterns, waste and seal renewals. Gas/major work: qualified/registered specialist only — no certification claimed in this demo.",inc:"Diagnosis, standard parts guidance, leak test"},
+{name:"Bathroom repair & reseal",cat:"repair",badge:"B",price:120,urgency:"This week",desc:"Resealing, grout refresh, fittings and small repairs.",inc:"Old sealant removal, mould treatment note, reseal"},
+{name:"Kitchen refresh",cat:"refresh",badge:"K",price:450,urgency:"Planning ahead",desc:"Door/drawer refresh, handles, worktop and splashback tidy.",inc:"Scope visit, sample finishes, staged plan"},
+{name:"Painting & decorating",cat:"refresh",badge:"D",price:240,urgency:"Planning ahead",desc:"Room refresh with prep, filling and clean edges.",inc:"Prep, two-coat guide, protection and tidy-up"},
+{name:"Carpentry & doors",cat:"repair",badge:"C",price:95,urgency:"Planning ahead",desc:"Sticking doors, locks, skirting and made-to-measure shelves.",inc:"Measure, adjust/fit, finish check"},
+{name:"Flooring refresh",cat:"refresh",badge:"F",price:320,urgency:"Planning ahead",desc:"Laminate/vinyl refresh for kitchens, halls and bedrooms.",inc:"Measure, underlay guidance, trim finish"},
+{name:"Garden & exterior tidy",cat:"exterior",badge:"G",price:110,urgency:"Planning ahead",desc:"Paths, fences, gutters note, pressure-wash ready areas.",inc:"Clear, cut back, waste-bagging guidance"},
+{name:"Seasonal home care visit",cat:"care",badge:"S",price:75,urgency:"Planning ahead",desc:"Checklist visit before winter or spring: seals, gutters, alarms note.",inc:"Checklist, photo notes, priority job list"}];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function money(n){return '£'+Math.round(n).toLocaleString('en-GB')}
+var WA_NUMBER='2347040542213';
+var lastEstimate=null,selectedPlan=null,selectedSlot=null,lastAreaEcho='';
+var grid=$('serviceGrid'),search=$('serviceSearch'),activeFilter='all';
+var calcService=$('calcService'),qService=$('qService'),qUrgency=$('qUrgency');
+function serviceByName(name){return SERVICES.filter(function(s){return s.name===name})[0]||null}
+function waHref(text){return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text)}
+function currentContextText(){
+ var parts=['Hi Iyanu, I found you through the Fix & Flourish demo.'];
+ if(selectedPlan)parts.push('I am asking about the '+selectedPlan.name+' demo plan ('+selectedPlan.price+', GBP sample).');
+ else if(qService.value)parts.push('Service I picked: '+qService.value+' (urgency: '+qUrgency.value+').');
+ if(lastEstimate)parts.push('Calculator indicative demo range for '+lastEstimate.service+': '+money(lastEstimate.low)+' – '+money(lastEstimate.high)+' (not a fixed quote).');
+ if(lastAreaEcho)parts.push('Area I checked: '+lastAreaEcho+'.');
+ parts.push('I want a website like this / to talk to Iyanu (demo builder).');
+ return parts.join(' ');
+}
+function updateWaLinks(){
+ document.querySelectorAll('a[data-wa-context]').forEach(function(a){
+  var ctx=a.getAttribute('data-wa-context'),text;
+  if(ctx==='current')text=currentContextText();
+  else if(ctx==='generic')text='Hi Iyanu, I found you through the Fix & Flourish demo. I want a website like this.';
+  else if(ctx.indexOf('service:')===0){var s=serviceByName(ctx.slice(8));text='Hi Iyanu, I found you through the Fix & Flourish demo. Service I picked: '+ctx.slice(8)+(s?' (sample from '+money(s.price)+', GBP demo)':'')+'. I want a website like this.';}
+  else if(ctx.indexOf('plan:')===0)text='Hi Iyanu, I found you through the Fix & Flourish demo. I am asking about the '+ctx.slice(5)+' demo plan. I want a website like this.';
+  else text=currentContextText();
+  a.href=waHref(text);
+ });
+}
+function updateQuoteChip(){
+ var chip=$('quoteChip');if(!chip)return;
+ var bits=[];
+ if(selectedPlan)bits.push('<strong>Plan enquiry:</strong> '+esc(selectedPlan.name)+' ('+esc(selectedPlan.price)+', GBP demo)');
+ bits.push('<strong>Selected:</strong> '+esc(qService.value||'Choose a service')+' · '+esc(qUrgency.value));
+ if(lastEstimate&&lastEstimate.service===qService.value)
+  bits.push('<strong>Calculator range carried over:</strong> '+money(lastEstimate.low)+' – '+money(lastEstimate.high)+' indicative demo range for '+esc(lastEstimate.service)+' ('+esc(lastEstimate.sizeLabel)+', '+esc(lastEstimate.urgencyLabel)+') — never a fixed quote.');
+ else if(lastEstimate)
+  bits.push('Calculator range on file for '+esc(lastEstimate.service)+': '+money(lastEstimate.low)+' – '+money(lastEstimate.high)+' (recalculate or quote that job to carry it into this summary).');
+ if(selectedSlot)bits.push('<strong>Demo slot picked:</strong> '+esc(selectedSlot));
+ chip.innerHTML=bits.join('<br>');
+}
+var step=1,labels=['Service & urgency','Postcode/area & property','Job details','Contact & consent'];
+function showStep(focusHeading){
+ document.querySelectorAll('.qstep').forEach(function(el){el.classList.toggle('active',+el.getAttribute('data-step')===step)});
+ $('progressBar').style.width=(step*25)+'%';
+ $('stepLabel').textContent='Step '+step+' of 4 — '+labels[step-1];
+ $('backBtn').hidden=step===1;
+ $('nextBtn').textContent=step===4?'Create my quote summary ✓':'Continue →';
+ $('quoteError').textContent='';
+ updateQuoteChip();
+ if(focusHeading){try{$('stepLabel').focus({preventScroll:true})}catch(e){$('stepLabel').focus()}}
+}
+function scrollToQuote(){
+ var q=$('quote');
+ if(q&&q.scrollIntoView){try{q.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){q.scrollIntoView()}}
+}
+function preselectQuote(serviceName,urgency,opts){
+ opts=opts||{};
+ var s=serviceByName(serviceName);
+ if(s)qService.value=s.name;
+ qUrgency.value=urgency||(s?s.urgency:'Planning ahead');
+ if(opts.plan)selectedPlan=opts.plan;else if(opts.clearPlan)selectedPlan=null;
+ if(opts.detailsNote){
+  var d=$('qDetails');
+  if(d.value.indexOf(opts.detailsNote)===-1)d.value=(opts.detailsNote+(d.value?'\n'+d.value:''));
+ }
+ if(opts.postcode)$('qPostcode').value=opts.postcode;
+ step=1;
+ $('quoteSuccess').hidden=true;
+ showStep(false);
+ updateWaLinks();
+ scrollToQuote();
+ try{$('stepLabel').focus({preventScroll:true})}catch(e){$('stepLabel').focus()}
+}
 function renderServices(){
  var q=search.value.trim().toLowerCase(),shown=0;grid.innerHTML='';
  SERVICES.forEach(function(s){
   if(activeFilter!=='all'&&s.cat!==activeFilter)return;
   if(q&&(s.name+' '+s.desc+' '+s.inc).toLowerCase().indexOf(q)===-1)return;
   shown++;var d=document.createElement('article');d.className='card';
-  d.innerHTML='<div class="icon" aria-hidden="true">'+s.icon+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p><p><strong>Includes:</strong> '+s.inc+'</p><p class="price">Sample from '+money(s.price)+'</p><a class="btn btn-ghost" href="#quote" data-service="'+s.name+'">Quote this job</a>';
+  d.innerHTML='<div class="service-badge" aria-hidden="true">'+esc(s.badge)+'</div><h3>'+esc(s.name)+'</h3><p>'+esc(s.desc)+'</p><p><strong>Includes:</strong> '+esc(s.inc)+'</p>'+
+  '<p class="price">Sample from '+money(s.price)+' (GBP, demo)</p>'+
+  '<p class="note">Assumptions slot: VAT, materials, call-out and parking/access terms stated here on a live site. Indicative only — never a fixed quote.</p>'+
+  '<div class="cta-row"><button class="btn btn-ghost" type="button" data-quote-service="'+esc(s.name)+'" data-quote-urgency="'+esc(s.urgency)+'">Quote this job</button>'+
+  '<a class="btn btn-ghost" data-wa-context="service:'+esc(s.name)+'" target="_blank" rel="noopener" href="'+esc(waHref('Hi Iyanu, I found you through the Fix & Flourish demo. Service I picked: '+s.name))+'">WhatsApp Iyanu about this service</a></div>';
   grid.appendChild(d);});
- document.getElementById('serviceCount').textContent=shown+' demo service'+(shown===1?'':'s')+' shown';
- document.getElementById('noServices').hidden=shown!==0;
- grid.querySelectorAll('[data-service]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('qService').value=a.getAttribute('data-service');});});
+ $('serviceCount').textContent=shown+' demo service'+(shown===1?'':'s')+' shown';
+ $('noServices').hidden=shown!==0;
+ updateWaLinks();
 }
+SERVICES.forEach(function(s){calcService.add(new Option(s.name+' — sample from '+money(s.price),s.name));qService.add(new Option(s.name,s.name));});
+renderServices();
 search.addEventListener('input',renderServices);
 document.querySelectorAll('.filter-btn').forEach(function(b){b.addEventListener('click',function(){
  activeFilter=b.getAttribute('data-filter');
  document.querySelectorAll('.filter-btn').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
  renderServices();});});
-var calcService=document.getElementById('calcService'),qService=document.getElementById('qService');
-SERVICES.forEach(function(s){calcService.add(new Option(s.name+' — sample from '+money(s.price),s.name));qService.add(new Option(s.name,s.name));});
-renderServices();
-document.getElementById('checkArea').addEventListener('click',function(){
- var v=document.getElementById('postcode').value.trim().toLowerCase(),r=document.getElementById('areaResult');
- if(!v){r.textContent='Please enter a postcode or area name first.';return;}
- var covered=['bs1','bs2','bs3','bs4','bs5','bs6','bs7','bs8','bs9','clifton','redland','bedminster','southville','bishopston','horfield'];
- var hit=covered.some(function(a){return v.indexOf(a)>-1});
- r.innerHTML=hit?'✅ <strong>Demo covered:</strong> “'+v+'” matches a placeholder area. A live checker would confirm against the real service map. <a href="#quote">Request a quote</a>.'
- :'📍 <strong>Not in the demo list:</strong> “'+v+'” is outside the placeholder areas. A live site would offer a waitlist or nearest-area note — never a false promise.';
+qService.addEventListener('change',function(){updateQuoteChip();updateWaLinks()});
+qUrgency.addEventListener('change',function(){updateQuoteChip();updateWaLinks()});
+document.addEventListener('click',function(e){
+ var t=e.target;
+ var qb=t.closest?t.closest('[data-quote-service]'):null;
+ if(qb){preselectQuote(qb.getAttribute('data-quote-service'),qb.getAttribute('data-quote-urgency'),{clearPlan:true});return}
+ var pb=t.closest?t.closest('[data-plan-quote]'):null;
+ if(pb){var plan={name:pb.getAttribute('data-plan-quote'),price:pb.getAttribute('data-plan-price')};
+  preselectQuote('Seasonal home care visit','Planning ahead',{plan:plan,detailsNote:'Plan enquiry: '+plan.name+' ('+plan.price+', GBP demo sample).'});return}
+ var wb=t.closest?t.closest('[data-waitlist-area]'):null;
+ if(wb){var area=wb.getAttribute('data-waitlist-area');
+  preselectQuote(qService.value,qUrgency.value,{postcode:area,detailsNote:'Waitlist / referral request for area '+area+' (outside demo coverage).'});return}
 });
-document.getElementById('calcBtn').addEventListener('click',function(){
- var s=SERVICES.filter(function(x){return x.name===calcService.value})[0];
- var size=parseFloat(document.getElementById('calcSize').value),urg=parseFloat(document.getElementById('calcUrgency').value);
+function normalizeArea(raw){
+ var trimmed=raw.trim();
+ var compact=trimmed.replace(/\s+/g,'').toUpperCase();
+ var m=compact.match(/^([A-Z]{1,2}\d{1,2}[A-Z]?)(\d[A-Z]{2})?$/);
+ if(m&&/\d/.test(compact)){
+  var outward=m[1].replace(/^([A-Z]{1,2}\d+)[A-Z]$/,'$1');
+  return {echo:m[2]?(outward+' '+m[2]):outward,outward:outward,isPostcode:true};
+ }
+ var name=trimmed.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase()});
+ return {echo:name,outward:'',isPostcode:false,nameKey:trimmed.toLowerCase()};
+}
+$('checkArea').addEventListener('click',function(){
+ var raw=$('postcode').value,r=$('areaResult');
+ if(!raw.trim()){r.textContent='Please enter a postcode or area name first.';$('postcode').focus();return}
+ var n=normalizeArea(raw);lastAreaEcho=n.echo;
+ var coveredCodes=['BS1','BS2','BS3','BS4','BS5','BS6','BS7','BS8','BS9'];
+ var coveredNames=['clifton','redland','bedminster','southville','bishopston','horfield'];
+ var hit=n.isPostcode?coveredCodes.indexOf(n.outward)>-1:coveredNames.some(function(a){return n.nameKey.indexOf(a)>-1});
+ if(hit){
+  r.innerHTML='<strong>Demo covered:</strong> “'+esc(n.echo)+'” matches a placeholder area. A live checker would confirm against the real service map, travel and parking notes. '+
+  '<button class="btn btn-green" type="button" data-quote-service="'+esc(qService.value)+'" data-quote-urgency="'+esc(qUrgency.value)+'">Quote this job in '+esc(n.echo)+'</button>';
+ }else{
+  var wa=waHref('Hi Iyanu, I found you through the Fix & Flourish demo. Area I checked: '+n.echo+' — it is outside the demo coverage. Please add me to the waitlist / suggest a referral path.');
+  r.innerHTML='<strong>Not in the demo list:</strong> “'+esc(n.echo)+'” is outside the placeholder areas — never a false promise. '+
+  '<span>Waitlist / referral path:</span> <button class="btn btn-green" type="button" data-waitlist-area="'+esc(n.echo)+'">Join the demo waitlist for '+esc(n.echo)+'</button> '+
+  '<a class="btn btn-ghost" target="_blank" rel="noopener" href="'+esc(wa)+'">WhatsApp Iyanu about '+esc(n.echo)+'</a>'+
+  '<br><span class="note">Referral slot: a live business names trusted partners it genuinely refers uncovered areas to, or keeps a consent-based waitlist and messages you if coverage expands.</span>';
+ }
+ updateWaLinks();
+});
+$('postcode').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('checkArea').click()}});
+$('calcBtn').addEventListener('click',function(){
+ var s=serviceByName(calcService.value),err=$('calcError');
+ if(!s){err.textContent='Please choose a service first.';calcService.setAttribute('aria-invalid','true');calcService.focus();return}
+ err.textContent='';calcService.removeAttribute('aria-invalid');
+ var sizeSel=$('calcSize'),urgSel=$('calcUrgency');
+ var size=parseFloat(sizeSel.value),urg=parseFloat(urgSel.value);
  var low=s.price*size*urg,high=low*1.6;
- document.getElementById('calcResult').innerHTML='<strong>Indicative demo range for '+s.name+': '+money(low)+' – '+money(high)+'</strong><br>Indicative only — never a fixed quote. Final price is confirmed after scope, access, materials and condition are checked. <a href="#quote">Request a proper quote</a>.';
+ var urgencyQuote=urg>=1.35?'Urgent — problem getting worse':(urg>=1.15?'This week':'Planning ahead');
+ lastEstimate={service:s.name,low:low,high:high,sizeLabel:sizeSel.options[sizeSel.selectedIndex].text,urgencyLabel:urgSel.options[urgSel.selectedIndex].text};
+ var wa=waHref('Hi Iyanu, I found you through the Fix & Flourish demo. Calculator indicative demo range for '+s.name+': '+money(low)+' – '+money(high)+' (not a fixed quote). I want a website like this.');
+ $('calcResult').innerHTML='<strong>Indicative demo range for '+esc(s.name)+': '+money(low)+' – '+money(high)+' (GBP)</strong><br>'+
+ 'Indicative only — never a fixed quote. Assumptions: VAT, materials, call-out and parking/access are confirmed on a live site before booking; final price follows scope, access, materials and condition checks. This range is carried into your quote summary.<br>'+
+ '<button class="btn btn-primary" type="button" data-quote-service="'+esc(s.name)+'" data-quote-urgency="'+esc(urgencyQuote)+'">Quote this job</button> '+
+ '<a class="btn btn-ghost" target="_blank" rel="noopener" href="'+esc(wa)+'">WhatsApp Iyanu with this range</a>';
+ updateQuoteChip();updateWaLinks();
+ try{$('calcResult').focus({preventScroll:true})}catch(e){$('calcResult').focus()}
 });
-var step=1,labels=['Service & urgency','Postcode/area & property','Job details','Contact & consent'];
-function showStep(){document.querySelectorAll('.qstep').forEach(function(el){el.classList.toggle('active',+el.getAttribute('data-step')===step)});
- document.getElementById('progressBar').style.width=(step*25)+'%';
- document.getElementById('stepLabel').textContent='Step '+step+' of 4 — '+labels[step-1];
- document.getElementById('backBtn').hidden=step===1;
- document.getElementById('nextBtn').textContent=step===4?'Create my quote summary ✓':'Continue →';
- document.getElementById('quoteError').textContent='';}
-function validStep(){var e=document.getElementById('quoteError');
- if(step===1&&!qService.value){e.textContent='Please choose a service.';return false}
- if(step===2&&!document.getElementById('qPostcode').value.trim()){e.textContent='Please add your postcode or area.';return false}
- if(step===3&&document.getElementById('qDetails').value.trim().length<8){e.textContent='Please describe the job in a little more detail.';return false}
- if(step===4){if(!document.getElementById('qName').value.trim()){e.textContent='Please add your name.';return false}
-  if(document.getElementById('qContact').value.trim().length<5){e.textContent='Please add a phone number or email.';return false}
-  if(!document.getElementById('qConsent').checked){e.textContent='Please tick consent so we can reply to this enquiry.';return false}}
- return true}
-document.getElementById('backBtn').addEventListener('click',function(){if(step>1){step--;showStep()}});
-document.getElementById('nextBtn').addEventListener('click',function(){
- if(document.getElementById('qHoneypot').value){document.getElementById('quoteError').textContent='Submission blocked.';return}
+function fieldError(id,msg){var f=$(id);$('quoteError').textContent=msg;if(f){f.setAttribute('aria-invalid','true');f.focus()}return false}
+function clearInvalid(){['qService','qPostcode','qDetails','qName','qContact','qConsent'].forEach(function(id){var f=$(id);if(f)f.removeAttribute('aria-invalid')})}
+function validStep(){
+ clearInvalid();
+ if(step===1&&!qService.value)return fieldError('qService','Please choose a service.');
+ if(step===2&&!$('qPostcode').value.trim())return fieldError('qPostcode','Please add your postcode or area.');
+ if(step===3&&$('qDetails').value.trim().length<8)return fieldError('qDetails','Please describe the job in a little more detail.');
+ if(step===4){
+  if(!$('qName').value.trim())return fieldError('qName','Please add your name.');
+  if($('qContact').value.trim().length<5)return fieldError('qContact','Please add a phone number or email.');
+  if(!$('qConsent').checked)return fieldError('qConsent','Please tick consent so we can reply to this enquiry.');
+ }
+ return true;
+}
+$('backBtn').addEventListener('click',function(){if(step>1){step--;showStep(true)}});
+$('quoteForm').addEventListener('submit',function(e){e.preventDefault();$('nextBtn').click()});
+$('nextBtn').addEventListener('click',function(){
+ if($('qHoneypot').value){$('quoteError').textContent='Submission blocked.';return}
  if(!validStep())return;
- if(step<4){step++;showStep();return}
+ if(step<4){step++;showStep(true);return}
  var ref='FF-DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();
- var summary='Fix & Flourish DEMO quote request '+ref+'\nService: '+qService.value+'\nUrgency: '+document.getElementById('qUrgency').value+'\nArea: '+document.getElementById('qPostcode').value+'\nProperty: '+document.getElementById('qProperty').value+'\nDetails: '+document.getElementById('qDetails').value+'\nPhoto note: '+(document.getElementById('qPhoto').value||'None')+'\nName: '+document.getElementById('qName').value+'\nContact: '+document.getElementById('qContact').value;
- var box=document.getElementById('quoteSuccess');box.hidden=false;
- box.innerHTML='<strong>✓ Summary ready — reference '+ref+'</strong><br>Nothing has been submitted or stored by this demo page. Send your summary to Iyanu to continue:<br><br>'+
- '<a class="btn btn-green" target="_blank" rel="noopener" href="https://wa.me/2347040542213?text='+encodeURIComponent('Hi Iyanu, I found you through the Fix & Flourish demo.\n'+summary)+'">Send via WhatsApp</a> '+
+ var areaNorm=normalizeArea($('qPostcode').value);
+ var lines=['Fix & Flourish DEMO quote request '+ref,
+  'Service: '+qService.value,
+  'Urgency: '+qUrgency.value];
+ if(selectedPlan)lines.push('Plan enquiry: '+selectedPlan.name+' ('+selectedPlan.price+', GBP demo sample)');
+ if(lastEstimate&&lastEstimate.service===qService.value)lines.push('Calculator indicative demo range: '+money(lastEstimate.low)+' – '+money(lastEstimate.high)+' GBP (not a fixed quote)');
+ if(selectedSlot)lines.push('Demo slot picked: '+selectedSlot);
+ lines.push('Area: '+areaNorm.echo);
+ lines.push('Property: '+$('qProperty').value);
+ lines.push('Details: '+$('qDetails').value);
+ lines.push('Photo note: '+($('qPhoto').value||'None'));
+ lines.push('Name: '+$('qName').value);
+ lines.push('Contact: '+$('qContact').value);
+ var summary=lines.join('\n');
+ var box=$('quoteSuccess');box.hidden=false;
+ box.innerHTML='<strong>Summary ready — reference '+esc(ref)+'</strong><br>Nothing has been submitted or stored by this demo page. Send your summary to Iyanu (demo builder) to continue:<br><br>'+
+ '<a class="btn btn-green" target="_blank" rel="noopener" href="'+esc(waHref('Hi Iyanu, I found you through the Fix & Flourish demo.\n'+summary))+'">Send via WhatsApp</a> '+
  '<a class="btn btn-ghost" href="mailto:iyanudaviddigitalrevenues@gmail.com?subject='+encodeURIComponent('Fix & Flourish demo quote '+ref)+'&body='+encodeURIComponent(summary)+'">Send via email</a>'+
- '<pre style="white-space:pre-wrap;font-family:Arial,sans-serif">'+summary.replace(/</g,'&lt;')+'</pre>';
- box.scrollIntoView?.({behavior:'smooth',block:'nearest'});});
-showStep();
-var chatPanel=document.getElementById('chatPanel'),chatLog=document.getElementById('chatLog');
-document.getElementById('chatBtn').addEventListener('click',function(){var open=chatPanel.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false')});
+ '<pre style="white-space:pre-wrap;font-family:Arial,sans-serif">'+esc(summary)+'</pre>';
+ updateWaLinks();
+ if(box.scrollIntoView){try{box.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){box.scrollIntoView()}}
+ try{box.focus({preventScroll:true})}catch(e){box.focus()}
+});
+showStep(false);updateWaLinks();
+/* Demo-safe upgrade module mocks */
+document.querySelectorAll('.slot-btn').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.slot-btn').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+ selectedSlot=b.getAttribute('data-slot');
+ $('slotStatus').textContent='Demo slot selected: '+selectedSlot+'. Nothing is booked — a live picker confirms against the real diary.';
+ updateQuoteChip();
+});});
+var pipeStages=['New','Quoted','Booked','Done / review'],pipeIndex=0;
+$('pipeMove').addEventListener('click',function(){
+ pipeIndex=(pipeIndex+1)%pipeStages.length;
+ var col=document.querySelector('[data-pipe="'+pipeStages[pipeIndex]+'"]');
+ if(col)col.appendChild($('pipeCard'));
+ $('pipeStatus').textContent='Sample enquiry is in: '+pipeStages[pipeIndex]+'.';
+});
+$('missedCallMock').addEventListener('click',function(){
+ var open=$('missedCallText').hidden;
+ $('missedCallText').hidden=!open;
+ this.setAttribute('aria-pressed',open?'true':'false');
+});
+$('photoConsentMock').addEventListener('change',function(){
+ $('photoMockStatus').textContent=this.checked
+  ?'Mock consent noted. Upload stays disabled in this demo — no file is accepted, uploaded or stored. Share photos in the WhatsApp handoff.'
+  :'Upload disabled in demo — share photos in the WhatsApp handoff instead.';
+});
+/* Chat */
+var chatPanel=$('chatPanel'),chatLog=$('chatLog'),chatBtn=$('chatBtn');
+function setChat(open){
+ chatPanel.classList.toggle('open',open);
+ chatBtn.setAttribute('aria-expanded',open?'true':'false');
+ if(open)$('chatInput').focus();
+}
+chatBtn.addEventListener('click',function(){setChat(!chatPanel.classList.contains('open'))});
+$('chatClose').addEventListener('click',function(){setChat(false);chatBtn.focus()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&chatPanel.classList.contains('open')){setChat(false);chatBtn.focus()}});
 function chatReply(q){q=q.toLowerCase();
- if(/price|cost|much|£/.test(q))return 'Sample starting prices: handyperson from £65, painting a room from £240, kitchen refresh from £450. Try the indicative calculator for a range — it is never a fixed quote.';
- if(/area|cover|postcode|bristol|clifton/.test(q))return 'Demo areas around Bristol: Clifton, Redland, Bedminster, Southville, Bishopston and Horfield (placeholders). Use the area checker above the calculator.';
+ if(/gas|electric|structural|regulated|certif/.test(q))return 'Regulated work (gas, major electrical, structural) needs a qualified/registered specialist. This demo claims no certification — a live site states exactly what the real business is qualified to do.';
+ if(/price|cost|much|£|gbp|usd|\$/.test(q))return 'Demo service prices are GBP samples: handyperson from £65, painting a room from £240, kitchen refresh from £450. The website build is USD from $1,500, members save 30%. Try the indicative calculator — never a fixed quote.';
+ if(/area|cover|postcode|bristol|clifton|waitlist/.test(q))return 'Demo areas around Bristol: Clifton, Redland, Bedminster, Southville, Bishopston and Horfield (placeholders). Use the area checker — uncovered areas get a waitlist/referral path.';
  if(/quote|book|enquir/.test(q))return 'Use the 4-step quote flow on this page — you will get an FF-DEMO reference and a WhatsApp/email summary to send. Tap “Get a quote” in the sticky bar.';
  if(/demo|real|fictional/.test(q))return 'Yes, this is a fictional DEMO by Iyanu David Digital Revenue System. No real reviews, accreditations or guarantees are claimed.';
  if(/service|paint|plumb|garden|kitchen|bathroom|floor|door/.test(q))return 'Demo services: handyperson, plumbing repairs, bathroom reseal, kitchen refresh, painting, carpentry & doors, flooring, garden tidy and seasonal home care. Search the catalogue above.';
- return 'I can help with services, sample prices, demo areas and quotes. For anything else, message Iyanu on WhatsApp: +234 704 054 2213.'}
+ return 'I can help with services, sample prices, demo areas and quotes. For anything else, Talk to Iyanu (demo builder) on WhatsApp: +234 704 054 2213.'}
 function sendChat(text){if(!text.trim())return;
- chatLog.innerHTML+='<p><b>You:</b> '+text.replace(/</g,'&lt;')+'</p><p><b>Assistant:</b> '+chatReply(text)+'</p>';
- chatLog.scrollTop=chatLog.scrollHeight;document.getElementById('chatInput').value='';}
-document.getElementById('chatSend').addEventListener('click',function(){sendChat(document.getElementById('chatInput').value)});
-document.getElementById('chatInput').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat(this.value)});
+ chatLog.innerHTML+='<p><b>You:</b> '+esc(text)+'</p><p><b>Assistant:</b> '+esc(chatReply(text))+'</p>';
+ chatLog.scrollTop=chatLog.scrollHeight;$('chatInput').value='';}
+$('chatSend').addEventListener('click',function(){sendChat($('chatInput').value)});
+$('chatInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendChat(this.value)}});
 document.querySelectorAll('.quick button').forEach(function(b){b.addEventListener('click',function(){sendChat(b.getAttribute('data-q'))})});
+/* Keep chat from covering quote controls (mobile) or footer links */
+if('IntersectionObserver' in window){
+ var quoteObserver=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+   document.body.classList.toggle('chat-near-quote',en.isIntersecting);
+   if(en.isIntersecting&&window.innerWidth<=820&&chatPanel.classList.contains('open'))setChat(false);
+  });
+ },{rootMargin:'-10% 0px -10% 0px'});
+ quoteObserver.observe($('quote'));
+ var footerObserver=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+   document.body.classList.toggle('chat-near-footer',en.isIntersecting);
+   if(en.isIntersecting&&chatPanel.classList.contains('open'))setChat(false);
+  });
+ },{rootMargin:'0px 0px -5% 0px'});
+ footerObserver.observe($('siteFooter'));
+}
 </script></body></html>

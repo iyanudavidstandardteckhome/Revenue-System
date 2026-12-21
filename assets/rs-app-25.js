@@ -9388,3 +9388,53 @@ setInterval(function(){
  if(active>=40)fire();
 },1000);
 })();
+
+/* ---------- Homepage hero skyline parallax (Batch 36) ----------
+   Decorative only: gentle translateY per layer while the hero is in view.
+   Disabled for reduced motion, coarse pointers and narrow viewports. */
+(function(){"use strict";
+var svg=document.querySelector(".hero .hero-skyline");
+if(!svg||!svg.parentNode)return;
+var hero=svg.parentNode;
+var layers=[
+ {el:svg.querySelector(".rsky-far"),f:0.02},
+ {el:svg.querySelector(".rsky-mid"),f:0.045},
+ {el:svg.querySelector(".rsky-near"),f:0.07}
+].filter(function(l){return !!l.el;});
+if(!layers.length)return;
+var mqReduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+var mqCoarse=window.matchMedia("(pointer: coarse)");
+var ticking=false,active=false;
+function enabled(){
+ return !mqReduce.matches&&!mqCoarse.matches&&window.innerWidth>=768;
+}
+function clear(){
+ for(var i=0;i<layers.length;i++){
+  layers[i].el.style.transform="";
+  layers[i].el.style.willChange="";
+ }
+ active=false;
+}
+function update(){
+ ticking=false;
+ if(!enabled()){if(active)clear();return;}
+ var rect=hero.getBoundingClientRect();
+ if(rect.bottom<=0||rect.top>=window.innerHeight){if(active)clear();return;}
+ var y=Math.min(Math.max(window.scrollY||window.pageYOffset||0,0),400);
+ active=true;
+ for(var i=0;i<layers.length;i++){
+  layers[i].el.style.willChange="transform";
+  layers[i].el.style.transform="translateY("+(y*layers[i].f).toFixed(2)+"px)";
+ }
+}
+function queue(){
+ if(!ticking){ticking=true;window.requestAnimationFrame(update);}
+}
+window.addEventListener("scroll",queue,{passive:true});
+window.addEventListener("resize",queue,{passive:true});
+[mqReduce,mqCoarse].forEach(function(mq){
+ if(mq.addEventListener)mq.addEventListener("change",queue);
+ else if(mq.addListener)mq.addListener(queue);
+});
+update();
+})();
