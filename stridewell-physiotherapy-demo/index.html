@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StrideWell Physiotherapy — DEMO concept in Harrogate | Built by Iyanu David Digital Revenue System</title>
+<meta name="description" content="Fictional DEMO physiotherapy clinic website concept for Harrogate: condition finder, illustrative services and prices, multi-step booking enquiry, patient guide and follow-up system. Not a real clinic.">
+<meta property="og:title" content="StrideWell Physiotherapy — DEMO website concept">
+<meta property="og:description" content="A fictional clinic demo showing how assessment booking, patient guidance and follow-up can work together. Built by Iyanu David Digital Revenue System.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/thumbs/stridewell-physiotherapy.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2323463a'/%3E%3Cpath d='M14 42c10-18 22-24 36-24-4 16-14 27-30 29' fill='none' stroke='%23f2a65a' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#1e3a30;--sage:#5f8268;--sage2:#dce8d8;--sage3:#eef4e9;--cream:#fff8ee;--paper:#fffdf8;--coral:#c24a32;--coral2:#f07f5f;--peach:#fde3d3;--gold:#f2a65a;--muted:#52665c;--line:#d8e2d2;--radius:22px;--shadow:0 18px 45px rgba(30,58,48,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;padding-bottom:74px}
+a{color:var(--ink)}:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.7rem 1rem;z-index:99}.skip:focus{left:1rem;top:1rem}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.demo-banner{background:var(--ink);color:#fff;text-align:center;padding:.55rem 1rem;font-size:.92rem}.demo-banner strong{color:var(--gold);letter-spacing:.08em}
+header{position:sticky;top:0;z-index:40;background:rgba(255,248,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;padding:.8rem 0}.logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;font-weight:900;font-size:1.18rem;line-height:1.05}.logo small{display:block;font-size:.68rem;letter-spacing:.16em;color:var(--coral);font-weight:800}
+.mark{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.navlinks{display:flex;gap:1.1rem;margin-left:auto}.navlinks a{text-decoration:none;font-weight:650;font-size:.95rem}.navlinks a:hover{color:var(--coral)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:2px solid var(--ink);border-radius:999px;padding:.72rem 1.2rem;font-weight:800;text-decoration:none;cursor:pointer;font:inherit;min-height:48px;background:#fff;color:var(--ink);transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(30,58,48,.16)}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}.btn.dark{background:var(--ink);color:#fff}.btn.ghost{background:transparent}.btn.small{padding:.5rem .95rem;min-height:44px;font-size:.92rem}
+.hero{position:relative;overflow:hidden;background:radial-gradient(600px 380px at 88% 8%,#fde3d3 0,transparent 62%),radial-gradient(700px 460px at -5% 95%,#dce8d8 0,transparent 60%),var(--cream)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:3.6rem 0 3rem}
+.eyebrow{display:inline-flex;gap:.5rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sage)}
+h1{font-size:clamp(2.35rem,5.4vw,4.15rem);line-height:1.02;letter-spacing:-.03em;margin:1rem 0}h1 em{font-style:normal;color:var(--coral)}h2{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:.4rem 0 .8rem}h3{line-height:1.25}
+.lede{font-size:1.13rem;color:var(--muted);max-width:36rem}.cta-row{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.4rem 0}.micro{font-size:.9rem;color:var(--muted)}
+.hero-art{background:linear-gradient(150deg,#e7f0df,#fff3e2);border:1px solid var(--line);border-radius:34px;padding:1.2rem;box-shadow:var(--shadow);position:relative}
+.hero-art svg{width:100%;height:auto;display:block}
+.float-card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:.65rem .9rem;box-shadow:var(--shadow);font-size:.88rem;font-weight:750}.fc1{left:-14px;top:26px}.fc2{right:-8px;bottom:34px}.float-card span{display:block;color:var(--muted);font-weight:600;font-size:.8rem}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:0 0 3.2rem}
+.route{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;text-decoration:none;transition:.2s}.route:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--sage)}
+.route .icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:1.35rem;background:var(--sage3)}.route:nth-child(2) .icon{background:var(--peach)}.route:nth-child(3) .icon{background:#fdeed3}
+.route h3{margin:.7rem 0 .35rem}.route p{color:var(--muted);margin:.2rem 0}.route b{color:var(--coral)}
+section{padding:3.6rem 0}.alt{background:var(--sage3)}.white{background:var(--paper)}
+.kicker{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--coral)}
+.sub{color:var(--muted);max-width:44rem}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.2rem 0}.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1rem;font:inherit;font-weight:750;cursor:pointer;min-height:44px}.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cond-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.cond{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.05rem;text-align:left;font:inherit;cursor:pointer;transition:.2s;min-height:104px}.cond:hover{border-color:var(--sage);transform:translateY(-3px)}.cond[aria-pressed="true"]{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral) inset}
+.cond strong{display:block;font-size:1.02rem}.cond span{color:var(--muted);font-size:.9rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;margin-top:1.2rem;box-shadow:var(--shadow)}
+.panel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}.panel h4{margin:.2rem 0 .35rem;color:var(--sage);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}.panel p{margin:.2rem 0;color:var(--muted)}
+.redflag{margin-top:1.2rem;background:#fff1ec;border:2px solid var(--coral2);border-radius:var(--radius);padding:1.25rem 1.5rem}.redflag h3{margin:.1rem 0 .4rem;color:#9c3520}.redflag p{margin:.3rem 0}
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;margin:1.3rem 0}.toolbar label{font-weight:750;display:block;margin-bottom:.3rem}
+input,select,textarea{font:inherit;padding:.72rem .9rem;border:2px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--sage);outline:3px solid var(--sage2)}
+.searchbox{flex:1;min-width:220px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .tag{align-self:flex-start;background:var(--sage3);color:var(--ink);border-radius:999px;padding:.18rem .7rem;font-size:.78rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase}
+.card h3{margin:.75rem 0 .35rem}.card p{color:var(--muted);flex:1}.price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:.8rem;margin:.6rem 0 1rem}.price b{font-size:1.35rem}.price span{color:var(--muted);font-size:.9rem}
+.note{font-size:.92rem;color:var(--muted)}.empty{display:none;background:#fff;border:1px dashed var(--sage);border-radius:var(--radius);padding:1.4rem;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}.step-card{background:#fff;border-radius:var(--radius);padding:1.4rem;border:1px solid var(--line)}.step-card .num{width:44px;height:44px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.15rem}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}.member{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;text-align:center}
+.avatar{width:84px;height:84px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:900;color:#fff;background:linear-gradient(140deg,var(--sage),var(--ink))}.member:nth-child(2) .avatar{background:linear-gradient(140deg,var(--coral2),var(--coral))}.member:nth-child(3) .avatar{background:linear-gradient(140deg,var(--gold),var(--coral))}.member:nth-child(4) .avatar{background:linear-gradient(140deg,#7aa88b,#3d6b52)}
+.member p{color:var(--muted);font-size:.94rem}.demo-tag{display:inline-block;background:var(--peach);border-radius:999px;padding:.15rem .65rem;font-size:.75rem;font-weight:900;letter-spacing:.07em}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}.guide .card p{flex:none}
+.booking{background:linear-gradient(150deg,var(--ink),#2e5a48);color:#fff;border-radius:34px;padding:2.2rem;box-shadow:var(--shadow)}
+.booking .sub{color:#d7e6dc}.booking h2{color:#fff}
+.progress{height:10px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin:1.2rem 0 .5rem}.progress i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--gold),var(--coral2));border-radius:999px;transition:width .35s}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:900;font-size:1.2rem;margin-bottom:1rem;padding:0}
+.step{display:none}.step.active{display:block;animation:fade .3s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}.opt{display:flex;gap:.7rem;align-items:flex-start;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);border-radius:16px;padding:1rem;cursor:pointer}.opt:hover{border-color:var(--gold)}.opt input{width:auto;min-height:auto;margin-top:.3rem;accent-color:var(--coral)}.opt small{display:block;color:#d7e6dc}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}.slots .opt{justify-content:center;text-align:center}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.booking label{font-weight:750}.booking .field label{display:block;margin-bottom:.3rem}
+.check{display:flex;gap:.7rem;align-items:flex-start;margin-top:1rem;font-weight:600}.check input{width:auto;min-height:auto;margin-top:.35rem;accent-color:var(--coral)}
+.booknav{display:flex;justify-content:space-between;gap:1rem;margin-top:1.6rem;flex-wrap:wrap}
+.error{display:none;background:#fff1ec;color:#8c2f1a;border-radius:14px;padding:.85rem 1rem;margin-top:1rem;font-weight:700}.error.show{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.confirm{background:#fff;color:var(--ink);border-radius:var(--radius);padding:1.6rem}.confirm .ref{font-size:1.5rem;font-weight:950;letter-spacing:.04em;color:var(--coral)}
+.pipeline{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:1.4rem 0}.pipe{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;font-weight:800}.arrow{color:var(--coral);font-weight:900}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem}.two .card p{flex:none}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.25rem;margin-bottom:.7rem}summary{font-weight:850;cursor:pointer;min-height:32px}details p{color:var(--muted)}
+.offer{background:linear-gradient(140deg,#fff3e2,var(--peach));border:2px solid var(--gold);border-radius:34px;padding:2.2rem;display:grid;grid-template-columns:1.25fr .75fr;gap:2rem;align-items:center}
+.offer .big{font-size:2.4rem;font-weight:950;line-height:1}.offer .big span{font-size:1rem;color:var(--muted);font-weight:700}
+footer{background:var(--ink);color:#e6efe8;padding:3rem 0 2rem}footer a{color:var(--gold)}.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem}footer h3{color:#fff}
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1.25fr 1fr;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(30,58,48,.12)}
+.stickybar a{text-align:center;padding:.85rem .4rem;font-weight:900;text-decoration:none;min-height:56px}.stickybar a.mid{background:var(--coral);color:#fff}
+.chatbtn{position:fixed;right:18px;bottom:88px;z-index:60;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:.85rem 1.2rem;font:inherit;font-weight:900;cursor:pointer;box-shadow:var(--shadow);min-height:52px}
+.chat{position:fixed;right:18px;bottom:152px;z-index:60;width:min(370px,calc(100vw - 36px));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(30,58,48,.28);overflow:hidden;display:none}.chat.open{display:block}
+.chat-head{background:var(--ink);color:#fff;padding:1rem 1.2rem}.chat-head b{display:block}.chat-head span{font-size:.85rem;color:#cfe0d4}
+.chat-log{height:260px;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:var(--sage3)}
+.msg{max-width:88%;padding:.65rem .85rem;border-radius:16px;font-size:.93rem}.msg.bot{background:#fff;align-self:flex-start}.msg.me{background:var(--ink);color:#fff;align-self:flex-end}
+.quick{display:flex;flex-wrap:wrap;gap:.45rem;padding:.7rem 1rem 0}.quick button{border:1px solid var(--sage);background:#fff;border-radius:999px;padding:.4rem .8rem;font:inherit;font-size:.85rem;font-weight:750;cursor:pointer;min-height:40px}
+.chat-form{display:flex;gap:.5rem;padding:.8rem 1rem 1rem}.chat-form input{flex:1}
+@media(max-width:920px){.navlinks{display:none}.hero-grid,.offer{grid-template-columns:1fr}.routes,.cards,.steps,.guide,.panel-grid{grid-template-columns:1fr 1fr}.cond-grid,.team{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){body{padding-bottom:66px}.routes,.cards,.steps,.guide,.panel-grid,.two,.formgrid,.opts{grid-template-columns:1fr}.cond-grid,.team{grid-template-columns:1fr 1fr}.slots{grid-template-columns:1fr 1fr}.booking,.offer{padding:1.4rem}.float-card{display:none}.foot{grid-template-columns:1fr}.hero-grid{padding-top:2.2rem}section{padding:2.6rem 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="demo-banner"><strong>DEMO</strong> — StrideWell Physiotherapy is a fictional clinic concept. No real appointments, patients or clinicians. Built by Iyanu David Digital Revenue System.</div>
+<header><div class="wrap nav">
+<a class="logo" href="#top" aria-label="StrideWell Physiotherapy demo home"><span class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M10 44c10-20 24-28 42-28-4 18-16 30-34 32" fill="none" stroke="#f2a65a" stroke-width="7" stroke-linecap="round"/></svg></span><span>StrideWell<small>PHYSIOTHERAPY · DEMO</small></span></a>
+<nav class="navlinks" aria-label="Main">
+<a href="#conditions">Conditions</a><a href="#services">Services &amp; prices</a><a href="#team">Team</a><a href="#guide">Patient guide</a><a href="#faq">FAQ</a>
+</nav>
+<a class="btn primary small" href="#book">Book an assessment</a>
+</div></header>
+
+<main id="main">
+<div class="hero" id="top"><div class="wrap">
+<div class="hero-grid">
+<div>
+<span class="eyebrow">● Physiotherapy &amp; rehab · Harrogate (demo town)</span>
+<h1>In pain, recovering, or <em>returning to sport?</em> Start with a clear assessment.</h1>
+<p class="lede">StrideWell is a fictional demo clinic showing how a real physiotherapy practice can help visitors understand their options, see illustrative prices, and book an initial assessment in a few calm steps — without hype or promises no clinician should make.</p>
+<div class="cta-row">
+<a class="btn primary" href="#book">Book an assessment →</a>
+<a class="btn" href="tel:+2347040542213">Call the demo builder</a>
+<a class="btn ghost" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20StrideWell%20Physiotherapy%20DEMO%20and%20I%27d%20like%20a%20website%20like%20this." target="_blank" rel="noopener">WhatsApp Iyanu</a>
+</div>
+<p class="micro">Demo contact route: call/WhatsApp <strong>+234 704 054 2213</strong> or email <a href="mailto:iyanudaviddigitalrevenues@gmail.com">iyanudaviddigitalrevenues@gmail.com</a> — these reach the website builder, not a clinic. A live clinic would swap in its own verified number, address and hours.</p>
+</div>
+<div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 520 400" role="img" aria-label="Illustration of a person stretching along a rising path">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dce8d8"/><stop offset="1" stop-color="#fde3d3"/></linearGradient></defs>
+<rect width="520" height="400" rx="26" fill="url(#g1)"/>
+<circle cx="420" cy="78" r="46" fill="#f2a65a" opacity=".85"/>
+<path d="M-10 330 C120 300 180 210 300 200 S470 130 540 90 L540 410 L-10 410Z" fill="#5f8268" opacity=".28"/>
+<path d="M-10 360 C140 330 220 250 340 238 S480 175 540 150 L540 410 L-10 410Z" fill="#23463a" opacity=".9"/>
+<path d="M40 322 C150 292 215 222 318 208" fill="none" stroke="#f07f5f" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 18"/>
+<g stroke="#1e3a30" stroke-width="15" stroke-linecap="round" fill="none">
+<circle cx="252" cy="112" r="24" fill="#c24a32" stroke="none"/>
+<path d="M250 140 L238 205"/><path d="M246 158 L196 120"/><path d="M248 156 L306 128"/>
+<path d="M238 205 L196 262 L160 258"/><path d="M238 205 L292 248 L338 238"/>
+</g>
+<circle cx="118" cy="92" r="10" fill="#5f8268"/><circle cx="150" cy="66" r="6" fill="#c24a32"/><circle cx="92" cy="140" r="7" fill="#f2a65a"/>
+<path d="M70 210 q18-26 36 0 q18-26 36 0" fill="none" stroke="#5f8268" stroke-width="6" stroke-linecap="round"/>
+</svg>
+<div class="float-card fc1">Initial assessment<span>Listen · examine · plan together</span></div>
+<div class="float-card fc2">Rehab that fits real life<span>Exercises · review · progress checks</span></div>
+</div>
+</div>
+
+<div class="routes">
+<a class="route" href="#conditions"><span class="icon" aria-hidden="true">◎</span><h3>“Something hurts now”</h3><p>Find general information about common pain and injury areas, plus when to seek urgent help.</p><b>Explore conditions →</b></a>
+<a class="route" href="#services"><span class="icon" aria-hidden="true">↗</span><h3>“I’m recovering”</h3><p>After an injury or operation, structured rehab and regular review help you rebuild step by step.</p><b>See rehab services →</b></a>
+<a class="route" href="#book"><span class="icon" aria-hidden="true">⚑</span><h3>“I want to return to sport”</h3><p>Assessment, strength work and return-to-training planning matched to your sport and level.</p><b>Book an assessment →</b></a>
+</div>
+</div></div>
+
+<section id="conditions"><div class="wrap">
+<p class="kicker">Condition finder</p><h2>What are you dealing with?</h2>
+<p class="sub">General information only — this finder cannot diagnose you. A real clinic would replace these summaries with content its clinicians have approved for the conditions it genuinely treats.</p>
+<div class="chips" role="group" aria-label="Filter conditions">
+<button class="chip cond-filter" type="button" data-filter="all" aria-pressed="true">All areas</button>
+<button class="chip cond-filter" type="button" data-filter="pain" aria-pressed="false">Pain</button>
+<button class="chip cond-filter" type="button" data-filter="sport" aria-pressed="false">Sport &amp; running</button>
+<button class="chip cond-filter" type="button" data-filter="recovery" aria-pressed="false">Recovery</button>
+</div>
+<div class="cond-grid" id="condGrid"></div>
+<div class="panel" id="condPanel" aria-live="polite"></div>
+<div class="redflag" role="note">
+<h3>⚠ When to get urgent medical help (UK)</h3>
+<p>Call <strong>999</strong> or go to A&amp;E for emergencies such as chest pain, severe difficulty breathing, signs of stroke, major trauma, or sudden severe weakness. For urgent advice that is not an emergency, contact <strong>NHS 111</strong> (call 111 or use NHS 111 online) or your GP.</p>
+<p>Seek prompt medical advice for symptoms such as new bladder or bowel changes with back pain, numbness around the saddle area, fever with severe back pain, unexplained weight loss, a hot swollen joint, or pain after a significant fall. This demo guidance is general information, not medical advice for your situation.</p>
+</div>
+</div></section>
+
+<section id="services" class="alt"><div class="wrap">
+<p class="kicker">Services &amp; illustrative demo prices</p><h2>Clear services. Clear next step.</h2>
+<p class="sub">Prices and session lengths below are <strong>illustrative demo figures</strong> so visitors can see how transparent pricing would look. A live clinic publishes only its real, agreed prices. No outcome, timeline or number-of-sessions promise is made — that depends on assessment.</p>
+<div class="toolbar">
+<div class="searchbox"><label for="serviceSearch">Search services</label><input id="serviceSearch" type="search" placeholder="Try “running”, “post-op”, “Pilates”…" autocomplete="off"></div>
+<div><label for="serviceFilter">Category</label><select id="serviceFilter"><option value="all">All categories</option><option value="assessment">Assessment</option><option value="rehab">Rehab &amp; recovery</option><option value="sport">Sport &amp; performance</option><option value="classes">Classes &amp; maintenance</option></select></div>
+</div>
+<div class="cards" id="serviceCards">
+<article class="card service" data-cat="assessment" data-search="initial assessment first appointment pain injury diagnosis plan"><span class="tag">Assessment</span><h3>Initial Physiotherapy Assessment</h3><p>Your story, a physical examination, plain-English findings and a first plan agreed together. The starting point for most new problems.</p><div class="price"><b>£65</b><span>60 minutes · demo price</span></div><button class="btn primary small book-service" type="button" data-service="Initial Physiotherapy Assessment">Book this →</button></article>
+<article class="card service" data-cat="assessment" data-search="follow up review progress treatment session"><span class="tag">Assessment</span><h3>Follow-Up Treatment &amp; Review</h3><p>Review progress, progress your exercises, hands-on treatment where appropriate, and adjust the plan as things change.</p><div class="price"><b>£50</b><span>45 minutes · demo price</span></div><button class="btn primary small book-service" type="button" data-service="Follow-Up Treatment & Review">Book this →</button></article>
+<article class="card service" data-cat="sport" data-search="sports injury running return to sport performance screening"><span class="tag">Sport</span><h3>Sports Injury &amp; Return-to-Sport Assessment</h3><p>For runners and field/court athletes: injury history, strength and movement testing, and a staged return-to-training plan.</p><div class="price"><b>£75</b><span>60 minutes · demo price</span></div><button class="btn primary small book-service" type="button" data-service="Sports Injury & Return-to-Sport Assessment">Book this →</button></article>
+<article class="card service" data-cat="rehab" data-search="post operative post-op surgery knee hip shoulder rehab recovery"><span class="tag">Rehab</span><h3>Post-Operative Rehabilitation</h3><p>Structured rehab after surgery, paced to your surgeon’s guidance where provided, with milestones reviewed at each visit.</p><div class="price"><b>£55</b><span>45 minutes · demo price</span></div><button class="btn primary small book-service" type="button" data-service="Post-Operative Rehabilitation">Book this →</button></article>
+<article class="card service" data-cat="rehab" data-search="back neck pain spine manual therapy exercise"><span class="tag">Rehab</span><h3>Back &amp; Neck Pain Rehabilitation</h3><p>Assessment-led exercise, activity pacing and manual therapy where appropriate — explained honestly, without scare stories.</p><div class="price"><b>£50</b><span>45 minutes · demo price</span></div><button class="btn primary small book-service" type="button" data-service="Back & Neck Pain Rehabilitation">Book this →</button></article>
+<article class="card service" data-cat="sport" data-search="strength conditioning gym lifting performance programme"><span class="tag">Sport</span><h3>Strength &amp; Conditioning for Rehab</h3><p>Progressive gym-based strength work that bridges the gap between clinic exercises and full training or work demands.</p><div class="price"><b>£45</b><span>45 minutes · demo price</span></div><button class="btn primary small book-service" type="button" data-service="Strength & Conditioning for Rehab">Book this →</button></article>
+<article class="card service" data-cat="classes" data-search="clinical pilates class core group exercise"><span class="tag">Classes</span><h3>Clinical Pilates (small group)</h3><p>Physio-led small-group sessions focused on control, strength and confidence in movement. Assessment first for new patients.</p><div class="price"><b>£18</b><span>50 minutes · demo price</span></div><button class="btn primary small book-service" type="button" data-service="Clinical Pilates (small group)">Book this →</button></article>
+<article class="card service" data-cat="classes" data-search="maintenance check in review past patient prevention"><span class="tag">Classes</span><h3>Maintenance Check-In</h3><p>For past patients who want a periodic review of their programme, new niggles checked early, and goals reset.</p><div class="price"><b>£40</b><span>30 minutes · demo price</span></div><button class="btn primary small book-service" type="button" data-service="Maintenance Check-In">Book this →</button></article>
+<article class="card service" data-cat="assessment" data-search="online video telehealth remote consultation advice"><span class="tag">Assessment</span><h3>Online Video Consultation</h3><p>Advice, exercise review and planning by video where a hands-on examination is not needed. Suitability is checked first.</p><div class="price"><b>£45</b><span>40 minutes · demo price</span></div><button class="btn primary small book-service" type="button" data-service="Online Video Consultation">Book this →</button></article>
+</div>
+<div class="empty" id="serviceEmpty"><strong>No services match that search.</strong><br>Try a shorter word, or <button class="btn small" type="button" id="serviceReset">show all services</button></div>
+<p class="note" style="margin-top:1rem">Demo note: a live clinic would also state exactly what an initial assessment includes, its real cancellation terms, and whether it works with any insurers — only where that is verified.</p>
+</div></section>
+
+<section class="white"><div class="wrap">
+<p class="kicker">How it works</p><h2>From first click to a plan you understand</h2>
+<div class="steps">
+<div class="step-card"><span class="num">1</span><h3>Book an assessment</h3><p>Choose a service, a clinician role and a time that suits. No detailed medical history in a public web form — ever.</p></div>
+<div class="step-card"><span class="num">2</span><h3>Assessment &amp; honest plan</h3><p>Listen first, examine, explain findings in plain English, and agree realistic next steps and costs before treatment.</p></div>
+<div class="step-card"><span class="num">3</span><h3>Treatment, rehab &amp; review</h3><p>Progress is reviewed against your goals. Plans change as you change — and you always know what comes next.</p></div>
+</div>
+</div></section>
+
+<section id="team"><div class="wrap">
+<p class="kicker">Meet the team — demo roles only</p><h2>Trust is built on real people, not invented badges</h2>
+<p class="sub">These are <strong>labelled demo role cards</strong>, not real clinicians. No names, qualifications, registrations, insurer recognition, reviews or outcomes have been invented. A live clinic replaces each card with its verified practitioner photo, name, role, qualifications and registration details.</p>
+<div class="team">
+<article class="member"><div class="avatar" aria-hidden="true">LP</div><h3>Lead Physiotherapist</h3><span class="demo-tag">DEMO ROLE</span><p>Would show: verified qualifications, registration details, special interests and clinic days — supplied and checked by the clinic.</p></article>
+<article class="member"><div class="avatar" aria-hidden="true">SR</div><h3>Sports Rehab Physiotherapist</h3><span class="demo-tag">DEMO ROLE</span><p>Would show: sports covered, assessment approach and return-to-training experience — only where genuinely true.</p></article>
+<article class="member"><div class="avatar" aria-hidden="true">PR</div><h3>Post-Op Rehab Clinician</h3><span class="demo-tag">DEMO ROLE</span><p>Would show: surgical pathways supported and how the clinic liaises with consultants — verified before publishing.</p></article>
+<article class="member"><div class="avatar" aria-hidden="true">CC</div><h3>Clinic Coordinator</h3><span class="demo-tag">DEMO ROLE</span><p>The friendly first contact for booking, reminders, rescheduling and insurance paperwork questions.</p></article>
+</div>
+<div class="panel" style="margin-top:1.4rem"><h3 style="margin-top:0">Reviews, honestly</h3><p style="color:var(--muted)">This demo shows <strong>no star ratings and no testimonials</strong>, because inventing them would mislead patients. A live clinic links to its real review profile, asks every suitable patient for an honest review after discharge, and never gates, filters or incentivises reviews.</p></div>
+</div></section>
+
+<section id="guide" class="alt"><div class="wrap">
+<p class="kicker">Patient guide</p><h2>Your first visit, without the unknowns</h2>
+<div class="guide">
+<article class="card"><span class="tag">First visit</span><h3>What happens first?</h3><p>Expect conversation first: what happened, what matters to you, what you want to get back to. Then movement and strength checks, findings explained plainly, and a first plan. Wear comfortable clothing you can move in; shorts help for hip/knee/ankle problems. Bring a list of medications and any scan or operation letters you already have.</p></article>
+<article class="card"><span class="tag">Referral</span><h3>Do I need a referral?</h3><p>For self-pay private physiotherapy in the UK you can usually book directly without a GP referral. If your insurer is paying, they may require a GP or consultant referral and pre-authorisation first — check with them before booking. This demo clinic claims no insurer recognition.</p></article>
+<article class="card"><span class="tag">Insurance &amp; payment</span><h3>Insurance, honestly</h3><p>This fictional clinic is not recognised by any insurer, and no policy numbers are collected on this website. A live clinic would list only insurers it is genuinely recognised by, explain pre-authorisation, and state self-pay prices and payment methods clearly.</p></article>
+<article class="card"><span class="tag">Cancellation</span><h3>Cancellation &amp; rescheduling</h3><p>Demo policy wording: please give at least 24 hours’ notice to reschedule so the slot can help someone else; late cancellations may be charged. A real clinic publishes its own actual policy and applies it fairly and consistently.</p></article>
+<article class="card"><span class="tag">Access</span><h3>Finding the clinic</h3><p>Demo location: Harrogate town centre (no real address — this clinic does not exist). A live site would show the true address, step-free access, parking and public transport only where those details are accurate.</p></article>
+<article class="card"><span class="tag">Aftercare</span><h3>Between appointments</h3><p>You would leave knowing your exercises, what “normal” soreness can feel like, what to watch for, and when to get in touch. Clinical summaries belong in the clinic’s approved clinical system — not ordinary marketing email.</p></article>
+</div>
+</div></section>
+
+<section id="book"><div class="wrap">
+<div class="booking">
+<p class="kicker" style="color:var(--gold)">Booking enquiry — demo</p>
+<h2>Book an assessment enquiry</h2>
+<p class="sub">Four short steps. This demo does not book a real appointment or send your details anywhere by itself: at the end you choose to hand the enquiry to Iyanu (the website builder) by WhatsApp or email. Please do not enter medical history or insurance policy numbers.</p>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<p id="stepLabel" aria-live="polite"><strong>Step 1 of 4:</strong> Choose a service</p>
+<form id="bookingForm" novalidate>
+<div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" id="hpField" tabindex="-1" autocomplete="off"></label></div>
+
+<fieldset class="step active" data-step="1"><legend>1 · Which service do you need?</legend>
+<div class="opts" id="serviceOpts">
+<label class="opt"><input type="radio" name="service" value="Initial Physiotherapy Assessment"><span><strong>Initial Physiotherapy Assessment</strong><small>60 min · £65 demo price · best first step</small></span></label>
+<label class="opt"><input type="radio" name="service" value="Follow-Up Treatment & Review"><span><strong>Follow-Up Treatment &amp; Review</strong><small>45 min · £50 demo price</small></span></label>
+<label class="opt"><input type="radio" name="service" value="Sports Injury & Return-to-Sport Assessment"><span><strong>Sports Injury &amp; Return-to-Sport</strong><small>60 min · £75 demo price</small></span></label>
+<label class="opt"><input type="radio" name="service" value="Post-Operative Rehabilitation"><span><strong>Post-Operative Rehabilitation</strong><small>45 min · £55 demo price</small></span></label>
+<label class="opt"><input type="radio" name="service" value="Back & Neck Pain Rehabilitation"><span><strong>Back &amp; Neck Pain Rehabilitation</strong><small>45 min · £50 demo price</small></span></label>
+<label class="opt"><input type="radio" name="service" value="Strength & Conditioning for Rehab"><span><strong>Strength &amp; Conditioning for Rehab</strong><small>45 min · £45 demo price</small></span></label>
+<label class="opt"><input type="radio" name="service" value="Clinical Pilates (small group)"><span><strong>Clinical Pilates (small group)</strong><small>50 min · £18 demo price</small></span></label>
+<label class="opt"><input type="radio" name="service" value="Maintenance Check-In"><span><strong>Maintenance Check-In</strong><small>30 min · £40 demo price</small></span></label>
+<label class="opt"><input type="radio" name="service" value="Online Video Consultation"><span><strong>Online Video Consultation</strong><small>40 min · £45 demo price</small></span></label>
+<label class="opt"><input type="radio" name="service" value="Not sure — please advise"><span><strong>Not sure — please advise</strong><small>We’ll point you to the right starting point</small></span></label>
+</div></fieldset>
+
+<fieldset class="step" data-step="2"><legend>2 · Who would you like to see? (demo roles)</legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="clinician" value="No preference"><span><strong>No preference</strong><small>First suitable appointment</small></span></label>
+<label class="opt"><input type="radio" name="clinician" value="Lead Physiotherapist (demo role)"><span><strong>Lead Physiotherapist</strong><small>Demo role — real name/credentials on a live site</small></span></label>
+<label class="opt"><input type="radio" name="clinician" value="Sports Rehab Physiotherapist (demo role)"><span><strong>Sports Rehab Physiotherapist</strong><small>Demo role</small></span></label>
+<label class="opt"><input type="radio" name="clinician" value="Post-Op Rehab Clinician (demo role)"><span><strong>Post-Op Rehab Clinician</strong><small>Demo role</small></span></label>
+</div></fieldset>
+
+<fieldset class="step" data-step="3"><legend>3 · Preferred date &amp; time</legend>
+<div class="formgrid"><div class="field"><label for="bookDate">Preferred date</label><input type="date" id="bookDate" required></div>
+<div class="field"><label for="payType">Self-pay or insurance?</label><select id="payType"><option>Self-pay</option><option>Insurance — I will check pre-authorisation</option><option>Not sure yet</option></select></div></div>
+<p style="font-weight:750;margin:1.1rem 0 .6rem">Preferred time (demo slots — not live availability)</p>
+<div class="slots">
+<label class="opt"><input type="radio" name="slot" value="08:30"><span>08:30</span></label>
+<label class="opt"><input type="radio" name="slot" value="10:00"><span>10:00</span></label>
+<label class="opt"><input type="radio" name="slot" value="11:30"><span>11:30</span></label>
+<label class="opt"><input type="radio" name="slot" value="13:00"><span>13:00</span></label>
+<label class="opt"><input type="radio" name="slot" value="14:30"><span>14:30</span></label>
+<label class="opt"><input type="radio" name="slot" value="16:00"><span>16:00</span></label>
+<label class="opt"><input type="radio" name="slot" value="17:30"><span>17:30</span></label>
+<label class="opt"><input type="radio" name="slot" value="18:45"><span>18:45</span></label>
+</div></fieldset>
+
+<fieldset class="step" data-step="4"><legend>4 · Your details &amp; consent</legend>
+<div class="formgrid">
+<div class="field"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="e.g. Alex Example"></div>
+<div class="field"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" placeholder="e.g. 07123 456789"></div>
+<div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.co.uk"></div>
+<div class="field"><label for="contactPref">Preferred contact</label><select id="contactPref"><option>Phone call</option><option>WhatsApp</option><option>Email</option><option>Text message</option></select></div>
+</div>
+<div class="field" style="margin-top:1rem"><label for="note">Anything practical we should know? (optional — no medical history, please)</label><textarea id="note" rows="3" placeholder="e.g. Step-free access would help. Evenings suit me best."></textarea></div>
+<label class="check"><input type="checkbox" id="consent"><span>I consent to this enquiry being handed to Iyanu David Digital Revenue System (the demo builder) by the WhatsApp/email route I choose next, so they can reply about this demo. I understand StrideWell is fictional and no appointment is booked.</span></label>
+<label class="check"><input type="checkbox" id="reminders"><span>Optional: on a live clinic site, I would like appointment reminders and occasional check-ins. I can opt out at any time.</span></label>
+</fieldset>
+
+<div class="step" data-step="5"><div class="confirm" id="confirmBox" aria-live="polite"></div></div>
+
+<div class="error" id="formError" role="alert"></div>
+<div class="booknav">
+<button class="btn ghost" type="button" id="backBtn" style="color:#fff;border-color:#fff;visibility:hidden">← Back</button>
+<button class="btn primary" type="button" id="nextBtn">Continue →</button>
+</div>
+</form>
+</div>
+</div></section>
+
+<section class="white"><div class="wrap">
+<p class="kicker">Follow-up &amp; patient retention system</p>
+<h2>Care doesn’t end at discharge — and neither should the relationship</h2>
+<p class="sub">A clinic website should sit in front of a respectful follow-up system, run from the clinic’s own accounts and clinical system, with a lawful basis, clear sender identity and easy opt-out at every step. No health-condition targeting in marketing copy, and no patient data in demos.</p>
+<div class="pipeline" aria-label="Patient journey pipeline">
+<span class="pipe">New enquiry</span><span class="arrow">→</span><span class="pipe">Booked</span><span class="arrow">→</span><span class="pipe">Attended</span><span class="arrow">→</span><span class="pipe">Care plan</span><span class="arrow">→</span><span class="pipe">Discharged</span><span class="arrow">→</span><span class="pipe">Review requested</span><span class="arrow">→</span><span class="pipe">Reactivation due</span>
+</div>
+<div class="guide">
+<article class="card"><span class="tag">Instant reply</span><h3>No enquiry left hanging</h3><p>Immediate confirmation of receipt, the next step, location and a realistic response time — plus a missed-call text-back offering a booking link, so enquiries are not lost when the clinic is busy treating.</p></article>
+<article class="card"><span class="tag">Reminders</span><h3>Fewer no-shows, kinder rescheduling</h3><p>Booking confirmation and reminders before appointments, with reschedule/cancel instructions matching the clinic’s real cancellation policy. Reminders only with consent, and stopping them is one tap.</p></article>
+<article class="card"><span class="tag">Reviews</span><h3>Honest reviews, asked properly</h3><p>After discharge or a completed episode of care, every suitable patient is politely asked for an honest Google review. Never gated, incentivised or filtered — so the rating patients see is the rating the clinic earned.</p></article>
+<article class="card"><span class="tag">Reactivation</span><h3>Bring past patients back, respectfully</h3><p>Check-ins, maintenance sessions and class invitations for past patients where there is a lawful basis — clear sender, easy opt-out, no pressure and no mention of anyone’s condition in marketing copy.</p></article>
+<article class="card"><span class="tag">Referrals</span><h3>Happy patients, gentle prompts</h3><p>A simple referral prompt for patients who want to recommend the clinic, without incentives that breach professional or advertising rules.</p></article>
+<article class="card"><span class="tag">Consent &amp; privacy</span><h3>UK GDPR / PECR aware</h3><p>Clinical summaries stay in the approved clinical system. Marketing only goes to people who agreed, from the clinic’s own accounts, and every message carries an opt-out that is honoured immediately.</p></article>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<p class="kicker">For clinic owners</p>
+<h2>How a site like this generates income — and retains patients</h2>
+<div class="two">
+<article class="card"><span class="tag">Income generation</span><h3>Turn local searches into booked assessments</h3><p>Condition-led pages and a finder answer the exact questions people in pain are searching, transparent pricing removes the “how much?” barrier, and one-thumb booking (service → clinician → time → details) plus call and WhatsApp routes convert visitors while intent is high. Instant enquiry replies and missed-call text-back stop paid-for attention leaking away unanswered. That is the income mechanism: more suitable enquiries, captured properly, booked into the diary.</p></article>
+<article class="card"><span class="tag">Patient retention</span><h3>Bring patients back, ethically</h3><p>Reminders cut no-shows, post-assessment follow-up keeps care plans on track, honest review requests build the proof that wins the next patient, and consented check-ins, maintenance sessions and classes give discharged patients a reason to return instead of drifting to a competitor. That is the retention mechanism: patients who feel looked after come back — and recommend you.</p></article>
+</div>
+<p class="note" style="margin-top:1rem">No rankings, bookings or revenue are guaranteed — results depend on the clinic, its market and its follow-through. What this system does is remove the avoidable friction and silence that lose patients.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<p class="kicker">FAQ</p><h2>Questions patients actually ask</h2>
+<details><summary>Is StrideWell a real clinic?</summary><p>No. StrideWell Physiotherapy is a fictional DEMO concept built by Iyanu David Digital Revenue System to show what a clinic website and follow-up system can look like. Harrogate is a demo town, prices are illustrative, and the team cards are labelled demo roles.</p></details>
+<details><summary>Do I need a GP referral to book physiotherapy?</summary><p>For self-pay private physiotherapy in the UK, usually not — you can book directly. If an insurer is paying, they may require a referral and pre-authorisation, so check with them first. This demo clinic has no insurer recognition.</p></details>
+<details><summary>What happens at the first appointment?</summary><p>Conversation about your problem and goals, a physical examination, findings explained in plain English, and a first plan agreed together — including what it will cost before you commit to further sessions.</p></details>
+<details><summary>How many sessions will I need?</summary><p>That depends on your assessment, goals and how you respond — any clinic promising a fixed number or a recovery timeline before examining you is guessing. A good clinic reviews progress with you and adjusts the plan.</p></details>
+<details><summary>Will treatment hurt?</summary><p>Some assessment tests and exercises can be uncomfortable, and your clinician should explain what to expect and check in as you go. You can pause or stop at any time, and severe or worsening symptoms should always be raised promptly.</p></details>
+<details><summary>What should I wear or bring?</summary><p>Comfortable clothing you can move in; shorts help for hip, knee or ankle problems. Bring a medication list and any scan or operation letters you already have.</p></details>
+<details><summary>What is the cancellation policy?</summary><p>Demo wording: at least 24 hours’ notice to reschedule, with late cancellations possibly charged. A live clinic publishes and applies its own real policy.</p></details>
+<details><summary>When should I seek urgent help instead of booking physio?</summary><p>Call 999 or go to A&amp;E for emergencies. For urgent non-emergency advice in the UK, contact NHS 111 or your GP. Red-flag symptoms are listed in the condition finder above.</p></details>
+<details><summary>Can I get a website like this for my clinic?</summary><p>Yes — clinic websites like this start from $1,500 (Revenue System members save 30%). Start with a free Revenue Audit, or message Iyanu on WhatsApp to talk it through.</p></details>
+</div></section>
+
+<section class="white"><div class="wrap">
+<div class="offer">
+<div>
+<p class="kicker">Want this for your clinic?</p>
+<h2>A website like this, built for your real practice</h2>
+<p class="sub">Your verified clinicians, real prices, real reviews, your booking system — with the condition finder, patient guide and follow-up system shown here, adapted to your clinic and town. The clinic owns its domain, accounts, data and tools.</p>
+<div class="cta-row">
+<a class="btn primary" href="../#contact/audit-builder">Get your Free Revenue Audit</a>
+<a class="btn dark" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20StrideWell%20Physiotherapy%20DEMO%20and%20I%27d%20like%20a%20website%20like%20this%20for%20my%20clinic." target="_blank" rel="noopener">WhatsApp Iyanu →</a>
+</div>
+</div>
+<div>
+<p class="big">$1,500 <span>starting price</span></p>
+<p><strong>Revenue System members save 30%</strong> on projects. Final price depends on scope — agreed clearly before work starts. The Free Revenue Audit is insight only: no free websites or mockups.</p>
+<p class="note">Prefer email? <a href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Clinic%20website%20like%20the%20StrideWell%20demo">iyanudaviddigitalrevenues@gmail.com</a></p>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+<div><h3>StrideWell Physiotherapy <span class="demo-tag">DEMO</span></h3><p>Fictional clinic concept set in Harrogate (demo town). Not a real clinic, not medical advice, and no appointments can be booked here.</p><p>Built by <strong>Iyanu David Digital Revenue System</strong> — “Bring customers back. Earn more.”</p></div>
+<div><h3>Explore the demo</h3><p><a href="#conditions">Condition finder</a><br><a href="#services">Services &amp; demo prices</a><br><a href="#team">Demo team roles</a><br><a href="#guide">Patient guide</a><br><a href="#book">Booking enquiry</a><br><a href="#faq">FAQ</a></p></div>
+<div><h3>Talk to the builder</h3><p>WhatsApp / call (demo builder):<br><a href="tel:+2347040542213">+234 704 054 2213</a><br><a href="mailto:iyanudaviddigitalrevenues@gmail.com">iyanudaviddigitalrevenues@gmail.com</a></p><p><a href="../#contact/audit-builder">Free Revenue Audit</a> · <a href="../">The Revenue System</a></p><p>Privacy, terms and cancellation policy: placeholders a live clinic completes with its real, verified details before launch.</p></div>
+</div></footer>
+
+<nav class="stickybar" aria-label="Quick actions">
+<a href="tel:+2347040542213">☎ Call builder</a>
+<a class="mid" href="#book">Book assessment</a>
+<a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20StrideWell%20Physiotherapy%20DEMO." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<button class="chatbtn" id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel">💬 Ask StrideWell (demo)</button>
+<div class="chat" id="chatPanel" role="dialog" aria-label="StrideWell demo chat assistant">
+<div class="chat-head"><b>StrideWell Assistant — DEMO</b><span>Labelled demo assistant. General information only, not medical advice.</span></div>
+<div class="chat-log" id="chatLog" aria-live="polite"></div>
+<div class="quick" id="chatQuick">
+<button type="button" data-q="How do I book?">How do I book?</button>
+<button type="button" data-q="What are your prices?">Prices</button>
+<button type="button" data-q="What conditions do you help with?">Conditions</button>
+<button type="button" data-q="Do I need a referral or insurance?">Referral / insurance</button>
+<button type="button" data-q="Is this a real clinic?">Is this real?</button>
+<button type="button" data-q="How much is a website like this?">Website price</button>
+</div>
+<form class="chat-form" id="chatForm"><label class="hp" for="chatInput">Ask a question</label><input id="chatInput" placeholder="Ask about booking, prices…" autocomplete="off"><button class="btn primary small" type="submit">Send</button></form>
+</div>
+
+<script>
+(function(){
+"use strict";
+var CONDITIONS=[
+{id:"back",cat:"pain",title:"Back pain",short:"Aching, stiffness or sharp pain",feel:"Back pain can feel like a dull ache, stiffness first thing in the morning, or sharper pain with bending, lifting or sitting for long periods. It sometimes spreads into the buttock or leg.",general:"Most back pain is not caused by serious disease, and staying gently active usually helps more than bed rest. Only an in-person assessment can work out what is going on in your case.",assess:"A clinician would ask about your history and symptoms, check movement, strength and nerve signs, screen for red flags, then agree an activity and exercise plan with you.",service:"Back & Neck Pain Rehabilitation"},
+{id:"neck",cat:"pain",title:"Neck pain & headaches",short:"Stiffness, desk-related ache",feel:"Neck problems often bring stiffness turning your head, ache across the shoulders, or headaches that start at the base of the skull — frequently worse after long desk or driving days.",general:"Posture alone rarely explains neck pain; sleep, stress, workload and movement variety all play a part. Persistent or worsening symptoms deserve proper assessment.",assess:"Assessment typically covers neck and shoulder movement, strength, headache patterns and red-flag screening, followed by exercise and workload advice.",service:"Back & Neck Pain Rehabilitation"},
+{id:"shoulder",cat:"pain",title:"Shoulder pain",short:"Reaching, lifting, sleeping on it",feel:"Shoulder pain commonly shows up reaching overhead, fastening clothing behind your back, lifting, or lying on that side at night.",general:"Shoulders are complex joints with many possible pain sources, from tendon irritation to stiffness after injury. The right exercises depend on which structures are involved.",assess:"A clinician would test movement, strength and specific shoulder structures, then build a progressive loading programme matched to your goals.",service:"Initial Physiotherapy Assessment"},
+{id:"knee",cat:"sport",title:"Knee pain & injury",short:"Running, stairs, twisting injuries",feel:"Knee problems range from ache around the kneecap on stairs or runs, to swelling and instability after a twisting injury in sport.",general:"Strength of the thigh and hip muscles, training load and movement control all influence knee symptoms. A knee that locks, gives way or swells repeatedly should be assessed promptly.",assess:"Assessment covers injury history, swelling, movement, ligament and meniscus screening, strength testing and a staged rehab plan.",service:"Sports Injury & Return-to-Sport Assessment"},
+{id:"running",cat:"sport",title:"Running injuries",short:"Shin, calf, Achilles, foot pain",feel:"Runners commonly report calf tightness, Achilles stiffness in the morning, shin ache that builds during a run, or pain under the heel or forefoot.",general:"Running injuries usually relate to load increasing faster than tissues can adapt. Adjusting training while rebuilding strength and capacity is often central — no timeline can be promised in advance.",assess:"A running-focused assessment looks at training history, strength, single-leg control and footwear, then agrees a return-to-running progression.",service:"Sports Injury & Return-to-Sport Assessment"},
+{id:"ankle",cat:"sport",title:"Ankle sprains",short:"Rolled ankle, recurring instability",feel:"After rolling an ankle you may notice swelling, bruising, stiffness and a feeling the ankle cannot be trusted on uneven ground.",general:"Rehab after a sprain matters: balance, strength and hopping control reduce the chance of it happening again. Inability to bear weight after injury needs prompt medical assessment.",assess:"A clinician would check swelling, movement, ligament stability, balance and strength, then progress rehab toward your sport or daily demands.",service:"Sports Injury & Return-to-Sport Assessment"},
+{id:"hip",cat:"pain",title:"Hip & groin pain",short:"Walking, sitting, sport",feel:"Hip and groin pain can ache deep in the groin, hurt with long walks or sitting, or pinch during squats, kicking and change of direction in sport.",general:"Hip, groin, back and pelvic structures can all refer pain to similar areas, which is why guessing from symptoms alone is unreliable.",assess:"Assessment differentiates hip joint, muscle and back involvement, tests strength and movement, and builds a progressive exercise plan.",service:"Initial Physiotherapy Assessment"},
+{id:"postop",cat:"recovery",title:"Post-operative rehab",short:"After knee, hip or shoulder surgery",feel:"After surgery it is normal to have stiffness, weakness, swelling and reduced confidence moving the joint — recovery is rarely a straight line.",general:"Rehab follows your surgeon’s protocol where provided and progresses load gradually. Fever, wound changes, calf swelling or sudden severe pain after surgery need urgent medical advice.",assess:"A clinician would review your operation details and restrictions, measure movement and strength, and set staged milestones reviewed at each visit.",service:"Post-Operative Rehabilitation"}
+];
+var grid=document.getElementById("condGrid"),panel=document.getElementById("condPanel");
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function showCondition(c){
+  var btns=grid.querySelectorAll(".cond");
+  btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.id===c.id?"true":"false");});
+  panel.innerHTML="<h3 style='margin:.1rem 0 .8rem'>"+esc(c.title)+" — general information</h3>"+
+  "<div class='panel-grid'><div><h4>What it can feel like</h4><p>"+esc(c.feel)+"</p></div>"+
+  "<div><h4>Good to know</h4><p>"+esc(c.general)+"</p></div>"+
+  "<div><h4>How assessment works</h4><p>"+esc(c.assess)+"</p></div></div>"+
+  "<p style='margin:1.1rem 0 0'><button class='btn primary small' type='button' id='condBook'>Book an assessment for this →</button> <span class='note'>Suggested starting service: "+esc(c.service)+". This is not a diagnosis.</span></p>";
+  document.getElementById("condBook").addEventListener("click",function(){selectService(c.service);});
+}
+CONDITIONS.forEach(function(c){
+  var b=document.createElement("button");
+  b.type="button";b.className="cond";b.dataset.id=c.id;b.dataset.cat=c.cat;b.setAttribute("aria-pressed","false");
+  b.innerHTML="<strong>"+esc(c.title)+"</strong><span>"+esc(c.short)+"</span>";
+  b.addEventListener("click",function(){showCondition(c);});
+  grid.appendChild(b);
+});
+showCondition(CONDITIONS[0]);
+document.querySelectorAll(".cond-filter").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    document.querySelectorAll(".cond-filter").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    chip.setAttribute("aria-pressed","true");
+    var f=chip.dataset.filter;
+    grid.querySelectorAll(".cond").forEach(function(b){b.style.display=(f==="all"||b.dataset.cat===f)?"":"none";});
+  });
+});
+
+/* Services search / filter */
+var search=document.getElementById("serviceSearch"),filter=document.getElementById("serviceFilter"),
+    cards=Array.prototype.slice.call(document.querySelectorAll(".service")),empty=document.getElementById("serviceEmpty");
+function applyServiceFilter(){
+  var q=search.value.trim().toLowerCase(),cat=filter.value,shown=0;
+  cards.forEach(function(card){
+    var ok=(cat==="all"||card.dataset.cat===cat)&&(!q||(card.textContent+" "+card.dataset.search).toLowerCase().indexOf(q)>-1);
+    card.style.display=ok?"":"none";if(ok)shown++;
+  });
+  empty.style.display=shown?"none":"block";
+}
+search.addEventListener("input",applyServiceFilter);
+filter.addEventListener("change",applyServiceFilter);
+document.getElementById("serviceReset").addEventListener("click",function(){search.value="";filter.value="all";applyServiceFilter();search.focus();});
+
+/* Booking */
+var step=1,total=4;
+var labels=["Choose a service","Choose a clinician role","Preferred date & time","Your details & consent","Enquiry ready"];
+var form=document.getElementById("bookingForm"),err=document.getElementById("formError"),
+    backBtn=document.getElementById("backBtn"),nextBtn=document.getElementById("nextBtn");
+function selectService(name){
+  var radios=form.querySelectorAll('input[name="service"]');
+  radios.forEach(function(r){r.checked=(r.value===name);});
+  goStep(1);
+  var bookEl=document.getElementById("book");
+  if(bookEl.scrollIntoView)bookEl.scrollIntoView?.({behavior:"smooth"});
+}
+document.querySelectorAll(".book-service").forEach(function(b){
+  b.addEventListener("click",function(){selectService(b.dataset.service);});
+});
+function checked(name){var el=form.querySelector('input[name="'+name+'"]:checked');return el?el.value:"";}
+function showError(msg){err.textContent=msg;err.classList.add("show");}
+function clearError(){err.textContent="";err.classList.remove("show");}
+function goStep(n){
+  step=n;clearError();
+  form.querySelectorAll(".step").forEach(function(s){s.classList.toggle("active",Number(s.dataset.step)===n);});
+  document.getElementById("progressBar").style.width=(Math.min(n,total)/total*100)+"%";
+  document.getElementById("stepLabel").innerHTML=n<=total?"<strong>Step "+n+" of "+total+":</strong> "+labels[n-1]:"<strong>Done:</strong> "+labels[4];
+  backBtn.style.visibility=n>1&&n<=total?"visible":"hidden";
+  nextBtn.textContent=n<total?"Continue →":(n===total?"Create my enquiry reference ✓":"Start again");
+}
+function validStep(){
+  if(step===1&&!checked("service")){showError("Please choose a service to continue.");return false;}
+  if(step===2&&!checked("clinician")){showError("Please choose a clinician role (or “No preference”).");return false;}
+  if(step===3){
+    var d=document.getElementById("bookDate").value;
+    if(!d){showError("Please choose a preferred date.");return false;}
+    var today=new Date();today.setHours(0,0,0,0);
+    if(new Date(d+"T00:00:00")<today){showError("Please choose a date in the future.");return false;}
+    if(!checked("slot")){showError("Please choose a preferred time slot.");return false;}
+  }
+  if(step===4){
+    if(document.getElementById("hpField").value){showError("This enquiry could not be processed. Please contact us directly instead.");return false;}
+    var name=document.getElementById("fullName").value.trim(),
+        phone=document.getElementById("phone").value.trim(),
+        email=document.getElementById("email").value.trim();
+    if(name.length<2){showError("Please enter your full name.");return false;}
+    if(phone.replace(/[^0-9]/g,"").length<7){showError("Please enter a valid phone number.");return false;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showError("Please enter a valid email address.");return false;}
+    if(!document.getElementById("consent").checked){showError("Please tick the consent box so your enquiry can be handed over.");return false;}
+  }
+  return true;
+}
+function makeRef(){
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",out="";
+  for(var i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+  return "SW-DEMO-"+out;
+}
+function finish(){
+  var ref=makeRef();
+  var data={
+    ref:ref,service:checked("service"),clinician:checked("clinician"),
+    date:document.getElementById("bookDate").value,slot:checked("slot"),
+    pay:document.getElementById("payType").value,
+    name:document.getElementById("fullName").value.trim(),
+    phone:document.getElementById("phone").value.trim(),
+    email:document.getElementById("email").value.trim(),
+    pref:document.getElementById("contactPref").value,
+    note:document.getElementById("note").value.trim(),
+    reminders:document.getElementById("reminders").checked?"Yes":"No"
+  };
+  var lines=["Hi Iyanu, I found you through the StrideWell Physiotherapy DEMO.",
+    "Booking enquiry reference: "+data.ref,
+    "Service: "+data.service,
+    "Clinician role: "+data.clinician,
+    "Preferred: "+data.date+" at "+data.slot,
+    "Payment route: "+data.pay,
+    "Name: "+data.name,"Phone: "+data.phone,"Email: "+data.email,
+    "Preferred contact: "+data.pref,
+    "Reminders/check-ins opt-in: "+data.reminders];
+  if(data.note)lines.push("Practical note: "+data.note);
+  lines.push("I understand StrideWell is a fictional demo and no appointment is booked.");
+  var text=lines.join("\n");
+  var wa="https://wa.me/2347040542213?text="+encodeURIComponent(text);
+  var mail="mailto:iyanudaviddigitalrevenues@gmail.com?subject="+encodeURIComponent("StrideWell DEMO booking enquiry "+data.ref)+"&body="+encodeURIComponent(text);
+  document.getElementById("confirmBox").innerHTML=
+    "<p class='kicker'>Enquiry ready — demo</p><h3 style='margin:.2rem 0'>Thank you, "+esc(data.name.split(" ")[0])+". Your reference is</h3>"+
+    "<p class='ref'>"+esc(data.ref)+"</p>"+
+    "<p><strong>"+esc(data.service)+"</strong> with "+esc(data.clinician)+"<br>Preferred: "+esc(data.date)+" at "+esc(data.slot)+" · "+esc(data.pay)+"</p>"+
+    "<p class='note'>Nothing has been sent yet and no appointment is booked — StrideWell is fictional. Choose how to hand this enquiry to Iyanu, the demo builder. On a live clinic site, this step would confirm receipt, explain the next step, what to bring/wear, and the real cancellation policy.</p>"+
+    "<div class='cta-row'><a class='btn primary' href='"+wa+"' target='_blank' rel='noopener'>Send via WhatsApp to Iyanu →</a>"+
+    "<a class='btn dark' href='"+mail+"'>Send via email</a></div>";
+  goStep(5);
+}
+nextBtn.addEventListener("click",function(){
+  if(step>total){form.reset();goStep(1);return;}
+  if(!validStep())return;
+  if(step<total)goStep(step+1);else finish();
+});
+backBtn.addEventListener("click",function(){if(step>1)goStep(step-1);});
+form.addEventListener("submit",function(e){e.preventDefault();nextBtn.click();});
+var dateEl=document.getElementById("bookDate");
+dateEl.min=new Date().toISOString().slice(0,10);
+goStep(1);
+
+/* Chat assistant */
+var toggle=document.getElementById("chatToggle"),panelEl=document.getElementById("chatPanel"),
+    log=document.getElementById("chatLog"),chatForm=document.getElementById("chatForm"),chatInput=document.getElementById("chatInput");
+function addMsg(text,who){
+  var d=document.createElement("div");d.className="msg "+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;
+}
+function answer(q){
+  var s=q.toLowerCase();
+  if(/(999|emergency|chest pain|stroke|urgent|red flag)/.test(s))return "If this is an emergency, call 999 or go to A&E now. For urgent non-emergency advice in the UK, contact NHS 111 or your GP. I’m a demo assistant and can’t assess symptoms.";
+  if(/(book|appointment|assessment|slot|time)/.test(s))return "Tap “Book assessment” (or scroll to the booking section), choose a service, a demo clinician role, a preferred date/time, then your details. You’ll get a reference like SW-DEMO-XXXXXX and can hand the enquiry to Iyanu by WhatsApp or email. No real appointment is booked — this is a demo.";
+  if(/(price|cost|how much|fee|£)/.test(s)&&!/(website|site|build)/.test(s))return "Demo prices: initial assessment £65 (60 min), follow-up £50 (45 min), sports assessment £75 (60 min), post-op rehab £55, Clinical Pilates £18. These are illustrative only — a live clinic publishes its real prices.";
+  if(/(condition|back|neck|shoulder|knee|running|ankle|hip|pain|injur)/.test(s))return "The condition finder covers back, neck, shoulder, knee, running injuries, ankle sprains, hip/groin pain and post-op rehab — general information only, not a diagnosis. Scroll to “What are you dealing with?” to explore, and see the red-flag guidance there too.";
+  if(/(referral|insurance|insurer|gp|policy)/.test(s))return "Self-pay patients in the UK can usually book private physio directly without a GP referral. If an insurer is paying, they may need a referral and pre-authorisation first. This fictional clinic has no insurer recognition, and we never ask for policy numbers on the website.";
+  if(/(real|demo|fictional|concept)/.test(s))return "StrideWell is a fictional DEMO concept built by Iyanu David Digital Revenue System. Harrogate is a demo town, the team are labelled demo roles, and no credentials, reviews or outcomes have been invented.";
+  if(/(website|site|build|clinic.*online)/.test(s))return "A clinic website like this starts from $1,500, and Revenue System members save 30%. Start with the Free Revenue Audit on this page, or WhatsApp Iyanu on +234 704 054 2213.";
+  if(/(cancel|reschedule)/.test(s))return "Demo policy: please give at least 24 hours’ notice to reschedule; late cancellations may be charged. A live clinic publishes its own real policy.";
+  if(/(where|location|harrogate|address|parking)/.test(s))return "StrideWell is set in Harrogate as a demo town — there is no real address, parking or clinic to visit. A live site would show verified location and access details.";
+  if(/(human|call|phone|whatsapp|email|contact)/.test(s))return "You can reach Iyanu, the demo builder, on WhatsApp/call +234 704 054 2213 or iyanudaviddigitalrevenues@gmail.com. Those routes do not reach a clinic.";
+  return "I can help with booking, demo prices, conditions, referral/insurance, whether this is real, or getting a website like this. For anything else, WhatsApp Iyanu on +234 704 054 2213.";
+}
+var greeted=false;
+toggle.addEventListener("click",function(){
+  var open=panelEl.classList.toggle("open");
+  toggle.setAttribute("aria-expanded",open?"true":"false");
+  if(open&&!greeted){greeted=true;addMsg("Hi, I’m the StrideWell demo assistant. Ask me about booking, prices, conditions, referral/insurance — or getting a website like this for your clinic.","bot");}
+  if(open)chatInput.focus();
+});
+function ask(q){if(!q.trim())return;addMsg(q,"me");addMsg(answer(q),"bot");}
+chatForm.addEventListener("submit",function(e){e.preventDefault();ask(chatInput.value);chatInput.value="";});
+document.querySelectorAll("#chatQuick button").forEach(function(b){
+  b.addEventListener("click",function(){ask(b.dataset.q);});
+});
+})();
+</script>
+</body>
+</html>
