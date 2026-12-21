@@ -841,6 +841,7 @@ document.addEventListener("click",function(e){
   if(typeof refreshBuilder==="function")refreshBuilder();}
  }
  if(link.dataset.auditIndustry&&$("fIndustry")){$("fIndustry").value=link.dataset.auditIndustry;if(typeof refreshBuilder==="function")refreshBuilder();}
+ if(link.dataset.auditService&&$("fService")){$("fService").value=link.dataset.auditService;if(typeof refreshBuilder==="function")refreshBuilder();}
  if(link.dataset.bookTopic&&$("bTopic"))$("bTopic").value=link.dataset.bookTopic;
  if(link.dataset.bookNote&&$("bNotes"))$("bNotes").value=link.dataset.bookNote;
  var gateEl2=$("welcomeDialog");
@@ -2282,6 +2283,36 @@ function answerChat(raw){
 
  var candidates=[];
  function add(score,pri,fn){if(score>0)candidates.push({score:score,pri:pri,fn:fn});}
+ /* ----- Batch 37 additive strategic intents ----- */
+ add(scoreOf(text,["construction","earthworks","mining","excavation","contract mining","underground utilities","civil works","infrastructure contractor","renewables contractor"])+(/construction|earthworks|mining|excavation/.test(text)?46:0),15,function(){
+  botSay("For construction, earthworks and mining, we can connect capability and service pages, project presentation, structured project or quote inquiries, bid and estimate explanations, instant acknowledgments and estimate follow-up. Contractor, developer and procurement communication can also be planned as one journey.\n\nHonest label: the construction panel on the homepage is a concept demonstration, not a client or case study. Income comes from better-qualified project inquiries; retention comes from consistent estimate follow-up and partner updates before the next project cycle.",
+   [{label:"Construction solutions",nav:"home",scroll:"construction-earthworks-mining",solid:true},
+    {label:"Discuss Your Project",act:"lead",topic:"Construction / earthworks / mining"},
+    whatsappAction("Ask Iyanu on WhatsApp")],
+   ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
+ add(scoreOf(text,["ministry","ministries","nonprofit","non-profit","church media","devotional","podcast ministry","conference registration","partner communication","supporter engagement"])+(/ministr|nonprofit|non-profit|devotional/.test(text)?46:0),15,function(){
+  botSay("For ministries and nonprofits, we can organise broadcasts, podcasts, devotionals, books, teaching and resources; build event and program landing pages; capture subscribers; send welcome communication; segment members, partners and attendees; and plan reminders, resource campaigns and re-engagement.\n\nHonest label: the ministry panel on the homepage is a concept demonstration, not a client or case study. The aim is stronger engagement and long-term supporter relationships, without invented results.",
+   [{label:"Ministry & nonprofit solutions",nav:"home",scroll:"ministries-nonprofits",solid:true},
+    {label:"Explore Email Marketing",nav:"email-marketing"},
+    {label:"Discuss Your Project",act:"lead",topic:"Ministry / nonprofit"}],
+   ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
+ add(scoreOf(text,["discuss your project","discuss my project","start a project","talk about my project","project inquiry","get in touch"])+(/discuss (your|my) project|start a project/.test(text)?44:0),15,function(){
+  botSay("Let's discuss your project properly. Tell Iyanu what you are trying to improve — website, email marketing, business automation, lead capture, follow-up or customer retention — and he will confirm the honest scope and next step personally. Free means insight only; paid building starts from $250, members save 30%.",
+   [{label:"Discuss Your Project",nav:"contact",scroll:"audit-builder",solid:true},
+    whatsappAction("WhatsApp Iyanu"),
+    {label:"Explore Our Services",nav:"home",scroll:"service-catalog"}],
+   ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
+ add(scoreOf(text,["attract capture follow up","four step system","4 step system","how does the revenue system work","how our digital revenue system works","build relationships system"])+(/attract.*capture.*follow|how.*revenue system works/.test(text)?44:0),15,function(){
+  botSay("The connected system is Attract → Capture → Follow Up → Build Relationships.\n\n• Attract: clear pages and visibility help the right people find you.\n• Capture: inquiry, quote, booking and subscriber paths collect useful details with permission.\n• Follow Up: acknowledgments, reminders and email workflows keep conversations moving.\n• Build Relationships: welcome, re-engagement and retention communication gives customers reasons to return.",
+   [{label:"See how it works",nav:"home",scroll:"how-revenue-system-works",solid:true},
+    {label:"Discuss Your Project",act:"lead",topic:"Digital Lead & Revenue Systems"}],
+   ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
+ add(scoreOf(text,["our approach","your approach","how do you work","working process","project approach"])+(/our approach|your approach|how do you work/.test(text)?42:0),15,function(){
+  botSay("Our approach is: Understand the business → Audit what exists → Plan the connected system → Build and connect → Test before launch → Improve and support.\n\nScope, price and timeline are agreed in writing before paid work starts, and your business owns its accounts, content and customer data.",
+   [{label:"Read Our Approach",nav:"home",scroll:"our-approach",solid:true},
+    {label:"Discuss Your Project",act:"lead",topic:"General enquiry"}],
+   ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
+
  var bestService=null,bestScore=0;
  Object.keys(SERVICE_KEYWORDS).forEach(function(id){
   var sc=scoreOf(text,SERVICE_KEYWORDS[id]);
@@ -2966,7 +2997,7 @@ $("chatForm").addEventListener("submit",function(e){
 /* ---------- free audit builder ----------
    Primary path: submit right here, posting in the background to the lead
    database. Email preview/send stays as a visitor-chosen alternative. */
-var fName=$("fName"),fBiz=$("fBiz"),fEmail=$("fEmail"),fPhone=$("fPhone"),fSite=$("fSite"),
+var fName=$("fName"),fBiz=$("fBiz"),fEmail=$("fEmail"),fPhone=$("fPhone"),fSite=$("fSite"),fService=$("fService"),fProject=$("fProject"),
     fGoal=$("fGoal"),fPain=$("fPain"),fMsg=$("fMsg"),
     preview=$("preview"),sendBtn=$("sendBtn");
 function buildEmail(){
@@ -2977,7 +3008,7 @@ function buildEmail(){
   "Email: "+(fEmail.value.trim()||"(your email)"),
   "Phone/WhatsApp: "+(fPhone.value.trim()||"(your number)"),
   "Website: "+(fSite.value.trim()||"(none yet / add your URL)"),
-  "Industry: "+(($("fIndustry")||{}).value||""),"Budget: "+(($("fBudget")||{}).value||""),"Timeline: "+(($("fTimeline")||{}).value||""),"Main goal: "+fGoal.value,"Biggest challenge: "+fPain.value,"Interest: "+(window.__rsInterest||"Free Revenue Audit"),"Category: "+leadCategory({help:["Free Revenue Audit"],need:fGoal.value,interest:(window.__rsInterest||"Free Revenue Audit"),budget:(($("fBudget")||{}).value||""),timeline:(($("fTimeline")||{}).value||""),source:"Free Revenue Audit request",revenue:"Prefer not to say",challenge:fPain.value})];
+  "Service needed: "+((fService||{}).value||""),"Project description: "+(((fProject||{}).value||"").trim()||"(describe your project)"),"Industry: "+(($("fIndustry")||{}).value||""),"Budget: "+(($("fBudget")||{}).value||""),"Timeline: "+(($("fTimeline")||{}).value||""),"Main goal: "+fGoal.value,"Biggest challenge: "+fPain.value,"Interest: "+(window.__rsInterest||"Free Revenue Audit"),"Category: "+leadCategory({help:[((fService||{}).value||"Free Revenue Audit")],need:(((fProject||{}).value||"").trim()||fGoal.value),interest:(window.__rsInterest||"Free Revenue Audit"),budget:(($("fBudget")||{}).value||""),timeline:(($("fTimeline")||{}).value||""),source:"Free Revenue Audit request",revenue:"Prefer not to say",challenge:fPain.value})];
  if(fMsg.value.trim())lines.push("","More detail: "+fMsg.value.trim());
  lines.push("","Please let me know the next steps. Thanks!");
  return{subject:subject,body:lines.join("\n")};
@@ -2987,8 +3018,8 @@ function refreshBuilder(){
  preview.innerHTML="<b>Subject:</b> "+esc(e.subject)+"\n\n"+esc(e.body);
  sendBtn.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(e.subject)+"&body="+encodeURIComponent(e.body);
 }
-[fName,fBiz,fEmail,fPhone,fSite,fMsg,$("fIndustry")].forEach(function(el){if(el)el.addEventListener("input",refreshBuilder);});
-[fGoal,fPain,$("fBudget"),$("fTimeline")].forEach(function(el){if(el)el.addEventListener("change",refreshBuilder);});
+[fName,fBiz,fEmail,fPhone,fSite,fMsg,fProject,$("fIndustry")].forEach(function(el){if(el)el.addEventListener("input",refreshBuilder);});
+[fGoal,fPain,fService,$("fBudget"),$("fTimeline")].forEach(function(el){if(el)el.addEventListener("change",refreshBuilder);});
 refreshBuilder();
 $("copyBtn").addEventListener("click",function(){
  var e=buildEmail();copyText("Subject: "+e.subject+"\n\n"+e.body,$("copyMsg"));
@@ -3000,16 +3031,18 @@ function auditWelcome(extra){
 }
 $("auditSubmit").addEventListener("click",function(){
  var name=fName.value.trim(),biz=fBiz.value.trim(),email=fEmail.value.trim(),phone=fPhone.value.trim();
- var fInd=$("fIndustry")?$("fIndustry").value.trim():"",fBud=$("fBudget")?$("fBudget").value:"",fTim=$("fTimeline")?$("fTimeline").value:"";
- if(!name||!biz||!validEmail(email)||phone.replace(/[^0-9]/g,"").length<7||!fInd||!fBud||!fTim||!fGoal.value||!fPain.value){
-  $("aError").textContent="Please add your name, business, valid email, WhatsApp number, industry, budget, timeline, main goal and biggest challenge — that is how Iyanu categorises your enquiry and replies with the right audit first time.";
+ var fInd=$("fIndustry")?$("fIndustry").value.trim():"",fBud=$("fBudget")?$("fBudget").value:"",fTim=$("fTimeline")?$("fTimeline").value:"",fSvc=fService?fService.value:"",fProj=fProject?fProject.value.trim():"";
+ if(!name||!biz||!validEmail(email)||phone.replace(/[^0-9]/g,"").length<7||!fSvc||!fProj||!fInd||!fBud||!fTim||!fGoal.value||!fPain.value){
+  $("aError").textContent="Please add your name, business, valid email, WhatsApp number, service needed, project description, industry, budget, timeline, main goal and biggest challenge — that is how Iyanu categorises your enquiry and replies with the right audit first time.";
+  var firstBad=!name?fName:!biz?fBiz:!validEmail(email)?fEmail:phone.replace(/[^0-9]/g,"").length<7?fPhone:!fSvc?fService:!fProj?fProject:!fInd?$("fIndustry"):!fBud?$("fBudget"):!fTim?$("fTimeline"):!fGoal.value?fGoal:fPain;
+  if(firstBad)firstBad.focus();
   return;
  }
  $("aError").textContent="";
  var lead={source:"Free Revenue Audit request",name:name,email:email,phone:phone,biz:biz,
   site:fSite.value.trim(),
-  industry:fInd+" · Goal: "+fGoal.value+(fMsg.value.trim()?" · "+fMsg.value.trim().slice(0,300):""),
-  challenge:fPain.value,revenue:"Prefer not to say",help:["Free Revenue Audit"],need:fGoal.value,budget:fBud,timeline:fTim,interest:(window.__rsInterest||"Free Revenue Audit")};
+  industry:fInd+" · Service: "+fSvc+" · Project: "+fProj.slice(0,500)+" · Goal: "+fGoal.value+(fMsg.value.trim()?" · "+fMsg.value.trim().slice(0,300):""),
+  challenge:fPain.value,revenue:"Prefer not to say",help:[fSvc],need:fProj,budget:fBud,timeline:fTim,interest:(window.__rsInterest||"Free Revenue Audit")};
  markEntered(lead);
  auditWelcome("Your Free Revenue Audit request is on its way — Iyanu reviews your website, visibility, conversion path and retention, then replies with one clear next step.");
  $("aWhatsApp").href=leadWhatsApp("Hi Iyanu, I just requested my Free Revenue Audit on the Revenue System site.",lead);
@@ -9118,6 +9151,13 @@ $("leForm").addEventListener("submit",function(e){
 });
 if(window.SEARCH_INDEX){
  window.SEARCH_INDEX.push({group:"Pages",title:"Luxembourg Clinic Lead Engine — open demo",desc:"8 sample clinics, specialty filters, city search, Table/CSV toggle, masked contacts, consent-based outreach",nav:"home",scroll:"lead-engine",keys:"luxembourg clinic lead engine dental dermatology physiotherapy leads csv masked demo"});
+
+ SEARCH_INDEX.push({group:"Industry Solutions",title:"Construction, Earthworks & Mining — Digital Growth Solutions",desc:"Capability pages, project presentation, quote inquiries, estimate follow-up and contractor communication. Concept demonstration, not a client.",nav:"home",scroll:"construction-earthworks-mining",keys:"construction earthworks mining excavation civil contract mining underground utilities concrete materials infrastructure renewables capability project quote bid estimate follow-up contractor developer"});
+ SEARCH_INDEX.push({group:"Industry Solutions",title:"Ministries & Nonprofits — Digital Growth Solutions",desc:"Resource organisation, event landing pages, subscriber welcome, segmentation, reminders and supporter engagement. Concept demonstration, not a client.",nav:"home",scroll:"ministries-nonprofits",keys:"ministry ministries nonprofit non-profit church broadcast tv podcast devotional books resources teaching conference events membership partner supporter subscriber"});
+ SEARCH_INDEX.push({group:"Pages",title:"Turn Your Website Into a Better Business Growth System",desc:"Website development, email marketing and business automation to attract leads, capture inquiries, follow up and build customer relationships.",nav:"home",scroll:"growth-system",keys:"discuss your project explore our services website development redesign landing page maintenance email marketing business automation lead generation lead capture customer engagement digital revenue systems"});
+ SEARCH_INDEX.push({group:"Pages",title:"Four-Category Service Catalog",desc:"Website Development & Optimization, Email Marketing, Business Automation and Digital Lead & Revenue Systems mapped into the existing 17 services.",nav:"home",scroll:"service-catalog",keys:"service catalog website development optimization redesign landing pages maintenance email marketing automation digital lead revenue systems explore email marketing discuss business automation"});
+ SEARCH_INDEX.push({group:"Pages",title:"How Our Digital Revenue System Works",desc:"Attract, Capture, Follow Up and Build Relationships as one connected customer journey.",nav:"home",scroll:"how-revenue-system-works",keys:"attract capture follow up build relationships four step system customer journey lead capture customer engagement"});
+ SEARCH_INDEX.push({group:"Pages",title:"Our Approach",desc:"Understand, Audit, Plan, Build, Test, Improve and Support — a clear process with honest scope.",nav:"home",scroll:"our-approach",keys:"our approach process understand audit plan build test improve support discuss your project get in touch"});
 }
 render();
 })();
