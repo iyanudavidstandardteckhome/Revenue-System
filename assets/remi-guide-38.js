@@ -1,4 +1,4 @@
-/* Remi — Friendly Cartoon Guide, Batch 35. Lazy-loaded after 40s
+/* Remi — Friendly Cartoon Guide, Batch 38. Lazy-loaded after 40s
    active scrolling. MOOD_ENDPOINT is the same deployed Apps Script
    web app as Magnetic Review. If posting is not confirmed, the mood
    queues locally; confused/frustrated messages still hand off via

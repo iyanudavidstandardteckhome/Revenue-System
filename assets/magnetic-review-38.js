@@ -1,4 +1,4 @@
-/* Magnetic Review — Batch 35. Lazy-loaded only on exit intent.
+/* Magnetic Review — Batch 38. Lazy-loaded only on exit intent.
    REVIEW_ENDPOINT is the deployed Apps Script web app. A review is
    claimed as sent only after an OK JSON confirmation; otherwise the
    WhatsApp/email fallback is offered and nothing is claimed as saved. */

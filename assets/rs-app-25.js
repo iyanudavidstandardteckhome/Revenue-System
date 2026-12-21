@@ -2302,7 +2302,7 @@ function answerChat(raw){
     whatsappAction("WhatsApp Iyanu"),
     {label:"Explore Our Services",nav:"home",scroll:"service-catalog"}],
    ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
- add(scoreOf(text,["attract capture follow up","four step system","4 step system","how does the revenue system work","how our digital revenue system works","build relationships system"])+(/attract.*capture.*follow|how.*revenue system works/.test(text)?44:0),15,function(){
+ add(scoreOf(text,["attract capture follow up","four step system","4 step system","how does the system work","how does your system work","how does the revenue system work","how our digital revenue system works","how does it work","how it works","what is the process","what is your process","explain the process","build relationships system"])+(/attract.*capture.*follow|how (does|do) (the |your |this )?(revenue )?system(?!e) work|how (does|do) it work|how it works|what('s| is) (the|your) process|explain (the|your) process/.test(text)?64:0),16,function(){
   botSay("The connected system is Attract → Capture → Follow Up → Build Relationships.\n\n• Attract: clear pages and visibility help the right people find you.\n• Capture: inquiry, quote, booking and subscriber paths collect useful details with permission.\n• Follow Up: acknowledgments, reminders and email workflows keep conversations moving.\n• Build Relationships: welcome, re-engagement and retention communication gives customers reasons to return.",
    [{label:"See how it works",nav:"home",scroll:"how-revenue-system-works",solid:true},
     {label:"Discuss Your Project",act:"lead",topic:"Digital Lead & Revenue Systems"}],
@@ -2750,7 +2750,7 @@ add(scoreOf(text,["physio","physiotherapy","rehab","clinic","patients","sports p
   botSay("The Value Vault is open to everyone — no sign-up, no form first. Open it any time from the menu.\n\nInside: 1,072 value items counted honestly from the site itself — 90 revenue scripts, 80 checklists, 80 AI/business prompts, 70 industry playbooks, 70 offer/pricing worksheets, 60 content hooks, 200 Revenue Intelligence insights, 77 labelled demo projects, 178 listed services, 17 proof-by-service projects, 29 portfolio pieces, 9 DEMO videos, 21 blog articles, 36 Ask Anything answers, 6 free tools, 7 copy-ready templates, 10 retention checklist points, 13 tools and quizzes, 13 industry doors and 6 product previews — organised into nine bundles, matched first to your biggest challenge, with a first win for today and a 7-day starter plan.\n\nFree means insight and resources; building is paid work from $250, members save 30%.",
    [{label:"Open my Value Vault",nav:"value-vault",solid:true},{label:"Free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
    ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
- add(scoreOf(text,["affiliate","recommended tools","which tool should i buy","tool recommendation","systeme","hostinger","webflow","commission link","referral link"]),10,function(){
+ add(scoreOf(text,["affiliate","recommended tools","which tool should i buy","tool recommendation","systeme.io","systeme io","hostinger","webflow","commission link","referral link"])+(/\bsysteme(\.io| io)?\b/.test(text)?24:0),10,function(){
   botSay("Recommended Tools explains GoHighLevel, Systeme.io, Shopify, n8n, Webflow, Hostinger and Kajabi honestly — who each fits, what it earns, and the caution before you buy.\n\nStraight disclosure: some links there may be affiliate links, and Iyanu may earn a commission at no extra cost to you. Systeme.io is live as a marked affiliate link; the other tool buttons still go to the official sites and earn nothing until their tracked links are issued. No discount or bonus is promised for using any link — and you can always ask Iyanu before buying.",
    [{label:"See Recommended Tools",nav:"recommended-tools",solid:true},{label:"Integrations Directory",nav:"integrations"},{label:"Free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
    ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
@@ -9336,97 +9336,194 @@ if(location.hash==="#contact/audit-builder"||location.hash==="#audit-builder"){
 window.__rsLandAudit=landAudit;
 })();
 
-/* ---------- Magnetic Review loader (Batch 28) ----------
-   Tiny trigger only; the modal code lazy-loads on exit intent.
-   Rules: never <20s, once/session, dismiss 7d, submit 30d, never on
-   entry/contact/payment/owner pages, while typing, or over the guide. */
+/* ---------- Magnetic Review + Remi loaders (Batch 38) ----------
+   Trigger-only code; modal/guide assets lazy-load when eligible.
+   Batch 38 fix: the page always contains hidden dialog markup, so
+   dialog exclusion must test visibility, not mere DOM presence. */
 (function(){"use strict";
-var start=Date.now(),shown=false,scrolled=false,lastY=window.scrollY||0,lastT=Date.now(),idleTimer=null;
-function eligible(){
- if(shown||Date.now()-start<20000)return false;
+var script=document.currentScript;
+var assetBase="assets/";
+try{
+ if(script&&script.src){
+  var scriptUrl=new URL(script.src,location.href);
+  assetBase=scriptUrl.href.replace(/assets\/[^/]+$/,"assets/");
+ }
+}catch(e){}
+function pageName(){
+ return (location.hash.replace("#","").split("/")[0]||"home");
+}
+function excludedPage(){
+ return /^(welcome|contact|share-testimonial|onboarding|client-hub|pricing|checkout|payment|owner|owner-hub|admin)$/.test(pageName());
+}
+function typing(){
+ var a=document.activeElement;
+ return !!(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable));
+}
+function visibleDialog(){
+ var nodes=document.querySelectorAll(".mr-back,.modal.open,[role=dialog]");
+ for(var i=0;i<nodes.length;i++){
+  var el=nodes[i];
+  if(el.hidden||el.getAttribute("aria-hidden")==="true")continue;
+  var style=null;
+  try{style=window.getComputedStyle(el);}catch(e){}
+  if(style&&(style.display==="none"||style.visibility==="hidden"||style.opacity==="0"))continue;
+  var rect=el.getBoundingClientRect?el.getBoundingClientRect():null;
+  if(rect&&(rect.width>0||rect.height>0))return true;
+  if(el.offsetParent!==null)return true;
+ }
+ return false;
+}
+function scrollTopOf(target){
+ if(!target||target===document||target===window||target===document.documentElement||target===document.body){
+  return window.scrollY||window.pageYOffset||document.documentElement.scrollTop||0;
+ }
+ return target.scrollTop||0;
+}
+function loadAsset(file,onload,onerror){
+ var tag=document.createElement("script");
+ tag.src=assetBase+file;
+ tag.defer=true;
+ tag.onload=onload;
+ tag.onerror=onerror;
+ document.body.appendChild(tag);
+}
+
+/* Magnetic Review: never before 20s, once/session, dismiss 7 days,
+   submit 30 days, and never on excluded pages, while typing, or
+   while Remi/another visible dialog is open. */
+var reviewStart=Date.now(),reviewShown=false,reviewLoading=false;
+var reviewScrolled=false,reviewLastActivity=Date.now(),reviewIdleTimer=null;
+var reviewSamples=[];
+function reviewEligible(){
+ if(reviewShown||reviewLoading||Date.now()-reviewStart<20000)return false;
  try{
   if(sessionStorage.getItem("rs_review_shown"))return false;
   if(+localStorage.getItem("rs_review_dismissed")>Date.now())return false;
   if(+localStorage.getItem("rs_review_submitted")>Date.now())return false;
  }catch(e){}
- var page=(location.hash.replace("#","").split("/")[0]||"home");
- if(/^(contact|share-testimonial|onboarding|client-hub|pricing|checkout|payment|owner|owner-hub|admin)$/.test(page))return false;
- if(window.__rsGuideOpen||window.__rsReviewOpen)return false;
- var a=document.activeElement;
- if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;
- if(document.querySelector(".modal.open,[role=dialog][aria-modal=true]"))return false;
+ return !excludedPage()&&!window.__rsGuideOpen&&!window.__rsReviewOpen&&!typing()&&!visibleDialog();
+}
+function openReview(){
+ if(!window.__rsOpenMagneticReview){reviewLoading=false;return;}
+ window.__rsOpenMagneticReview();
+ reviewLoading=false;
+ if(window.__rsReviewOpen){
+  reviewShown=true;
+  try{sessionStorage.setItem("rs_review_shown","1");}catch(e){}
+ }
+}
+function fireReview(){
+ if(!reviewEligible())return false;
+ reviewLoading=true;
+ if(window.__rsOpenMagneticReview){openReview();return true;}
+ loadAsset("magnetic-review-38.js",openReview,function(){reviewLoading=false;});
  return true;
 }
-function fire(){
- if(!eligible())return;
- shown=true;
- try{sessionStorage.setItem("rs_review_shown","1");}catch(e){}
- if(window.__rsOpenMagneticReview){window.__rsOpenMagneticReview();return;}
- var s=document.createElement("script");s.src="assets/magnetic-review-35.js";s.defer=true;
- s.onload=function(){if(window.__rsOpenMagneticReview)window.__rsOpenMagneticReview();};
- document.body.appendChild(s);
+window.__rsMagneticReviewEligible=reviewEligible;
+function armReviewIdle(){
+ clearTimeout(reviewIdleTimer);
+ if(!reviewScrolled||reviewShown)return;
+ var wait=Math.max(0,30000-(Date.now()-reviewLastActivity));
+ reviewIdleTimer=setTimeout(function(){
+  if(document.hidden||Date.now()-reviewLastActivity<30000){armReviewIdle();return;}
+  if(!fireReview())armReviewIdle();
+ },wait||30000);
 }
-window.__rsMagneticReviewFire=fire;
-window.__rsMagneticReviewEligible=eligible;
-/* Desktop exit intent: mouse leaves toward browser chrome */
-document.addEventListener("mouseout",function(e){
- if(!e.relatedTarget&&e.clientY<=8)fire();
-});
-/* Mobile: fast scroll-up toward top + inactivity after scrolling */
-window.addEventListener("scroll",function(){
- var y=window.scrollY||0,now=Date.now(),dt=Math.max(1,now-lastT);
- if(y>300)scrolled=true;
- if(scrolled&&y<lastY&&(lastY-y)/dt>1.2&&y<600)fire();
- lastY=y;lastT=now;armIdle();
-},{passive:true});
-function armIdle(){
- if(!scrolled)return;
- clearTimeout(idleTimer);
- idleTimer=setTimeout(function(){if(!document.hidden)fire();},30000);
+function reviewActivity(){
+ reviewLastActivity=Date.now();
+ armReviewIdle();
 }
-["touchstart","keydown","pointerdown"].forEach(function(ev){
- document.addEventListener(ev,armIdle,{passive:true});
+function reviewScroll(event){
+ var target=event?event.target:null;
+ var top=scrollTopOf(target);
+ if(top>300)reviewScrolled=true;
+ reviewActivity();
+ /* Fast scroll-up is measured on the window, the page scroller.
+    Inner sidebar scrolling still counts as having scrolled. */
+ if(target&&target!==document&&target!==window&&target!==document.documentElement&&target!==document.body)return;
+ var y=window.scrollY||window.pageYOffset||0,now=Date.now();
+ reviewSamples.push({t:now,y:y});
+ while(reviewSamples.length&&now-reviewSamples[0].t>800)reviewSamples.shift();
+ var highest=y;
+ for(var i=0;i<reviewSamples.length;i++)highest=Math.max(highest,reviewSamples[i].y);
+ if(reviewScrolled&&y<600&&highest-y>=250)fireReview();
+}
+document.addEventListener("scroll",reviewScroll,{passive:true,capture:true});
+["pointermove","pointerdown","wheel","touchstart","touchmove","keydown"].forEach(function(ev){
+ document.addEventListener(ev,reviewActivity,{passive:true});
 });
-/* Mobile back press after scrolling (hash navigation) */
-window.addEventListener("popstate",function(){if(scrolled)fire();});
-})();
+/* Desktop exit intent: pointer leaves the document toward browser UI. */
+function reviewExit(event){
+ if(event&&!event.relatedTarget&&(event.clientY<=8||event.clientY<0))fireReview();
+}
+document.addEventListener("mouseout",reviewExit);
+document.addEventListener("pointerout",reviewExit);
+if(document.documentElement){
+ document.documentElement.addEventListener("mouseleave",reviewExit);
+ document.documentElement.addEventListener("pointerleave",reviewExit);
+}
+window.addEventListener("popstate",function(){if(reviewScrolled)fireReview();});
+window.addEventListener("hashchange",function(){armReviewIdle();remiRetries=0;});
 
-/* ---------- Remi Guide loader (Batch 29) ----------
-   40s ACTIVE scrolling (visible + scrolled + recent activity),
-   once/session, exclusions mirror Magnetic Review, never overlaps it. */
-(function(){"use strict";
-var active=0,scrolled=false,lastAct=Date.now(),done=false;
-try{if(sessionStorage.getItem("rs_remi_done")||sessionStorage.getItem("rs_remi_hidden"))done=true;}catch(e){}
-function excluded(){
- var page=(location.hash.replace("#","").split("/")[0]||"home");
- if(/^(contact|share-testimonial|onboarding|client-hub|pricing|checkout|payment|owner|owner-hub|admin)$/.test(page))return true;
- if(window.__rsReviewOpen||window.__rsGuideOpen)return true;
- if(document.querySelector(".mr-back,.modal.open,[role=dialog][aria-modal=true]"))return true;
- var a=document.activeElement;
- if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;
- return false;
+/* Remi: 40 seconds of cumulative engaged scrolling time. The tab
+   must be visible, the visitor must actually have scrolled, and
+   activity must be recent; brief reading pauses do not reset it. */
+var remiActiveMs=0,remiScrolled=false,remiLastActivity=Date.now();
+var remiLastTick=Date.now(),remiDone=false,remiLoading=false,remiRetries=0;
+var remiLastWindowY=window.scrollY||window.pageYOffset||0,remiScrollDistance=0;
+try{
+ if(sessionStorage.getItem("rs_remi_done")||sessionStorage.getItem("rs_remi_hidden"))remiDone=true;
+}catch(e){}
+function remiExcluded(){
+ return excludedPage()||window.__rsReviewOpen||window.__rsGuideOpen||typing()||visibleDialog();
 }
-function fire(){
- if(done)return;
- if(excluded()){setTimeout(fire,15000);return;} /* delay, never overlap */
- done=true;
- try{sessionStorage.setItem("rs_remi_done","1");}catch(e){}
- if(window.__rsOpenRemi){window.__rsOpenRemi(active);return;}
- var s=document.createElement("script");s.src="assets/remi-guide-35.js";s.defer=true;
- s.onload=function(){if(window.__rsOpenRemi)window.__rsOpenRemi(active);};
- document.body.appendChild(s);
+function openRemi(){
+ if(!window.__rsOpenRemi){remiLoading=false;return;}
+ window.__rsOpenRemi(Math.round(remiActiveMs/1000));
+ remiLoading=false;
+ if(window.__rsGuideOpen){
+  remiDone=true;
+  try{sessionStorage.setItem("rs_remi_done","1");}catch(e){}
+ }else if(remiRetries<3){
+  remiRetries++;
+  setTimeout(fireRemi,15000);
+ }
 }
-window.__rsRemiFire=fire;
-window.__rsRemiActive=function(){return active;};
-["scroll","pointerdown","keydown","touchstart"].forEach(function(ev){
- window.addEventListener(ev,function(){lastAct=Date.now();
-  if((window.scrollY||0)>200)scrolled=true;},{passive:true});});
+function fireRemi(){
+ if(remiDone||remiLoading||remiActiveMs<40000)return false;
+ if(remiExcluded()){
+  if(remiRetries<20){remiRetries++;setTimeout(fireRemi,15000);}
+  return false;
+ }
+ remiLoading=true;
+ if(window.__rsOpenRemi){openRemi();return true;}
+ loadAsset("remi-guide-38.js",openRemi,function(){
+  remiLoading=false;
+  if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
+ });
+ return true;
+}
+window.__rsRemiActive=function(){return remiActiveMs/1000;};
+document.addEventListener("scroll",function(event){
+ remiLastActivity=Date.now();
+ var top=scrollTopOf(event?event.target:null);
+ if(top>200)remiScrolled=true;
+ var y=window.scrollY||window.pageYOffset||0;
+ remiScrollDistance+=Math.abs(y-remiLastWindowY);
+ remiLastWindowY=y;
+ if(remiScrollDistance>200)remiScrolled=true;
+},{passive:true,capture:true});
+["pointerdown","wheel","touchstart","touchmove","keydown"].forEach(function(ev){
+ document.addEventListener(ev,function(){remiLastActivity=Date.now();},{passive:true});
+});
 setInterval(function(){
- if(done||document.hidden||!scrolled)return;
- if(Date.now()-lastAct>20000)return; /* inactive tab time doesn't count */
- active++;
- if(active>=40)fire();
-},1000);
+ var now=Date.now(),delta=Math.min(1000,Math.max(0,now-remiLastTick));
+ remiLastTick=now;
+ if(remiDone||remiLoading||document.hidden||!remiScrolled)return;
+ if(now-remiLastActivity>20000)return;
+ remiActiveMs+=delta;
+ if(remiActiveMs>=40000)fireRemi();
+},500);
 })();
 
 /* ---------- Homepage hero skyline parallax (Batch 36) ----------
