@@ -1,10 +1,10 @@
-/* Remi — Friendly Cartoon Guide, Batch 29. Lazy-loaded after 40s
-   active scrolling. MOOD_ENDPOINT: same Apps Script web-app URL as
-   Magnetic Review (see REMI_GUIDE_SETUP.md). Until set, moods queue
-   locally and confused/frustrated messages hand off via WhatsApp —
-   never claimed as saved to the Sheet. */
+/* Remi — Friendly Cartoon Guide, Batch 35. Lazy-loaded after 40s
+   active scrolling. MOOD_ENDPOINT is the same deployed Apps Script
+   web app as Magnetic Review. If posting is not confirmed, the mood
+   queues locally; confused/frustrated messages still hand off via
+   WhatsApp and are never claimed as saved to the Sheet. */
 (function(){"use strict";
-var MOOD_ENDPOINT="";
+var MOOD_ENDPOINT="https://script.google.com/macros/s/AKfycbxBfC-yNQNoUhXUqoc3XVAyb3ifB5j3fXBbVqccvTcunyPavgJcq7nvoaK-7w9ItBT58g/exec";
 var WA="2347040542213";
 var MOODS=[
  ["😍","Loving it","cheer","Love hearing that! Want me to show you how your business can earn more?","#path-chooser","Show me the Path Chooser"],
@@ -30,13 +30,24 @@ function saveMood(message){
   page:pageName(),seconds:activeSeconds,message:message||"",
   at:new Date().toISOString()};
  try{sessionStorage.setItem("rs_remi_mood",chosen?chosen[1]:"");}catch(e){}
- if(MOOD_ENDPOINT){
-  try{fetch(MOOD_ENDPOINT,{method:"POST",mode:"no-cors",
-   headers:{"Content-Type":"text/plain"},body:JSON.stringify(rec)});}catch(e){}
- }else{
+ function queueMood(){
   try{var q=JSON.parse(localStorage.getItem("rs_mood_queue")||"[]");
    q.push(rec);localStorage.setItem("rs_mood_queue",JSON.stringify(q.slice(-50)));}catch(e){}
  }
+ if(MOOD_ENDPOINT){
+  try{
+   var request=fetch(MOOD_ENDPOINT,{method:"POST",credentials:"omit",keepalive:true,
+    headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)});
+   if(request&&request.then){
+    request.then(function(res){
+     if(!res||!res.ok)throw new Error("Mood endpoint did not confirm");
+     return res.json();
+    }).then(function(data){
+     if(!data||data.ok!==true)queueMood();
+    }).catch(function(){queueMood();});
+   }
+  }catch(e){queueMood();}
+ }else queueMood();
  return rec;
 }
 var CSS=

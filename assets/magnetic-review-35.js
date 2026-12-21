@@ -1,9 +1,9 @@
-/* Magnetic Review — Batch 28. Lazy-loaded only on exit intent.
-   REVIEW_ENDPOINT: paste the deployed Apps Script web-app URL here
-   (see MAGNETIC_REVIEW_SETUP.md). Until then, reviews are handed to
-   Iyanu via WhatsApp/email fallback — never claimed as saved. */
+/* Magnetic Review — Batch 35. Lazy-loaded only on exit intent.
+   REVIEW_ENDPOINT is the deployed Apps Script web app. A review is
+   claimed as sent only after an OK JSON confirmation; otherwise the
+   WhatsApp/email fallback is offered and nothing is claimed as saved. */
 (function(){"use strict";
-var REVIEW_ENDPOINT="";
+var REVIEW_ENDPOINT="https://script.google.com/macros/s/AKfycbxBfC-yNQNoUhXUqoc3XVAyb3ifB5j3fXBbVqccvTcunyPavgJcq7nvoaK-7w9ItBT58g/exec";
 var WA="2347040542213", EMAIL="iyanudaviddigitalrevenues@gmail.com";
 var QUICK=[["design","First impression / design"],["navigation","Ease of navigation"],["clarity","Clarity of services"],["speed","Speed"],["trust","Trust / professionalism"]];
 var CHIPS=["Too slow","Hard to find things","Prices unclear","Too much text","Something broke","Not for my business"];
@@ -143,7 +143,7 @@ function thanks(sent){
  var inner="<p style='font-size:44px;margin:0' aria-hidden='true'>"+(hi?"💚":"🙏")+"</p>"+
   "<p><b>"+(hi?"Thank you! Want to see how I can grow your revenue?":"Thank you for being honest. I'm going to look at this personally.")+"</b></p>"+
   (sent?"<p>Your review has been sent to Iyanu.</p>":
-   "<p>Direct saving is being connected — tap below to send your review to Iyanu now so it isn't lost.</p>");
+   "<p>We couldn't confirm direct saving just now — tap below to send your review to Iyanu now so it isn't lost.</p>");
  if(!sent){
   var p=payload(),txt=encodeURIComponent("Hi Iyanu, I found you through the Revenue System website.\n\n"+summary(p));
   inner+='<div class="mr-actions"><a class="mr-btn" data-mr="fallback" target="_blank" rel="noopener" href="https://wa.me/'+WA+"?text="+txt+'">Send via WhatsApp</a>'+
@@ -165,9 +165,16 @@ function submit(){
  if(state.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email)){err("That email doesn't look complete — check it or leave it blank.");return;}
  var btn=root.querySelector("[data-mr=next]");btn.disabled=true;btn.textContent="Sending…";
  if(!REVIEW_ENDPOINT){thanks(false);return;}
- fetch(REVIEW_ENDPOINT,{method:"POST",mode:"no-cors",credentials:"omit",keepalive:true,
+ fetch(REVIEW_ENDPOINT,{method:"POST",credentials:"omit",keepalive:true,
   headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())})
- .then(function(){mark("submit");thanks(true);})
+ .then(function(res){
+  if(!res||!res.ok)throw new Error("Review endpoint did not confirm");
+  return res.json();
+ })
+ .then(function(data){
+  if(!data||data.ok!==true)throw new Error("Review endpoint did not confirm");
+  mark("submit");thanks(true);
+ })
  .catch(function(){thanks(false);});
 }
 function bind(){

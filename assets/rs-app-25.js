@@ -9322,7 +9322,7 @@ function fire(){
  shown=true;
  try{sessionStorage.setItem("rs_review_shown","1");}catch(e){}
  if(window.__rsOpenMagneticReview){window.__rsOpenMagneticReview();return;}
- var s=document.createElement("script");s.src="assets/magnetic-review-28.js";s.defer=true;
+ var s=document.createElement("script");s.src="assets/magnetic-review-35.js";s.defer=true;
  s.onload=function(){if(window.__rsOpenMagneticReview)window.__rsOpenMagneticReview();};
  document.body.appendChild(s);
 }
@@ -9372,7 +9372,7 @@ function fire(){
  done=true;
  try{sessionStorage.setItem("rs_remi_done","1");}catch(e){}
  if(window.__rsOpenRemi){window.__rsOpenRemi(active);return;}
- var s=document.createElement("script");s.src="assets/remi-guide-29.js";s.defer=true;
+ var s=document.createElement("script");s.src="assets/remi-guide-35.js";s.defer=true;
  s.onload=function(){if(window.__rsOpenRemi)window.__rsOpenRemi(active);};
  document.body.appendChild(s);
 }
