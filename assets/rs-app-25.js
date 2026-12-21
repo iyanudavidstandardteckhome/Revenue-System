@@ -9416,7 +9416,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-38.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-39.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9497,7 +9497,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-38.js",openRemi,function(){
+ loadAsset("remi-guide-39.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -9574,4 +9574,53 @@ window.addEventListener("resize",queue,{passive:true});
  else if(mq.addListener)mq.addListener(queue);
 });
 update();
+})();
+
+/* Batch 39: mobile navigation drawer. Desktop sidebar unchanged; at
+   <=900px the sidebar is an off-canvas drawer behind the Menu button so
+   the hero is the first thing a phone visitor sees. All links preserved. */
+(function(){
+var btn=document.getElementById("menuBtn"),side=document.getElementById("sidebar"),
+    back=document.getElementById("navBackdrop"),closeBtn=document.getElementById("drawerClose");
+if(!btn||!side||!back)return;
+var lastFocus=null;
+function isMobile(){return window.matchMedia("(max-width:900px)").matches;}
+function focusables(){return Array.prototype.filter.call(
+  side.querySelectorAll("a[href],button:not([disabled])"),
+  function(el){return el.offsetParent!==null||el===document.activeElement;});}
+function open(){
+  lastFocus=document.activeElement;
+  document.body.classList.add("nav-open");
+  btn.setAttribute("aria-expanded","true");btn.setAttribute("aria-label","Close menu");
+  back.hidden=false;side.setAttribute("role","dialog");side.setAttribute("aria-modal","true");
+  document.documentElement.style.overflow="hidden";
+  var f=focusables();if(f.length)f[0].focus();
+}
+function close(refocus){
+  document.body.classList.remove("nav-open");
+  btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");
+  back.hidden=true;side.removeAttribute("role");side.removeAttribute("aria-modal");
+  document.documentElement.style.overflow="";
+  if(refocus!==false&&lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function toggle(){document.body.classList.contains("nav-open")?close():open();}
+btn.addEventListener("click",toggle);
+back.addEventListener("click",function(){close();});
+if(closeBtn)closeBtn.addEventListener("click",function(){close();});
+side.addEventListener("click",function(e){
+  if(isMobile()&&e.target.closest&&e.target.closest("a[href]"))close(false);
+});
+document.addEventListener("keydown",function(e){
+  if(!document.body.classList.contains("nav-open"))return;
+  if(e.key==="Escape"){e.preventDefault();close();return;}
+  if(e.key==="Tab"){
+    var f=focusables();if(!f.length)return;
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+window.addEventListener("resize",function(){
+  if(!isMobile()&&document.body.classList.contains("nav-open"))close(false);
+});
 })();

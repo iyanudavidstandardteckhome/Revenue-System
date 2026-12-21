@@ -51,7 +51,7 @@ function saveMood(message){
  return rec;
 }
 var CSS=
-".remi-wrap{position:fixed;bottom:14px;z-index:9980;display:flex;align-items:flex-end;gap:8px;max-width:min(94vw,430px);font-family:inherit}"+
+".remi-wrap{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9980;display:flex;align-items:flex-end;gap:8px;max-width:min(94vw,430px);font-family:inherit}"+
 ".remi-wrap.right{right:14px;flex-direction:row-reverse}.remi-wrap.left{left:14px}"+
 ".remi-img{width:118px;height:auto;flex:0 0 auto;filter:drop-shadow(0 10px 18px rgba(11,37,69,.35));animation:remiWalkIn 1.1s ease both,remiBob .55s ease-in-out 1.1s 3}"+
 ".remi-wrap.left .remi-img{--from:-140px}.remi-wrap.right .remi-img{--from:140px}"+
@@ -64,7 +64,7 @@ var CSS=
 ".remi-img.yawn{transform:rotate(3deg) scale(.98)}.remi-img.money{animation:remiJump .4s ease 4}"+
 ".remi-wrap.leaving .remi-img{animation:remiWalkOut .9s ease both}"+
 "@keyframes remiWalkOut{to{transform:translateX(var(--from));opacity:0}}"+
-".remi-card{background:#F8FAFC;color:#0B2545;border:2px solid #10B981;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(11,37,69,.35);animation:remiPop .45s ease .55s both;max-height:78dvh;overflow:auto}"+
+".remi-card{background:#F8FAFC;color:#0B2545;border:2px solid #10B981;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(11,37,69,.35);animation:remiPop .45s ease .55s both;max-height:78vh;max-height:78dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;min-width:0}"+
 "@keyframes remiPop{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}"+
 ".remi-card h2{font-size:19px;margin:0 34px 4px 0}.remi-sub{color:#3d526b;font-size:14px;margin:0 0 10px}"+
 ".remi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}"+
@@ -76,7 +76,7 @@ var CSS=
 ".remi-cta.alt{background:#0B2545;color:#F8FAFC}"+
 ".remi-card textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:12px;padding:10px;font:inherit;min-height:76px}"+
 ".remi-privacy{font-size:12px;color:#3d526b;margin-top:8px}.remi-privacy a{color:#047857}"+
-"@media(max-width:560px){.remi-img{width:82px}.remi-grid{grid-template-columns:1fr 1fr}.remi-card{padding:13px}}"+
+"@media(max-width:640px){.remi-wrap{left:10px!important;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:none;width:auto}.remi-img{width:62px}.remi-card{flex:1;min-width:0;padding:12px;max-height:60vh;max-height:60dvh;border-radius:16px}.remi-card h2{font-size:17px}.remi-sub{font-size:13.5px;margin-bottom:8px}.remi-grid{grid-template-columns:1fr 1fr;gap:6px}.remi-grid button{min-height:46px;font-size:14px;padding:7px 8px}.remi-cta{min-height:46px;padding:9px 14px}.remi-card textarea{min-height:64px;font-size:16px}.remi-privacy{font-size:11.5px}}"+
 "@media(prefers-reduced-motion:reduce){.remi-img,.remi-card,.remi-wrap.leaving .remi-img{animation:none!important}}";
 function close(hide){
  if(!root)return;
