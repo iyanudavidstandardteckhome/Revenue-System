@@ -1,0 +1,27 @@
+name: unpack-batch27
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch27.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o deploy/rs-batch27.zip -d .
+          rm -f deploy/rs-batch27.zip .github/workflows/unpack-batch27.yml
+          grep -c "rs-app-27.min.js" index.html
+          grep -c "rs-site-27.min.css" index.html
+          grep -c "1,066" index.html
+          test "$(grep -c '<source src="media/demo-' index.html)" = "9"
+          test "$(grep -c '<source data-src' index.html || true)" = "0"
+          test -s assets/rs-app-27.min.js && test -s assets/rs-site-27.min.css
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 27: Video Library featured players real src preload none, duration labels, poster polish"
+          git push
