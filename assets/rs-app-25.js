@@ -9607,7 +9607,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-41.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-42.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9688,7 +9688,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-41.js",openRemi,function(){
+ loadAsset("remi-guide-42.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -9827,7 +9827,7 @@ var panel=document.getElementById("chatPanel"),input=document.getElementById("ch
 var core=window.__rsChatCore;if(!panel||!core)return;
 var botSay=core.botSay,addMsg=core.addMsg,setChips=core.setChips,refreshBuilder=core.refreshBuilder;
 var ctx={biz:"",niche:"",goal:"",challenge:"",budget:"",timeline:"",service:"",website:"",project:""};
-var flow=null,tour=null,pending=null;
+var flow=null,tour=null,pending=null,pendingSeq=0;
 var CHIPS40=["Show me around","Help me choose","Open Demo Library","Pricing & packages","Free Revenue Audit","Talk to Iyanu"];
 function testMode(){return !!window.__rsChat40Test;}
 function say(text,actions,chips){
@@ -10148,13 +10148,13 @@ function contactUrl(channel){
 function askContact(channel,url,prepared){
  channel=channel||"whatsapp";
  var text=prepared||preparedContactText();
- pending={channel:channel,url:url||contactUrl(channel),text:text};
+ pending={id:++pendingSeq,channel:channel,url:url||contactUrl(channel),text:text};
  var dest=channel==="whatsapp"?"WhatsApp":channel==="contra"?"Contra":"your email app";
  say("Confirm before anything opens — I never send for you.\n\nPrepared message:\n“"+text+"”\n\n"+
   (channel==="contra"?"Confirm opens Iyanu's Contra profile; paste the prepared message there yourself. ":"Confirm opens "+dest+" with this message ready; you review and press send yourself. ")+
   "Cancel opens nothing.",
-  [{label:"Confirm — open "+dest,b40:{k:"open-contact",channel:channel},solid:true},
-   {label:"Cancel",b40:{k:"cancel-pending"}}],
+  [{label:"Confirm — open "+dest,b40:{k:"open-contact",channel:channel,id:pending.id},solid:true},
+   {label:"Cancel",b40:{k:"cancel-pending",id:pending.id}}],
   CHIPS40);
 }
 function parseNums(t){return (t.match(/[0-9][0-9,]*(?:\.[0-9]+)?/g)||[]).map(function(x){return parseFloat(x.replace(/,/g,""));});}
@@ -10402,12 +10402,22 @@ document.getElementById("chatMessages").addEventListener("click",function(e){
   setTimeout(function(){var f=document.getElementById("fName");if(f&&window.innerWidth>640)f.focus();},testMode()?50:900);
  }
  else if(data.k==="confirm-contact")askContact(data.channel||"whatsapp");
- else if(data.k==="open-contact"){
-  var url=(pending&&pending.url)||contactUrl(data.channel||"whatsapp");pending=null;
+ else if(data.k==="open-contact"||data.k==="cancel-pending"){
+  /* Batch 42: resolve the confirmation once — remove both buttons so only
+     the final state remains, and ignore stale/double taps. */
+  var row=b.closest?b.closest(".msg-actions"):null;
+  if(row){
+   if(row.dataset.contactResolved)return;
+   row.dataset.contactResolved="1";
+   row.querySelectorAll("button").forEach(function(btn){btn.disabled=true;btn.setAttribute("aria-disabled","true");});
+   row.remove();
+  }
+  if(!pending||data.id!==pending.id)return;
+  var url=pending.url;pending=null;
+  if(data.k==="cancel-pending"){say("Cancelled — nothing opened, nothing sent.",null,CHIPS40);return;}
   window.open(url,"_blank","noopener");
   say("Opened for you — you review and press send there yourself. Nothing was sent by me.",null,CHIPS40);
  }
- else if(data.k==="cancel-pending"){pending=null;say("Cancelled — nothing opened, nothing sent.",null,CHIPS40);}
 });
 /* confirm before any WhatsApp/email/Contra link inside chat opens */
 panel.addEventListener("click",function(e){
@@ -10428,14 +10438,6 @@ panel.addEventListener("click",function(e){
   askContact(channel,href,prepared);
  }
 },true);
-document.getElementById("chatMessages").addEventListener("click",function(e){
- var b=e.target.closest("[data-chat-act='b40']");if(!b)return;
- var data;try{data=JSON.parse(b.dataset.topic||"{}");}catch(err){return;}
- if(data.k==="open-pending"&&pending&&pending.url){
-  window.open(pending.url,"_blank","noopener");pending=null;
-  say("Opened for you — you review and press send there yourself. Nothing was sent by me.",null,CHIPS40);
- }
-});
 /* header controls: minimise, text, contrast, motion, voice */
 var head=panel.querySelector(".chat-head");
 function headBtn(label,text,fn){
