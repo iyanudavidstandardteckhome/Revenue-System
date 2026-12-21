@@ -2200,8 +2200,9 @@ function answerDemos(text){
  });
  var picks=(matched.length?matched:DEMOS).slice(0,4);
  var list=picks.map(function(d){return "• "+d.title+" — "+(d.exactPrice?"":"from ")+window.rsDemoPriceLabel(d);}).join("\n");
- botSay("There are 75 clearly labelled demos in the Demo Library — separate from real client work. A few to start with:\n\n"+list+"\n\nEach shows the problem, the system and its price; members save 30%. What kind of business do you run, so I can point to the closest match?",
-  [{label:"Open Demo Library (77 demos)",nav:"demos",solid:true},
+ var demoCount=DEMOS.length;
+ botSay("There are "+demoCount+" clearly labelled demos in the Demo Library — separate from real client work. A few to start with:\n\n"+list+"\n\nEach shows the problem, the system and its price; members save 30%. What kind of business do you run, so I can point to the closest match?",
+  [{label:"Open Demo Library ("+demoCount+" demos)",nav:"demos",solid:true},
    whatsappAction("Ask Iyanu on WhatsApp")],
   ["Free Revenue Audit","Pricing & packages","Membership — 30% off","Talk to Iyanu"]);
 }
