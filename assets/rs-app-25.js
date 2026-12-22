@@ -4234,7 +4234,7 @@ function renderSearch(q){
   var score=0;terms.forEach(function(t){
    if(it.title.toLowerCase().indexOf(t)===0)score+=3;
    else if(it.title.toLowerCase().indexOf(t)!==-1)score+=2;else score+=1;});
-  return {it:it,score:score};
+  return {it:it,score:score+(it.boost||0)};
  }).sort(function(a,b){return b.score-a.score;});
  var seenDest={},deduped=[];
  hits.forEach(function(x){
@@ -4247,9 +4247,9 @@ function renderSearch(q){
  hits=deduped.slice(0,q?36:18);
  searchResults.innerHTML="";
  if(searchInput){searchInput.setAttribute("aria-expanded",hits.length?"true":"false");searchInput.removeAttribute("aria-activedescendant");}
- if(totalHits>hits.length){var scount=document.createElement("p");scount.className="search-count";scount.textContent="Showing "+hits.length+" of "+totalHits+" results — keep typing to narrow it down.";searchResults.appendChild(scount);}
+ if(totalHits>0){var scount=document.createElement("p");scount.className="search-count";scount.textContent=q?("Showing "+hits.length+" of "+totalHits+" result"+(totalHits===1?"":"s")+" for \u201c"+q+"\u201d"+(totalHits>hits.length?" — keep typing to narrow it down.":".")):("Showing "+hits.length+" of "+totalHits+" results — start typing to narrow it down.");searchResults.appendChild(scount);}
  if(!hits.length){
-  searchResults.innerHTML="<div class=\"search-empty\">No matches for that yet. Try “salon”, “physio”, “dentist”, “booking”, “deposit”, “no-show”, “marketplace” or “pricing” — or ask the Revenue Assistant in chat.</div>";
+  searchResults.innerHTML="<div class=\"search-empty\">Showing 0 of 0 results for \u201c"+q+"\u201d. No matches for that yet. Try “salon”, “physio”, “dentist”, “booking”, “deposit”, “no-show”, “marketplace” or “pricing” — or ask the Revenue Assistant in chat.</div>";
   return;
  }
  var groupOrder=["Pages","Digital Products","New World","Community","Demo Library","Services","Proof by Service","Portfolio","Blog","Integrations","Free tools","Trust & legal"];
@@ -9500,10 +9500,10 @@ captureCalc("pcCalc","Path Chooser Revenue Calculator");
 
 (function(){
 "use strict";
-var CAP={"fix-and-flourish":"DEMO — invented home-services company","stridewell-physiotherapy":"DEMO — invented physiotherapy clinic","coolcomfort-hvac":"DEMO — invented HVAC company","velvet-blade":"DEMO — invented salon & barber",savills:"CONCEPT — not affiliated with Savills",torque:"DEMO — invented dealership",northgate:"DEMO — invented clinic","bigfarmer-usa":"Portfolio demo — not a live store","bigfarmer-intl":"Portfolio demo — not a live store",pawkin:"Portfolio demo",commonthread:"Concept website",northstar:"Concept website",apoclu:"Real client work",peakflow:"Live SaaS landing page",monokai:"Premium product landing page",nexproto:"Agency website","fung-rui":"Inspection & sourcing website",agenticflow:"AI agents website",souverain:"Luxury packaging concept","meeting-api":"Design exploration",n8n:"Automation workflow",toolkit:"Digital product","remote-workflow":"Operations assessment","revenue-system":"Labelled demo imagery",founder:"Founder — Iyanu David","crypto-scratchers":"Labelled category imagery — Web3 prize platform"};
-function cap(k){return CAP[k]||"Labelled demo / concept imagery";}
+var CAP={"fix-and-flourish":"DEMO — invented home-services company","stridewell-physiotherapy":"DEMO — invented physiotherapy clinic","coolcomfort-hvac":"DEMO — invented HVAC company","velvet-blade":"DEMO — invented salon & barber",savills:"CONCEPT — not affiliated with Savills",torque:"DEMO — invented dealership",northgate:"DEMO — invented clinic","bigfarmer-usa":"Portfolio demo — not a live store","bigfarmer-intl":"Portfolio demo — not a live store",pawkin:"Portfolio demo",commonthread:"Concept website",northstar:"Concept website",apoclu:"Real client work",peakflow:"Live SaaS landing page",monokai:"Premium product landing page",nexproto:"Agency website","fung-rui":"Inspection & sourcing website",agenticflow:"AI agents website",souverain:"Luxury packaging concept","meeting-api":"Design exploration",n8n:"Automation workflow",toolkit:"Digital product","remote-workflow":"Operations assessment","revenue-system":"Labelled demo imagery",founder:"Founder — Iyanu David","crypto-scratchers":"Labelled category imagery — Web3 prize platform","editorial-cartoons":"Inspiration reference — not my work","dashform":"Labelled category imagery — AI SaaS MVP","medx":"Labelled category imagery — clinic platform","carkit":"Labelled category imagery — automotive app","marija":"Labelled category imagery — photography portfolio","ghl-clinic":"SERVICE DEMO — labelled, not a client result","ai-video-showcase":"Labelled DEMO videos — fictional brands",photography:"Labelled category imagery — photography & creative",clinic:"Labelled category imagery — clinic",automotive:"Labelled category imagery — automotive",events:"Labelled category imagery — events & PR"};
+function cap(k){return CAP[k]||"Labelled category imagery";}
 var RULES=[
-[/crypto scratchers|scratch-card|web3/i,"crypto-scratchers"],[/fix & flourish|fix-and-flourish/i,"fix-and-flourish"],[/stridewell/i,"stridewell-physiotherapy"],
+[[/editorial cartoons|cartoon|puzzles|crossword/i,"editorial-cartoons"],[/dashform/i,"dashform"],[/medx/i,"medx"],[/carkit|app retention/i,"carkit"],[/marija/i,"marija"],[/gohighlevel missed|missed-call text-back|ghl clinic/i,"ghl-clinic"],[/ai video|demo showcase|video ads|faceless video|daily content/i,"ai-video-showcase"],[/visual travel|destination browsing/i,"photography"],[/agenticflow|ai agents/i,"agenticflow"],[/meeting api/i,"meeting-api"],[/crypto scratchers|scratch-card/i,"crypto-scratchers"]],[/fix & flourish|fix-and-flourish/i,"fix-and-flourish"],[/stridewell/i,"stridewell-physiotherapy"],
 [/coolcomfort|hvac|heating|cooling|furnace/i,"coolcomfort-hvac"],[/velvet|blade/i,"velvet-blade"],[/savills|estate agency/i,"savills"],[/torque|dump trailer|dealership/i,"torque"],[/northgate|private clinic/i,"northgate"],
 [/big farmer usa|farm-to-market/i,"bigfarmer-usa"],[/big farmer international/i,"bigfarmer-intl"],[/paw & kin|paw and kin/i,"pawkin"],
 [/commonthread/i,"commonthread"],[/northstar/i,"northstar"],[/apoclu/i,"apoclu"],[/peakflow/i,"peakflow"],[/monokai|camera/i,"monokai"],
@@ -9660,7 +9660,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-56.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-57.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9741,7 +9741,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-56.js",openRemi,function(){
+ loadAsset("remi-guide-57.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -10059,7 +10059,7 @@ function searchSite(q){
    if(it.title.toLowerCase().indexOf(term)>-1)score+=3;
    else if(hay.indexOf(term)>-1)score+=1;
   });
-  return {it:it,score:score};
+  return {it:it,score:score+(it.boost||0)};
  }).filter(function(x){return x.score>0;})
  .sort(function(a,b){return b.score-a.score;})
  .slice(0,5).map(function(x){return x.it;});
@@ -10303,7 +10303,7 @@ function route(raw){
   tour={i:0};tourSay();return true;
  }
  if(has(t,"what can you do","your capabilities","help menu","commands","options")||t.trim()==="help"){
-  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 312 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
+  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 313 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
    [{label:"Show me around",b40:{k:"tour"},solid:true},{label:"Help me choose",b40:{k:"qualify"}}],CHIPS40);
   return true;
  }
@@ -10359,8 +10359,8 @@ function route(raw){
  if(searchMatch){
   var q=searchMatch[1].trim();
   var hits=searchSite(q);
-  if(!hits.length){say("No site matches for “"+q+"” in the 312-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
-  say("Top matches for “"+q+"” from the 312-item site index. Tap one and I'll take you there:",
+  if(!hits.length){say("No site matches for “"+q+"” in the 313-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
+  say("Top matches for “"+q+"” from the 313-item site index. Tap one and I'll take you there:",
    hits.map(function(h){
     var scroll=h.article?("article-"+h.article):(h.scroll||"");
     return navBtn(h.title+(h.group?" · "+h.group:""),h.nav,scroll,false);
@@ -10841,4 +10841,26 @@ document.addEventListener("keydown",function(e){
  if((e.ctrlKey||e.metaKey)&&String(e.key||"").toLowerCase()==="k")clearSearch();
 },true);
 window.__rs56ClearSearch=clearSearch;
+})();
+
+/* Batch 57: salon in the main sidebar industry list + audit-delivery search entry. */
+(function(){"use strict";
+function addSalon(){
+ var nav=document.getElementById("sideNav");if(!nav)return;
+ if(nav.querySelector('[data-scroll="industry-salon-barber"]'))return;
+ var a=document.createElement("a");
+ a.href="#home/industry-salon-barber";a.dataset.nav="home";a.dataset.scroll="industry-salon-barber";
+ a.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg>For Salons & Barbers';
+ var anchor=nav.querySelector('[data-nav="cliniques-fr"]')||nav.querySelector('[data-nav="clinics"]');
+ if(anchor&&anchor.nextSibling)nav.insertBefore(a,anchor.nextSibling);
+ else if(anchor)nav.appendChild(a);else nav.appendChild(a);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addSalon);else addSalon();
+if(window.SEARCH_INDEX&&!window.SEARCH_INDEX.some(function(it){return it.scroll==="audit-delivery";})){
+ window.SEARCH_INDEX.push({group:"Pages",title:"What happens next — audit delivery",
+  desc:"After you send the Free Revenue Audit form: safe-hands confirmation, Iyanu reviews personally, your audit delivered on WhatsApp or email, then your choice of next step. No invented response-time promise.",
+  nav:"contact",scroll:"audit-delivery",boost:6,
+  keys:"audit delivery what happens next after form send submit free revenue audit delivered whatsapp email confirmation personal review next step sample audit qualified fast lane"});
+}
+window.__rs57SalonNav=addSalon;
 })();
