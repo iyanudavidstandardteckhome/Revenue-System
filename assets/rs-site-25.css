@@ -3121,3 +3121,27 @@ section.dark-sec .money,.dark-sec .money{color:var(--hero-ink)!important}
 .b52-cta .b52-secondary{border:2px solid #9FC6E8;color:#fff}
 .proof-wall{content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media(prefers-reduced-motion:reduce){.b52-filter button,.b52-cta a{transition:none}}
+
+/* Batch 53: live-52 defect fixes — GHL navy AA, proof gallery layout,
+   founder poster crop, Remi proof-path suppression (JS). */
+.auto .money{color:#FDFCF8!important;border-top-color:rgba(110,231,183,.38)}
+.auto .money span{color:#6EE7B7!important}
+.auto .b53-perfect{color:#DCE8F5!important}
+.proof-wall{grid-template-columns:1fr;align-items:start}
+.proof-wall .quote-card blockquote{max-width:52ch}
+.work-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.work-tile{display:flex;flex-direction:column;min-height:0}
+.work-tile>img{position:relative;inset:auto;width:100%;height:132px;flex:none;object-fit:cover;opacity:1}
+.work-tile .rs-thumb{position:relative;height:auto;aspect-ratio:16/9;flex:none}
+.work-tile .rs-thumb figcaption{top:10px;bottom:auto;left:10px;max-width:calc(100% - 20px);white-space:normal;line-height:1.25;z-index:3}
+.work-tile .wt-in{flex:1;min-height:0;justify-content:flex-start;padding:14px 16px 16px;background:linear-gradient(180deg,#102F57,var(--navy))}
+.work-tile.crypto-tile .wt-in{justify-content:center}
+.work-tile b,.work-tile small{overflow-wrap:anywhere}
+@media(max-width:1100px){.work-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.work-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.work-tiles{grid-template-columns:1fr}.work-tile>img{height:150px}}
+.b48-founder img{aspect-ratio:8/5;object-fit:cover;object-position:68% 18%}
+.b48-founder{display:flex;flex-direction:column;background:var(--navy)}
+.b48-founder-cap{position:static;width:100%;padding:14px 18px 16px;background:var(--navy)}
+.b48-play{inset:auto;top:14px;left:14px;width:52px;height:52px;border-radius:50%;background:rgba(4,18,36,.72);place-items:center;padding:0;font-size:24px}
+@media(max-width:600px){.b48-founder-cap{padding:12px 14px 14px}.b48-founder img{object-position:72% 14%}}

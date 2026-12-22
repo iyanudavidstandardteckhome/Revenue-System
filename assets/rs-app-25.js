@@ -9577,7 +9577,7 @@ function pageName(){
  return (location.hash.replace("#","").split("/")[0]||"home");
 }
 function excludedPage(){
- return /^(welcome|contact|share-testimonial|onboarding|client-hub|pricing|checkout|payment|owner|owner-hub|admin|launch-box)$/.test(pageName())||/audit-builder|book-a-call/.test(location.hash); /* Batch 48: buyer-path suppression */
+ return /^(welcome|contact|share-testimonial|onboarding|client-hub|pricing|checkout|payment|owner|owner-hub|admin|launch-box|work|case-studies|proof-by-service|demos)$/.test(pageName())||/audit-builder|book-a-call/.test(location.hash); /* Batch 48: buyer-path suppression */
 }
 function typing(){
  var a=document.activeElement;
@@ -9640,7 +9640,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-52.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-53.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9699,7 +9699,7 @@ try{
  if(sessionStorage.getItem("rs_remi_done")||sessionStorage.getItem("rs_remi_hidden"))remiDone=true;
 }catch(e){}
 function remiExcluded(){
- return excludedPage()||window.__rsReviewOpen||window.__rsGuideOpen||typing()||visibleDialog();
+ return excludedPage()||(window.__rs53ProofVisible&&window.__rs53ProofVisible())||window.__rsReviewOpen||window.__rsGuideOpen||typing()||visibleDialog();
 }
 function openRemi(){
  if(!window.__rsOpenRemi){remiLoading=false;return;}
@@ -9721,7 +9721,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-52.js",openRemi,function(){
+ loadAsset("remi-guide-53.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -10746,3 +10746,12 @@ cards.forEach(function(c){var show=f==="all"||c.getAttribute("data-proof-type")=
 if(count)count.textContent=f==="all"?"Showing all "+shown+" starting points.":"Showing "+shown+" "+btn.textContent.trim().replace(/\s*\(\d+\)$/,"").toLowerCase()+" starting point"+(shown===1?"":"s")+".";
 try{document.dispatchEvent(new CustomEvent("rs:analytics",{detail:{event:"curated_proof_filter",filter:f,shown:shown}}))}catch(e){}
 })})})();
+
+/* Batch 53: Remi/Magnetic proof-path suppression — never obscure proof cards.
+   Buyer paths work/case-studies/proof-by-service/demos are excluded pages,
+   and on the homepage Remi delays while curated proof / proof wall is in view. */
+window.__rs53ProofVisible=function(){
+ var els=document.querySelectorAll("#curated-proof,.proof-wall,.b49-proof");
+ for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();
+  if(r.bottom>80&&r.top<(window.innerHeight||800)-80&&r.width>0)return true;}
+ return false;};
