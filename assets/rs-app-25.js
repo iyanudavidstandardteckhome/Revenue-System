@@ -9557,7 +9557,7 @@ function pageName(){
  return (location.hash.replace("#","").split("/")[0]||"home");
 }
 function excludedPage(){
- return /^(welcome|contact|share-testimonial|onboarding|client-hub|pricing|checkout|payment|owner|owner-hub|admin)$/.test(pageName());
+ return /^(welcome|contact|share-testimonial|onboarding|client-hub|pricing|checkout|payment|owner|owner-hub|admin|launch-box)$/.test(pageName())||/audit-builder|book-a-call/.test(location.hash); /* Batch 48: buyer-path suppression */
 }
 function typing(){
  var a=document.activeElement;
@@ -9620,7 +9620,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-47.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-48.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9701,7 +9701,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-47.js",openRemi,function(){
+ loadAsset("remi-guide-48.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -10510,4 +10510,154 @@ window.__rsChat40Route=route;
 window.__rsChat40={route:route,context:function(){return ctx;},search:searchSite,
  reset:function(){ctx={biz:"",niche:"",goal:"",challenge:"",budget:"",timeline:"",service:"",website:"",project:""};flow=null;tour=null;pending=null;
   if(window.__rsQualification){Object.keys(window.__rsQualification).forEach(function(k){window.__rsQualification[k]="";});}}};
+})();
+
+window.rsTrack=rsTrack;
+
+/* Batch 48: progressive audit form + analytics events (additive).
+   Step 1 essentials only; every existing field/payload key preserved,
+   step-2 details optional. No auto-submit; consent + honeypot + fill-time. */
+(function(){
+"use strict";
+var builder=document.querySelector("#audit-builder .builder");
+if(!builder||builder.dataset.b48)return;
+builder.dataset.b48="1";
+function $(id){return document.getElementById(id);}
+function fieldOf(id){var el=$(id);return el?el.closest(".field"):null;}
+var step1=document.createElement("div");step1.className="b48-step1";
+var note=document.createElement("p");note.className="b48-step-note";
+note.textContent="Step 1 of 2 — the essentials (about a minute). Details are optional in step 2.";
+step1.appendChild(note);
+var details=document.createElement("details");details.className="b48-details";details.id="auditStep2";
+var sum=document.createElement("summary");sum.textContent="Step 2 (optional) — project details that sharpen your audit";
+details.appendChild(sum);
+var firstRow=builder.querySelector(".field-row");
+builder.insertBefore(step1,firstRow);
+builder.insertBefore(details,$("aError"));
+["fName","fBiz","fSite"].forEach(function(id){var f=fieldOf(id);if(f)step1.appendChild(f);});
+/* contact choice: email OR WhatsApp, both inputs preserved */
+var toggle=document.createElement("div");toggle.className="b48-contact-toggle";toggle.setAttribute("role","group");
+toggle.setAttribute("aria-label","How should Iyanu reply?");
+var mode="whatsapp";
+[["whatsapp","Reply on WhatsApp"],["email","Reply by email"]].forEach(function(pair){
+ var b=document.createElement("button");b.type="button";b.className="b48-chip";
+ b.textContent=pair[1];b.dataset.b48Mode=pair[0];
+ b.setAttribute("aria-pressed",pair[0]===mode?"true":"false");
+ b.addEventListener("click",function(){mode=pair[0];
+  toggle.querySelectorAll(".b48-chip").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.b48Mode===mode?"true":"false");});
+  if(window.rsTrack)rsTrack("audit_contact_mode",{mode:mode});
+ });
+ toggle.appendChild(b);
+});
+step1.appendChild(toggle);
+["fPhone","fEmail"].forEach(function(id){var f=fieldOf(id);if(f)step1.appendChild(f);});
+var lp=document.querySelector('label[for="fPhone"]');if(lp)lp.textContent="WhatsApp number";
+var le=document.querySelector('label[for="fEmail"]');if(le)le.textContent="Email";
+var lb=document.querySelector('label[for="fBiz"]');if(lb)lb.textContent="Business name";
+/* biggest challenge tap choices sync the existing select */
+var painField=fieldOf("fPain");
+if(painField){
+ step1.appendChild(painField);
+ var chips=document.createElement("div");chips.className="b48-chips";
+ ["Customers buy once and never return","Not enough leads / enquiries","Website doesn't convert visitors","Missed follow-ups and enquiries","Slow or outdated website","No email marketing / retention system"].forEach(function(v){
+  var b=document.createElement("button");b.type="button";b.className="b48-chip";b.textContent=v;
+  b.setAttribute("aria-pressed","false");
+  b.addEventListener("click",function(){
+   $("fPain").value=v;
+   chips.querySelectorAll(".b48-chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+   $("fPain").dispatchEvent(new Event("change",{bubbles:true}));
+  });
+  chips.appendChild(b);
+ });
+ painField.appendChild(chips);
+}
+/* consent + honeypot */
+var consentWrap=document.createElement("label");consentWrap.className="b48-consent";
+consentWrap.innerHTML='<input type="checkbox" id="fConsent"><span>By sending, you consent to Iyanu saving these details privately and contacting you about your free audit and relevant follow-ups. No spam; reply stop to opt out, or ask for deletion, any time. *</span>';
+step1.appendChild(consentWrap);
+var hp=document.createElement("div");hp.className="hp-field";hp.setAttribute("aria-hidden","true");
+hp.innerHTML='<label>Leave this field empty<input type="text" id="fHoneypot" name="company_website" tabindex="-1" autocomplete="off"></label>';
+step1.appendChild(hp);
+var firstTouch=0,started=false;
+builder.addEventListener("focusin",function(){
+ if(!firstTouch)firstTouch=Date.now();
+ if(!started){started=true;if(window.rsTrack)rsTrack("audit_form_start",{location:"audit-builder"});}
+});
+details.addEventListener("toggle",function(){
+ if(details.open&&window.rsTrack)rsTrack("audit_step2_open",{location:"audit-builder"});
+});
+/* remaining existing fields -> optional step 2 (nothing removed) */
+["fService","fProject","fIndustry","fBudget","fTimeline","fGoal","fMsg"].forEach(function(id){
+ var f=fieldOf(id);if(f)details.appendChild(f);
+});
+[["fService","Service you need (optional)"],["fProject","Project description (optional)"],
+ ["fIndustry","Industry (optional)"],["fBudget","Budget range (optional)"],
+ ["fTimeline","When do you want this working? (optional)"],["fGoal","Main goal (optional)"]
+].forEach(function(pair){
+ var l=document.querySelector('label[for="'+pair[0]+'"]');if(l)l.textContent=pair[1];
+ var el=$(pair[0]);if(el)el.removeAttribute("required");
+});
+var previewLabel=builder.querySelector('label[for="preview"]');
+if(previewLabel)details.appendChild(previewLabel);
+if($("preview"))details.appendChild($("preview"));
+builder.querySelectorAll(".builder-actions").forEach(function(a){
+ if(a.querySelector("#sendBtn"))details.appendChild(a);
+});
+/* preselection / chat prefill: open step 2 when it already holds values */
+function syncStep2(){
+ var filled=["fService","fProject","fIndustry","fBudget","fTimeline","fGoal","fMsg"].some(function(id){
+  var el=$(id);return el&&el.value&&el.value.trim();});
+ if(filled)details.open=true;
+}
+document.addEventListener("click",function(e){
+ if(e.target.closest("[data-nav='contact'],[data-audit-source]"))setTimeout(syncStep2,350);
+});
+setTimeout(syncStep2,600);
+/* pure lead builder (mock-testable): same payload keys as before */
+window.__rs48Lead=function(v){
+ var svc=v.service||"Free Revenue Audit";
+ var proj=v.project||("Biggest challenge: "+v.challenge+". Please review what would help first.");
+ return {source:"Free Revenue Audit request",name:v.name,email:v.email||"",phone:v.phone||"",
+  biz:v.biz||v.site||"Not stated",site:v.site||"",
+  industry:(v.industry||"Not stated")+" · Service: "+svc+" · Project: "+proj.slice(0,500)+
+   " · Goal: "+(v.goal||"Not stated")+(v.msg?" · "+v.msg.slice(0,300):"")+
+   " · Reply by: "+v.mode,
+  challenge:v.challenge,revenue:"Prefer not to say",help:[svc],need:proj,
+  budget:v.budget||"Not sure yet",timeline:v.timeline||"Not stated",
+  interest:v.interest||"Free Revenue Audit"};
+};
+/* replace submit handler: essentials-only validation */
+var oldBtn=$("auditSubmit");
+var btn=oldBtn.cloneNode(true);oldBtn.parentNode.replaceChild(btn,oldBtn);
+btn.textContent="Get my free Revenue Audit →";
+btn.setAttribute("data-analytics","cta_free_audit");
+btn.setAttribute("data-analytics-location","audit-form");
+btn.addEventListener("click",function(){
+ var name=$("fName").value.trim(),biz=$("fBiz").value.trim(),site=$("fSite").value.trim();
+ var email=$("fEmail").value.trim(),phone=$("fPhone").value.trim(),pain=$("fPain").value;
+ var contactOk=mode==="email"?validEmail(email):phone.replace(/[^0-9]/g,"").length>=7;
+ if(!name||!(biz||site)||!contactOk||!pain||!$("fConsent").checked){
+  $("aError").textContent="Please add your name, your business or website, "+
+   (mode==="email"?"a valid email":"a WhatsApp number")+
+   ", your biggest challenge, and tick the consent box — that is all Iyanu needs to start your audit.";
+  var bad=!name?$("fName"):!(biz||site)?$("fBiz"):!contactOk?(mode==="email"?$("fEmail"):$("fPhone")):!pain?$("fPain"):$("fConsent");
+  if(bad)bad.focus();
+  if(window.rsTrack)rsTrack("audit_form_error",{location:"audit-builder"});
+  return;
+ }
+ $("aError").textContent="";
+ var lead=window.__rs48Lead({name:name,biz:biz,site:site,email:email,phone:phone,mode:mode,
+  challenge:pain,service:$("fService").value,project:$("fProject").value.trim(),
+  industry:$("fIndustry").value.trim(),budget:$("fBudget").value,timeline:$("fTimeline").value,
+  goal:$("fGoal").value,msg:$("fMsg").value.trim(),interest:window.__rsInterest||"Free Revenue Audit"});
+ var flags=[];
+ if($("fHoneypot").value.trim())flags.push("honeypot filled");
+ if(firstTouch&&Date.now()-firstTouch<2000)flags.push("submitted "+(Date.now()-firstTouch)+"ms after first input");
+ if(flags.length)lead.spamFlag=flags.join("; ");
+ markEntered(lead);
+ auditWelcome("Your Free Revenue Audit request is on its way — Iyanu reviews your website, visibility, conversion path and retention, then replies with one clear next step.");
+ $("aWhatsApp").href=leadWhatsApp("Hi Iyanu, I just requested my Free Revenue Audit on the Revenue System site.",lead);
+ if(window.rsTrack)rsTrack("audit_form_submit",{location:"audit-builder",mode:mode,step2:details.open?"open":"closed"});
+ sendLead(lead,$("aSaveMsg"),null,$("aWhatsApp"),$("sendBtn"));
+});
 })();
