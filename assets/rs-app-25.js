@@ -561,6 +561,8 @@ var GATED={}; PAGES.forEach(function(p){if(p.gated)GATED[p.id]=true;});
 var entered=!!window.__rsEntered, lookingAround=true, unlocked=true; /* open site: nothing is gated */
 var intendedPage=(location.hash.replace("#","").split("/")[0]||"home");
 if(intendedPage==="welcome")intendedPage="home";
+if(intendedPage==="founder-message")intendedPage="about"; /* Batch 47: bare #founder-message alias */
+if(intendedPage==="founder-message")intendedPage="about"; /* Batch 47: bare #founder-message alias */
 var sideNav=$("sideNav");
 var NAV_GROUPS={"welcome-home":"The New World",clinics:"For your industry",videos:"Watch & build",maintenance:"Service deep-dives",pricing:"Grow with us","trust-center":"Trust & legal"};
 PAGES.forEach(function(p){
@@ -778,6 +780,14 @@ function showPage(id,scrollTarget){
   else if(rest)scrollTarget=scrollTarget||rest;
  }
  if(id==="lead-engine"){id='home';scrollTarget=scrollTarget||"lead-engine";}
+ /* Batch 47: bare #founder-message is an alias for the canonical
+    #about/founder-message deep link (article inside About), never 404. */
+ if(id==="founder-message"){id='about';scrollTarget=scrollTarget||"founder-message";
+  try{history.replaceState(null,"","#about/founder-message");}catch(e){}}
+ /* Batch 47: bare #founder-message is an alias for the canonical
+    #about/founder-message deep link (article inside About), never 404. */
+ if(id==="founder-message"){id='about';scrollTarget=scrollTarget||"founder-message";
+  try{history.replaceState(null,"","#about/founder-message");}catch(e){}}
  if(id&&id.indexOf("demo/")===0){
   var dslug=id.slice(5);
   if(window.__rsOpenDemo){
@@ -9610,7 +9620,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-46.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-47.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9691,7 +9701,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-46.js",openRemi,function(){
+ loadAsset("remi-guide-47.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });

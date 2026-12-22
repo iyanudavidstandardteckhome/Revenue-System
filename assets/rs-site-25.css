@@ -2998,3 +2998,10 @@ html.rs-reduce-motion *,html.rs-reduce-motion *::before,html.rs-reduce-motion *:
 .featured-video.founder-message figure{max-width:none}
 .featured-video.founder-message video{width:100%;height:auto;max-height:none;aspect-ratio:1024/640;object-fit:contain}
 @media(max-width:760px){.featured-video.founder-message{grid-template-columns:1fr}.featured-video.founder-message figure{max-width:100%}}
+
+/* Batch 47: founder-message deep-link landing clears the sticky topbar
+   (62px desktop / 56px mobile) so the heading is never clipped, and the
+   poster tagline sits above the native-controls safe area. */
+#founder-gallery,#founder-message,#founder-message-h{scroll-margin-top:96px}
+.featured-video.founder-message video{object-position:center top}
+@media(max-width:900px){#founder-gallery,#founder-message,#founder-message-h{scroll-margin-top:84px}}
