@@ -2501,6 +2501,12 @@ function answerChat(raw){
     whatsappAction("WhatsApp Iyanu"),
     {label:"Explore Our Services",nav:"home",scroll:"service-catalog"}],
    ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
+ add(scoreOf(text,["what does the audit include","audit scope","starter scope","total cost","running costs","curated proof","proof for my business","do you guarantee"])+(/what does (the )?(free )?(revenue )?audit (include|cover)|starter scope|total cost|running costs|proof for my business|do you guarantee/.test(text)?58:0),17,function(){
+  botSay("Plainly: the Free Revenue Audit is free insight — Iyanu reviews your website, visibility, enquiry path, follow-up and retention gaps and replies with ranked findings and one next step. Building is paid from $250 for one scoped Starter fix, with scope, price, timeline and any running costs agreed in writing first. No sales or bookings are guaranteed. For proof, start with the curated real-work and labelled-demo path on the homepage.",
+   [{label:"Offers & Starter scope",nav:"pricing",scroll:"offers-clarity",solid:true},
+    {label:"Curated proof",nav:"home",scroll:"curated-proof"},
+    {label:"Get my free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
+   ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
  add(scoreOf(text,["attract capture follow up","four step system","4 step system","how does the system work","how does your system work","how does the revenue system work","how our digital revenue system works","how does it work","how it works","what is the process","what is your process","explain the process","build relationships system"])+(/attract.*capture.*follow|how (does|do) (the |your |this )?(revenue )?system(?!e) work|how (does|do) it work|how it works|what('s| is) (the|your) process|explain (the|your) process/.test(text)?64:0),16,function(){
   botSay("The connected system is Attract → Capture → Follow Up → Build Relationships.\n\n• Attract: clear pages and visibility help the right people find you.\n• Capture: inquiry, quote, booking and subscriber paths collect useful details with permission.\n• Follow Up: acknowledgments, reminders and email workflows keep conversations moving.\n• Build Relationships: welcome, re-engagement and retention communication gives customers reasons to return.",
    [{label:"See how it works",nav:"home",scroll:"how-revenue-system-works",solid:true},
@@ -9362,6 +9368,9 @@ if(window.SEARCH_INDEX){
  SEARCH_INDEX.push({group:"Pages",title:"Four-Category Service Catalog",desc:"Website Development & Optimization, Email Marketing, Business Automation and Digital Lead & Revenue Systems mapped into the existing 17 services.",nav:"home",scroll:"service-catalog",keys:"service catalog website development optimization redesign landing pages maintenance email marketing automation digital lead revenue systems explore email marketing discuss business automation"});
  SEARCH_INDEX.push({group:"Pages",title:"How Our Digital Revenue System Works",desc:"Attract, Capture, Follow Up and Build Relationships as one connected customer journey.",nav:"home",scroll:"how-revenue-system-works",keys:"attract capture follow up build relationships four step system customer journey lead capture customer engagement"});
  SEARCH_INDEX.push({group:"Pages",title:"Our Approach",desc:"Understand, Audit, Plan, Build, Test, Improve and Support — a clear process with honest scope.",nav:"home",scroll:"our-approach",keys:"our approach process understand audit plan build test improve support discuss your project get in touch"});
+SEARCH_INDEX.push({group:"Pages",title:"Curated proof for your business",desc:"Six honest starting points: real work plus labelled clinic, salon, HVAC and home-services demos.",nav:"home",scroll:"curated-proof",keys:"curated proof start by business real work demo concept apoclu northgate velvet blade coolcomfort northstar peakflow"});
+SEARCH_INDEX.push({group:"Pages",title:"Offers and Starter scope",desc:"What the Free Revenue Audit covers, Starter projects from $250, total cost, running costs and what happens next.",nav:"pricing",scroll:"offers-clarity",keys:"offers pricing clarity free audit scope starter 250 total cost running costs what happens next guarantee faq"});
+
 }
 render();
 })();
@@ -9620,7 +9629,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-48.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-49.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9701,7 +9710,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-48.js",openRemi,function(){
+ loadAsset("remi-guide-49.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -10263,7 +10272,7 @@ function route(raw){
   tour={i:0};tourSay();return true;
  }
  if(has(t,"what can you do","your capabilities","help menu","commands","options")||t.trim()==="help"){
-  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 304 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
+  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 306 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
    [{label:"Show me around",b40:{k:"tour"},solid:true},{label:"Help me choose",b40:{k:"qualify"}}],CHIPS40);
   return true;
  }
@@ -10319,8 +10328,8 @@ function route(raw){
  if(searchMatch){
   var q=searchMatch[1].trim();
   var hits=searchSite(q);
-  if(!hits.length){say("No site matches for “"+q+"” in the 304-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
-  say("Top matches for “"+q+"” from the 303-item site index. Tap one and I'll take you there:",
+  if(!hits.length){say("No site matches for “"+q+"” in the 306-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
+  say("Top matches for “"+q+"” from the 306-item site index. Tap one and I'll take you there:",
    hits.map(function(h){
     var scroll=h.article?("article-"+h.article):(h.scroll||"");
     return navBtn(h.title+(h.group?" · "+h.group:""),h.nav,scroll,false);
@@ -10636,10 +10645,9 @@ btn.addEventListener("click",function(){
  var name=$("fName").value.trim(),biz=$("fBiz").value.trim(),site=$("fSite").value.trim();
  var email=$("fEmail").value.trim(),phone=$("fPhone").value.trim(),pain=$("fPain").value;
  var contactOk=mode==="email"?validEmail(email):phone.replace(/[^0-9]/g,"").length>=7;
- if(!name||!(biz||site)||!contactOk||!pain||!$("fConsent").checked){
-  $("aError").textContent="Please add your name, your business or website, "+
-   (mode==="email"?"a valid email":"a WhatsApp number")+
-   ", your biggest challenge, and tick the consent box — that is all Iyanu needs to start your audit.";
+ var missing=window.__rs49Missing({name:name,biz:biz,site:site,contactOk:contactOk,mode:mode,pain:pain,consent:$("fConsent").checked});
+ if(missing.length){
+  $("aError").textContent="Still needed: "+missing.join(", ")+".";
   var bad=!name?$("fName"):!(biz||site)?$("fBiz"):!contactOk?(mode==="email"?$("fEmail"):$("fPhone")):!pain?$("fPain"):$("fConsent");
   if(bad)bad.focus();
   if(window.rsTrack)rsTrack("audit_form_error",{location:"audit-builder"});
@@ -10660,4 +10668,58 @@ btn.addEventListener("click",function(){
  if(window.rsTrack)rsTrack("audit_form_submit",{location:"audit-builder",mode:mode,step2:details.open?"open":"closed"});
  sendLead(lead,$("aSaveMsg"),null,$("aWhatsApp"),$("sendBtn"));
 });
+})();
+
+
+/* Batch 49: audit validation names only what is missing */
+window.__rs49Missing=function(v){
+ var m=[];
+ if(!v.name)m.push("your name");
+ if(!(v.biz||v.site))m.push("your business or website");
+ if(!v.contactOk)m.push(v.mode==="email"?"a valid email":"a WhatsApp number");
+ if(!v.pain)m.push("your biggest challenge");
+ if(!v.consent)m.push("tick the consent box");
+ return m;
+};
+
+/* Batch 49: WhatsApp standard-opening normaliser (additive).
+   Every wa.me prefill begins exactly with the standard opening, then context.
+   Runs on load and for dynamically added links; sends nothing. */
+(function(){
+"use strict";
+var STD="Hi Iyanu, I found you through the Revenue System website.";
+function waText(msg){
+ var t=String(msg||"").trim();
+ if(t.indexOf(STD)===0)return t;
+ t=t.replace(/^(hi|hello|bonjour)\s+iyanu\s*[,!.]?\s*/i,"");
+ t=t.replace(/^i found you through the revenue system website\.?\s*/i,"");
+ t=t.replace(/^i found your revenue system site\.?\s*/i,"");
+ if(t)t=t.charAt(0).toUpperCase()+t.slice(1);
+ return STD+(t?" "+t:"");
+}
+window.__rs49WaText=waText;
+function fix(a){
+ try{
+  var u=new URL(a.href);
+  if(u.hostname!=="wa.me")return;
+  var next=waText(u.searchParams.get("text")||"");
+  if(u.searchParams.get("text")!==next){u.searchParams.set("text",next);a.href=u.toString();}
+ }catch(e){}
+}
+function sweep(root){
+ (root||document).querySelectorAll('a[href*="wa.me/"]').forEach(fix);
+}
+sweep(document);
+if("MutationObserver" in window){
+ new MutationObserver(function(muts){
+  muts.forEach(function(m){
+   m.addedNodes.forEach(function(n){
+    if(n.nodeType!==1)return;
+    if(n.matches&&n.matches('a[href*="wa.me/"]'))fix(n);
+    if(n.querySelectorAll)sweep(n);
+   });
+   if(m.type==="attributes"&&m.target.matches&&m.target.matches('a[href*="wa.me/"]'))fix(m.target);
+  });
+ }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]});
+}
 })();
