@@ -3061,3 +3061,25 @@ a.b49-card:hover,a.b49-card:focus-visible{border-color:var(--emerald,#10B981)}
 @media(max-width:900px){.b49-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.b49-grid{grid-template-columns:1fr}.b48-play{padding-top:12%}}
 @media(prefers-reduced-motion:reduce){.b49-card{transition:none}}
+
+/* Batch 50: GoHighLevel clinic project */
+.b50-project video{width:100%;height:auto;border-radius:16px;background:#0B2545}
+.b50-project .btn{min-height:44px}
+@media(max-width:560px){.b50-project .hero-ctas .btn{width:100%;justify-content:center}}
+
+/* Batch 50 amendment: chat header/quick-replies truncation on desktop.
+   Header tools (4x44px) + close crushed the title to ~76px in the 420px
+   panel; title now gets its own flexible space, tools wrap to a second
+   row, and quick-reply chips wrap instead of scrolling off-edge.
+   Mobile (<=640px) keeps the Batch 39/40 layout untouched. */
+@media(min-width:641px){
+.chat-head{flex-wrap:wrap;row-gap:8px}
+.chat-head-title{flex:1 1 170px;min-width:0}
+.chat-head-title h3,.chat-status{overflow-wrap:break-word}
+.chat-tools{order:4;flex:1 1 100%;margin-left:0;justify-content:flex-end}
+.chat-head .chat-close{order:3;margin-left:0}
+.chat-chips{flex-wrap:wrap;overflow-x:visible}
+.chat-chip{white-space:normal;text-align:left}
+}
+#curated-proof{scroll-margin-top:96px}
+@media(max-width:900px){#curated-proof{scroll-margin-top:84px}}

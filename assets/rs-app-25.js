@@ -343,6 +343,7 @@ var SERVICE_PROOF=[
 ];
 function proofForService(id){return SERVICE_PROOF.filter(function(p){return p.id===id;})[0];}
 var PORTFOLIO = [
+{repo:"ghl-clinic-missed-call-text-back",cat:"Automations / GoHighLevel for Clinics",liveWork:true,tag:"Service demo — watch",title:"I Will Set Up GoHighLevel Missed-Call Text-Back and Reminders for Clinics",result:"Service demo — watch the 40-second video: missed call, instant text-back + booking link, patient books, reminders. Not a client result; no outcomes claimed.",desc:"A labelled service demo of the GoHighLevel clinic follow-up system I set up: missed patient calls trigger an instant text-back with a booking link, patients book from their phone, and automatic reminders help protect appointments and bring patients back. Order the setup on Fiverr or start with the free audit.",meta:["GoHighLevel","Clinics","Missed-call text-back","Reminders"],live:"#work",scroll:"ghl-clinic-missed-call-text-back",liveLabel:"Watch the service demo"},
 {repo:"stridewell-physiotherapy-demo",cat:"Web Design / Physiotherapy Clinic",liveWork:true,tag:"DEMO — live",title:"StrideWell — Physiotherapy Clinic Website (DEMO)",result:"DEMO — open the live demo: invented physiotherapy clinic, demo services, prices and team roles, no patients or results claimed. Starting from $1,500; members save 30%.",desc:"Brand-new sale-ready DEMO physiotherapy website: condition finder with red-flag guidance, services and demo prices, multi-step booking enquiry, patient guide, reminders, review requests and reactivation. Income: booked assessments. Retention: follow-up, reminders and consented reactivation.",meta:["Web design","DEMO","Physiotherapy"],live:"stridewell-physiotherapy-demo/",scroll:"stridewell-physiotherapy-demo",liveLabel:"Open the live DEMO"}, {repo:"fix-and-flourish-home-services-demo",cat:"Web Design / Trades & Home Services",liveWork:true,tag:"DEMO — live",title:"Fix & Flourish — Trades & Home Services Website (DEMO)",result:"DEMO — open the live demo: invented home-services firm, sample services, prices and areas, no jobs or sales claimed. Starting from $1,500; members save 30%.",desc:"Brand-new sale-ready DEMO trades website: searchable services, area checker, indicative calculator, four-step quote flow, maintenance plans, Day 0/1/3/7 follow-up, missed-call text-back and seasonal reactivation. Income: structured quote requests. Retention: maintenance plans and seasonal reminders.",meta:["Web design","DEMO","Trades"],live:"fix-and-flourish-home-services-demo/",scroll:"fix-and-flourish-home-services-demo",liveLabel:"Open the live DEMO"}, {repo:"coolcomfort-hvac-demo",cat:"Web Design / HVAC & Home Services",liveWork:true,tag:"DEMO — live",title:"CoolComfort — HVAC & Home Services Website (DEMO)",result:"DEMO — open the live demo: invented HVAC company, sample services, plans and reviews, no jobs or sales claimed. Starting from $1,500; members save 30%.",desc:"Sale-ready DEMO HVAC website: emergency booking, instant estimate, maintenance plans, review proof slots, crew recruitment, estimate follow-up and retention timeline, FAQ and labelled chat. Income: booked emergency jobs and converted estimates. Retention: maintenance renewals and lapsed-member win-back.",meta:["Web design","DEMO","HVAC"],live:"coolcomfort-hvac-demo/",scroll:"coolcomfort-hvac-demo",liveLabel:"Open the live DEMO"}, {repo:"velvet-blade-salon-barber-demo",cat:"Web Design / Salon & Barber",liveWork:true,tag:"DEMO — live",title:"Velvet & Blade — Salon & Barber Website (DEMO)",result:"DEMO — open the live demo: invented salon/barber studio, sample services, stylists, reviews and products, no bookings or sales claimed. Starting from $1,500; members save 30%.",desc:"Sale-ready DEMO salon & barber website: services/prices with filters, stylist/barber profiles, multi-step booking with demo deposit, rebooking reminders, bring-back offers, retail shop with bag, DEMO reviews, FAQ and labelled chat. Income: booked chairs with deposits. Retention: cycle-timed rebooking reminders and bring-back offers.",meta:["Web design","DEMO","Salon & barber"],live:"velvet-blade-salon-barber-demo/",scroll:"velvet-blade-salon-barber-demo",liveLabel:"Open the live DEMO"}, {repo:"savills-concept-demo",cat:"Web Design / UK Estate Agency",liveWork:true,tag:"CONCEPT — live",title:"Savills UK — Concept Website by Iyanu David (CONCEPT)",result:"CONCEPT — open the live concept: unofficial redesign, not affiliated with Savills, not client work, all listings and ranges illustrative. For sale at $1,499 exact; members save 30%.",desc:"Unofficial concept estate agency website: instant postcode valuation with slot picker, sell/buy journeys, property search and filters, saved homes, detail dialogs, one-tap WhatsApp viewing requests, local office routing, WhatsApp follow-up simulator, market insights, FAQ and concept assistant. Income: booked valuation slots and viewing requests. Retention: saved homes, insights and WhatsApp follow-up.",meta:["Web design","CONCEPT","Estate agency"],live:"savills-concept-demo/",scroll:"savills-concept-demo",liveLabel:"Open the live CONCEPT"},
 {repo:"torque-haul-motors-demo",cat:"Web Design / Cars & Dump Trailer Dealership",liveWork:true,tag:"DEMO — live",title:"Torque & Haul Motors — Cars & Dump Trailer Dealership Website (DEMO)",result:"DEMO — open the live demo: invented dealership, sample vehicles and reviews, no sales claimed.",desc:"Sale-ready DEMO dealership website: hero search, 12 sample vehicles, search/filter/sort, detail views, favourites, 3-way compare, finance calculator, trade-in estimator, reserve/test-drive booking, price-drop/stock alerts, long-form buyer's guide, service reminders, warranty/maintenance plans and Repeat-Buyer Club. Income: qualified enquiries and reservations. Retention: alerts, reminders, plans, repeat-buyer club.",meta:["Web design","DEMO","Dealership"],live:"torque-haul-motors-demo/",scroll:"torque-haul-motors-demo",liveLabel:"Open the live DEMO"},
 {repo:"northgate-private-clinic-demo",cat:"Web Design / US Private Clinic",liveWork:true,tag:"DEMO — live",title:"Northgate Private Clinic — US Private Clinic Website (DEMO)",result:"DEMO — open the live demo: invented clinic, sample providers and testimonials, no patients claimed.",desc:"Sale-ready DEMO private clinic website: 12 searchable services, 5 sample providers, five-step booking with confirmation, demo insurance checker, service-finder quiz (no diagnosis), long-form patient guide, care plans/membership, follow-up/annual/refill reminders, demo testimonials, FAQ and automated chat. Income: booked appointments and care-plan members. Retention: reminders plus membership.",meta:["Web design","DEMO","Private clinic"],live:"northgate-private-clinic-demo/",scroll:"northgate-private-clinic-demo",liveLabel:"Open the live DEMO"},
@@ -351,7 +352,7 @@ var PORTFOLIO = [
 {repo:"paw-and-kin-demo",cat:"Web Design / Pet Store & Puppy Matching",liveWork:true,tag:"Portfolio Demo — live",title:"Paw & Kin \u2014 A Good Beginning. A Lifetime of Good Care. (Portfolio Demo)",result:"Portfolio Demo \u2014 open the rebuilt live demo: public portfolio demo, not a live store. No client, sales or results claimed.",desc:"A portfolio demo for a responsible puppy-matching and pet-essentials store, rebuilt complete. It pairs thoughtful puppy introductions with a companion shop and care guidance for dogs, cats and small pets. Honest label: a public portfolio demo \u2014 not a breeder, shelter, veterinarian or live retailer. Puppy profiles are illustrative and not available, and puppies are never sold through checkout.",meta:["Web design", "Portfolio Demo", "E-commerce"],live:"paw-and-kin-demo/",scroll:"paw-and-kin-demo",liveLabel:"Open the live demo"},
 {repo:"commonthread-concept",cat:"Web Design / Community Arts",liveWork:true,tag:"Concept — live",title:"CommonThread — Every Scrap Has a Second Story (Concept Website)",result:"Concept — open the live concept: fictional community-arts studio, honestly labelled samples, demo-only forms. No client or results claimed.",desc:"Fictional, self-initiated YGMN STEALTH concept for an imagined neighbourhood studio where reclaimed materials become sculpture, zines, quilts and confidence: camps & classes catalogue (Salvage Sculpture Camp, Tiny Makers Studio, Teen Zine Lab, Visible Mending Circle, Family Print Day, Thread & Loom Camp), Reuse Shop with donation checker, educator kits, events and a working Support selector that fixes the original demo's crashed /support page.",meta:["Web design","Concept","Community arts","Creative reuse"],live:"commonthread-concept/",scroll:"commonthread-concept",liveLabel:"Open the live concept"},
 {repo:"northstar-home-services-concept",cat:"Web Design / Home Services",liveWork:true,tag:"Concept — live",title:"Northstar Home Services — Everyday Repairs, Clearly Scoped (Concept Website)",result:"Concept — open the live concept: fictional home-repairs business, labelled sample pricing and plans, demo inquiry. No client or results claimed.",desc:"Fictional, self-initiated YGMN STEALTH concept for an imagined home-repairs business: six clearly scoped services, four-step process, sample pricing guidance, seasonal maintenance plans and a working demo inquiry builder. Values: Scope before tools, Respect the home, Plain language. The rebuild completes the original demo's service-area placeholder.",meta:["Web design","Concept","Home services","Local services"],live:"northstar-home-services-concept/",scroll:"northstar-home-services-concept",liveLabel:"Open the live concept"},
-{repo:"ai-video-ads-demo-showcase",cat:"AI Videos",liveWork:true,title:"AI Video Ads — DEMO Showcase (9 Ads)",result:"DEMO — watch all nine labelled ads play in the Video Library. No sales results claimed.",desc:"Nine DEMO video ads for fictional brands: RevivePhysio clinic booking, GlowChair Salon reminders, RapidFix Plumbing instant quotes, AeroBrew smart coffee maker, PeakForm Coaching app, plus Lumea Glow Serum faceless UGC, PulseWave Pro headphones, Velours Noir unboxing and Saffron & Smoke restaurant. Hook, problem, desire, proof, one CTA — new income in, past customers back.",meta:["AI video ads","DEMO","Faceless UGC","Service ads"],live:"#work",scroll:"work-ai-video-ads",liveLabel:"See the DEMO showcase"},
+{repo:"ai-video-ads-demo-showcase",cat:"AI Videos",liveWork:true,title:"AI Video Ads — DEMO Showcase (10 Videos)",result:"DEMO — watch all ten labelled videos play in the Video Library: nine DEMO ads plus one AI entertainment concept. No sales results claimed.",desc:"Ten labelled DEMO videos: nine DEMO ads for fictional brands — RevivePhysio clinic booking, GlowChair Salon reminders, RapidFix Plumbing instant quotes, AeroBrew smart coffee maker, PeakForm Coaching app, Lumea Glow Serum faceless UGC, PulseWave Pro headphones, Velours Noir unboxing and Saffron & Smoke restaurant — plus one AI entertainment concept, Iyanu & Jett DJing a ’90s warehouse rave (not a real event). Hook, problem, desire, proof, one CTA — new income in, past customers back.",meta:["AI video ads","DEMO","Faceless UGC","Service ads"],live:"#work",scroll:"work-ai-video-ads",liveLabel:"See the DEMO showcase"},
 {repo:"luxury-packaging-branding",cat:"Branding & Packaging",liveWork:true,title:"Luxury Packaging & Product Branding Collection",result:"Six black-and-gold premium beauty & fragrance brand concepts — see the SOUVERAIN coffret pictured in full above.",desc:"NOCTURNE, OBSIDIAN, VALOIS, KAVANAUGH, OMBRE and SOUVERAIN: brand name and logo styling, label and packaging design, gold foil and embossing, photorealistic mockups. Concept collection.",meta:["Branding","Packaging","Concept collection"],live:"#work",scroll:"luxury-packaging",liveLabel:"View the collection"},
 {repo:"ai-order-automation-n8n",cat:"Automations",liveWork:true,title:"AI Order & Customer Communication Automation (n8n)",result:"Real workflow — watch a full execution run in the 35-second video above.",desc:"Google Sheets trigger → Switch routing by Card / Cash on Delivery / Wallet → Gmail per payment type → Merge + status check → sheet update → Groq-powered AI Agent follow-ups → logged record of every order.",meta:["n8n","AI Agent","Google Sheets + Gmail"],live:"#work",scroll:"ai-order-automation",liveLabel:"Watch the workflow"},
 {repo:"visual-travel-grid",cat:"UI/UX & Motion Design",liveWork:true,title:"Visual Travel Grid — Rethinking How We Explore Destinations",result:"Concept project — watch the 6-second motion piece above: sharp focus card, progressively blurred neighbours.",desc:"Emotion-first destination browsing: 16 atmospheric titles like \u201cA Walk Between Old Trees\u201d and \u201cSnow Trails and Cabin Fire,\u201d UI designed in Figma, animations crafted in Jitter, progressive blur guiding attention by depth instead of shadows or scaling.",meta:["UI/UX","Motion design","Figma + Jitter","Concept"],live:"#work",scroll:"visual-travel-grid",liveLabel:"Watch the grid"},
@@ -423,6 +424,7 @@ var PRICING = {
  ]
 };
 var BLOG_POSTS = [
+{slug:"ghl-clinic-missed-call-text-back",cat:"Portfolio",title:"Missed Call? Text Back, Book, Remind: GoHighLevel for Clinics (Service Demo)",desc:"A labelled 40-second service demo: missed patient call → instant GoHighLevel text-back with booking link → patient books by phone → reminders that help protect the diary. Income and retention framing, no client results claimed.",date:"22 December 2026",iso:"2026-12-22",read:"3 min read"},
 {slug:"stridewell-physiotherapy-demo-website",cat:"Portfolio Demos",title:"Book the Assessment, Keep the Patient: A Physiotherapy Website Built for Income and Retention (DEMO)",desc:"A brand-new DEMO physiotherapy website for invented StrideWell: condition finder, demo prices, booking enquiry, patient guide, reminders and reactivation — honestly labelled, not a client. Starting from $1,500; members save 30%.",date:"21 December 2026",iso:"2026-12-21",read:"3 min read"},
 {slug:"fix-and-flourish-home-services-demo-website",cat:"Portfolio Demos",title:"Quote the Job, Follow Up, Maintain the Home: A Trades Website Built for Income and Retention (DEMO)",desc:"A brand-new DEMO trades website for invented Fix & Flourish: searchable services, area checker, indicative calculator, four-step quote flow, maintenance plans and follow-up — honestly labelled, not a client. Starting from $1,500; members save 30%.",date:"21 December 2026",iso:"2026-12-21",read:"3 min read"},
 {slug:"coolcomfort-hvac-demo-website",cat:"Portfolio Demos",title:"Book the Emergency, Follow Up the Estimate, Keep the Member: An HVAC Website Built for Income and Retention (DEMO)",desc:"A sale-ready DEMO HVAC website for invented CoolComfort: emergency booking, instant estimate, maintenance plans, review proof slots, crew recruitment and follow-up — honestly labelled, not a client. Starting from $1,500; members save 30%.",date:"19 December 2026",iso:"2026-12-19",read:"3 min read"},
@@ -457,7 +459,7 @@ var FEATURES_2027 = [
 ["AI chatbot / live chat","Built","Active live-chat assistant on every page: answers, lead capture and human handoff. Answers sell while you sleep."],
 ["Book a call on WhatsApp","Built","One tap opens WhatsApp with a ready-made message — Iyanu agrees a call time with you personally."],
 ["FAQ + schema (SEO/GEO)","Built","Structured answers win Google and AI-search visibility. Live site-wide."],
-["Case studies & trust badges","Built","31 case-study entries with honest labels — real proof, published as it arrives, never invented."],
+["Case studies & trust badges","Built","32 case-study entries with honest labels — real proof, published as it arrives, never invented."],
 ["Community + membership","Built","30% discount, retention path and recurring revenue. Live on Community page."],
 ["Video library (10 DEMO videos)","Built","Filterable video library: ten labelled DEMO videos — faceless UGC, commercial, unboxing, service and product ads for fictional brands plus one AI entertainment concept — proof, SEO and sales in one asset."]
 ];
@@ -500,7 +502,7 @@ var PAGES=[
 {id:"systems",label:"Systems in Action",icon:'<path d="M4 17l6-6-6-6M12 19h8"/>'},
 {id:"demos",label:"Demo Library",icon:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3zM8 21h8"/>'},
 {id:"work",label:"Portfolio / Work",icon:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'},
-{id:"case-studies",label:"Case Studies (31 Entries)",icon:'<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>'},
+{id:"case-studies",label:"Case Studies (32 Entries)",icon:'<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>'},
 {id:"proof-by-service",label:"Proof by Service (17/17)",icon:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/>'},
 {id:"results",label:"Results & Proof",icon:'<path d="M5 20v-9M11 20V5M17 20v-7M3 20h18"/>'},
 {id:"clinics",label:"For Clinics",icon:'<path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/><path d="M12 8v6M9 11h6"/>'},
@@ -562,7 +564,7 @@ var entered=!!window.__rsEntered, lookingAround=true, unlocked=true; /* open sit
 var intendedPage=(location.hash.replace("#","").split("/")[0]||"home");
 if(intendedPage==="welcome")intendedPage="home";
 if(intendedPage==="founder-message")intendedPage="about"; /* Batch 47: bare #founder-message alias */
-if(intendedPage==="founder-message")intendedPage="about"; /* Batch 47: bare #founder-message alias */
+if(intendedPage==="curated-proof")intendedPage="home"; /* Batch 50: bare #curated-proof alias */
 var sideNav=$("sideNav");
 var NAV_GROUPS={"welcome-home":"The New World",clinics:"For your industry",videos:"Watch & build",maintenance:"Service deep-dives",pricing:"Grow with us","trust-center":"Trust & legal"};
 PAGES.forEach(function(p){
@@ -632,7 +634,7 @@ titles.onboarding="Client Onboarding Pack — Checklist, Timeline, Revisions & P
 titles["sample-proposal"]="Sample Proposal — Starter, Growth & Scale Options, Labelled Sample | Revenue System";
 titles["share-testimonial"]="Share a Testimonial — Past Clients, Honest Moderation | Revenue System";
 
-titles["value-vault"]="Value Vault — 1,073 Values, Open to Everyone | Revenue System";
+titles["value-vault"]="Value Vault — 1,075 Values, Open to Everyone | Revenue System";
 titles["recommended-tools"]="Recommended Tools — Honest Tool Guide & Affiliate Disclosure | Revenue System";
 titles["welcome-home"]="Welcome Home — Grow Calmly | Revenue System | Iyanu David";
 titles["digital-products"]="Digital Products — Free Scorecard, $47 Reactivation Toolkit, Industry Kits & Cohort | Revenue System";
@@ -654,9 +656,9 @@ services:"All Revenue System services: websites, email marketing, automation, SE
 demos:"Demo Library: 77 labelled demo systems with problems, solutions, estimate calculators and starting prices. Members save 30% on every build you commission.",
 "demo-detail":"A labelled demo system: problem, solution, what is included, estimate calculator and starting price.",
 systems:"Live demos: email sequences, automation blueprints, chatbot scenarios, content calendar and an honest comparison.",
-work:"29 portfolio projects with mockups, videos and full articles — clinics, fitness, SaaS, apps, events, photography and more.",
-"case-studies":"All 31 case-study entries by industry (29 projects plus editorial and AI video demo entries), with what was built, why it works and how it earns and retains customers.",
-results:"Honest proof: a real Apoclu client testimonial, 29 projects and clearly labelled capability showcases.",
+work:"30 portfolio projects with mockups, videos and full articles — clinics, fitness, SaaS, apps, events, photography and more.",
+"case-studies":"All 32 case-study entries by industry (30 projects plus editorial and AI video demo entries), with what was built, why it works and how it earns and retains customers.",
+results:"Honest proof: a real Apoclu client testimonial, 30 projects and clearly labelled capability showcases.",
  "proof-by-service":"Proof by Service: one strongest proof project for each of the 17 service categories — 1 real client project, 7 personal projects, 8 labelled DEMOs and 1 concept — each showing what was built, income and retention mechanisms, from $250, members save 30%.",
 clinics:"For physio, rehab and sports clinics: follow-up, reminders, reviews and reactivation that bring patients back. Free clinic audit.",
 "cliniques-fr":"Pour les cliniques de physiothérapie et rééducation : suivi, rappels, avis et réactivation des patients. Audit gratuit.",
@@ -704,7 +706,7 @@ integrations:"Integrations directory: GoHighLevel, Kajabi, n8n, Stripe, WhatsApp
 onboarding:"Client onboarding pack: what happens after yes, access/assets/brand/goals checklist, timeline, revisions and payment milestones.",
 "sample-proposal":"A labelled sample proposal with Starter, Growth and Scale options inside the $250–$5,000 anchor, timeline and milestones.",
 "share-testimonial":"Past clients share a testimonial with publishing permission; reviewed by Iyanu before anything is published.",
-"value-vault":"Value Vault: 1,073 free value items — scripts, checklists, prompts, playbooks, worksheets, hooks, demos and tools — open to everyone, no sign-up needed.",
+"value-vault":"Value Vault: 1,075 free value items — scripts, checklists, prompts, playbooks, worksheets, hooks, demos and tools — open to everyone, no sign-up needed.",
 "recommended-tools":"Recommended Tools explained honestly: GoHighLevel, Systeme.io, Shopify, n8n, Webflow, Hostinger and Kajabi — who each fits, what it earns, the caution before you buy, and a clear affiliate disclosure. Ask Iyanu before paying for anything.",
 "welcome-home":"Welcome home. Grow calmly. A new world of trust and values: Iyanu David, cool calm intelligent, the Values Charter, free Scorecard and one community with two doors.",
 "digital-products":"Digital products ladder: free Bring-Customers-Back Scorecard, $47 founding Reactivation Toolkit, industry kits $67-97, Bring Customers Back cohort $197 founding, community and done-for-you from $250.",
@@ -784,10 +786,10 @@ function showPage(id,scrollTarget){
     #about/founder-message deep link (article inside About), never 404. */
  if(id==="founder-message"){id='about';scrollTarget=scrollTarget||"founder-message";
   try{history.replaceState(null,"","#about/founder-message");}catch(e){}}
- /* Batch 47: bare #founder-message is an alias for the canonical
-    #about/founder-message deep link (article inside About), never 404. */
- if(id==="founder-message"){id='about';scrollTarget=scrollTarget||"founder-message";
-  try{history.replaceState(null,"","#about/founder-message");}catch(e){}}
+ /* Batch 50: bare #curated-proof is an alias for the canonical
+    #home/curated-proof section (curated proof on Home), never 404. */
+ if(id==="curated-proof"){id='home';scrollTarget=scrollTarget||"curated-proof";
+  try{history.replaceState(null,"","#home/curated-proof");}catch(e){}}
  if(id&&id.indexOf("demo/")===0){
   var dslug=id.slice(5);
   if(window.__rsOpenDemo){
@@ -1826,7 +1828,7 @@ function setBlogMode(slug,unknownSlug){
  if(list)list.hidden=!!slug;
  if(filters)filters.hidden=!!slug;
  if(msg){
-  if(unknownSlug){msg.hidden=false;msg.textContent="That article could not be found — it may have moved. Browse all 21 articles below, or use search to find what you need.";}
+  if(unknownSlug){msg.hidden=false;msg.textContent="That article could not be found — it may have moved. Browse all 22 articles below, or use search to find what you need.";}
   else{msg.hidden=true;msg.textContent="";}
  }
 }
@@ -2123,7 +2125,7 @@ var FINDER_PROOF={
  "Online store / product brand":{label:"For E-commerce Stores",nav:"ecommerce",note:"The n8n AI Order & Customer Communication Automation — payment-routed emails and AI follow-ups you can watch run. Premium product brands should also open the Luxury Packaging collection."},
  "Local service business":{label:"For Local Service Businesses",nav:"local-services",note:"Reviews on autopilot, reminders that fill the diary, and past-customer reactivation — the local system, with a free local audit."},
  "Agency / B2B services":{label:"View Nexproto (agency website)",nav:"work",scroll:"nexproto-product-development-agency",note:"Nexproto — a product development agency website built around an Idea → Design → Prototype → Launch flow. Fung & Rui (global inspection & sourcing) is the B2B trade proof beside it."},
- "Other business":{label:"Open the portfolio (29 pieces)",nav:"work",note:"Twenty-nine portfolio pieces you can open and judge yourself — websites, automations, AI video, branding and UI/motion."}};
+ "Other business":{label:"Open the portfolio (30 pieces)",nav:"work",note:"Thirty portfolio pieces you can open and judge yourself — websites, automations, AI video, branding and UI/motion."}};
 var FINDER_SERVICES={
  "Customers buy once, never return":"Email Marketing (reactivation + loyalty sequences) · Lead Magnets · Business Automation for follow-ups and reminders",
  "Not enough leads / enquiries":"Lead Generation & Conversion · SEO & Online Visibility · Lead Magnets · Faceless AI Videos for daily reach",
@@ -2507,6 +2509,12 @@ function answerChat(raw){
     {label:"Curated proof",nav:"home",scroll:"curated-proof"},
     {label:"Get my free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
    ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
+ add(scoreOf(text,["missed call","text back","text-back","gohighlevel for clinics","ghl clinic","clinic reminders","no-show reminders"])+(/missed call|text[- ]back|gohighlevel.*clinic|clinic.*reminder/.test(text)?58:0),17,function(){
+  botSay("For clinics I set up GoHighLevel missed-call text-back and reminders: a missed patient call triggers an instant text with a booking link, the patient books by phone, and automatic reminders help protect the appointment. Watch the labelled 40-second service demo in Projects — it is a service demo, not a client result, and no bookings are guaranteed. Income: missed calls become bookings. Retention: reminders and follow-up bring patients back.",
+   [{label:"Watch the service demo",nav:"work",scroll:"ghl-clinic-missed-call-text-back",solid:true},
+    {label:"Order on Fiverr",href:"https://www.fiverr.com/s/AGYvyzR",external:true},
+    {label:"Get my free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
+   ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
  add(scoreOf(text,["attract capture follow up","four step system","4 step system","how does the system work","how does your system work","how does the revenue system work","how our digital revenue system works","how does it work","how it works","what is the process","what is your process","explain the process","build relationships system"])+(/attract.*capture.*follow|how (does|do) (the |your |this )?(revenue )?system(?!e) work|how (does|do) it work|how it works|what('s| is) (the|your) process|explain (the|your) process/.test(text)?64:0),16,function(){
   botSay("The connected system is Attract → Capture → Follow Up → Build Relationships.\n\n• Attract: clear pages and visibility help the right people find you.\n• Capture: inquiry, quote, booking and subscriber paths collect useful details with permission.\n• Follow Up: acknowledgments, reminders and email workflows keep conversations moving.\n• Build Relationships: welcome, re-engagement and retention communication gives customers reasons to return.",
    [{label:"See how it works",nav:"home",scroll:"how-revenue-system-works",solid:true},
@@ -2827,8 +2835,8 @@ add(scoreOf(text,["big farmer usa","farm to market","produce wholesale","wholesa
    [{label:"For Photographers & Creatives",nav:"photography",solid:true},{label:"See Marija Andric",nav:"work",scroll:"marija-andric-photography-portfolio"}],
    ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
  add(scoreOf(text,["all projects","all 22","all 20","by industry","grouped"]),6,function(){
-  botSay("All 31 case-study entries — 29 projects plus editorial and AI video demo entries — are grouped by industry on the Case Studies page — healthcare & clinics (Northgate Private Clinic DEMO, MedX, Peakflow), automotive & apps (Torque & Haul Motors DEMO, CarKit), SaaS/AI/Web3 (Dashform, AgenticFlow, Crypto Scratchers, Meeting API), fitness (Apoclu), events & publishing (P World, Editorial Cartoons), photography & creative (Marija Andric, Monokai, Visual Travel Grid, Luxury Packaging, AI Video Ads DEMO Showcase), B2B & agency (Fung & Rui, Nexproto), and automation & operations (AI Order Automation, Remote Workflow Assessment). Filter by your industry and open the full case study — concepts and inspiration references are labelled honestly.",
-   [{label:"Case Studies (31 Entries)",nav:"case-studies",solid:true},{label:"Free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
+  botSay("All 32 case-study entries — 30 projects plus editorial and AI video demo entries — are grouped by industry on the Case Studies page — healthcare & clinics (Northgate Private Clinic DEMO, MedX, Peakflow), automotive & apps (Torque & Haul Motors DEMO, CarKit), SaaS/AI/Web3 (Dashform, AgenticFlow, Crypto Scratchers, Meeting API), fitness (Apoclu), events & publishing (P World, Editorial Cartoons), photography & creative (Marija Andric, Monokai, Visual Travel Grid, Luxury Packaging, AI Video Ads DEMO Showcase), B2B & agency (Fung & Rui, Nexproto), and automation & operations (AI Order Automation, Remote Workflow Assessment). Filter by your industry and open the full case study — concepts and inspiration references are labelled honestly.",
+   [{label:"Case Studies (32 Entries)",nav:"case-studies",solid:true},{label:"Free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
    ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
  add(scoreOf(text,["carkit","car kit","automotive app","digital garage","car app","service history app"]),7,function(){
   botSay("CarKit is my complete automotive app for iOS and Android — UX/UI in Figma, architecture, mobile and backend.\n\n• Digital garage — service history, components, mileage and costs per car\n• Receipt and warranty photos stored with the car's record\n• Maintenance reminders before service is due\n• Nearby discovery — service centers, shops, fuel and roadside help\n• 6,000+ downloads and 160+ new users every week\n\nIncome: discovery routes drivers to service centers and shops at the moment of need. Retention: years of history and documents live in the app, so drivers never leave. See the phone mockup in the Portfolio.",
@@ -2952,7 +2960,7 @@ add(scoreOf(text,["physio","physiotherapy","rehab","clinic","patients","sports p
    [{label:"Open the Lead Engine",nav:"home",scroll:"lead-engine",solid:true},{label:"Free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
    ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
  add(scoreOf(text,["value vault","my vault","after i sign up","after signing up","what do i get","welcome dashboard","first win","7 day plan","seven day plan"]),10,function(){
-  botSay("The Value Vault is open to everyone — no sign-up, no form first. Open it any time from the menu.\n\nInside: 1,073 value items counted honestly from the site itself — 90 revenue scripts, 80 checklists, 80 AI/business prompts, 70 industry playbooks, 70 offer/pricing worksheets, 60 content hooks, 200 Revenue Intelligence insights, 77 labelled demo projects, 178 listed services, 17 proof-by-service projects, 29 portfolio pieces, 10 DEMO videos, 21 blog articles, 36 Ask Anything answers, 6 free tools, 7 copy-ready templates, 10 retention checklist points, 13 tools and quizzes, 13 industry doors and 6 product previews — organised into nine bundles, matched first to your biggest challenge, with a first win for today and a 7-day starter plan.\n\nFree means insight and resources; building is paid work from $250, members save 30%.",
+  botSay("The Value Vault is open to everyone — no sign-up, no form first. Open it any time from the menu.\n\nInside: 1,075 value items counted honestly from the site itself — 90 revenue scripts, 80 checklists, 80 AI/business prompts, 70 industry playbooks, 70 offer/pricing worksheets, 60 content hooks, 200 Revenue Intelligence insights, 77 labelled demo projects, 178 listed services, 17 proof-by-service projects, 30 portfolio pieces, 10 DEMO videos, 22 blog articles, 36 Ask Anything answers, 6 free tools, 7 copy-ready templates, 10 retention checklist points, 13 tools and quizzes, 13 industry doors and 6 product previews — organised into nine bundles, matched first to your biggest challenge, with a first win for today and a 7-day starter plan.\n\nFree means insight and resources; building is paid work from $250, members save 30%.",
    [{label:"Open my Value Vault",nav:"value-vault",solid:true},{label:"Free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
    ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
  add(scoreOf(text,["affiliate","recommended tools","which tool should i buy","tool recommendation","systeme.io","systeme io","hostinger","webflow","commission link","referral link"])+(/\bsysteme(\.io| io)?\b/.test(text)?24:0),10,function(){
@@ -2964,8 +2972,8 @@ add(scoreOf(text,["physio","physiotherapy","rehab","clinic","patients","sports p
     [{label:"Open Proof by Service (17/17)",nav:"proof-by-service",solid:true},{label:"All 17 services",nav:"services"},{label:"Free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
     ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
  add(scoreOf(text,["results","proof wall","show me proof","evidence","track record","testimonial","testimonials","reviews of you"]),8,function(){
-  botSay("Results & Proof is the real-only wall: the Apoclu client testimonial in full, all 29 portfolio entries (29 projects plus editorial and AI video demo entries) with supplied outcome lines (CarKit 6,000+ downloads, MedX 50+ appointments a day), live links where the work is public, and honest labels on concepts and showcases.\n\nNo invented guarantees — past work shows what I can build, and the free audit shows your opportunity before you spend anything.",
-   [{label:"Results & Proof",nav:"results",solid:true},{label:"Case Studies (31 Entries)",nav:"case-studies"}],
+  botSay("Results & Proof is the real-only wall: the Apoclu client testimonial in full, all 30 portfolio entries (30 projects plus editorial and AI video demo entries) with supplied outcome lines (CarKit 6,000+ downloads, MedX 50+ appointments a day), live links where the work is public, and honest labels on concepts and showcases.\n\nNo invented guarantees — past work shows what I can build, and the free audit shows your opportunity before you spend anything.",
+   [{label:"Results & Proof",nav:"results",solid:true},{label:"Case Studies (32 Entries)",nav:"case-studies"}],
    ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
  add(scoreOf(text,["start here","choose my path","which door","where do i begin","i run a clinic","i am a coach","i run a store","i create content","building an app"]),8,function(){
   botSay("Start Here routes you in one tap: clinic, coach, SaaS, store, creator, app, trailer/equipment dealer or recruitment — each path gives you the industry door, the closest proof or labelled demo, and three next steps (2-minute leak quiz, book a call, or the free Revenue Audit).\n\nNot sure? The quiz scores your leaks first, then Iyanu confirms the fit personally.",
@@ -3554,7 +3562,7 @@ wireScoreChecklist("clinic",[[0,"Tick what your clinic already has — your scor
     var show=f==="all"||card.dataset.caseGroup===f;
     card.hidden=!show; if(show)n++;
    });
-   $("caseCount").textContent=f==="all"?"Showing all 31 case-study entries (29 projects plus editorial and AI video demo entries).":"Showing "+n+" case-study entr"+(n===1?"y":"ies")+" in this industry.";
+   $("caseCount").textContent=f==="all"?"Showing all 32 case-study entries (30 projects plus editorial and AI video demo entries).":"Showing "+n+" case-study entr"+(n===1?"y":"ies")+" in this industry.";
   });
  });
 })();
@@ -3801,7 +3809,7 @@ function refreshWelcomeBack(){
 }
 refreshWelcomeBack();
 
-/* portfolio search + type filter: all 31 entries (29 projects plus editorial and AI video demo entries), live count */
+/* portfolio search + type filter: all 32 entries (30 projects plus editorial and AI video demo entries), live count */
 (function(){
  var entries=Array.prototype.slice.call(document.querySelectorAll("[data-work-entry]"));
  var search=$("workSearch"),filters=$("workFilters"),count=$("workCount"),none=$("workNone");
@@ -3824,7 +3832,7 @@ refreshWelcomeBack();
   document.querySelectorAll("[data-work-section]").forEach(function(el){
    el.hidden=!(active==="all"||active==="capability")||!!q;
   });
-  count.textContent="Showing "+shown+" of "+entries.length+" portfolio entries (29 projects plus editorial and AI video demo entries)"+
+  count.textContent="Showing "+shown+" of "+entries.length+" portfolio entries (30 projects plus editorial and AI video demo entries)"+
    (active!=="all"?" in "+CATS.filter(function(c){return c[0]===active;})[0][1]:"")+
    (q?' matching "'+search.value.trim()+'"':"")+".";
   none.hidden=shown>0;
@@ -3973,7 +3981,7 @@ function wireCardFilter(chipAttr,gridId,countId,cardAttr,allText,oneText,manyTex
  });
 }
 wireCardFilter("data-int-filter","intGrid","intCount","data-int-group","Showing all tools.","Showing {n} tool in this category.","Showing {n} tools in this category.");
-wireCardFilter("data-proof-filter","proofGrid","proofCount","data-proof-group","Showing all 31 proof entries: 12 complete, live or real-workflow entries plus 19 labelled concepts, demos, showcases and references.","Showing {n} portfolio entry with this label.","Showing {n} portfolio entries with this label.");
+wireCardFilter("data-proof-filter","proofGrid","proofCount","data-proof-group","Showing all 32 proof entries: 12 complete, live or real-workflow entries plus 20 labelled concepts, demos, showcases and references.","Showing {n} portfolio entry with this label.","Showing {n} portfolio entries with this label.");
 
 /* ---------- batch: start-here router ---------- */
 var PATHS={
@@ -8059,6 +8067,7 @@ el("riSignupForm").addEventListener("submit",function(e){
    audit, booking and demo context is preserved after that first sentence. */
 (function(){
  var OPENING="Hi Iyanu, I found you through the Revenue System website.";
+ function cleanDots(t){return String(t||"").replace(/(^|[^.])\.\.(?!\.)/g,"$1.");}
  function contextAfter(msg){
   msg=(msg||"").trim();
   if(msg.indexOf(OPENING)===0)return msg.slice(OPENING.length).trim();
@@ -8072,7 +8081,9 @@ el("riSignupForm").addEventListener("submit",function(e){
   try{
    if(/^https:\/\/wa\.me\//i.test(href)){
     var url=new URL(href),text=url.searchParams.get("text")||"";
-    if(text.trim().indexOf(OPENING)===0)return href;
+    if(text.trim().indexOf(OPENING)===0){var clean=cleanDots(text.trim());
+     if(clean===text.trim())return href;
+     url.searchParams.set("text",clean);return url.toString().replace(/\+/g,"%20");}
     var ctx=contextAfter(text);
     url.searchParams.set("text",OPENING+(ctx?" "+ctx:""));
     return url.toString().replace(/\+/g,"%20");
@@ -8085,8 +8096,8 @@ el("riSignupForm").addEventListener("submit",function(e){
     if(!params.get("subject"))params.set("subject","Revenue System website enquiry");
     if(body.trim().indexOf(OPENING)!==0){
      var mctx=contextAfter(body);
-     params.set("body",OPENING+(mctx?"\n\n"+mctx:""));
-    }
+     params.set("body",cleanDots(OPENING+(mctx?"\n\n"+mctx:"")));
+    }else if(cleanDots(body)!==body)params.set("body",cleanDots(body));
     return "mailto:"+addr+"?"+params.toString().replace(/\+/g,"%20");
    }
   }catch(e){}
@@ -8203,7 +8214,7 @@ if((window.__RS_DATA||{}).SERVICE_PROOF)((window.__RS_DATA||{}).SERVICE_PROOF||[
  var svc=((window.__RS_DATA||{}).SERVICES||[]).filter(function(x){return x.id===p.id;})[0];
  add("Proof project",(svc?svc.title+" proof — ":"")+p.title,p.label+" · "+String(p.built||"").slice(0,150),"proof-by-service","proof-"+p.id,"proof",p.label);
 });
-/* Portfolio — only the 29 actual portfolio projects count on this shelf (including the newest concept and DEMO websites).
+/* Portfolio — only the 30 actual portfolio projects count on this shelf (including the newest concept and DEMO websites).
    Channels, TikTok, sample cards and the AI video ads showcase in PORTFOLIO are
    excluded here (videos already count on the Video shelf). */
 var VAULT_PORTFOLIO_EXCLUDE={"ai-video-ads-demo-showcase":1,"quiet-systems-explains":1,"uncaged-mind-films":1,"cinecombat-channel":1,"science-in-cross-section":1,"reel-revealed-shorts":1,"ai-shortcut-lab":1,"the-performance-labs-hq":1,"tiktok-revenuesystemsss":1,"email-campaigns":1,"ai-videos":1,"chatbots":1};
@@ -9629,7 +9640,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-49.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-50.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9710,7 +9721,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-49.js",openRemi,function(){
+ loadAsset("remi-guide-50.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -9939,7 +9950,7 @@ function pullQualification(){
 }
 var NAV_ALIASES=[
  [["demo library","all demo","browse demo"],"demos","","Demo Library (77 labelled demos)"],
- [["value vault","vault"],"value-vault","","Value Vault (1,073 items)"],
+ [["value vault","vault"],"value-vault","","Value Vault (1,075 items)"],
  [["launch box","marketplace box","business in a box"],"launch-box","","Launch Box"],
  [["service catalog","catalogue","catalog"],"home","service-catalog","the four-category service catalog"],
  [["industry solutions","industries"],"home","industry-solutions","industry solutions"],
@@ -9948,11 +9959,11 @@ var NAV_ALIASES=[
  [["how it works","how the system works","four step","4 step"],"home","how-revenue-system-works","How Our Digital Revenue System Works"],
  [["pricing","packages","price page"],"pricing","","Pricing"],
  [["membership","community","member signup"],"community","member-signup","Membership — 30% off"],
- [["portfolio","work page","past work"],"work","","Portfolio (29 pieces)"],
- [["case studies","case study"],"case-studies","","Case Studies (31 entries)"],
+ [["portfolio","work page","past work"],"work","","Portfolio (30 pieces)"],
+ [["case studies","case study"],"case-studies","","Case Studies (32 entries)"],
  [["proof by service","proof"],"proof-by-service","","Proof by Service (17/17)"],
  [["results"],"results","","Results & Proof"],
- [["blog","articles","insights"],"blog","","Blog (21 articles)"],
+ [["blog","articles","insights"],"blog","","Blog (22 articles)"],
  [["video library","videos","watch video"],"videos","","Video Library (10 DEMO videos)"],
  [["path chooser"],"path-chooser","","Path Chooser"],
  [["upgrade finder"],"upgrade-finder","","Upgrade Finder"],
@@ -10142,7 +10153,7 @@ var TOUR=[
  {nav:"home",scroll:"growth-system",title:"Start here",text:"The growth system: turn your website into a better business growth system — attract leads, communicate, follow up, bring customers back."},
  {nav:"home",scroll:"service-catalog",title:"Four service categories",text:"Website Development & Optimization, Email Marketing, Business Automation, and Digital Lead & Revenue Systems — mapping into 17 service categories."},
  {nav:"demos",scroll:"demo-browse-h",title:"Demo Library",text:"77 clearly labelled demos with starting prices. Demos are invented examples, never presented as client results. Members save 30%."},
- {nav:"work",scroll:"",title:"Portfolio",text:"29 portfolio pieces with honest Real / DEMO / Concept labels."},
+ {nav:"work",scroll:"",title:"Portfolio",text:"30 portfolio pieces with honest Real / DEMO / Concept labels."},
  {nav:"home",scroll:"how-revenue-system-works",title:"How it works",text:"Attract → Capture → Follow Up → Build Relationships."},
  {nav:"pricing",scroll:"",title:"Pricing",text:"Starter from $250, Growth from $1,500, Scale $3,000–$5,000. Members save 30%. Free means insight only."},
  {nav:"contact",scroll:"audit-builder",title:"Free Revenue Audit",text:"The free next step: Iyanu reviews your leaks and ranks fixes. You submit the form yourself; I can prefill it from our chat."}
@@ -10272,7 +10283,7 @@ function route(raw){
   tour={i:0};tourSay();return true;
  }
  if(has(t,"what can you do","your capabilities","help menu","commands","options")||t.trim()==="help"){
-  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 306 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
+  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 308 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
    [{label:"Show me around",b40:{k:"tour"},solid:true},{label:"Help me choose",b40:{k:"qualify"}}],CHIPS40);
   return true;
  }
@@ -10328,8 +10339,8 @@ function route(raw){
  if(searchMatch){
   var q=searchMatch[1].trim();
   var hits=searchSite(q);
-  if(!hits.length){say("No site matches for “"+q+"” in the 306-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
-  say("Top matches for “"+q+"” from the 306-item site index. Tap one and I'll take you there:",
+  if(!hits.length){say("No site matches for “"+q+"” in the 308-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
+  say("Top matches for “"+q+"” from the 308-item site index. Tap one and I'll take you there:",
    hits.map(function(h){
     var scroll=h.article?("article-"+h.article):(h.scroll||"");
     return navBtn(h.title+(h.group?" · "+h.group:""),h.nav,scroll,false);
@@ -10690,12 +10701,12 @@ window.__rs49Missing=function(v){
 var STD="Hi Iyanu, I found you through the Revenue System website.";
 function waText(msg){
  var t=String(msg||"").trim();
- if(t.indexOf(STD)===0)return t;
+ if(t.indexOf(STD)===0)return t.replace(/(^|[^.])\.\.(?!\.)/g,"$1.");
  t=t.replace(/^(hi|hello|bonjour)\s+iyanu\s*[,!.]?\s*/i,"");
  t=t.replace(/^i found you through the revenue system website\.?\s*/i,"");
  t=t.replace(/^i found your revenue system site\.?\s*/i,"");
  if(t)t=t.charAt(0).toUpperCase()+t.slice(1);
- return STD+(t?" "+t:"");
+ return (STD+(t?" "+t:"")).replace(/(^|[^.])\.\.(?!\.)/g,"$1.");
 }
 window.__rs49WaText=waText;
 function fix(a){
