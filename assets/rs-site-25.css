@@ -3181,3 +3181,18 @@ section.dark-sec .money,.dark-sec .money{color:var(--hero-ink)!important}
 .b48-door-salon small{font-weight:800}
 .b48-founder-cap b{display:block}
 @media(prefers-reduced-motion:reduce){.b49-card .rs-thumb img,.b54-card .rs-thumb img{transition:none!important}}
+
+/* Batch 56: audit-delivery / what-happens-next section + sample preview card. */
+.b56-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
+.b56-step{border:1.5px solid var(--line,#E2E8F0);border-radius:18px;padding:20px;background:var(--surface,#fff)}
+.b56-step .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--navy,#0B2545);color:#6EE7B7;font-weight:800;margin-bottom:10px}
+.b56-step h3{margin:0 0 8px;font-size:18px}
+.b56-step p{margin:0;color:var(--muted)}
+.b56-sample{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:22px;align-items:center;border:2px solid var(--emerald,#10B981);border-radius:20px;padding:22px;margin-top:22px;background:var(--surface,#fff)}
+.b56-sample .rs-thumb{margin:0;border-radius:14px;overflow:hidden}
+.b56-sample .rs-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.b56-sample h3{margin:0 0 8px}
+.b56-sample p{color:var(--muted)}
+.b56-qualified{margin-top:22px;border-left:5px solid var(--emerald,#10B981);padding:6px 0 6px 18px}
+@media(max-width:720px){.b56-sample{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.b56-sample .rs-thumb img{transition:none!important}}

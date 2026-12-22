@@ -632,7 +632,7 @@ titles["revenue-intelligence"]="Revenue Intelligence — Today's Insight, Daily 
 titles["start-here"]="Start Here — Choose Your Path: Clinic, Coach, SaaS, Store, Creator, App, Dealer, Recruitment or Launch Box | Revenue System";
 titles.integrations="Integrations Directory — GoHighLevel, Kajabi, n8n, Stripe, WhatsApp & AI Tools I Build With | Revenue System";
 titles["press-kit"]="Media / Press Kit — Founder Bio, Brand, Topics & Contact | Revenue System";
-titles.results="Results & Proof — Real Testimonial, 30 Projects, Honest Labels | Revenue System";
+titles.results="Results & Proof — 32 Proof Entries (30 Portfolio Projects), Real Testimonial, Honest Labels | Revenue System";
 titles["proof-by-service"]="Proof by Service — 17 Services, 17 Proof Projects, Honest Labels | Revenue System";
 titles["sample-audit"]="Sample Free Revenue Audit Report — Labelled Sample, Fictional Clinic | Revenue System";
 titles.onboarding="Client Onboarding Pack — Checklist, Timeline, Revisions & Payment Milestones | Revenue System";
@@ -2988,7 +2988,7 @@ add(scoreOf(text,["physio","physiotherapy","rehab","clinic","patients","sports p
     [{label:"Open Proof by Service (17/17)",nav:"proof-by-service",solid:true},{label:"All 17 services",nav:"services"},{label:"Free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
     ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
  add(scoreOf(text,["results","proof wall","show me proof","evidence","track record","testimonial","testimonials","reviews of you"]),8,function(){
-  botSay("Results & Proof is the real-only wall: the Apoclu client testimonial in full, all 30 portfolio entries (30 projects plus editorial and AI video demo entries) with supplied outcome lines (CarKit 6,000+ downloads, MedX 50+ appointments a day), live links where the work is public, and honest labels on concepts and showcases.\n\nNo invented guarantees — past work shows what I can build, and the free audit shows your opportunity before you spend anything.",
+  botSay("Results & Proof is the real-only wall: the Apoclu client testimonial in full, all 32 proof entries (30 portfolio projects plus editorial and AI video demo entries) with supplied outcome lines (CarKit 6,000+ downloads, MedX 50+ appointments a day), live links where the work is public, and honest labels on concepts and showcases.\n\nNo invented guarantees — past work shows what I can build, and the free audit shows your opportunity before you spend anything.",
    [{label:"Results & Proof",nav:"results",solid:true},{label:"Case Studies (32 Entries)",nav:"case-studies"}],
    ["Pricing & packages","Bring customers back","Talk to Iyanu"]);});
  add(scoreOf(text,["start here","choose my path","which door","where do i begin","i run a clinic","i am a coach","i run a store","i create content","building an app"]),8,function(){
@@ -4160,7 +4160,7 @@ var searchOverlay=$("searchOverlay"),searchInput=$("searchInput"),searchResults=
 function openSearch(){
  if(!searchOverlay)return;
  searchOverlay.hidden=false;document.body.classList.add("gate-open");
- renderSearch(searchInput.value||"");
+ searchInput.value="";renderSearch("");
  setTimeout(function(){searchInput.focus();searchInput.select();},30);
 }
 function closeSearch(){
@@ -9500,10 +9500,10 @@ captureCalc("pcCalc","Path Chooser Revenue Calculator");
 
 (function(){
 "use strict";
-var CAP={"fix-and-flourish":"DEMO — invented home-services company","stridewell-physiotherapy":"DEMO — invented physiotherapy clinic","coolcomfort-hvac":"DEMO — invented HVAC company","velvet-blade":"DEMO — invented salon & barber",savills:"CONCEPT — not affiliated with Savills",torque:"DEMO — invented dealership",northgate:"DEMO — invented clinic","bigfarmer-usa":"Portfolio demo — not a live store","bigfarmer-intl":"Portfolio demo — not a live store",pawkin:"Portfolio demo",commonthread:"Concept website",northstar:"Concept website",apoclu:"Real client work",peakflow:"Live SaaS landing page",monokai:"Premium product landing page",nexproto:"Agency website","fung-rui":"Inspection & sourcing website",agenticflow:"AI agents website",souverain:"Luxury packaging concept","meeting-api":"Design exploration",n8n:"Automation workflow",toolkit:"Digital product","remote-workflow":"Operations assessment","revenue-system":"Labelled demo imagery",founder:"Founder — Iyanu David"};
+var CAP={"fix-and-flourish":"DEMO — invented home-services company","stridewell-physiotherapy":"DEMO — invented physiotherapy clinic","coolcomfort-hvac":"DEMO — invented HVAC company","velvet-blade":"DEMO — invented salon & barber",savills:"CONCEPT — not affiliated with Savills",torque:"DEMO — invented dealership",northgate:"DEMO — invented clinic","bigfarmer-usa":"Portfolio demo — not a live store","bigfarmer-intl":"Portfolio demo — not a live store",pawkin:"Portfolio demo",commonthread:"Concept website",northstar:"Concept website",apoclu:"Real client work",peakflow:"Live SaaS landing page",monokai:"Premium product landing page",nexproto:"Agency website","fung-rui":"Inspection & sourcing website",agenticflow:"AI agents website",souverain:"Luxury packaging concept","meeting-api":"Design exploration",n8n:"Automation workflow",toolkit:"Digital product","remote-workflow":"Operations assessment","revenue-system":"Labelled demo imagery",founder:"Founder — Iyanu David","crypto-scratchers":"Labelled category imagery — Web3 prize platform"};
 function cap(k){return CAP[k]||"Labelled demo / concept imagery";}
 var RULES=[
-[/fix & flourish|fix-and-flourish/i,"fix-and-flourish"],[/stridewell/i,"stridewell-physiotherapy"],
+[/crypto scratchers|scratch-card|web3/i,"crypto-scratchers"],[/fix & flourish|fix-and-flourish/i,"fix-and-flourish"],[/stridewell/i,"stridewell-physiotherapy"],
 [/coolcomfort|hvac|heating|cooling|furnace/i,"coolcomfort-hvac"],[/velvet|blade/i,"velvet-blade"],[/savills|estate agency/i,"savills"],[/torque|dump trailer|dealership/i,"torque"],[/northgate|private clinic/i,"northgate"],
 [/big farmer usa|farm-to-market/i,"bigfarmer-usa"],[/big farmer international/i,"bigfarmer-intl"],[/paw & kin|paw and kin/i,"pawkin"],
 [/commonthread/i,"commonthread"],[/northstar/i,"northstar"],[/apoclu/i,"apoclu"],[/peakflow/i,"peakflow"],[/monokai|camera/i,"monokai"],
@@ -9660,7 +9660,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-55.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-56.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9741,7 +9741,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-55.js",openRemi,function(){
+ loadAsset("remi-guide-56.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -10827,4 +10827,18 @@ window.__rs55SuppressVisible=function(){
 window.__rs53ProofVisible=function(){
  return window.__rs55SuppressVisible()||(prevVisible?prevVisible():false);
 };
+})();
+
+/* Batch 56: search always opens fresh — a previous filtered query and its
+   result count must not persist into the next open. */
+(function(){"use strict";
+function clearSearch(){var i=document.getElementById("searchInput");if(i&&i.value)i.value="";}
+document.addEventListener("click",function(e){
+ var t=e.target;
+ if(t&&t.closest&&t.closest("#searchOpen"))clearSearch();
+},true);
+document.addEventListener("keydown",function(e){
+ if((e.ctrlKey||e.metaKey)&&String(e.key||"").toLowerCase()==="k")clearSearch();
+},true);
+window.__rs56ClearSearch=clearSearch;
 })();
