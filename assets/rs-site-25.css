@@ -1191,6 +1191,11 @@ body.gate-open{overflow:hidden}
 .life-wide figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;background:linear-gradient(180deg,transparent,rgba(8,30,58,.92));color:var(--cloud);font-weight:850;font-size:clamp(18px,2.6vw,24px)}
 .life-wide figcaption small{display:block;color:var(--mint);font-weight:650;font-size:14.5px;margin-top:3px}
 .life-pair{grid-template-columns:1fr 1fr}
+/* Batch 43: supplied founder graphic wide card */
+.life-card-wide{grid-column:span 2}
+.life-card-wide img{aspect-ratio:1208/712;object-fit:contain;background:#070d04}
+.life-card picture{display:block}
+.life-card picture img{height:100%}
 @media(max-width:560px){.life-gallery{gap:12px}.life-card img{object-position:top center}.life-wide img{height:340px;object-position:top center}.life-card figcaption{padding:12px;font-size:15px}}
 .founder-strip{display:grid;grid-template-columns:380px 1fr;gap:36px;align-items:center}
 @media(max-width:900px){.founder-strip{grid-template-columns:1fr}}
