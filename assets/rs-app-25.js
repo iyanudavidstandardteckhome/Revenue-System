@@ -9640,7 +9640,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-51.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-52.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9721,7 +9721,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-51.js",openRemi,function(){
+ loadAsset("remi-guide-52.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -10734,3 +10734,15 @@ if("MutationObserver" in window){
  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]});
 }
 })();
+
+/* Batch 52: curated-proof Real/DEMO/Concept filter (progressive, no data loss) */
+(function(){var btns=document.querySelectorAll("[data-b52-filter]");if(!btns.length)return;
+var cards=document.querySelectorAll("#curated-proof .b49-card[data-proof-type]");
+var count=document.getElementById("b52ProofCount");
+btns.forEach(function(btn){btn.addEventListener("click",function(){
+var f=btn.getAttribute("data-b52-filter"),shown=0;
+btns.forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")});
+cards.forEach(function(c){var show=f==="all"||c.getAttribute("data-proof-type")===f;c.hidden=!show;if(show)shown++});
+if(count)count.textContent=f==="all"?"Showing all "+shown+" starting points.":"Showing "+shown+" "+btn.textContent.trim().replace(/\s*\(\d+\)$/,"").toLowerCase()+" starting point"+(shown===1?"":"s")+".";
+try{document.dispatchEvent(new CustomEvent("rs:analytics",{detail:{event:"curated_proof_filter",filter:f,shown:shown}}))}catch(e){}
+})})})();

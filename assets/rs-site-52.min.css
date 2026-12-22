@@ -92,3 +92,25 @@ a.b49-card:hover,a.b49-card:focus-visible{border-color:var(--emerald,#10B981)}
 .chat-chips{flex-wrap:wrap;overflow-x:visible;max-height:118px;overflow-y:auto}
 .chat-chip{white-space:normal;text-align:left}
 }
+
+/* Batch 52: conversion medium wins — mechanism AA, curated-proof filter,
+   inline final CTA, buyer-journey focus/targets, below-fold deferral. */
+.money span{color:#065F46!important;font-size:12px}
+section.dark-sec .money span,.dark-sec .money span{color:var(--mint)!important}
+@media(prefers-color-scheme:dark){.money span{color:var(--mint)!important}}
+.money{color:var(--ink)!important}
+section.dark-sec .money,.dark-sec .money{color:var(--hero-ink)!important}
+.b52-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 4px}
+.b52-filter button{min-height:44px;min-width:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card,#fff);color:var(--ink);font-weight:800;cursor:pointer}
+.b52-filter button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.b52-filter button:focus-visible,.b52-cta a:focus-visible{outline:3px solid var(--emerald,#10B981);outline-offset:3px}
+.b52-count{color:var(--muted);font-weight:700;margin:8px 0 0}
+.b49-card[hidden]{display:none!important}
+.b52-cta{content-visibility:auto;contain-intrinsic-size:auto 260px;margin:28px 0;padding:26px;border-radius:20px;background:var(--navy);color:#fff}
+.b52-cta h3{color:#fff;margin:0 0 8px}.b52-cta p{color:#DCE8F5;max-width:62ch}
+.b52-cta .b52-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.b52-cta a{min-height:44px;display:inline-flex;align-items:center;padding:12px 20px;border-radius:999px;font-weight:900;text-decoration:none}
+.b52-cta .b52-primary{background:var(--emerald);color:#06281C}
+.b52-cta .b52-secondary{border:2px solid #9FC6E8;color:#fff}
+.proof-wall{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media(prefers-reduced-motion:reduce){.b52-filter button,.b52-cta a{transition:none}}
