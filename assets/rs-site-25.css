@@ -3083,3 +3083,19 @@ a.b49-card:hover,a.b49-card:focus-visible{border-color:var(--emerald,#10B981)}
 }
 #curated-proof{scroll-margin-top:96px}
 @media(max-width:900px){#curated-proof{scroll-margin-top:84px}}
+
+/* Batch 51: defect fixes — anchor scroll-margin, desktop chat placement,
+   GHL case-out contrast. Mobile (<=900px) chat layout untouched. */
+.filters,#workFilters,#blogFilters,#demoFilters,.filter-bar,#founder-story,#nw-founder-h,#founder-home-h,#ghl-clinic-missed-call-text-back,.b50-project{scroll-margin-top:110px}
+@media(max-width:900px){.filters,#workFilters,#blogFilters,#demoFilters,.filter-bar,#founder-story,#nw-founder-h,#founder-home-h,#ghl-clinic-missed-call-text-back,.b50-project{scroll-margin-top:84px}}
+.case-card .case-out,.proof-card .case-out{color:var(--ink);background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);border-radius:10px;padding:8px 10px}
+@media(min-width:901px){
+.chat-panel{left:auto;right:18px;bottom:18px;width:min(420px,calc(100vw - 36px));height:min(680px,calc(100dvh - 110px));max-height:min(680px,calc(100dvh - 110px))}
+.chat-messages{flex:1 1 auto;min-height:0;overflow-y:auto}
+.chat-chips,.chat-form,.chat-note{flex:none}
+.chat-head{flex-wrap:wrap;row-gap:8px}
+.chat-head-title{flex:1 1 180px;min-width:0}
+.chat-head .chat-close{order:3;margin-left:auto}
+.chat-chips{flex-wrap:wrap;overflow-x:visible;max-height:118px;overflow-y:auto}
+.chat-chip{white-space:normal;text-align:left}
+}

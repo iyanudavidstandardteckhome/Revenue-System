@@ -620,14 +620,14 @@ titles["hvac-home-services"]="For HVAC & Home Services — Emergency Booking, Es
 titles.recruitment="For Recruitment & Staffing — Employer Routing, Structured Inquiry & Planning-Cycle Nurture | Revenue System";
 titles.events="For Events & Conferences — Registration Pages, Delegate Retention & Free Events Audit | Revenue System";
 titles.photography="For Photographers & Creatives — Portfolio Sites That Convert to Commissions | Revenue System";
-titles["case-studies"]="Case Studies — 31 Entries Grouped by Industry | Revenue System";
+titles["case-studies"]="Case Studies — 32 Entries Grouped by Industry | Revenue System";
 titles.accessibility="Accessibility Statement | Revenue System";
 titles["path-chooser"]="Path Chooser — I Have an Idea or Free Revenue Audit | Revenue System";
 titles["revenue-intelligence"]="Revenue Intelligence — Today's Insight, Daily Ideas to Earn More From Existing Customers | Revenue System"; titles["upgrade-finder"]="Upgrade Finder — What's Your Business's Next Upgrade? 2-Minute Quiz & Roadmap | Revenue System";
 titles["start-here"]="Start Here — Choose Your Path: Clinic, Coach, SaaS, Store, Creator, App, Dealer, Recruitment or Launch Box | Revenue System";
 titles.integrations="Integrations Directory — GoHighLevel, Kajabi, n8n, Stripe, WhatsApp & AI Tools I Build With | Revenue System";
 titles["press-kit"]="Media / Press Kit — Founder Bio, Brand, Topics & Contact | Revenue System";
-titles.results="Results & Proof — Real Testimonial, 29 Projects, Honest Labels | Revenue System";
+titles.results="Results & Proof — Real Testimonial, 30 Projects, Honest Labels | Revenue System";
 titles["proof-by-service"]="Proof by Service — 17 Services, 17 Proof Projects, Honest Labels | Revenue System";
 titles["sample-audit"]="Sample Free Revenue Audit Report — Labelled Sample, Fictional Clinic | Revenue System";
 titles.onboarding="Client Onboarding Pack — Checklist, Timeline, Revisions & Payment Milestones | Revenue System";
@@ -9640,7 +9640,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-50.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-51.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9721,7 +9721,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-50.js",openRemi,function(){
+ loadAsset("remi-guide-51.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
