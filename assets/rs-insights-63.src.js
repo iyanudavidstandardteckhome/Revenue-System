@@ -1,6 +1,6 @@
 /* Revenue Intelligence insights data (200) — Batch 59 lazy split.
    Loaded on demand by rs-app (window.__rsEnsureInsights); edit THIS file,
-   then re-minify to rs-insights-62.js. Free insight only; labelled
+   then re-minify to rs-insights-63.js. Free insight only; labelled
    Forecast/Trend/Opportunity, not guarantees. */
 window.__RS_INSIGHTS=[
 {n:1,cat:"Bring Customers Back",label:"Trend",size:"Growth",ind:["All industries","Clinics & healthcare","E-commerce","Local services"],
