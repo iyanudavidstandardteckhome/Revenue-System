@@ -3170,3 +3170,14 @@ section.dark-sec .money,.dark-sec .money{color:var(--hero-ink)!important}
 .b54-ctas .btn{min-height:44px}
 @media(max-width:860px){.b54-grid{grid-template-columns:1fr}.b54-card{scroll-margin-top:84px}}
 @media(prefers-reduced-motion:reduce){.b54-card *{transition:none!important;animation:none!important}}
+
+/* Batch 55: proof thumbnails on label-only cards; salon door prominence;
+   founder watch label. */
+.b49-card .rs-thumb{margin:-18px -18px 4px;border-radius:16px 16px 0 0;overflow:hidden}
+.b49-card .rs-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.b54-card .rs-thumb{margin:-24px -24px 14px;border-radius:20px 20px 0 0;overflow:hidden}
+.b54-card .rs-thumb img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}
+.b48-door-salon{border-color:var(--emerald,#10B981)!important;box-shadow:0 0 0 1px var(--emerald,#10B981) inset}
+.b48-door-salon small{font-weight:800}
+.b48-founder-cap b{display:block}
+@media(prefers-reduced-motion:reduce){.b49-card .rs-thumb img,.b54-card .rs-thumb img{transition:none!important}}

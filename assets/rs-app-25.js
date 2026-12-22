@@ -9660,7 +9660,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-54.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-55.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9741,7 +9741,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-54.js",openRemi,function(){
+ loadAsset("remi-guide-55.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -10775,3 +10775,56 @@ window.__rs53ProofVisible=function(){
  for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();
   if(r.bottom>80&&r.top<(window.innerHeight||800)-80&&r.width>0)return true;}
  return false;};
+
+/* Batch 55: industry Audit CTA prefill (session-only) + Remi suppression
+   while hero/founder/proof is in view on Home/About. Nothing submitted. */
+(function(){"use strict";
+var KEY="rs_industry_prefill_v1";
+function $(id){return document.getElementById(id);}
+function apply(p){
+ if(!p)return false;
+ var map=[["fIndustry",p.industry],["fService",p.service],["fProject",p.project],["fPain",p.challenge]];
+ var any=false;
+ map.forEach(function(pair){var el=$(pair[0]);if(el&&pair[1]){el.value=pair[1];any=true;
+  el.dispatchEvent(new Event("change",{bubbles:true}));}});
+ /* sync progressive-form challenge chips */
+ document.querySelectorAll(".b48-chips .b48-chip").forEach(function(c){
+  c.setAttribute("aria-pressed",c.textContent===p.challenge?"true":"false");});
+ var d=$("auditStep2");if(d&&any)d.open=true;
+ if(typeof refreshBuilder==="function")try{refreshBuilder();}catch(e){}
+ return any;
+}
+window.__rs55ApplyIndustryPrefill=apply;
+document.addEventListener("click",function(e){
+ var a=e.target.closest?e.target.closest("[data-audit-industry]"):null;
+ if(!a)return;
+ var p={industry:a.dataset.auditIndustry||"",service:a.dataset.auditService||"",
+  challenge:a.dataset.auditChallenge||"",project:a.dataset.auditProject||"",
+  source:a.dataset.analyticsLocation||"industry"};
+ try{sessionStorage.setItem(KEY,JSON.stringify(p));}catch(err){}
+ if(window.rsSetInterest)window.rsSetInterest("Industry landing — "+p.industry,
+  p.project+" (Source: "+p.source+")");
+ setTimeout(function(){apply(p);},120);
+ setTimeout(function(){apply(p);},450);
+},true);
+/* restore within the same session only (never localStorage) */
+try{var saved=JSON.parse(sessionStorage.getItem(KEY)||"null");
+ if(saved)setTimeout(function(){apply(saved);},700);}catch(e){}
+/* Remi: delay while hero, founder or proof is in view on Home/About.
+   The Batch 38 loader calls window.__rs53ProofVisible() dynamically and
+   retries every 15s, so widening this predicate delays, never cancels. */
+var prevVisible=window.__rs53ProofVisible;
+window.__rs55SuppressVisible=function(){
+ var page=(location.hash.replace("#","").split("/")[0]||"home");
+ if(page!=="home"&&page!=="about"&&page!=="")return false;
+ var els=document.querySelectorAll(
+  ".hero,#start-by-business,.b48-founder,#curated-proof,.proof-wall,.b49-proof,"+
+  "#industry-landings,#founder-message,#founder-gallery,#founder-story");
+ for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();
+  if(r.width>0&&r.bottom>80&&r.top<(window.innerHeight||800)-80)return true;}
+ return false;
+};
+window.__rs53ProofVisible=function(){
+ return window.__rs55SuppressVisible()||(prevVisible?prevVisible():false);
+};
+})();
