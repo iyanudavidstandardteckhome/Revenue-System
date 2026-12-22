@@ -477,7 +477,7 @@ VIDEOS.push({cat:"services",real:true,badge:"DEMO · AI-generated",dur:"DEMO · 
 VIDEOS.push({cat:"services",real:true,badge:"DEMO · AI-generated",dur:"DEMO · 22s",local:RS_ASSET("demo-ai-rapidfix"),captions:"data:application/octet-stream;base64,V0VCVlRUCgowMDowMDowMC4xMDAgLS0+IDAwOjAwOjAzLjE3OQpBIGJ1cnN0IHBpcGUgd29uJ3Qgd2FpdC4gTmVpdGhlciBzaG91bGQgeW91ciBxdW90ZS4KCjAwOjAwOjAzLjQyOSAtLT4gMDA6MDA6MDcuMjIyClJhcGlkRml4IHNlbmRzIGFuIGluc3RhbnQgcXVvdGUgdGhlIG1vbWVudCB0aGV5IGFzay4KCjAwOjAwOjA3LjQ3MiAtLT4gMDA6MDA6MTEuNTc1CkF1dG9tYXRpYyBmb2xsb3ctdXBzIHdpbiB0aGUgam9iIGJlZm9yZSByaXZhbHMgcmVwbHkuCgowMDowMDoxMS44MjUgLS0+IDAwOjAwOjE1LjAxMgpNb3JlIGpvYnMgYm9va2VkLiBNb3JlIGN1c3RvbWVycyBjYWxsaW5nIHlvdSBiYWNrLgoKMDA6MDA6MTUuMjYyIC0tPiAwMDowMDoxOC4xNzYKQmUgZmlyc3QuIEJlIHJlbWVtYmVyZWQuIEJlIGJvb2tlZC4KCjAwOjAwOjE4LjQyNiAtLT4gMDA6MDA6MjEuMTg1CldhbnQgYSBzeXN0ZW0gbGlrZSB0aGlzPyBMZXQncyB0YWxrLgoK",poster:RS_ASSET("demo-ai-rapidfix-poster"),title:"DEMO — RapidFix Plumbing · Instant Quote Ad",desc:"AI-generated demo ad for a fictional home-services brand, no sales results claimed: \u201cA burst pipe won't wait. Neither should your quote.\u201d Instant quotes and follow-ups win the job before rivals reply.",youtubeId:""});
 VIDEOS.push({cat:"ads",real:true,badge:"DEMO · AI-generated",dur:"DEMO · 23s",local:RS_ASSET("demo-ai-aerobrew"),captions:"data:application/octet-stream;base64,V0VCVlRUCgowMDowMDowMC4xMDAgLS0+IDAwOjAwOjAzLjI5NwpZb3VyIG1vcm5pbmcgZGVzZXJ2ZXMgYmV0dGVyIHRoYW4gYml0dGVyIGNvZmZlZS4KCjAwOjAwOjAzLjU0NyAtLT4gMDA6MDA6MDcuOTgxCkFlcm9CcmV3IGJyZXdzIGNhZsOpLXF1YWxpdHkgY29mZmVlIGF0IG9uZSB0b3VjaC4KCjAwOjAwOjA4LjIzMSAtLT4gMDA6MDA6MTIuMzM2ClNtYXJ0IGJlYW4gcmVtaW5kZXJzIHJlb3JkZXIgYmVmb3JlIHlvdSBydW4gb3V0LgoKMDA6MDA6MTIuNTg2IC0tPiAwMDowMDoxNi4xNjcKTW9yZSByZXBlYXQgb3JkZXJzLiBDdXN0b21lcnMgd2hvIGtlZXAgY29taW5nIGJhY2suCgowMDowMDoxNi40MTcgLS0+IDAwOjAwOjE5LjIyNgpBZXJvQnJldy4gV2FrZSB1cCB0byBtb3JlLgoKMDA6MDA6MTkuNDc2IC0tPiAwMDowMDoyMS45NzIKV2FudCBhbiBhZCBsaWtlIHRoaXM/IExldCdzIHRhbGsuCgo=",poster:RS_ASSET("demo-ai-aerobrew-poster"),title:"DEMO — AeroBrew · Smart Coffee Maker Ad",desc:"AI-generated product demo ad for a fictional brand, no sales results claimed: \u201cYour morning deserves better than bitter coffee.\u201d Café-quality at one touch, smart bean reminders reorder before you run out — repeat orders built in.",youtubeId:""});
 VIDEOS.push({cat:"services",real:true,badge:"DEMO · AI-generated",dur:"DEMO · 21s",local:RS_ASSET("demo-ai-peakform"),captions:"data:application/octet-stream;base64,V0VCVlRUCgowMDowMDowMC4xMDAgLS0+IDAwOjAwOjAzLjEwMgpTdHJvbmcgY2xpZW50cyBzdGlsbCBxdWl0IHdpdGhvdXQgYSBzeXN0ZW0uCgowMDowMDowMy4zNTIgLS0+IDAwOjAwOjA2LjI1NQpQZWFrRm9ybSBjaGVjay1pbnMga2VlcCBldmVyeSBjbGllbnQgb24gdHJhY2suCgowMDowMDowNi41MDUgLS0+IDAwOjAwOjEwLjM3NwpDb2FjaGVzIHNwb3QgZHJvcC1vZmYgZWFybHksIGFuZCBicmluZyBjbGllbnRzIGJhY2suCgowMDowMDoxMC42MjcgLS0+IDAwOjAwOjE0LjU2NApNb3JlIHNpZ24tdXBzLiBMb25nZXIgbWVtYmVyc2hpcHMuIFJlYWwgcmVzdWx0cy4KCjAwOjAwOjE0LjgxNCAtLT4gMDA6MDA6MTguMDU5CkNvYWNoIG1vcmUgcGVvcGxlLiBMb3NlIGZld2VyIG9mIHRoZW0uCgowMDowMDoxOC4zMDkgLS0+IDAwOjAwOjIwLjcwMwpXYW50IGEgc3lzdGVtIGxpa2UgdGhpcz8gTGV0J3MgdGFsay4KCg==",poster:RS_ASSET("demo-ai-peakform-poster"),title:"DEMO — PeakForm Coaching · Coaching App Ad",desc:"AI-generated demo ad for a fictional coaching brand, no sales results claimed: \u201cStrong clients still quit without a system.\u201d Check-ins spot drop-off early — more sign-ups, longer memberships.",youtubeId:""});
-VIDEOS.push({cat:"entertainment",real:true,badge:"AI DEMO · Entertainment concept",dur:"AI DEMO · 20s",pos:"center 45%",local:RS_ASSET("demo-ai-warehouse-rave"),captions:"media/demo-ai-warehouse-rave.vtt",poster:RS_ASSET("demo-ai-warehouse-rave-poster"),title:"AI DEMO — Iyanu & Jett — \u201990s Warehouse Rave DJ Set",desc:"AI-generated entertainment concept built from Iyanu\u2019s own picture \u2014 Iyanu and Jett DJing a packed \u201990s warehouse rave, held breath then the drop. Not a real event, client or result: character-led AI video for personal brands, artists, venues and events that want a scene people stop, watch and share.",youtubeId:""});
+VIDEOS.push({cat:"entertainment",real:true,badge:"AI DEMO · Entertainment concept",dur:"AI DEMO · 20s",pos:"center 45%",local:RS_ASSET("demo-ai-warehouse-rave"),captions:"media/demo-ai-warehouse-rave.vtt",captionsDefault:true,poster:RS_ASSET("demo-ai-warehouse-rave-poster"),title:"AI DEMO — Iyanu & Jett — \u201990s Warehouse Rave DJ Set",desc:"AI-generated entertainment concept built from Iyanu\u2019s own picture \u2014 Iyanu and Jett DJing a packed \u201990s warehouse rave, held breath then the drop. Not a real event, client or result: character-led AI video for personal brands, artists, venues and events that want a scene people stop, watch and share.",youtubeId:""});
 window.__RS_DATA={SERVICES:SERVICES,SERVICE_PROOF:SERVICE_PROOF,PORTFOLIO:PORTFOLIO,VIDEOS:VIDEOS,BLOG_POSTS:BLOG_POSTS,TEMPLATES:TEMPLATES,CHECKLIST:CHECKLIST};
 /* ---------- helpers ---------- */
 var EMAIL = SITE_CONFIG.email;
@@ -1098,7 +1098,7 @@ VIDEOS.forEach(function(v){
   if(v.local){
    var vid=document.createElement("video");vid.controls=true;vid.playsInline=true;vid.preload="none";vid.width=480;vid.height=854;
    if(v.poster)vid.poster=v.poster;vid.setAttribute("aria-label",v.title);
-   var src=document.createElement("source");src.src=v.local;src.type="video/mp4";vid.appendChild(src);if(v.captions){var tr=document.createElement("track");tr.kind="captions";tr.srclang="en";tr.label="English";tr.src=v.captions;vid.appendChild(tr);}
+   var src=document.createElement("source");src.src=v.local;src.type="video/mp4";vid.appendChild(src);if(v.captions){var tr=document.createElement("track");tr.kind="captions";tr.srclang="en";tr.label="English";tr.src=v.captions;if(v.captionsDefault)tr.default=true;vid.appendChild(tr);if(v.captionsDefault&&vid.textTracks&&vid.textTracks[0]){try{vid.textTracks[0].mode="showing";}catch(e){}}}
    this.replaceWith(vid);vid.play();
   }else if(v.youtubeId){
    var f=document.createElement("iframe");
@@ -2839,7 +2839,7 @@ add(scoreOf(text,["big farmer usa","farm to market","produce wholesale","wholesa
    [{label:"View portfolio",nav:"work",solid:true},{label:"Video library",nav:"videos"}],
    ["Free Revenue Audit","Pricing & packages","All 17 services"]);});
  add(scoreOf(text,["video library","watch videos","see videos","show me videos","videos","video examples"]),5,function(){
-  botSay("Start in the Video Library: 9 labelled DEMO videos you can press play on — clinic, salon, plumbing, coffee maker, coaching app, skincare, headphones, perfume, restaurant and an AI warehouse-rave DJ entertainment concept. Iyanu's 7 YouTube channels and TikTok are linked there too. Want videos like these for your business?",
+  botSay("Start in the Video Library: 10 labelled DEMO videos you can press play on — clinic, salon, plumbing, coffee maker, coaching app, skincare, headphones, perfume, restaurant and an AI warehouse-rave DJ entertainment concept. Iyanu's 7 YouTube channels and TikTok are linked there too. Want videos like these for your business?",
    [{label:"Open Video Library (10 DEMO videos)",nav:"videos",solid:true},
     {label:"AI video service",act:"ask",topic:"Tell me about AI videos"}],
    ["Pricing & packages","Free Revenue Audit","All 17 services"]);});
@@ -9609,7 +9609,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-43.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-44.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9690,7 +9690,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-43.js",openRemi,function(){
+ loadAsset("remi-guide-44.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });

@@ -1196,6 +1196,17 @@ body.gate-open{overflow:hidden}
 .life-card-wide img{aspect-ratio:1208/712;object-fit:contain;background:#070d04}
 .life-card picture{display:block}
 .life-card picture img{height:100%}
+/* Batch 44: lightbox button (.life-open, aspect 3/4 cover) wraps gallery imgs and
+   overrode the wide contain rule, cropping the Webflow graphic to a tall slice and
+   stretching its row so portrait cards showed empty navy. Fix the button itself and
+   let image areas flex-grow so portraits fill their card with no navy gap. */
+.life-card>picture{flex:1 1 auto;display:flex;min-height:0}
+.life-card picture .life-open{flex:1 1 auto;min-height:0}
+.life-card>.life-open{flex:1 1 auto;min-height:0}
+.life-card>img{flex:1 1 auto;min-height:0}
+.life-card-wide .life-open{aspect-ratio:1208/712;background:#070d04}
+.life-card-wide .life-open img{object-fit:contain;background:#070d04}
+@media(max-width:980px){.life-card-wide{grid-column:1/-1}}
 @media(max-width:560px){.life-gallery{gap:12px}.life-card img{object-position:top center}.life-wide img{height:340px;object-position:top center}.life-card figcaption{padding:12px;font-size:15px}}
 .founder-strip{display:grid;grid-template-columns:380px 1fr;gap:36px;align-items:center}
 @media(max-width:900px){.founder-strip{grid-template-columns:1fr}}
