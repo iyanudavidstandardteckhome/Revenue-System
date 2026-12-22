@@ -1,0 +1,260 @@
+name: unpack-batch60
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/rs-batch60.zip.b64.part8']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat deploy/rs-batch60.zip.b64.part* | base64 -d > /tmp/rs-batch60.zip
+          unzip -o /tmp/rs-batch60.zip -d .
+          rm -f deploy/rs-batch60.zip.b64.part* .github/workflows/unpack-batch60.yml assets/rs-app-59.min.js assets/rs-site-59.min.css assets/magnetic-review-59.js assets/remi-guide-59.js assets/rs-insights-59.js assets/rs-insights-59.src.js
+          test -s index.html
+          test -s sitemap.xml
+          test -s assets/rs-app-25.js
+          test -s assets/rs-site-25.css
+          test -s assets/rs-app-60.min.js
+          test -s assets/rs-site-60.min.css
+          test -s assets/magnetic-review-60.js
+          test -s assets/remi-guide-60.js
+          test -s fix-and-flourish-home-services-demo/index.html
+          test -s stridewell-physiotherapy-demo/index.html
+          grep -q "rs-app-60.min.js" index.html
+          grep -q "rs-site-60.min.css" index.html
+          ! grep -q "rs-app-59.min.js" index.html
+          ! grep -q "rs-site-59.min.css" index.html
+          grep -q 'id="menuBtn"' index.html
+          grep -q 'id="sidebar"' index.html
+          grep -q 'id="navBackdrop"' index.html
+          grep -q 'id="drawerClose"' index.html
+          grep -Fq 'data-analytics-location="hero">Explore Our Services' index.html
+          grep -q "Batch 39: mobile UX rescue" assets/rs-site-25.css
+          grep -Fq "translateX(-105%)" assets/rs-site-60.min.css
+          grep -Fq "body.nav-open .sidebar" assets/rs-site-60.min.css
+          grep -Fq "mobile navigation drawer" assets/rs-app-25.js
+          grep -q "nav-open" assets/rs-app-60.min.js
+          grep -q "magnetic-review-60.js" assets/rs-app-60.min.js
+          grep -q "remi-guide-60.js" assets/rs-app-60.min.js
+          ! grep -q "magnetic-review-59.js" assets/rs-app-60.min.js
+          ! grep -q "remi-guide-59.js" assets/rs-app-60.min.js
+          grep -Fq "94dvh" assets/magnetic-review-60.js
+          grep -Fq "60dvh" assets/remi-guide-60.js
+          grep -Fq "https://script.google.com/macros/s/AKfycbxBfC-yNQNoUhXUqoc3XVAyb3ifB5j3fXBbVqccvTcunyPavgJcq7nvoaK-7w9ItBT58g/exec" assets/magnetic-review-60.js
+          grep -Fq "https://script.google.com/macros/s/AKfycbxBfC-yNQNoUhXUqoc3XVAyb3ifB5j3fXBbVqccvTcunyPavgJcq7nvoaK-7w9ItBT58g/exec" assets/remi-guide-60.js
+          grep -q "hero-photo" index.html
+          ! grep -q 'class="hero-skyline"' index.html
+          test -s assets/hero-skyline-desktop.webp
+          test -s assets/hero-skyline-desktop.jpg
+          test -s assets/hero-skyline-mobile.webp
+          test -s assets/hero-skyline-mobile.jpg
+          grep -q "Pexels (photo 1336403)" index.html
+          grep -Fq "Batch 40/41: Revenue Assistant action chatbot" assets/rs-app-25.js
+          grep -Fq "__rsChat40Route" assets/rs-app-60.min.js
+          grep -Fq "hero-photo" assets/rs-site-60.min.css
+          grep -q "Turn Your Website Into a Better Business Growth System" index.html
+          grep -q "Digital Growth Solutions for Different Industries" index.html
+          grep -q "Construction, Earthworks" index.html
+          grep -q "CONCEPT DEMONSTRATION" index.html
+          grep -q "How Our Digital Revenue System Works" index.html
+          grep -q "Our Approach" index.html
+          grep -Fq "We don't just build websites. We help businesses attract leads, communicate with customers, and build better digital systems for growth." index.html
+          grep -q "77 labelled" index.html
+          grep -q "Case Studies (32 Entries)" index.html
+          grep -q "Blog (22 Articles)" index.html
+          grep -q "1,075" index.html
+          grep -Fq "how does the system work" assets/rs-app-60.min.js
+          grep -Fq "Attract → Capture → Follow Up → Build Relationships" assets/rs-app-60.min.js
+          grep -q "visibleDialog" assets/rs-app-25.js
+          grep -q "noindex,follow" fix-and-flourish-home-services-demo/index.html
+          grep -q "noindex,follow" stridewell-physiotherapy-demo/index.html
+          ! grep -q "fix-and-flourish" sitemap.xml
+          ! grep -q "stridewell" sitemap.xml
+          grep -Fq "shared qualification context (Batch 41)" assets/rs-app-25.js
+          grep -Fq "already prefilled into both audit forms" assets/rs-app-25.js
+          grep -Fq "chat-qual-summary" assets/rs-app-60.min.js
+          grep -Fq "Confirm before anything opens" assets/rs-app-60.min.js
+          grep -Fq "prepare a WhatsApp message to Iyanu" assets/rs-app-60.min.js
+          grep -Fq "up to \$1,500" assets/rs-app-60.min.js
+          ! grep -Fq "show HVAC demos under \$1,500" assets/rs-app-60.min.js
+          grep -Fq "Batch 42: resolve the confirmation once" assets/rs-app-25.js
+          grep -Fq "contactResolved" assets/rs-app-60.min.js
+          grep -Fq "Cancelled — nothing opened, nothing sent." assets/rs-app-60.min.js
+          ! grep -Fq "open-pending" assets/rs-app-60.min.js
+          test -s media/demo-ai-warehouse-rave.mp4
+          test -s media/demo-ai-warehouse-rave-poster.webp
+          test -s media/demo-ai-warehouse-rave.vtt
+          test -s media/image-83a5b16b.webp
+          grep -Fq "media/image-83a5b16b.webp" index.html
+          test -s media/founder-iyanu-webflow-graphic.webp
+          test -s media/founder-iyanu-webflow-graphic.jpg
+          test -s media/founder-iyanu-bucket-hat.webp
+          test -s media/founder-iyanu-suit-bw.webp
+          test -s media/founder-iyanu-white-tee.webp
+          grep -Fq 'id="demo-ai-warehouse-rave"' index.html
+          grep -Fq "AI DEMO · Entertainment Concept" index.html
+          grep -Fq "not a real event, client or result" index.html
+          grep -Fq 'preload="none" playsinline poster="media/demo-ai-warehouse-rave-poster.webp"' index.html
+          grep -Fq "Browse all 10 videos" index.html
+          grep -Fq "founder-iyanu-webflow-graphic.webp" index.html
+          grep -Fq "life-card-wide" index.html
+          grep -Fq "life-card-wide" assets/rs-site-60.min.css
+          grep -Fq "demo-ai-warehouse-rave" assets/rs-app-60.min.js
+          grep -Fq "AI Entertainment" assets/rs-app-60.min.js
+          grep -Fq "313-item" assets/rs-app-60.min.js
+          grep -Fq "1,075" index.html
+          ! grep -Fq "308-item" index.html assets/rs-app-60.min.js
+          ! grep -Fq "1,072" index.html assets/rs-app-60.min.js
+          ! grep -Fq "9 DEMO ads" index.html
+          ! grep -Fq "nine labelled DEMO" index.html assets/rs-app-25.js
+          grep -Fq "life-card-wide .life-open{aspect-ratio:1208/712" assets/rs-site-60.min.css
+          grep -Fq "life-card-wide .life-open img{object-fit:contain" assets/rs-site-60.min.css
+          grep -Fq "Batch 44: lightbox button" assets/rs-site-25.css
+          grep -Fq 'src="media/demo-ai-warehouse-rave.vtt" default' index.html
+          grep -Fq "captionsDefault" assets/rs-app-60.min.js
+          ! grep -Fq "9 labelled DEMO videos" assets/rs-app-60.min.js
+          ! grep -Fq 'poster="media/demo-ai-warehouse-rave-poster.webp" autoplay' index.html
+          test -s media/founder-iyanu-message.mp4
+          test -s media/founder-iyanu-message-poster.webp
+          test -s media/founder-iyanu-message-poster.jpg
+          test -s media/founder-iyanu-message.vtt
+          grep -Fq 'id="founder-message"' index.html
+          grep -Fq 'Meet Iyanu David — Founder message' index.html
+          grep -Fq 'Real founder video · Not a demo' index.html
+          grep -Fq 'preload="none" playsinline poster="media/founder-iyanu-message-poster.webp"' index.html
+          grep -Fq 'src="media/founder-iyanu-message.vtt" default' index.html
+          grep -Fq 'founder-message' assets/rs-app-60.min.js
+          grep -Fq 'founder-message' assets/rs-site-60.min.css
+          grep -Fq '313 indexed items' assets/rs-app-60.min.js
+          grep -Fq '"founder-message"===e&&(e="about"' assets/rs-app-60.min.js
+          grep -Fq '#about/founder-message' assets/rs-app-60.min.js
+          grep -Fq 'Batch 47: bare #founder-message' assets/rs-app-25.js
+          grep -Fq '#founder-gallery,#founder-message,#founder-message-h{scroll-margin-top:96px}' assets/rs-site-60.min.css
+          grep -Fq '@media(max-width:900px){#founder-gallery,#founder-message,#founder-message-h{scroll-margin-top:84px}}' assets/rs-site-60.min.css
+          grep -Fq 'Batch 47: founder-message deep-link' assets/rs-site-25.css
+          test ! -e assets/rs-app-59.min.js
+          test ! -e assets/rs-site-59.min.css
+          test ! -e assets/magnetic-review-59.js
+          test ! -e assets/remi-guide-59.js
+          grep -Fq 'id="start-by-business"' index.html
+          grep -Fq 'Get my free Revenue Audit' index.html
+          grep -Fq 'b48-proof-legend' index.html
+          grep -Fq 'Northgate clinic DEMO' index.html
+          grep -Fq 'Batch 48: progressive audit form' assets/rs-app-25.js
+          grep -Fq 'auditStep2' assets/rs-app-60.min.js
+          grep -Fq 'fConsent' assets/rs-app-60.min.js
+          grep -Fq 'audit_form_submit' assets/rs-app-60.min.js
+          grep -Fq 'audit-builder|book-a-call' assets/rs-app-60.min.js
+          grep -Fq '.b48-door-grid' assets/rs-site-60.min.css
+          test ! -e assets/rs-app-59.min.js
+          grep -Fq 'id="curated-proof"' index.html
+          grep -Fq 'id="offers-clarity"' index.html
+          grep -Fq 'Starter project — from $250' index.html
+          grep -Fq 'Batch 49: WhatsApp standard-opening' assets/rs-app-25.js
+          grep -Fq '__rs49WaText' assets/rs-app-60.min.js
+          grep -Fq '__rs49Missing' assets/rs-app-60.min.js
+          grep -Fq 'Still needed:' assets/rs-app-60.min.js
+          ! grep -Fq 'that is all Iyanu needs to start your audit' assets/rs-app-60.min.js
+          grep -Fq '.b49-grid' assets/rs-site-60.min.css
+          grep -Fq '313-item' assets/rs-app-60.min.js
+          grep -Fq 'Curated proof for your business' assets/rs-app-60.min.js
+          test ! -e assets/rs-app-59.min.js
+          grep -Fq 'id="ghl-clinic-missed-call-text-back"' index.html
+          grep -Fq 'https://www.fiverr.com/s/AGYvyzR' index.html
+          grep -Fq 'media/ghl-clinic-missed-call-text-back.mp4' index.html
+          grep -Fq '30 portfolio pieces' index.html
+          grep -Fq '32 proof entries' index.html
+          grep -Fq '1,075' index.html
+          grep -Fq '313-item' assets/rs-app-60.min.js
+          grep -Fq 'ghl-clinic-missed-call-text-back' assets/rs-app-60.min.js
+          test -e media/ghl-clinic-missed-call-text-back.mp4
+          test -e media/ghl-clinic-missed-call-text-back-poster.webp
+          test -e media/ghl-clinic-missed-call-text-back.vtt
+          test ! -e assets/rs-app-59.min.js
+          grep -Fq 'AI Video Ads — DEMO Showcase (10 Videos)' assets/rs-app-60.min.js
+          grep -Fq 'Ten labelled DEMO videos' index.html
+          ! grep -Fq 'Nine labelled DEMO video ads' index.html
+          ! grep -Fq '(9 Ads)' assets/rs-app-60.min.js
+          ! grep -Fq 'website..' index.html
+          grep -Fq '#home/curated-proof' assets/rs-app-60.min.js
+          grep -Fq 'chat-head-title' index.html
+          grep -Fq 'chat-head-title' assets/rs-site-60.min.css
+          grep -Fq 'class="b53-perfect"' index.html
+          grep -Fq '.auto .money{color:#FDFCF8!important' assets/rs-site-60.min.css
+          grep -Fq '.auto .b53-perfect{color:#DCE8F5!important}' assets/rs-site-60.min.css
+          grep -Fq '.work-tile .rs-thumb figcaption{top:10px' assets/rs-site-60.min.css
+          grep -Fq '.b48-founder-cap{position:static' assets/rs-site-60.min.css
+          grep -Fq '__rs53ProofVisible' assets/rs-app-60.min.js
+          grep -Fq 'launch-box|work|case-studies|proof-by-service|demos' assets/rs-app-60.min.js
+          grep -Fq 'data-b52-filter="real"' index.html
+          grep -Fq 'rs-app-60.min.js' index.html
+          test ! -e assets/rs-app-59.min.js
+          grep -Fq 'id="industry-clinics"' index.html
+          grep -Fq 'id="industry-salon-barber"' index.html
+          grep -Fq 'id="industry-trades-hvac"' index.html
+          grep -Fq 'id="industry-professional-local"' index.html
+          grep -Fq '313 indexed items' assets/rs-app-60.min.js
+          ! grep -Fq '308-item' assets/rs-app-60.min.js
+          test ! -e assets/rs-app-59.min.js
+          grep -Fq '313 indexed items' assets/rs-app-60.min.js
+          test ! -e assets/rs-app-59.min.js
+          grep -Fq 'id="audit-delivery"' index.html
+          grep -Fq 'What happens next' index.html
+          grep -Fq 'For Salons &amp; Barbers' index.html
+          grep -Fq 'Portfolio (30 Projects)' index.html
+          grep -Fq 'Results &amp; Proof (32 Entries)' index.html
+          grep -Fq 'crypto-scratchers' assets/rs-app-60.min.js
+          grep -Fq '__rs56ClearSearch' assets/rs-app-60.min.js
+          grep -Fq '32 Proof Entries (30 Portfolio Projects)' assets/rs-app-60.min.js
+          grep -Fq '313 indexed items' assets/rs-app-60.min.js
+          test -e assets/thumbs/crypto-scratchers.webp
+          test -e assets/thumbs/leadmagnet.webp
+          test ! -e assets/rs-app-59.min.js
+          grep -Fq '__rs57SalonNav' assets/rs-app-60.min.js
+          grep -Fq 'What happens next — audit delivery' assets/rs-app-60.min.js
+          grep -Fq 'Showing 0 of 0 results for' assets/rs-app-60.min.js
+          grep -Fq 'editorial-cartoons' assets/rs-app-60.min.js
+          grep -Fq 'sample-audit-1-leaks' index.html
+          grep -Fq 'sample-audit-4-next' index.html
+          test -e assets/thumbs/editorial-cartoons.webp
+          test -e assets/thumbs/dashform.webp
+          test -e assets/thumbs/sample-audit-2-framing.webp
+          test ! -e assets/rs-app-59.min.js
+          grep -Fq '__rs58SalonNav' assets/rs-app-60.min.js
+          grep -Fq 'b58-editorial-thumb' index.html
+          grep -Fq '313 indexed items' assets/rs-app-60.min.js
+          ! grep -Fq 'var a=[[[/editorial' assets/rs-app-60.min.js
+          ! grep -Fq 'crypto-scratchers"]],[/fix' assets/rs-app-60.min.js
+          grep -Fq 'try{i()}catch(e)' assets/rs-app-60.min.js
+          test ! -e assets/rs-app-59.min.js
+          test -s assets/rs-insights-60.js
+          test -s assets/rs-insights-60.src.js
+          grep -Fq '__rsEnsureInsights' assets/rs-app-60.min.js
+          grep -Fq 'rs-insights-60.js' assets/rs-app-60.min.js
+          grep -Fq 'RS59_INSIGHT_INDEX' assets/rs-app-60.min.js
+          grep -Fq 'data-ri-retry' assets/rs-app-60.min.js
+          ! grep -Fq 'Acquiring strangers keeps getting dearer' assets/rs-app-60.min.js
+          grep -Fq 'Your past buyers are your cheapest' assets/rs-insights-60.js
+          grep -Fq '313 indexed items' assets/rs-app-60.min.js
+          test ! -e assets/rs-app-59.min.js
+          grep -Fq '__rsInsightIndex' assets/rs-app-60.min.js
+          grep -Fq "Read today's insight" assets/rs-app-60.min.js
+          grep -Fq 'twenty-two full articles' assets/rs-app-60.min.js
+          ! grep -Fq 'twenty-one' assets/rs-app-60.min.js
+          grep -Fq 'if("All industries"===t)return' assets/rs-app-60.min.js
+          grep -Fq 'aria-busy' assets/rs-app-60.min.js
+          test ! -e assets/rs-app-59.min.js
+          ! grep -qi "starrise" index.html assets/rs-app-60.min.js
+          ! grep -qi "advanced wordpress" index.html assets/rs-app-60.min.js
+          ! grep -q "resources/prompt-packs" index.html assets/rs-app-60.min.js
+          ! grep -q "docs.google.com/spreadsheets" index.html assets/rs-app-60.min.js
+      - run: |
+          git config user.name "iyanudavidstandardteckhome"
+          git config user.email "iyanudaviddigitalrevenues@gmail.com"
+          git add -A
+          git commit -m "Batch 60: chat today insight route, blog count 22, RI industry dedupe"
+          git push
