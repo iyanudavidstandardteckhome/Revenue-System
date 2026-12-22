@@ -6524,7 +6524,7 @@ if(!el("riArchive"))return;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function money(n){n=Number(n);if(!isFinite(n))n=0;return "$"+Math.round(n).toLocaleString("en-US");}
 
-/* Batch 59: INSIGHTS data lazy-loaded from assets/rs-insights-60.js
+/* Batch 59: INSIGHTS data lazy-loaded from assets/rs-insights-61.js
    (see loader at the end of this IIFE); title index for the Vault
    count lives in the Value Vault section below. */
 var INSIGHTS=null,rs59Started=false,rs59Loading=false;
@@ -6695,7 +6695,7 @@ el("riSignupForm").addEventListener("submit",function(e){
  if(typeof window.rsTrack==="function")window.rsTrack("ri_daily_signup",{size:size,topic:topic});
 });
 }
-function rs59Base(){var s=document.querySelector('script[src*="rs-app-"]');if(s&&s.src){try{return new URL(s.src,location.href).href.replace(/assets\/[^/]+$/,"assets/");}catch(e){}}return "assets/";}function rs59After(){var m=location.hash.match(/ri-insight-\d+/);if(m){var c=el(m[0]);if(c)c.scrollIntoView({block:"start"});}}function rs59Fail(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(rs59Started)return;var t=el("riToday");if(t)t.innerHTML='<p class="ri-load-fail">Today\'s insight could not load just now. <button type="button" class="btn btn-ghost btn-sm" data-ri-retry>Try again</button> or <a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20I%20was%20reading%20Revenue%20Intelligence.">ask Iyanu on WhatsApp</a>.</p>';var c=el("riCount");if(c)c.textContent="Insights could not load — tap Try again above.";}function rs59Ensure(){if(rs59Started)return;if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();return;}if(rs59Loading)return;rs59Loading=true;var bt=el("riToday");if(bt)bt.setAttribute("aria-busy","true");var sc=document.createElement("script");sc.src=rs59Base()+"rs-insights-60.js";sc.async=true;sc.onload=function(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();}else rs59Fail();};sc.onerror=rs59Fail;document.head.appendChild(sc);}window.__rsEnsureInsights=rs59Ensure;function rs59Wanted(){return /(^#|\/)revenue-intelligence(\/|$)/.test(location.hash)||location.hash.indexOf("ri-insight-")>-1;}if(rs59Wanted())rs59Ensure();window.addEventListener("hashchange",function(){if(rs59Wanted())rs59Ensure();});function rs59Intent(ev){var a=ev.target&&ev.target.closest?ev.target.closest('[data-nav="revenue-intelligence"],a[href*="revenue-intelligence"],[data-ri-retry]'):null;if(a)rs59Ensure();}document.addEventListener("click",rs59Intent,true);document.addEventListener("mouseover",rs59Intent,true);document.addEventListener("focusin",rs59Intent,true);var rs59Form=el("riSignupForm");if(rs59Form)rs59Form.addEventListener("submit",function(ev){if(rs59Started)return;ev.preventDefault();rs59Ensure();var er=el("riSignupError");if(er)er.textContent="Insights are loading — please tap sign up again in a moment.";});
+function rs59Base(){var s=document.querySelector('script[src*="rs-app-"]');if(s&&s.src){try{return new URL(s.src,location.href).href.replace(/assets\/[^/]+$/,"assets/");}catch(e){}}return "assets/";}function rs59After(){var m=location.hash.match(/ri-insight-\d+/);if(m){var c=el(m[0]);if(c)c.scrollIntoView({block:"start"});}}function rs59Fail(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(rs59Started)return;var t=el("riToday");if(t)t.innerHTML='<p class="ri-load-fail">Today\'s insight could not load just now. <button type="button" class="btn btn-ghost btn-sm" data-ri-retry>Try again</button> or <a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20I%20was%20reading%20Revenue%20Intelligence.">ask Iyanu on WhatsApp</a>.</p>';var c=el("riCount");if(c)c.textContent="Insights could not load — tap Try again above.";}function rs59Ensure(){if(rs59Started)return;if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();return;}if(rs59Loading)return;rs59Loading=true;var bt=el("riToday");if(bt)bt.setAttribute("aria-busy","true");var sc=document.createElement("script");sc.src=rs59Base()+"rs-insights-61.js";sc.async=true;sc.onload=function(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();}else rs59Fail();};sc.onerror=rs59Fail;document.head.appendChild(sc);}window.__rsEnsureInsights=rs59Ensure;function rs59Wanted(){return /(^#|\/)revenue-intelligence(\/|$)/.test(location.hash)||location.hash.indexOf("ri-insight-")>-1;}if(rs59Wanted())rs59Ensure();window.addEventListener("hashchange",function(){if(rs59Wanted())rs59Ensure();});function rs59Intent(ev){var a=ev.target&&ev.target.closest?ev.target.closest('[data-nav="revenue-intelligence"],a[href*="revenue-intelligence"],[data-ri-retry]'):null;if(a)rs59Ensure();}document.addEventListener("click",rs59Intent,true);document.addEventListener("mouseover",rs59Intent,true);document.addEventListener("focusin",rs59Intent,true);var rs59Form=el("riSignupForm");if(rs59Form)rs59Form.addEventListener("submit",function(ev){if(rs59Started)return;ev.preventDefault();rs59Ensure();var er=el("riSignupError");if(er)er.textContent="Insights are loading — please tap sign up again in a moment.";});
 })();
 
 ;
@@ -7372,7 +7372,13 @@ var VV_HOOKS=[
 ["Scorecard results explained: where businesses leak most.","scorecard","leak","Demo","Walk through an example result honestly","Take the free Scorecard"]
 ];
 
+/* Batch 61: canonical industry labels — worksheet contexts are lowercase,
+   other shelves Title case; without this the Vault industry filter showed
+   case-variant duplicates with split counts and half-hidden results. */
+var VV_INDUSTRY_CANON={"clinics & health":"Clinics & health","fitness & coaching":"Fitness & coaching","e-commerce & retail":"E-commerce & retail","local services":"Local services","creators & courses":"Creators & courses"};
+function vvIndustry(v){return VV_INDUSTRY_CANON[v]||v;}
 function addDetail(type,title,desc,bundle,industry,detail){
+ industry=vvIndustry(industry);
  var dk=vvNorm(title)+"|"+type+"|value-vault|vv-explore";
  if(vvSeen[dk])return;
  vvSeen[dk]=1;
@@ -7580,7 +7586,7 @@ function renderFilters(){
  }
  if(indSel&&indSel.options.length<=1){
   var inds={},indTotal=0;
-  items.forEach(function(i){if(i.industry){inds[i.industry]=(inds[i.industry]||0)+1;indTotal++;}});
+  items.forEach(function(i){if(i.industry){var ci=vvIndustry(i.industry);inds[ci]=(inds[ci]||0)+1;indTotal++;}});
   indSel.innerHTML='<option value="all">All industries ('+indTotal.toLocaleString("en-US")+' items)</option>'+
    Object.keys(inds).sort().map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+' ('+inds[x].toLocaleString("en-US")+')</option>';}).join("");
  }
@@ -7607,7 +7613,7 @@ function renderItems(){
   if(savedOnly&&saved.indexOf(i.key)===-1)return false;
   if(!savedOnly&&activeBundle!=="all"&&i.bundle!==activeBundle)return false;
   if(activeShelf!=="all"&&i.type!==activeShelf)return false;
-  if(activeIndustry!=="all"&&i.industry!==activeIndustry)return false;
+  if(activeIndustry!=="all"&&vvIndustry(i.industry)!==activeIndustry)return false;
   return terms.every(function(t){return i.keys.indexOf(t)>-1;});
  }).sort(function(a,b){
   var sa=(a.bundle===prof.bundle?2:0)+(saved.indexOf(a.key)>-1?1:0);
@@ -8300,7 +8306,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-60.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-61.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -8381,7 +8387,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-60.js",openRemi,function(){
+ loadAsset("remi-guide-61.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
