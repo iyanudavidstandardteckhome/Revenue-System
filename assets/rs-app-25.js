@@ -580,6 +580,26 @@ PAGES.forEach(function(p){
  a.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p.icon+"</svg>"+esc(p.label)+(p.gated?'<span class="lock" data-lock>🔒</span>':"");
  sideNav.appendChild(a);
 });
+
+/* Batch 58: salon in the sidebar industry list, inserted immediately
+   after the nav build (not at end of file), idempotent. */
+(function(){
+ function addSalon58(){
+  var nav=document.getElementById("sideNav");if(!nav)return;
+  var existing=nav.querySelectorAll('[data-scroll="industry-salon-barber"]');
+  for(var i=1;i<existing.length;i++)existing[i].parentNode.removeChild(existing[i]);
+  if(existing.length)return;
+  var a=document.createElement("a");
+  a.href="#home/industry-salon-barber";a.dataset.nav="home";a.dataset.scroll="industry-salon-barber";
+  a.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg>For Salons & Barbers';
+  var anchor=nav.querySelector('[data-nav="cliniques-fr"]')||nav.querySelector('[data-nav="clinics"]');
+  if(anchor&&anchor.nextSibling)nav.insertBefore(a,anchor.nextSibling);
+  else nav.appendChild(a);
+ }
+ addSalon58();
+ window.__rs58SalonNav=addSalon58;
+})();
+
 var pageEls={}; document.querySelectorAll(".page").forEach(function(el){pageEls[el.dataset.page]=el;});
 var sitemapList=$("sitemapList");
 if(sitemapList)sitemapList.innerHTML=PAGES.map(function(p){
@@ -4156,6 +4176,10 @@ BLOG_POSTS.forEach(function(bp){
  ["Launch Box","Commission estimator — illustrative example only","Orders/week, average order and commission avoided minus your own fees. Example only, not a forecast","launch-box","lb-estimator","estimator commission saved orders takeaway marketplace fees illustrative"],
 ["Free tools","Scorecard vs Free Audit vs sample audit — which free thing is for you?","Who each is for, what you get, and the next step. Free means insight only; building from $250","contact","lead-magnet-clarity","scorecard vs free audit vs sample audit which free difference lead magnet clarity"]
 ].forEach(function(r){SEARCH_INDEX.push({group:r[0],title:r[1],desc:r[2],nav:r[3],scroll:r[4],keys:(r[1]+" "+r[2]+" "+r[5]).toLowerCase()});});
+
+/* Batch 58: audit-delivery entry pushed during initial index build,
+   before searchOverlay/renderSearch/openSearch first count or render (313). */
+if(!SEARCH_INDEX.some(function(it){return it.scroll==="audit-delivery";}))SEARCH_INDEX.push({group:"Pages",title:"What happens next — audit delivery",desc:"After you send the Free Revenue Audit form: safe-hands confirmation, Iyanu reviews personally, your audit delivered on WhatsApp or email, then your choice of next step. No invented response-time promise.",nav:"contact",scroll:"audit-delivery",boost:6,keys:"audit delivery what happens next after form send submit free revenue audit delivered whatsapp email confirmation personal review next step sample audit qualified fast lane"});
 var searchOverlay=$("searchOverlay"),searchInput=$("searchInput"),searchResults=$("searchResults"),searchActive=-1,searchItems=[];
 function openSearch(){
  if(!searchOverlay)return;
@@ -9503,7 +9527,7 @@ captureCalc("pcCalc","Path Chooser Revenue Calculator");
 var CAP={"fix-and-flourish":"DEMO — invented home-services company","stridewell-physiotherapy":"DEMO — invented physiotherapy clinic","coolcomfort-hvac":"DEMO — invented HVAC company","velvet-blade":"DEMO — invented salon & barber",savills:"CONCEPT — not affiliated with Savills",torque:"DEMO — invented dealership",northgate:"DEMO — invented clinic","bigfarmer-usa":"Portfolio demo — not a live store","bigfarmer-intl":"Portfolio demo — not a live store",pawkin:"Portfolio demo",commonthread:"Concept website",northstar:"Concept website",apoclu:"Real client work",peakflow:"Live SaaS landing page",monokai:"Premium product landing page",nexproto:"Agency website","fung-rui":"Inspection & sourcing website",agenticflow:"AI agents website",souverain:"Luxury packaging concept","meeting-api":"Design exploration",n8n:"Automation workflow",toolkit:"Digital product","remote-workflow":"Operations assessment","revenue-system":"Labelled demo imagery",founder:"Founder — Iyanu David","crypto-scratchers":"Labelled category imagery — Web3 prize platform","editorial-cartoons":"Inspiration reference — not my work","dashform":"Labelled category imagery — AI SaaS MVP","medx":"Labelled category imagery — clinic platform","carkit":"Labelled category imagery — automotive app","marija":"Labelled category imagery — photography portfolio","ghl-clinic":"SERVICE DEMO — labelled, not a client result","ai-video-showcase":"Labelled DEMO videos — fictional brands",photography:"Labelled category imagery — photography & creative",clinic:"Labelled category imagery — clinic",automotive:"Labelled category imagery — automotive",events:"Labelled category imagery — events & PR"};
 function cap(k){return CAP[k]||"Labelled category imagery";}
 var RULES=[
-[[/editorial cartoons|cartoon|puzzles|crossword/i,"editorial-cartoons"],[/dashform/i,"dashform"],[/medx/i,"medx"],[/carkit|app retention/i,"carkit"],[/marija/i,"marija"],[/gohighlevel missed|missed-call text-back|ghl clinic/i,"ghl-clinic"],[/ai video|demo showcase|video ads|faceless video|daily content/i,"ai-video-showcase"],[/visual travel|destination browsing/i,"photography"],[/agenticflow|ai agents/i,"agenticflow"],[/meeting api/i,"meeting-api"],[/crypto scratchers|scratch-card/i,"crypto-scratchers"]],[/fix & flourish|fix-and-flourish/i,"fix-and-flourish"],[/stridewell/i,"stridewell-physiotherapy"],
+[/editorial cartoons|cartoon|puzzles|crossword/i,"editorial-cartoons"],[/dashform/i,"dashform"],[/medx/i,"medx"],[/carkit|app retention/i,"carkit"],[/marija/i,"marija"],[/gohighlevel missed|missed-call text-back|ghl clinic/i,"ghl-clinic"],[/ai video|demo showcase|video ads|faceless video|daily content/i,"ai-video-showcase"],[/visual travel|destination browsing/i,"photography"],[/agenticflow|ai agents/i,"agenticflow"],[/meeting api/i,"meeting-api"],[/crypto scratchers|scratch-card/i,"crypto-scratchers"],[/fix & flourish|fix-and-flourish/i,"fix-and-flourish"],[/stridewell/i,"stridewell-physiotherapy"],
 [/coolcomfort|hvac|heating|cooling|furnace/i,"coolcomfort-hvac"],[/velvet|blade/i,"velvet-blade"],[/savills|estate agency/i,"savills"],[/torque|dump trailer|dealership/i,"torque"],[/northgate|private clinic/i,"northgate"],
 [/big farmer usa|farm-to-market/i,"bigfarmer-usa"],[/big farmer international/i,"bigfarmer-intl"],[/paw & kin|paw and kin/i,"pawkin"],
 [/commonthread/i,"commonthread"],[/northstar/i,"northstar"],[/apoclu/i,"apoclu"],[/peakflow/i,"peakflow"],[/monokai|camera/i,"monokai"],
@@ -9524,7 +9548,7 @@ var RULES=[
 [/saas|software|app retention|activation|churn/i,"saas"],[/professional services|intake|law|accounting/i,"professional"],
 [/launch box/i,"revenue-system"],[/blog|article|insight|revenue intelligence/i,"founder"],[/website|sales page|booking|conversion|landing/i,"website"],
 [/service/i,"generic"]];
-function keyFor(text){for(var i=0;i<RULES.length;i++){if(RULES[i][0].test(text))return RULES[i][1];}return "generic";}
+function keyFor(text){for(var i=0;i<RULES.length;i++){var r=RULES[i];if(r&&r[0]&&typeof r[0].test==="function"&&r[0].test(text))return r[1];}return "generic";}
 function titleOf(el){var h=el.querySelector("h2,h3,h4");return h?h.textContent.trim():(el.textContent||"").trim().slice(0,90);}
 function addThumb(el,force){
  if(!el||el.dataset.rsThumb)return;
@@ -9564,7 +9588,7 @@ function scan(){
 }
 var queued=false;
 function queue(){if(queued)return;queued=true;setTimeout(function(){queued=false;scan();},60);}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",scan);else scan();
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",scan);else{try{scan();}catch(e){if(window.console)console.warn("rs thumbs scan",e);}}
 if("MutationObserver" in window)new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});
 window.__rsThumbsScan=scan;
 })();
@@ -9660,7 +9684,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-57.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-58.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9741,7 +9765,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-57.js",openRemi,function(){
+ loadAsset("remi-guide-58.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -10855,7 +10879,7 @@ function addSalon(){
  if(anchor&&anchor.nextSibling)nav.insertBefore(a,anchor.nextSibling);
  else if(anchor)nav.appendChild(a);else nav.appendChild(a);
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addSalon);else addSalon();
+addSalon();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addSalon);window.addEventListener("load",addSalon);setTimeout(addSalon,600);
 if(window.SEARCH_INDEX&&!window.SEARCH_INDEX.some(function(it){return it.scroll==="audit-delivery";})){
  window.SEARCH_INDEX.push({group:"Pages",title:"What happens next — audit delivery",
   desc:"After you send the Free Revenue Audit form: safe-hands confirmation, Iyanu reviews personally, your audit delivered on WhatsApp or email, then your choice of next step. No invented response-time promise.",
