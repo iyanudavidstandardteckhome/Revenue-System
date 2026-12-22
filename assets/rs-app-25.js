@@ -565,6 +565,11 @@ var intendedPage=(location.hash.replace("#","").split("/")[0]||"home");
 if(intendedPage==="welcome")intendedPage="home";
 if(intendedPage==="founder-message")intendedPage="about"; /* Batch 47: bare #founder-message alias */
 if(intendedPage==="curated-proof")intendedPage="home"; /* Batch 50: bare #curated-proof alias */
+if(intendedPage==="industry-clinics")intendedPage="home"; /* Batch 54 industry alias */
+if(intendedPage==="industry-salon-barber")intendedPage="home"; /* Batch 54 industry alias */
+if(intendedPage==="industry-trades-hvac")intendedPage="home"; /* Batch 54 industry alias */
+if(intendedPage==="industry-professional-local")intendedPage="home"; /* Batch 54 industry alias */
+
 var sideNav=$("sideNav");
 var NAV_GROUPS={"welcome-home":"The New World",clinics:"For your industry",videos:"Watch & build",maintenance:"Service deep-dives",pricing:"Grow with us","trust-center":"Trust & legal"};
 PAGES.forEach(function(p){
@@ -790,6 +795,10 @@ function showPage(id,scrollTarget){
     #home/curated-proof section (curated proof on Home), never 404. */
  if(id==="curated-proof"){id='home';scrollTarget=scrollTarget||"curated-proof";
   try{history.replaceState(null,"","#home/curated-proof");}catch(e){}}
+ /* Batch 54: bare industry landing aliases -> canonical #home/<section>. */
+ if(["industry-clinics","industry-salon-barber","industry-trades-hvac","industry-professional-local"].indexOf(id)>-1){
+  scrollTarget=scrollTarget||id;id='home';
+  try{history.replaceState(null,"","#home/"+scrollTarget);}catch(e){}}
  if(id&&id.indexOf("demo/")===0){
   var dslug=id.slice(5);
   if(window.__rsOpenDemo){
@@ -2509,6 +2518,13 @@ function answerChat(raw){
     {label:"Curated proof",nav:"home",scroll:"curated-proof"},
     {label:"Get my free Revenue Audit",nav:"contact",scroll:"audit-builder"}],
    ["Pricing & packages","Free Revenue Audit","Talk to Iyanu"]);});
+ add(scoreOf(text,["industry landing","for my industry","clinic conversion","salon conversion","barber conversion","hvac conversion","trades conversion","professional services conversion","local services conversion"])+(/industry (landing|page|path)|conversion (path|page) for (my )?(clinic|salon|barber|hvac|trades|business)/.test(text)?58:0),17,function(){
+  botSay("Start with the conversion path matched to your business: clinics & physio, salon & barber, trades & HVAC, or professional & local services. Each one shows the problem, the income + retention system, honestly labelled proof, the Audit to Starter to System process and the pricing anchor. The audit is free insight; building starts from $250, members save 30%, and no results are guaranteed.",
+   [{label:"Clinics & physio",nav:"home",scroll:"industry-clinics",solid:true},
+    {label:"Salon & barber",nav:"home",scroll:"industry-salon-barber"},
+    {label:"Trades & HVAC",nav:"home",scroll:"industry-trades-hvac"},
+    {label:"Professional & local",nav:"home",scroll:"industry-professional-local"}],
+   ["Free Revenue Audit","Pricing & packages","Talk to Iyanu"]);});
  add(scoreOf(text,["missed call","text back","text-back","gohighlevel for clinics","ghl clinic","clinic reminders","no-show reminders"])+(/missed call|text[- ]back|gohighlevel.*clinic|clinic.*reminder/.test(text)?58:0),17,function(){
   botSay("For clinics I set up GoHighLevel missed-call text-back and reminders: a missed patient call triggers an instant text with a booking link, the patient books by phone, and automatic reminders help protect the appointment. Watch the labelled 40-second service demo in Projects — it is a service demo, not a client result, and no bookings are guaranteed. Income: missed calls become bookings. Retention: reminders and follow-up bring patients back.",
    [{label:"Watch the service demo",nav:"work",scroll:"ghl-clinic-missed-call-text-back",solid:true},
@@ -9380,6 +9396,10 @@ if(window.SEARCH_INDEX){
  SEARCH_INDEX.push({group:"Pages",title:"How Our Digital Revenue System Works",desc:"Attract, Capture, Follow Up and Build Relationships as one connected customer journey.",nav:"home",scroll:"how-revenue-system-works",keys:"attract capture follow up build relationships four step system customer journey lead capture customer engagement"});
  SEARCH_INDEX.push({group:"Pages",title:"Our Approach",desc:"Understand, Audit, Plan, Build, Test, Improve and Support — a clear process with honest scope.",nav:"home",scroll:"our-approach",keys:"our approach process understand audit plan build test improve support discuss your project get in touch"});
 SEARCH_INDEX.push({group:"Pages",title:"Curated proof for your business",desc:"Six honest starting points: real work plus labelled clinic, salon, HVAC and home-services demos.",nav:"home",scroll:"curated-proof",keys:"curated proof start by business real work demo concept apoclu northgate velvet blade coolcomfort northstar peakflow"});
+SEARCH_INDEX.push({group:"Pages",title:"Clinics & physio conversion path",desc:"Missed-call text-back, booking, reminders and patient reactivation for clinics.",nav:"home",scroll:"industry-clinics",keys:"clinics physio physiotherapy rehab booking reminders missed call text back reactivation industry landing"}),
+SEARCH_INDEX.push({group:"Pages",title:"Salon & barber conversion path",desc:"Online booking, rebooking and lapsed-client return for salons and barbers.",nav:"home",scroll:"industry-salon-barber",keys:"salon barber beauty booking rebooking deposits retail industry landing"}),
+SEARCH_INDEX.push({group:"Pages",title:"Trades & HVAC conversion path",desc:"Quote flow, estimate follow-up and maintenance retention for trades and HVAC.",nav:"home",scroll:"industry-trades-hvac",keys:"trades hvac heating cooling plumbing quote estimate follow up maintenance industry landing"}),
+SEARCH_INDEX.push({group:"Pages",title:"Professional & local services conversion path",desc:"Enquiry intake, follow-up, reviews and past-client reactivation for local professionals.",nav:"home",scroll:"industry-professional-local",keys:"professional local services law accounting intake follow up reviews referrals industry landing"}),
 SEARCH_INDEX.push({group:"Pages",title:"Offers and Starter scope",desc:"What the Free Revenue Audit covers, Starter projects from $250, total cost, running costs and what happens next.",nav:"pricing",scroll:"offers-clarity",keys:"offers pricing clarity free audit scope starter 250 total cost running costs what happens next guarantee faq"});
 
 }
@@ -9640,7 +9660,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-53.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-54.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9721,7 +9741,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-53.js",openRemi,function(){
+ loadAsset("remi-guide-54.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -10283,7 +10303,7 @@ function route(raw){
   tour={i:0};tourSay();return true;
  }
  if(has(t,"what can you do","your capabilities","help menu","commands","options")||t.trim()==="help"){
-  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 308 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
+  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 312 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
    [{label:"Show me around",b40:{k:"tour"},solid:true},{label:"Help me choose",b40:{k:"qualify"}}],CHIPS40);
   return true;
  }
@@ -10339,8 +10359,8 @@ function route(raw){
  if(searchMatch){
   var q=searchMatch[1].trim();
   var hits=searchSite(q);
-  if(!hits.length){say("No site matches for “"+q+"” in the 308-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
-  say("Top matches for “"+q+"” from the 308-item site index. Tap one and I'll take you there:",
+  if(!hits.length){say("No site matches for “"+q+"” in the 312-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
+  say("Top matches for “"+q+"” from the 312-item site index. Tap one and I'll take you there:",
    hits.map(function(h){
     var scroll=h.article?("article-"+h.article):(h.scroll||"");
     return navBtn(h.title+(h.group?" · "+h.group:""),h.nav,scroll,false);
