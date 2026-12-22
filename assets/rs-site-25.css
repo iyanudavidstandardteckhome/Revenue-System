@@ -2992,3 +2992,9 @@ html.rs-reduce-motion *,html.rs-reduce-motion *::before,html.rs-reduce-motion *:
  .hero-photo img{object-position:72% 62%}
  .hero-photo::after{background:linear-gradient(to bottom,rgba(4,18,36,.58) 0%,rgba(6,26,51,.34) 36%,rgba(4,18,36,.62) 78%,rgba(4,18,36,.88) 100%),linear-gradient(100deg,rgba(4,18,36,.42),rgba(16,185,129,.05))}
 }
+
+/* Batch 46: real founder message (landscape) in Founder/About */
+.featured-video.founder-message{grid-template-columns:minmax(0,1.25fr) minmax(280px,.85fr)}
+.featured-video.founder-message figure{max-width:none}
+.featured-video.founder-message video{width:100%;height:auto;max-height:none;aspect-ratio:1024/640;object-fit:contain}
+@media(max-width:760px){.featured-video.founder-message{grid-template-columns:1fr}.featured-video.founder-message figure{max-width:100%}}

@@ -9173,6 +9173,7 @@ document.addEventListener("change",function(e){
 /* ---------- search index additions ---------- */
 if(window.SEARCH_INDEX){
  SEARCH_INDEX.push({group:"Video Library",title:"AI DEMO — Iyanu & Jett — \u201990s Warehouse Rave DJ Set",desc:"AI entertainment concept built from Iyanu\u2019s own picture — not a real event, client or result. Character-led AI video for personal brands, artists, venues and events.",nav:"videos",scroll:"demo-ai-warehouse-rave",keys:"warehouse rave dj set iyanu jett ai entertainment concept music event venue artist personal brand video"});
+ SEARCH_INDEX.push({group:"Founder",title:"Meet Iyanu David — Founder message",desc:"Real recorded founder welcome video from Iyanu David — not AI, not a demo. Income generation, customer retention and your free Revenue Audit.",nav:"about",scroll:"founder-message",keys:"meet iyanu david founder message video welcome real founder about iyanuoluwa"});
  SEARCH_INDEX.push({group:"Pages",title:"Value Vault — open to everyone, no sign-up",desc:TOTAL.toLocaleString("en-US")+" value items: insights, demos, services, proof, templates and tools matched to your challenge",nav:"value-vault",keys:"value vault open dashboard welcome start here bundles saved first win 7 day plan no sign up"});
  SEARCH_INDEX.push({group:"Pages",title:"Recommended Tools — honest tool guide",desc:"GoHighLevel, Systeme.io, Shopify, n8n, Webflow, Hostinger, Kajabi — who each fits, caution, affiliate disclosure",nav:"recommended-tools",keys:"recommended tools affiliate gohighlevel systeme shopify n8n webflow hostinger kajabi disclosure commission"});
  RS_RECOMMENDED_TOOLS.forEach(function(t){
@@ -9609,7 +9610,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-45.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-46.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -9690,7 +9691,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-45.js",openRemi,function(){
+ loadAsset("remi-guide-46.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -10252,7 +10253,7 @@ function route(raw){
   tour={i:0};tourSay();return true;
  }
  if(has(t,"what can you do","your capabilities","help menu","commands","options")||t.trim()==="help"){
-  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 303 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
+  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 304 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
    [{label:"Show me around",b40:{k:"tour"},solid:true},{label:"Help me choose",b40:{k:"qualify"}}],CHIPS40);
   return true;
  }
@@ -10308,7 +10309,7 @@ function route(raw){
  if(searchMatch){
   var q=searchMatch[1].trim();
   var hits=searchSite(q);
-  if(!hits.length){say("No site matches for “"+q+"” in the 303-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
+  if(!hits.length){say("No site matches for “"+q+"” in the 304-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
   say("Top matches for “"+q+"” from the 303-item site index. Tap one and I'll take you there:",
    hits.map(function(h){
     var scroll=h.article?("article-"+h.article):(h.scroll||"");
