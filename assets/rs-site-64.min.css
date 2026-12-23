@@ -194,3 +194,4 @@ section.dark-sec .money,.dark-sec .money{color:var(--hero-ink)!important}
 .b57-sample-thumb{margin:0 0 14px;border-radius:14px;overflow:hidden}
 .b57-sample-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .ri-card{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.repo[hidden]{display:none!important}

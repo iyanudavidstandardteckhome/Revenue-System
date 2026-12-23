@@ -130,6 +130,7 @@ function reply(m){
 }
 function open(seconds){
  if(root||window.__rsReviewOpen)return;
+ if(pageName()==="videos")return; /* Batch 64: never block Video Library nav/play */
  activeSeconds=seconds||40;startedAt=Date.now();
  window.__rsGuideOpen=true;
  var style=document.createElement("style");style.textContent=CSS;
@@ -162,6 +163,7 @@ function open(seconds){
  setTimeout(function(){var img=root&&root.querySelector(".remi-img");
   if(img)img.classList.add("wave");},550);
 }
+window.addEventListener("hashchange",function(){if(root&&pageName()==="videos")close(false);});
 window.__rsOpenRemi=open;
 window.__rsRemiMoods=MOODS;
 })();

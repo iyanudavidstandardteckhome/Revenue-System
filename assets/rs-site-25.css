@@ -3203,3 +3203,6 @@ section.dark-sec .money,.dark-sec .money{color:var(--hero-ink)!important}
 
 /* Batch 59: skip offscreen insight-card rendering */
 .ri-card{content-visibility:auto;contain-intrinsic-size:auto 420px}
+
+/* Batch 64: filtered repository cards hide fully */
+.repo[hidden]{display:none!important}

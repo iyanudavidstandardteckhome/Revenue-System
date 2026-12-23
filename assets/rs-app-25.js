@@ -50,9 +50,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var DEMO_HONESTY = "This is a demo of what's possible. I can build something even better and fully customized for your business, to help you earn more from your current customers and your future ones, without you doing more work.";
 /* Batch 62: light DEMOS index — heavy detail (solution/includes/
    impact/sample/calc/mock data) lazy-loads from
-   assets/rs-demos-63.js and merges by slug (see ensureDemoData).
+   assets/rs-demos-64.js and merges by slug (see ensureDemoData).
    Add a future demo here AND its detail entry in
-   rs-demos-63.src.js, then re-minify both. */
+   rs-demos-64.src.js, then re-minify both. */
 var DEMOS = [
 {"n": 1, "slug": "booking-website-local-service", "title": "Booking Website for a Local Service Business", "biz": "Local service businesses — trades, clinics, salons, repair shops", "industries": ["Local services", "Clinics & health", "Salons & beauty"], "size": "Starter", "goal": "Get more customers", "service": "Website", "trend": "Mobile-first booking", "price": 500, "delivery": "5–7 days", "isNew": false, "match": ["website doesn't convert", "slow or outdated website", "not enough leads"], "matchInd": ["clinic", "salon", "trade", "repair", "local", "physio", "dental", "barber", "plumb", "electric", "clean"], "visual": "booking", "problem": "This business loses money because interested visitors land on a slow, confusing website, can't see prices or availability, and leave to book with a competitor instead of calling."},
 {"n": 2, "slug": "one-page-sales-page", "title": "One-Page Sales Page for a Single Offer", "biz": "Coaches, creators, consultants and product sellers with one flagship offer", "industries": ["Coaches & creators", "E-commerce", "Professional services"], "size": "Starter", "goal": "Increase order value", "service": "Landing page", "trend": "One offer, one page", "price": 350, "delivery": "3–5 days", "isNew": false, "match": ["website doesn't convert", "not enough leads"], "matchInd": ["coach", "course", "creator", "consult", "product", "fitness"], "visual": "salespage", "problem": "This business loses money because its best offer is buried inside a general website — visitors can't tell what it is, who it's for, or why they should buy now, so they click away."},
@@ -128,8 +128,8 @@ var DEMOS = [
 {"n": 72, "slug": "northgate-private-clinic-website", "title": "US Private Clinic Website — Northgate Private Clinic (DEMO)", "biz": "Private clinics and appointment-based health practices that want booked patients who return", "industries": ["Clinics & health", "Local services"], "size": "Growth", "goal": "Get more customers", "service": "Website", "trend": "Book in five steps, return on reminders", "price": 1500, "delivery": "10–14 days", "isNew": true, "liveUrl": "northgate-private-clinic-demo/", "match": ["website doesn't convert", "not enough leads"], "matchInd": ["clinic", "private clinic", "doctor", "health", "patient", "medical", "primary care", "dental", "physio"], "visual": "booking", "problem": "This clinic loses money because its website is a brochure: patients can't tell which service they need, whether they're covered, or how to book, so they call a competitor — and the patients who do visit once are never reminded to return."},
 {"n": 73, "slug": "savills-uk-estate-agency-concept-website", "title": "UK Estate Agency Concept Website — Savills UK Concept (CONCEPT)", "biz": "Estate agencies and property firms that want valuation instructions and viewing bookings captured on their own website", "industries": ["Real estate", "Local services"], "size": "Growth", "goal": "Get more customers", "service": "Website", "trend": "Postcode valuation in, viewing booked on WhatsApp", "price": 1499, "exactPrice": true, "delivery": "10–14 days", "isNew": true, "liveUrl": "savills-concept-demo/", "match": ["website doesn't convert", "not enough leads"], "matchInd": ["estate agent", "estate agency", "real estate", "property", "valuation", "viewings", "lettings", "realtor"], "visual": "check", "problem": "This agency loses instructions because its website is a brochure: homeowners who want a valuation hit a form and leave, buyers browse portals instead of the agency site, and viewing requests wait for office hours — so the leads that do arrive are cold and unqualified."},
 {"n": 74, "slug": "velvet-blade-salon-barber-website", "title": "Salon & Barber Website — Velvet & Blade (DEMO)", "biz": "Salons, barbershops and beauty studios that want chairs booked, deposits taken and regulars rebooking on cycle", "industries": ["Salons & beauty", "Local services"], "size": "Growth", "goal": "Get more customers", "service": "Website", "trend": "Book the chair, remind the regular", "price": 1500, "delivery": "10–14 days", "isNew": true, "liveUrl": "velvet-blade-salon-barber-demo/", "match": ["website doesn't convert", "not enough leads", "customers don't return"], "matchInd": ["salon", "barber", "barbershop", "hair", "beauty", "stylist", "colour", "fade"], "visual": "check", "problem": "This salon loses money because booking runs through messages and walk-ins: prices are unclear, no deposit protects the chair from no-shows, and past clients are never reminded when their cut, colour or treatment is due — so they drift to whoever is free."},
-{"n": 75, "slug": "coolcomfort-hvac-website", "title": "HVAC & Home Services Website — CoolComfort (DEMO)", "biz": "HVAC, heating, cooling and home-service companies that want emergency jobs booked, estimates followed up and maintenance members retained", "industries": ["Local services", "Home services"], "size": "Growth", "goal": "Get more customers", "service": "Website", "trend": "Emergency booking, estimate follow-up, maintenance retention", "price": 1500, "delivery": "10–14 days", "isNew": true, "liveUrl": "coolcomfort-hvac-demo/", "match": ["website doesn't convert", "not enough leads", "customers don't return"], "matchInd": ["hvac", "heating", "cooling", "air conditioning", "furnace", "home services", "trades", "maintenance plan"], "visual": "check", "problem": "This HVAC company loses money when emergency visitors cannot book fast, unsold estimates go quiet, and maintenance members lapse without renewal or win-back follow-up."},
-{"n": 76, "slug": "fix-and-flourish-home-services-website", "title": "Trades & Home Services Website — Fix & Flourish (DEMO)", "biz": "Trades and home-service firms that want quote requests captured, followed up and turned into repeat maintenance customers", "industries": ["Local services", "Home services"], "size": "Growth", "goal": "Get more customers", "service": "Website", "trend": "Quote fast, follow up, maintain seasonally", "price": 1500, "delivery": "10–14 days", "isNew": true, "liveUrl": "fix-and-flourish-home-services-demo/", "match": ["website doesn't convert", "not enough leads", "customers don't return"], "matchInd": ["trades", "home services", "handyman", "plumbing", "electrical", "repairs", "maintenance plan", "quote"], "visual": "check", "problem": "This trades firm loses money when visitors cannot see services, sample prices or areas clearly, quote requests arrive unstructured, and past customers are never reminded about seasonal maintenance."},
+{"n": 75, "slug": "coolcomfort-hvac-website", "title": "HVAC & Home Services Website — CoolComfort (DEMO)", "biz": "HVAC, heating, cooling and home-service companies that want emergency jobs booked, estimates followed up and maintenance members retained", "industries": ["Local services", "Home services & trades"], "size": "Growth", "goal": "Get more customers", "service": "Website", "trend": "Emergency booking, estimate follow-up, maintenance retention", "price": 1500, "delivery": "10–14 days", "isNew": true, "liveUrl": "coolcomfort-hvac-demo/", "match": ["website doesn't convert", "not enough leads", "customers don't return"], "matchInd": ["hvac", "heating", "cooling", "air conditioning", "furnace", "home services", "trades", "maintenance plan"], "visual": "check", "problem": "This HVAC company loses money when emergency visitors cannot book fast, unsold estimates go quiet, and maintenance members lapse without renewal or win-back follow-up."},
+{"n": 76, "slug": "fix-and-flourish-home-services-website", "title": "Trades & Home Services Website — Fix & Flourish (DEMO)", "biz": "Trades and home-service firms that want quote requests captured, followed up and turned into repeat maintenance customers", "industries": ["Local services", "Home services & trades"], "size": "Growth", "goal": "Get more customers", "service": "Website", "trend": "Quote fast, follow up, maintain seasonally", "price": 1500, "delivery": "10–14 days", "isNew": true, "liveUrl": "fix-and-flourish-home-services-demo/", "match": ["website doesn't convert", "not enough leads", "customers don't return"], "matchInd": ["trades", "home services", "handyman", "plumbing", "electrical", "repairs", "maintenance plan", "quote"], "visual": "check", "problem": "This trades firm loses money when visitors cannot see services, sample prices or areas clearly, quote requests arrive unstructured, and past customers are never reminded about seasonal maintenance."},
 {"n": 77, "slug": "stridewell-physiotherapy-website", "title": "Physiotherapy Clinic Website — StrideWell (DEMO)", "biz": "Physiotherapy, rehab and sports-injury clinics that want assessments booked and patients retained through follow-up and reactivation", "industries": ["Clinics & health", "Local services"], "size": "Growth", "goal": "Get more customers", "service": "Website", "trend": "Assess clearly, book easily, bring patients back", "price": 1500, "delivery": "10–14 days", "isNew": true, "liveUrl": "stridewell-physiotherapy-demo/", "match": ["website doesn't convert", "not enough leads", "customers don't return"], "matchInd": ["physiotherapy", "physio", "rehab", "sports injury", "clinic", "back pain", "knee pain", "assessment"], "visual": "check", "problem": "This physio clinic loses patients when conditions, prices and booking steps are unclear, enquiries wait for office hours, and discharged patients are never followed up or reactivated."}
 ];
 /* Enterprise demos display one honest anchor everywhere: from $2,500, custom scope
@@ -5173,7 +5173,7 @@ function bindCalc(d){
 
 /* Batch 62: DEMO detail data lazy split. DEMOS in the main bundle is a
    light index (search/Vault/home/chat/filters); solution/includes/impact/
-   sample/calc/visual-mock data lives in assets/rs-demos-63.js and merges
+   sample/calc/visual-mock data lives in assets/rs-demos-64.js and merges
    into the index objects by slug on first Demo Library / detail / intent.
    Load failure keeps index cards working and offers retry on detail. */
 /*RS62-LOADER-START*/
@@ -5194,7 +5194,7 @@ function ensureDemoData(cb){
  }
  if(merge()){demoDataState=2;flush(true);return;}
  var sc=document.createElement("script");
- sc.src=demoDataBase()+"rs-demos-63.js";sc.async=true;
+ sc.src=demoDataBase()+"rs-demos-64.js";sc.async=true;
  sc.onload=function(){if(merge()){demoDataState=2;flush(true);}else{demoDataState=3;flush(false);}};
  sc.onerror=function(){demoDataState=3;flush(false);};
  document.head.appendChild(sc);
@@ -6538,7 +6538,7 @@ if(!el("riArchive"))return;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function money(n){n=Number(n);if(!isFinite(n))n=0;return "$"+Math.round(n).toLocaleString("en-US");}
 
-/* Batch 59: INSIGHTS data lazy-loaded from assets/rs-insights-63.js
+/* Batch 59: INSIGHTS data lazy-loaded from assets/rs-insights-64.js
    (see loader at the end of this IIFE); title index for the Vault
    count lives in the Value Vault section below. */
 var INSIGHTS=null,rs59Started=false,rs59Loading=false;
@@ -6709,7 +6709,7 @@ el("riSignupForm").addEventListener("submit",function(e){
  if(typeof window.rsTrack==="function")window.rsTrack("ri_daily_signup",{size:size,topic:topic});
 });
 }
-function rs59Base(){var s=document.querySelector('script[src*="rs-app-"]');if(s&&s.src){try{return new URL(s.src,location.href).href.replace(/assets\/[^/]+$/,"assets/");}catch(e){}}return "assets/";}function rs59After(){var m=location.hash.match(/ri-insight-\d+/);if(m){var c=el(m[0]);if(c)c.scrollIntoView({block:"start"});}}function rs59Fail(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(rs59Started)return;var t=el("riToday");if(t)t.innerHTML='<p class="ri-load-fail">Today\'s insight could not load just now. <button type="button" class="btn btn-ghost btn-sm" data-ri-retry>Try again</button> or <a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20I%20was%20reading%20Revenue%20Intelligence.">ask Iyanu on WhatsApp</a>.</p>';var c=el("riCount");if(c)c.textContent="Insights could not load — tap Try again above.";}function rs59Ensure(){if(rs59Started)return;if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();return;}if(rs59Loading)return;rs59Loading=true;var bt=el("riToday");if(bt)bt.setAttribute("aria-busy","true");var sc=document.createElement("script");sc.src=rs59Base()+"rs-insights-63.js";sc.async=true;sc.onload=function(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();}else rs59Fail();};sc.onerror=rs59Fail;document.head.appendChild(sc);}window.__rsEnsureInsights=rs59Ensure;function rs59Wanted(){return /(^#|\/)revenue-intelligence(\/|$)/.test(location.hash)||location.hash.indexOf("ri-insight-")>-1;}if(rs59Wanted())rs59Ensure();window.addEventListener("hashchange",function(){if(rs59Wanted())rs59Ensure();});function rs59Intent(ev){var a=ev.target&&ev.target.closest?ev.target.closest('[data-nav="revenue-intelligence"],a[href*="revenue-intelligence"],[data-ri-retry]'):null;if(a)rs59Ensure();}document.addEventListener("click",rs59Intent,true);document.addEventListener("mouseover",rs59Intent,true);document.addEventListener("focusin",rs59Intent,true);var rs59Form=el("riSignupForm");if(rs59Form)rs59Form.addEventListener("submit",function(ev){if(rs59Started)return;ev.preventDefault();rs59Ensure();var er=el("riSignupError");if(er)er.textContent="Insights are loading — please tap sign up again in a moment.";});
+function rs59Base(){var s=document.querySelector('script[src*="rs-app-"]');if(s&&s.src){try{return new URL(s.src,location.href).href.replace(/assets\/[^/]+$/,"assets/");}catch(e){}}return "assets/";}function rs59After(){var m=location.hash.match(/ri-insight-\d+/);if(m){var c=el(m[0]);if(c)c.scrollIntoView({block:"start"});}}function rs59Fail(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(rs59Started)return;var t=el("riToday");if(t)t.innerHTML='<p class="ri-load-fail">Today\'s insight could not load just now. <button type="button" class="btn btn-ghost btn-sm" data-ri-retry>Try again</button> or <a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20I%20was%20reading%20Revenue%20Intelligence.">ask Iyanu on WhatsApp</a>.</p>';var c=el("riCount");if(c)c.textContent="Insights could not load — tap Try again above.";}function rs59Ensure(){if(rs59Started)return;if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();return;}if(rs59Loading)return;rs59Loading=true;var bt=el("riToday");if(bt)bt.setAttribute("aria-busy","true");var sc=document.createElement("script");sc.src=rs59Base()+"rs-insights-64.js";sc.async=true;sc.onload=function(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();}else rs59Fail();};sc.onerror=rs59Fail;document.head.appendChild(sc);}window.__rsEnsureInsights=rs59Ensure;function rs59Wanted(){return /(^#|\/)revenue-intelligence(\/|$)/.test(location.hash)||location.hash.indexOf("ri-insight-")>-1;}if(rs59Wanted())rs59Ensure();window.addEventListener("hashchange",function(){if(rs59Wanted())rs59Ensure();});function rs59Intent(ev){var a=ev.target&&ev.target.closest?ev.target.closest('[data-nav="revenue-intelligence"],a[href*="revenue-intelligence"],[data-ri-retry]'):null;if(a)rs59Ensure();}document.addEventListener("click",rs59Intent,true);document.addEventListener("mouseover",rs59Intent,true);document.addEventListener("focusin",rs59Intent,true);var rs59Form=el("riSignupForm");if(rs59Form)rs59Form.addEventListener("submit",function(ev){if(rs59Started)return;ev.preventDefault();rs59Ensure();var er=el("riSignupError");if(er)er.textContent="Insights are loading — please tap sign up again in a moment.";});
 })();
 
 ;
@@ -8257,7 +8257,7 @@ function pageName(){
  return (location.hash.replace("#","").split("/")[0]||"home");
 }
 function excludedPage(){
- return /^(welcome|contact|share-testimonial|onboarding|client-hub|pricing|checkout|payment|owner|owner-hub|admin|launch-box|work|case-studies|proof-by-service|demos)$/.test(pageName())||/audit-builder|book-a-call/.test(location.hash); /* Batch 48: buyer-path suppression */
+ return /^(welcome|contact|share-testimonial|onboarding|client-hub|pricing|checkout|payment|owner|owner-hub|admin|launch-box|work|case-studies|proof-by-service|demos|videos)$/.test(pageName())||/audit-builder|book-a-call/.test(location.hash); /* Batch 48: buyer-path suppression */
 }
 function typing(){
  var a=document.activeElement;
@@ -8320,7 +8320,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-63.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-64.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -8401,7 +8401,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-63.js",openRemi,function(){
+ loadAsset("remi-guide-64.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });
@@ -8964,7 +8964,7 @@ function route(raw){
   tour={i:0};tourSay();return true;
  }
  if(has(t,"what can you do","your capabilities","help menu","commands","options")||t.trim()==="help"){
-  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 313 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
+  say("I'm the Revenue Assistant — an automated AI assistant. Inside this website I can:\n\n• Open any page/section (“open pricing”, “take me to Launch Box”)\n• Search the site (“search for salon booking”) — 322 indexed items\n• Filter the 77 demos (“show HVAC demos up to $1,500”)\n• Open specific demos (Velvet & Blade #74, CoolComfort #75, Fix & Flourish #76, StrideWell #77…)\n• Tour you around and recommend niche-matched proof\n• Calculate estimates from your numbers (never guarantees)\n• Compare packages, demos and services\n• Prepare your Free Revenue Audit form for your review\n• Copy/share this page link, bigger text, high contrast, less motion\n• Prepare a WhatsApp/email to Iyanu — opened only after you confirm\n\nLimits: no payments or card details, no free websites/mockups, no submitting forms for you, no invented results. Projects from $250; members save 30%.",
    [{label:"Show me around",b40:{k:"tour"},solid:true},{label:"Help me choose",b40:{k:"qualify"}}],CHIPS40);
   return true;
  }
@@ -9020,8 +9020,8 @@ function route(raw){
  if(searchMatch){
   var q=searchMatch[1].trim();
   var hits=searchSite(q);
-  if(!hits.length){say("No site matches for “"+q+"” in the 313-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
-  say("Top matches for “"+q+"” from the 313-item site index. Tap one and I'll take you there:",
+  if(!hits.length){say("No site matches for “"+q+"” in the 322-item index. Try “salon”, “physio”, “booking”, “deposit” or “pricing” — or tell me your business type.",null,CHIPS40);return true;}
+  say("Top matches for “"+q+"” from the 322-item site index. Tap one and I'll take you there:",
    hits.map(function(h){
     var scroll=h.article?("article-"+h.article):(h.scroll||"");
     return navBtn(h.title+(h.group?" · "+h.group:""),h.nav,scroll,false);
@@ -9524,4 +9524,61 @@ if(window.SEARCH_INDEX&&!window.SEARCH_INDEX.some(function(it){return it.scroll=
   keys:"audit delivery what happens next after form send submit free revenue audit delivered whatsapp email confirmation personal review next step sample audit qualified fast lane"});
 }
 window.__rs57SalonNav=addSalon;
+})();
+
+/* Batch 64: video search entries + Repositories grid follows the
+   portfolio filter. Additive; runs after index/cards are built. */
+(function(){
+ var cards=Array.prototype.slice.call(document.querySelectorAll("#vidGrid .vid"));
+ cards.forEach(function(c,i){if(!c.id)c.id="video-card-"+(i+1);c.style.scrollMarginTop="92px";});
+ if(window.SEARCH_INDEX&&window.VIDEOS){
+  window.VIDEOS.forEach(function(v,i){
+   if(window.SEARCH_INDEX.some(function(it){return it.title===v.title;}))return;
+   window.SEARCH_INDEX.push({group:"Video Library",title:v.title,desc:v.desc||"",
+    nav:"videos",scroll:"video-card-"+(i+1),
+    keys:(v.title+" "+(v.desc||"")+" video demo faceless ugc commercial ad watch play").toLowerCase()});
+  });
+ }
+ var grid=document.getElementById("repoGrid");if(!grid)return;
+ var repos=Array.prototype.slice.call(grid.querySelectorAll(".repo"));
+ function typesFor(cat){cat=(cat||"").toLowerCase();
+  if(cat.indexOf("ai video")!==-1||cat.indexOf("automated youtube")!==-1)return "ai-video";
+  if(cat.indexOf("social media")!==-1)return "ai-video automations";
+  if(cat.indexOf("branding")!==-1)return "branding";
+  if(cat.indexOf("automation")!==-1)return "automations";
+  if(cat.indexOf("ui")!==-1&&cat.indexOf("motion")!==-1)return "ui-motion websites";
+  if(cat.indexOf("styles i can build")!==-1)return "capability websites";
+  return "websites";}
+ repos.forEach(function(r){
+  var meta=r.querySelector(".repo-meta span");
+  r.dataset.workType=typesFor(meta?meta.textContent:"");
+  r.dataset.workText=(r.textContent||"").toLowerCase().replace(/\s+/g," ");
+ });
+ var count=document.getElementById("repoCount");
+ var labels={"all":"All work","websites":"Websites","automations":"Automations",
+  "ai-video":"AI Video","branding":"Branding","ui-motion":"UI / Motion",
+  "capability":"Capability / Inspiration"};
+ var order=["all","websites","automations","ai-video","branding","ui-motion","capability"];
+ function applyRepos(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll("#workFilters .filter"));
+  var active="all";
+  btns.forEach(function(b,i){if(b.getAttribute("aria-pressed")==="true")active=order[i]||"all";});
+  var s=document.getElementById("workSearch");
+  var q=s?s.value.trim().toLowerCase():"",shown=0;
+  repos.forEach(function(r){
+   var ok=(active==="all"||(" "+r.dataset.workType+" ").indexOf(" "+active+" ")!==-1)&&
+          (!q||r.dataset.workText.indexOf(q)!==-1);
+   r.hidden=!ok;if(ok)shown++;
+  });
+  if(count)count.textContent="Repository cards below follow the same filter: showing "+
+   shown+" of "+repos.length+(active!=="all"?" in "+labels[active]:"")+
+   (q?' matching "'+s.value.trim()+'"':"")+".";
+ }
+ document.querySelectorAll("#workFilters .filter").forEach(function(b){
+  b.addEventListener("click",function(){setTimeout(applyRepos,0);});});
+ var ws=document.getElementById("workSearch");
+ if(ws)ws.addEventListener("input",applyRepos);
+ var wc=document.getElementById("workClear");
+ if(wc)wc.addEventListener("click",function(){setTimeout(applyRepos,0);});
+ applyRepos();
 })();
