@@ -50,9 +50,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var DEMO_HONESTY = "This is a demo of what's possible. I can build something even better and fully customized for your business, to help you earn more from your current customers and your future ones, without you doing more work.";
 /* Batch 62: light DEMOS index — heavy detail (solution/includes/
    impact/sample/calc/mock data) lazy-loads from
-   assets/rs-demos-68.js and merges by slug (see ensureDemoData).
+   assets/rs-demos-69.js and merges by slug (see ensureDemoData).
    Add a future demo here AND its detail entry in
-   rs-demos-68.src.js, then re-minify both. */
+   rs-demos-69.src.js, then re-minify both. */
 var DEMOS = [
 {"n": 1, "slug": "booking-website-local-service", "title": "Booking Website for a Local Service Business", "biz": "Local service businesses — trades, clinics, salons, repair shops", "industries": ["Local services", "Clinics & health", "Salons & beauty"], "size": "Starter", "goal": "Get more customers", "service": "Website", "trend": "Mobile-first booking", "price": 500, "delivery": "5–7 days", "isNew": false, "match": ["website doesn't convert", "slow or outdated website", "not enough leads"], "matchInd": ["clinic", "salon", "trade", "repair", "local", "physio", "dental", "barber", "plumb", "electric", "clean"], "visual": "booking", "problem": "This business loses money because interested visitors land on a slow, confusing website, can't see prices or availability, and leave to book with a competitor instead of calling."},
 {"n": 2, "slug": "one-page-sales-page", "title": "One-Page Sales Page for a Single Offer", "biz": "Coaches, creators, consultants and product sellers with one flagship offer", "industries": ["Coaches & creators", "E-commerce", "Professional services"], "size": "Starter", "goal": "Increase order value", "service": "Landing page", "trend": "One offer, one page", "price": 350, "delivery": "3–5 days", "isNew": false, "match": ["website doesn't convert", "not enough leads"], "matchInd": ["coach", "course", "creator", "consult", "product", "fitness"], "visual": "salespage", "problem": "This business loses money because its best offer is buried inside a general website — visitors can't tell what it is, who it's for, or why they should buy now, so they click away."},
@@ -5173,7 +5173,7 @@ function bindCalc(d){
 
 /* Batch 62: DEMO detail data lazy split. DEMOS in the main bundle is a
    light index (search/Vault/home/chat/filters); solution/includes/impact/
-   sample/calc/visual-mock data lives in assets/rs-demos-68.js and merges
+   sample/calc/visual-mock data lives in assets/rs-demos-69.js and merges
    into the index objects by slug on first Demo Library / detail / intent.
    Load failure keeps index cards working and offers retry on detail. */
 /*RS62-LOADER-START*/
@@ -5194,7 +5194,7 @@ function ensureDemoData(cb){
  }
  if(merge()){demoDataState=2;flush(true);return;}
  var sc=document.createElement("script");
- sc.src=demoDataBase()+"rs-demos-68.js";sc.async=true;
+ sc.src=demoDataBase()+"rs-demos-69.js";sc.async=true;
  sc.onload=function(){if(merge()){demoDataState=2;flush(true);}else{demoDataState=3;flush(false);}};
  sc.onerror=function(){demoDataState=3;flush(false);};
  document.head.appendChild(sc);
@@ -6538,7 +6538,7 @@ if(!el("riArchive"))return;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function money(n){n=Number(n);if(!isFinite(n))n=0;return "$"+Math.round(n).toLocaleString("en-US");}
 
-/* Batch 59: INSIGHTS data lazy-loaded from assets/rs-insights-68.js
+/* Batch 59: INSIGHTS data lazy-loaded from assets/rs-insights-69.js
    (see loader at the end of this IIFE); title index for the Vault
    count lives in the Value Vault section below. */
 var INSIGHTS=null,rs59Started=false,rs59Loading=false;
@@ -6709,7 +6709,7 @@ el("riSignupForm").addEventListener("submit",function(e){
  if(typeof window.rsTrack==="function")window.rsTrack("ri_daily_signup",{size:size,topic:topic});
 });
 }
-function rs59Base(){var s=document.querySelector('script[src*="rs-app-"]');if(s&&s.src){try{return new URL(s.src,location.href).href.replace(/assets\/[^/]+$/,"assets/");}catch(e){}}return "assets/";}function rs59After(){var m=location.hash.match(/ri-insight-\d+/);if(m){var c=el(m[0]);if(c)c.scrollIntoView({block:"start"});}}function rs59Fail(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(rs59Started)return;var t=el("riToday");if(t)t.innerHTML='<p class="ri-load-fail">Today\'s insight could not load just now. <button type="button" class="btn btn-ghost btn-sm" data-ri-retry>Try again</button> or <a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20I%20was%20reading%20Revenue%20Intelligence.">ask Iyanu on WhatsApp</a>.</p>';var c=el("riCount");if(c)c.textContent="Insights could not load — tap Try again above.";}function rs59Ensure(){if(rs59Started)return;if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();return;}if(rs59Loading)return;rs59Loading=true;var bt=el("riToday");if(bt)bt.setAttribute("aria-busy","true");var sc=document.createElement("script");sc.src=rs59Base()+"rs-insights-68.js";sc.async=true;sc.onload=function(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();}else rs59Fail();};sc.onerror=rs59Fail;document.head.appendChild(sc);}window.__rsEnsureInsights=rs59Ensure;function rs59Wanted(){return /(^#|\/)revenue-intelligence(\/|$)/.test(location.hash)||location.hash.indexOf("ri-insight-")>-1;}if(rs59Wanted())rs59Ensure();window.addEventListener("hashchange",function(){if(rs59Wanted())rs59Ensure();});function rs59Intent(ev){var a=ev.target&&ev.target.closest?ev.target.closest('[data-nav="revenue-intelligence"],a[href*="revenue-intelligence"],[data-ri-retry]'):null;if(a)rs59Ensure();}document.addEventListener("click",rs59Intent,true);document.addEventListener("mouseover",rs59Intent,true);document.addEventListener("focusin",rs59Intent,true);var rs59Form=el("riSignupForm");if(rs59Form)rs59Form.addEventListener("submit",function(ev){if(rs59Started)return;ev.preventDefault();rs59Ensure();var er=el("riSignupError");if(er)er.textContent="Insights are loading — please tap sign up again in a moment.";});
+function rs59Base(){var s=document.querySelector('script[src*="rs-app-"]');if(s&&s.src){try{return new URL(s.src,location.href).href.replace(/assets\/[^/]+$/,"assets/");}catch(e){}}return "assets/";}function rs59After(){var m=location.hash.match(/ri-insight-\d+/);if(m){var c=el(m[0]);if(c)c.scrollIntoView({block:"start"});}}function rs59Fail(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(rs59Started)return;var t=el("riToday");if(t)t.innerHTML='<p class="ri-load-fail">Today\'s insight could not load just now. <button type="button" class="btn btn-ghost btn-sm" data-ri-retry>Try again</button> or <a href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20I%20was%20reading%20Revenue%20Intelligence.">ask Iyanu on WhatsApp</a>.</p>';var c=el("riCount");if(c)c.textContent="Insights could not load — tap Try again above.";}function rs59Ensure(){if(rs59Started)return;if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();return;}if(rs59Loading)return;rs59Loading=true;var bt=el("riToday");if(bt)bt.setAttribute("aria-busy","true");var sc=document.createElement("script");sc.src=rs59Base()+"rs-insights-69.js";sc.async=true;sc.onload=function(){rs59Loading=false;var bt=el("riToday");if(bt)bt.removeAttribute("aria-busy");if(window.__RS_INSIGHTS&&window.__RS_INSIGHTS.length){INSIGHTS=window.__RS_INSIGHTS;riInit();rs59After();}else rs59Fail();};sc.onerror=rs59Fail;document.head.appendChild(sc);}window.__rsEnsureInsights=rs59Ensure;function rs59Wanted(){return /(^#|\/)revenue-intelligence(\/|$)/.test(location.hash)||location.hash.indexOf("ri-insight-")>-1;}if(rs59Wanted())rs59Ensure();window.addEventListener("hashchange",function(){if(rs59Wanted())rs59Ensure();});function rs59Intent(ev){var a=ev.target&&ev.target.closest?ev.target.closest('[data-nav="revenue-intelligence"],a[href*="revenue-intelligence"],[data-ri-retry]'):null;if(a)rs59Ensure();}document.addEventListener("click",rs59Intent,true);document.addEventListener("mouseover",rs59Intent,true);document.addEventListener("focusin",rs59Intent,true);var rs59Form=el("riSignupForm");if(rs59Form)rs59Form.addEventListener("submit",function(ev){if(rs59Started)return;ev.preventDefault();rs59Ensure();var er=el("riSignupError");if(er)er.textContent="Insights are loading — please tap sign up again in a moment.";});
 })();
 
 ;
@@ -8320,7 +8320,7 @@ function fireReview(){
  if(!reviewEligible())return false;
  reviewLoading=true;
  if(window.__rsOpenMagneticReview){openReview();return true;}
- loadAsset("magnetic-review-68.js",openReview,function(){reviewLoading=false;});
+ loadAsset("magnetic-review-69.js",openReview,function(){reviewLoading=false;});
  return true;
 }
 window.__rsMagneticReviewEligible=reviewEligible;
@@ -8401,7 +8401,7 @@ function fireRemi(){
  }
  remiLoading=true;
  if(window.__rsOpenRemi){openRemi();return true;}
- loadAsset("remi-guide-68.js",openRemi,function(){
+ loadAsset("remi-guide-69.js",openRemi,function(){
   remiLoading=false;
   if(remiRetries<3){remiRetries++;setTimeout(fireRemi,15000);}
  });

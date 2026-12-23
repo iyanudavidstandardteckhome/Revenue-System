@@ -3249,3 +3249,9 @@ body.rs67-guide-hide .remi-wrap,body.rs67-guide-hide .mr-back{visibility:hidden!
 @media(min-width:1181px){.top-actions a.top-mail+a.top-mail{display:inline-flex}}
 .b67-pricing-founder img{height:clamp(460px,56vw,640px);object-position:50% 4%}
 @media(max-width:640px){.b67-pricing-founder img{height:440px;object-position:50% 10%}}
+
+/* Batch 69: repair leaked comment fragments in minified CSS that
+   dropped the Batch 67 core-wrap rule and Batch 68 header-Email
+   media rule; re-assert both rules cleanly. */
+.b67-core-wrap{margin:0 2px 6px}
+@media(min-width:1181px){.top-actions a.top-mail+a.top-mail{display:inline-flex}}
