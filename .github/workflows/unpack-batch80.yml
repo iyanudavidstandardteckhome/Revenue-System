@@ -1,0 +1,30 @@
+name: unpack-batch80
+on:
+  push:
+    paths: ['deploy/rs-batch80.zip.b64.part8']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat deploy/rs-batch80.zip.b64.part* | base64 -d > deploy/rs-batch80.zip
+          unzip -o deploy/rs-batch80.zip -d .
+          test -f index.html
+          test -f assets/rs-app-80.min.js
+          test -f assets/rs-site-80.min.css
+          test -f media/pricing-starter-deal-40s.mp4
+          test -f media/pricing-starter-deal-40s-poster.webp
+          test -f media/pricing-growth-deal-40s.mp4
+          test -f media/pricing-growth-deal-40s-poster.webp
+          test -f media/pricing-scale-deal-42s.mp4
+          test -f media/pricing-scale-deal-42s-poster.webp
+          rm -rf deploy .github/workflows/unpack-batch80.yml
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Batch 80: pricing cards detailed 40s+ deal videos, press-to-play" || echo "nothing to commit"
+          git push
