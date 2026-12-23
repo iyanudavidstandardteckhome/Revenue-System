@@ -1,0 +1,29 @@
+name: unpack-batch71
+on:
+  push:
+    paths: ['deploy/rs-batch71.zip.b64.part8']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack Batch 71 regression fix (assets v71) and verify
+        run: |
+          cat deploy/rs-batch71.zip.b64.part* | base64 -d > /tmp/rs-batch71.zip
+          unzip -o /tmp/rs-batch71.zip -d .
+          rm -f deploy/rs-batch71.zip.b64.part* .github/workflows/unpack-batch71.yml assets/rs-app-70.min.js assets/rs-site-70.min.css assets/magnetic-review-69.js assets/remi-guide-69.js assets/rs-insights-69.js assets/rs-insights-69.src.js assets/rs-demos-69.js assets/rs-demos-69.src.js
+          grep -q "rs-app-71.min.js" index.html
+          grep -q "79 labelled" index.html
+          grep -Fq "gilded-comb-salon-barber-demo" assets/rs-app-71.min.js
+          grep -Fq "alder-ash-physiotherapy-demo" assets/rs-app-71.min.js
+          ! grep -q "77 labelled" index.html services/index.html demos/index.html
+          ! grep -qi "starrise" index.html assets/rs-app-71.min.js
+      - name: Commit Batch 71
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Batch 71: fix Batch 70 runtime regression (portfolio meta/live fields, rsTrack guard), stale-count sweep (assets v71)"
+          git push
