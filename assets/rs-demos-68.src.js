@@ -1,6 +1,6 @@
 /* Batch 65: DEMO detail data — lazy-loaded by rs-app on Demo Library /
    demo-detail intent only. Edit THIS file, then re-minify to
-   rs-demos-67.js (same array, compact). Light index (title/price/
+   rs-demos-68.js (same array, compact). Light index (title/price/
    problem/match...) stays in rs-app DEMOS; fields here merge into
    those objects by slug. New demo = index entry in rs-app +
    detail entry here. */
