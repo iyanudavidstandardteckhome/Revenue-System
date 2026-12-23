@@ -195,3 +195,4 @@ section.dark-sec .money,.dark-sec .money{color:var(--hero-ink)!important}
 .b57-sample-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .ri-card{content-visibility:auto;contain-intrinsic-size:auto 420px}
 .repo[hidden]{display:none!important}
+.b66-testimonials{display:grid;gap:16px}.b66-t-note{color:var(--muted);font-size:14.5px;margin:0}.b66-hero-quiet{margin:14px 0 0;font-size:15px;color:var(--hero-muted,#CBD5E1)}.b66-hero-quiet a{color:inherit;font-weight:750}.b66-chat-demo{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--mint,#6EE7B7);cursor:pointer;text-decoration:underline}.b66-quiet{font-size:15px}.b66-quiet a{font-weight:750}
