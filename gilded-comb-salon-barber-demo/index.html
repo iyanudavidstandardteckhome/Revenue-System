@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Gilded Comb — Salon & Barber Atelier (DEMO) | Revenue System</title>
+<meta name="description" content="The Gilded Comb is an invented salon & barber atelier DEMO by Revenue System: services, prices, booking enquiry, reminders and reactivation. Not a real business.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#demos">
+<style>
+:root{--mist:#eef0ec;--mist2:#e3e7e1;--ink:#1c2420;--mut:#5a665e;--acc:#8a6d3b;--card:#f7f8f5;--line:#c9d0c7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--mist);color:var(--ink);line-height:1.6}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:radial-gradient(60% 50% at 20% 10%,#fff 0,transparent 60%),radial-gradient(50% 40% at 85% 30%,var(--mist2) 0,transparent 65%),radial-gradient(70% 60% at 50% 110%,#fff 0,transparent 60%)}
+a{color:var(--acc)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+#loader{position:fixed;inset:0;background:var(--mist);z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .8s}
+#loader.done{opacity:0;pointer-events:none}
+.ring{width:92px;height:92px;border:1px solid var(--mut);transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
+.ring b{transform:rotate(-45deg);font-weight:400;font-size:20px;letter-spacing:.1em}
+#loader small{letter-spacing:.35em;text-transform:uppercase;color:var(--mut);font-size:11px}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:rgba(238,240,236,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{letter-spacing:.3em;text-transform:uppercase;font-size:14px}
+nav{display:flex;gap:26px}nav a{color:var(--ink);text-decoration:none;letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+.demo-bar{background:var(--ink);color:#eef0ec;text-align:center;padding:8px 16px;font-size:13px;letter-spacing:.06em}
+main{position:relative;max-width:1120px;margin:0 auto;padding:0 5vw 120px}
+.hero{min-height:82vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 0}
+.eyebrow{letter-spacing:.4em;text-transform:uppercase;font-size:11px;color:var(--mut)}
+h1{font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(34px,6.5vw,72px);line-height:1.12;margin:18px 0}
+h1 em{font-style:italic;text-transform:none}
+.hero p{max-width:560px;color:var(--mut);font-size:18px}
+.btn{display:inline-block;background:var(--ink);color:#f2f3ef;border:1px solid var(--ink);padding:14px 30px;letter-spacing:.22em;text-transform:uppercase;font-size:12px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+section{padding:70px 0 10px}
+h2{font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(26px,4vw,42px);text-align:center;margin:0 0 8px}
+.sub{text-align:center;color:var(--mut);max-width:620px;margin:0 auto 36px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.path{position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;color:#f4f5f1;text-decoration:none;background:linear-gradient(160deg,#3d3428,#8a6d3b)}
+.path::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%);opacity:0;transition:opacity .4s}
+.path:hover::after{opacity:1}
+.path h3{font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:26px;margin:0 0 6px;position:relative;z-index:1}
+.path p,.path span{position:relative;z-index:1;margin:0}
+.path span{letter-spacing:.25em;text-transform:uppercase;font-size:11px;margin-top:14px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+input,select,textarea{font-family:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
+.tools input{max-width:340px}
+.chip{border:1px solid var(--mut);background:transparent;padding:9px 18px;letter-spacing:.15em;text-transform:uppercase;font-size:11px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);padding:24px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.7),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card h3{font-weight:400;margin:0 0 6px;font-size:20px}
+.card p{color:var(--mut);margin:0 0 12px;font-size:15px}
+.price{font-size:20px}.meta{color:var(--mut);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.card .btn{padding:10px 18px;margin-top:14px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.avatar{height:150px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#f4f5f1;background:linear-gradient(150deg,#3d3428,#8a6d3b);margin:-24px -24px 18px}
+.steps{display:flex;gap:8px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
+.steps span{border:1px solid var(--line);padding:7px 16px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut)}
+.steps span.on{background:var(--ink);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);padding:30px;max-width:720px;margin:0 auto}
+.panel label{display:block;margin:14px 0 6px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--mut)}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{border:1px solid var(--mut);background:#fff;padding:10px 16px;cursor:pointer;font-family:inherit}
+.slot[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.err{color:#9b2226;min-height:24px}
+.ok{background:#e7efe4;border:1px solid #9db894;padding:18px;margin-top:18px}
+.faq details{background:var(--card);border:1px solid var(--line);padding:18px 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-size:18px}
+.bag-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;justify-content:center;padding:12px;background:rgba(238,240,236,.94);border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+#chatBtn{position:fixed;right:18px;bottom:84px;z-index:70;border-radius:50%;width:58px;height:58px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;font-family:inherit}
+#chat{position:fixed;right:18px;bottom:152px;z-index:70;width:min(340px,92vw);background:#fff;border:1px solid var(--line);padding:18px;display:none}
+#chat.open{display:block}
+#chatLog{max-height:240px;overflow:auto;font-size:15px}
+#chatLog p{margin:8px 0}
+dialog{border:1px solid var(--line);padding:28px;max-width:min(480px,92vw);font-family:inherit}
+footer{text-align:center;color:var(--mut);padding:50px 5vw 130px;font-size:14px}
+@media(max-width:720px){nav{display:none}.paths{grid-template-columns:1fr}.hero{min-height:70vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}#loader{display:none}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="loader" aria-hidden="true"><div class="ring"><b><span id="loadPct">0</span></b></div><small>The Gilded Comb · Demo</small></div>
+<div class="demo-bar">DEMO — The Gilded Comb is an invented salon & barber atelier created by Revenue System to show a working system. Not a real business; no results claimed.</div>
+<header><span class="logo">The Gilded Comb</span><nav aria-label="Main">
+<a href="#paths">Start</a><a href="#services">Services</a><a href="#team">Team</a><a href="#shop">Retail shelf</a><a href="#faq">FAQ</a></nav>
+<a class="btn" href="#booking">Book</a></header>
+<main id="main">
+<div class="hero reveal">
+<p class="eyebrow">Salon · Barber · Ritual</p>
+<h1>Leave looking<br><em>like yourself, only calmer.</em></h1>
+<p>A quiet atelier for hair, beard and skin — clear prices, calm booking, and a rebooking rhythm that keeps your chair time yours.</p>
+<div class="cta-row"><a class="btn" href="#booking">Book a chair</a><a class="btn ghost" href="#services">See services &amp; prices</a></div>
+<p class="meta" style="margin-top:22px">Demo prices shown · Booking enquiry only · No payment taken</p>
+</div>
+<section id="paths" class="reveal"><p class="eyebrow" style="text-align:center">Two ways in</p>
+<h2>Two ways to begin</h2><p class="sub">New here, or returning? Both paths end in the same calm chair.</p>
+<div class="paths">
+<a class="path" href="#booking"><h3>First visit</h3><p>Consultation first, honest advice, no pressure to buy products.</p><span>Start →</span></a>
+<a class="path" href="#retention"><h3>Returning regular</h3><p>Rebook in seconds, reminders before, your usual stylist remembered.</p><span>See how →</span></a>
+</div></section>
+<section id="services"><h2>Services &amp; demo prices</h2>
+<p class="sub">Search or filter. Every price is a demo price for this invented salon & barber atelier — a live version carries your real menu.</p>
+<div class="tools"><input id="svcSearch" type="search" placeholder="Search services…" aria-label="Search services"><button class="chip" data-cat="All" aria-pressed="true">All</button><button class="chip" data-cat="Hair" aria-pressed="false">Hair</button><button class="chip" data-cat="Barber" aria-pressed="false">Barber</button><button class="chip" data-cat="Colour" aria-pressed="false">Colour</button><button class="chip" data-cat="Skin" aria-pressed="false">Skin</button></div>
+<div class="grid" id="svcGrid" aria-live="polite"></div></section>
+<section id="team"><h2>The team</h2><p class="sub">Demo team roles only — no invented credentials, qualifications or reviews.</p>
+<div class="team"><article class="card reveal"><div class="avatar" aria-hidden="true">Demo Stylist One</div><h3>Demo Stylist One</h3><p class="meta">Senior stylist (demo role)</p><p>Colour and restyles; consultation-led, honest about upkeep.</p></article>
+<article class="card reveal"><div class="avatar" aria-hidden="true">Demo Barber One</div><h3>Demo Barber One</h3><p class="meta">Master barber (demo role)</p><p>Fades, classic cuts and hot-towel shaves.</p></article>
+<article class="card reveal"><div class="avatar" aria-hidden="true">Demo Stylist Two</div><h3>Demo Stylist Two</h3><p class="meta">Stylist (demo role)</p><p>Cuts, gloss and finish work for everyday polish.</p></article>
+<article class="card reveal"><div class="avatar" aria-hidden="true">Demo Host</div><h3>Demo Host</h3><p class="meta">Front of house (demo role)</p><p>Bookings, reminders and rebooking — the calm system keeper.</p></article></div>
+<p class="sub" style="margin-top:26px">Reviews coming soon — none invented for this DEMO.</p></section>
+<section id="booking"><h2>Book an enquiry</h2>
+<p class="sub">Three calm steps. You receive a demo reference; no payment is taken and nothing is sent anywhere.</p>
+<div class="steps"><span id="dot1">1 · Service</span><span id="dot2" class="on">2 · Day &amp; time</span><span id="dot3">3 · Your details</span></div>
+<div class="panel">
+<div id="step1" hidden><p>Choose a service in the Services section above, then return here.</p><a class="btn" href="#services">Browse services</a></div>
+<div id="step2"><p class="meta">Selected service</p><p id="chosenSvc" style="font-size:20px;margin:4px 0 16px">Choose a service above first</p>
+<label>Day</label><div class="slots" id="days"></div>
+<label>Time</label><div class="slots" id="times"></div>
+<p class="err" id="err2" role="alert"></p>
+<button class="btn" id="toStep3">Continue</button></div>
+<div id="step3" hidden><form id="bookForm" novalidate>
+<label for="fName">Your name</label><input id="fName" autocomplete="name">
+<label for="fContact">Phone or email</label><input id="fContact" autocomplete="email">
+<label for="fNote">Anything we should know? (optional)</label><textarea id="fNote" rows="3"></textarea>
+<label style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)"><input type="checkbox" id="fConsent" style="width:auto"> I agree to demo reminders about this enquiry (consent shown, never pre-ticked in a live system).</label>
+<p class="err" id="err3" role="alert"></p>
+<button class="btn" type="submit">Request booking</button>
+<button class="btn ghost" type="button" id="back2">Back</button></form>
+<div class="ok" id="confirm" hidden></div>
+<div id="handoffRow" hidden style="margin-top:18px"><p>Want a system like this for your business?</p>
+<button class="btn" id="waBtn">WhatsApp Iyanu</button> <button class="btn ghost" id="mailBtn">Email Iyanu</button></div>
+</div></div></section>
+<section id="retention" class="reveal"><h2>Bring them back</h2>
+<p class="sub">Chairs fill when rebooking is effortless: reminder before, rebook prompt after, and a consented win-back for clients who drifted.</p>
+<div class="grid">
+<article class="card"><h3>Confirmation</h3><p>Instant, calm confirmation with reference, directions and what to expect.</p></article>
+<article class="card"><h3>Reminder</h3><p>A gentle reminder before the visit cuts no-shows without staff chasing.</p></article>
+<article class="card"><h3>Rebooking prompt</h3><p>After the visit, one tap rebooks the next appointment while goodwill is warm.</p></article>
+<article class="card"><h3>Consented win-back</h3><p>Lapsed customers get one honest reason to return — only with consent, always with opt-out.</p></article>
+</div></section>
+<section id="shop"><h2>Retail shelf</h2><p class="sub">Take-home care, honestly priced. Demo bag only — no payment is taken.</p>
+<div class="grid"><article class="card reveal"><p class="meta">Retail</p><h3>Daily Shampoo 250ml</h3><p>Gentle everyday cleanse for all hair types.</p><p class="price">£18</p><button class="btn" data-add="Daily Shampoo 250ml" data-price="18">Add to demo bag</button></article>
+<article class="card reveal"><p class="meta">Retail</p><h3>Conditioning Mask 200ml</h3><p>Weekly deep-condition for colour-treated hair.</p><p class="price">£24</p><button class="btn" data-add="Conditioning Mask 200ml" data-price="24">Add to demo bag</button></article>
+<article class="card reveal"><p class="meta">Retail</p><h3>Matte Styling Clay 100ml</h3><p>Flexible hold, natural finish, washes out clean.</p><p class="price">£16</p><button class="btn" data-add="Matte Styling Clay 100ml" data-price="16">Add to demo bag</button></article>
+<article class="card reveal"><p class="meta">Retail</p><h3>Beard Oil 30ml</h3><p>Softens beard and skin beneath; light cedar scent.</p><p class="price">£15</p><button class="btn" data-add="Beard Oil 30ml" data-price="15">Add to demo bag</button></article></div>
+<div class="panel" style="margin-top:26px"><h3 style="margin-top:0">Demo bag</h3><div id="bag"></div></div></section>
+<section id="faq" class="faq"><h2>Questions</h2><p class="sub">Answered plainly, including what this DEMO is not.</p><details><summary>Is this a real salon?</summary><p>No. The Gilded Comb is an invented DEMO by Revenue System showing a working booking and retention system. Prices and team are demo content.</p></details>
+<details><summary>Do I pay to book?</summary><p>No payment is taken in this DEMO. A live salon may show a deposit clearly before confirming.</p></details>
+<details><summary>How do reminders work?</summary><p>Confirmation on booking, a reminder before your visit, and a rebooking prompt after — only with your consent, with opt-out.</p></details>
+<details><summary>What would this cost my salon?</summary><p>A system like this starts from $1,500 to build, scoped in writing. Revenue System members save 30%.</p></details></section>
+<section class="reveal" style="text-align:center"><h2>Your chairs, kept full — calmly.</h2>
+<p class="sub">A system like this — website, booking, reminders, reactivation — starts from $1,500 to build. Revenue System members save 30%.</p>
+<a class="btn" href="../#contact">Get my free Revenue Audit</a></section>
+</main>
+<footer>The Gilded Comb — invented DEMO by <a href="../">Revenue System</a>. Not a real business, no client results claimed.<br>
+Free means insight only: the audit is free, building is paid work scoped in writing.</footer>
+<div class="sticky"><a class="btn" href="#booking">Book a chair</a><a class="btn ghost" href="#services">Services</a></div>
+<button id="chatBtn" aria-label="Open demo assistant chat">Chat</button>
+<div id="chat" role="dialog" aria-label="Demo assistant"><b>Demo assistant</b> <span class="meta">(automated, not a person)</span>
+<div id="chatLog" aria-live="polite"></div>
+<form id="chatForm"><input id="chatInput" placeholder="Ask about prices or booking…" aria-label="Chat message">
+<button class="btn" type="submit" style="margin-top:8px">Send</button></form></div>
+<dialog id="handoffDlg"><p id="handoffText"></p>
+<button class="btn" id="handoffGo">Open it</button> <button class="btn ghost" id="handoffCancel">Cancel</button></dialog>
+<script>const BRAND="The Gilded Comb";const SERVICES=[{"name": "Signature Cut & Finish", "cat": "Hair", "mins": 60, "price": 45, "desc": "Consultation, wash, precision cut and styled finish."}, {"name": "Restyle Consultation + Cut", "cat": "Hair", "mins": 75, "price": 55, "desc": "A change of direction, talked through before scissors move."}, {"name": "Classic Barber Cut", "cat": "Barber", "mins": 40, "price": 28, "desc": "Scissor and clipper work, neck tidy, styled finish."}, {"name": "Skin Fade", "cat": "Barber", "mins": 45, "price": 30, "desc": "Graduated fade blended to skin, razor-sharp edges."}, {"name": "Hot Towel Shave", "cat": "Barber", "mins": 45, "price": 32, "desc": "Traditional wet shave with hot towels and calm pacing."}, {"name": "Full Colour", "cat": "Colour", "mins": 120, "price": 85, "desc": "All-over colour with gloss finish; patch test first."}, {"name": "Balayage / Lived-in Colour", "cat": "Colour", "mins": 150, "price": 120, "desc": "Soft, low-maintenance lightening that grows out gracefully."}, {"name": "Gloss & Tone Refresh", "cat": "Colour", "mins": 60, "price": 50, "desc": "Shine and tone revival between colour appointments."}, {"name": "Express Facial", "cat": "Skin", "mins": 40, "price": 40, "desc": "Cleanse, exfoliate, hydrate \u2014 a reset in one sitting."}, {"name": "Beard Sculpt & Skin", "cat": "Skin", "mins": 50, "price": 38, "desc": "Beard shaping with skin care underneath, not afterthought."}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* loader reveal */
+(()=>{let n=0;const el=$('#loadPct'),box=$('#loader');
+const t=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*14));el.textContent=n;
+if(n>=100){clearInterval(t);setTimeout(()=>box.classList.add('done'),250);}},90);})();
+/* ripple hover feel */
+$$('.path,.card').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');}));
+/* scroll reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+/* services search + filter */
+const svcEl=$('#svcGrid');
+function renderSvc(){const q=$('#svcSearch').value.toLowerCase(),cat=$('.chip[aria-pressed="true"]').dataset.cat;
+const list=SERVICES.filter(s=>(cat==='All'||s.cat===cat)&&(s.name+' '+s.desc).toLowerCase().includes(q));
+svcEl.innerHTML=list.length?list.map(s=>`<article class="card"><p class="meta">${s.cat} · ${s.mins} min</p><h3>${s.name}</h3><p>${s.desc}</p><p class="price">£${s.price}</p><button class="btn" data-book="${s.name}">Book this</button></article>`).join('')
+:'<p>No services match — try another word or category.</p>';
+$$('[data-book]').forEach(b=>b.onclick=()=>{state.service=b.dataset.book;goStep(2);$('#booking').scrollIntoView({behavior:'smooth'});});}
+$('#svcSearch').addEventListener('input',renderSvc);
+$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');renderSvc();});
+renderSvc();
+/* retail / care plans bag */
+const bag=[];
+function renderBag(){const el=$('#bag');
+if(!bag.length){el.innerHTML='<p>Your demo bag is empty. Add an item above — nothing is charged in this DEMO.</p>';return;}
+const total=bag.reduce((a,i)=>a+i.price,0);
+el.innerHTML=bag.map((i,x)=>`<div class="bag-line"><span>${i.name}</span><span>£${i.price} <button data-rm="${x}" aria-label="Remove ${i.name}">×</button></span></div>`).join('')
++`<div class="bag-line"><b>Demo total</b><b>£${total}</b></div><p class="meta">Demo only — no payment is taken.</p>`;
+$$('[data-rm]').forEach(b=>b.onclick=()=>{bag.splice(+b.dataset.rm,1);renderBag();});}
+$$('[data-add]').forEach(b=>b.onclick=()=>{bag.push({name:b.dataset.add,price:+b.dataset.price});renderBag();$('#bag').scrollIntoView({behavior:'smooth'});});
+renderBag();
+/* booking multi-step */
+const state={service:'',day:'',time:''};
+function goStep(n){[1,2,3].forEach(i=>{$('#step'+i).hidden=i!==n;$('#dot'+i).classList.toggle('on',i===n);});
+if(n===2)$('#chosenSvc').textContent=state.service||'Choose a service above first';}
+const days=['Tomorrow','In 2 days','In 3 days','Next week'];
+$('#days').innerHTML=days.map(d=>`<button type="button" class="slot" data-day="${d}" aria-pressed="false">${d}</button>`).join('');
+$('#times').innerHTML=['09:00','10:30','12:00','14:00','15:30','17:00'].map(t=>`<button type="button" class="slot" data-time="${t}" aria-pressed="false">${t}</button>`).join('');
+function pick(sel,key){$$(sel).forEach(b=>b.onclick=()=>{$$(sel).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');state[key]=b.dataset[key];});}
+pick('[data-day]','day');pick('[data-time]','time');
+$('#toStep3').onclick=()=>{if(!state.service){$('#err2').textContent='Please choose a service first (Services section).';return;}
+if(!state.day||!state.time){$('#err2').textContent='Please choose a day and a time.';return;}$('#err2').textContent='';goStep(3);};
+$('#back2').onclick=()=>goStep(2);
+let lastRef='';
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();
+const name=$('#fName').value.trim(),contact=$('#fContact').value.trim();
+if(!name||!contact){$('#err3').textContent='Please add your name and a phone or email so the demo can show a confirmation.';return;}
+$('#err3').textContent='';lastRef='DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();
+$('#confirm').hidden=false;
+$('#confirm').innerHTML=`<b>Demo booking enquiry received.</b><br>Reference <b>${lastRef}</b> — ${state.service}, ${state.day} at ${state.time}, for ${name}.<br>No payment taken. In a live system this triggers a confirmation, a reminder before the visit, and a rebooking prompt afterwards.`;
+$('#handoffRow').hidden=false;});
+/* handoff with confirmation first */
+let pending='';
+function askHandoff(kind){pending=kind;
+$('#handoffText').textContent='This DEMO will open '+(kind==='wa'?'WhatsApp':'your email app')+' with a prefilled message to Iyanu at Revenue System about building a system like this. Nothing sends until you press send there.';
+$('#handoffDlg').showModal();}
+$('#waBtn').onclick=()=>askHandoff('wa');$('#mailBtn').onclick=()=>askHandoff('mail');
+$('#handoffCancel').onclick=()=>$('#handoffDlg').close();
+$('#handoffGo').onclick=()=>{const msg=encodeURIComponent('Hi Iyanu, I found you through the Revenue System website. I just tried the '+BRAND+' DEMO'+(lastRef?' (ref '+lastRef+')':'')+' and want a system like this for my business.');
+window.open(pending==='wa'?'https://wa.me/2347040542213?text='+msg:'mailto:iyanudaviddigitalrevenues@gmail.com?subject='+encodeURIComponent(BRAND+' DEMO enquiry')+'&body='+msg,'_blank');
+$('#handoffDlg').close();};
+/* labelled chat */
+const chat=$('#chat');$('#chatBtn').onclick=()=>{chat.classList.toggle('open');$('#chatInput').focus();};
+function say(who,text){$('#chatLog').innerHTML+=`<p><b>${who}:</b> ${text}</p>`;$('#chatLog').scrollTop=1e6;}
+say('Assistant','Hello — I am a labelled demo assistant, not a person. Ask about services, prices, booking or reminders.');
+$('#chatForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#chatInput').value.trim();if(!q)return;
+say('You',q);$('#chatInput').value='';const s=q.toLowerCase();let a;
+if(/price|cost|much/.test(s))a='Demo prices are on every service card above. A system like this starts from $1,500 to build; Revenue System members save 30%.';
+else if(/book|appoint/.test(s))a='Use the booking section: choose a service, a day and time, then your details. You get a demo reference — no payment.';
+else if(/remind|rebook|return|back/.test(s))a='The retention flow: confirmation, reminder before the visit, rebooking prompt after, and a consented win-back message for lapsed customers.';
+else if(/human|person|real/.test(s))a='I am an automated demo assistant. For a person, use the WhatsApp or email handoff after booking.';
+else a='I can help with services, prices, booking and reminders. Try “prices” or “how do I book?”.';
+setTimeout(()=>say('Assistant',a),250);});
+</script>
+</body></html>
