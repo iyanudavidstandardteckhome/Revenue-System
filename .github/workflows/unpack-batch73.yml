@@ -1,0 +1,22 @@
+name: unpack-batch73
+on:
+  push:
+    paths: ['deploy/rs-batch73.zip.b64.part8']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat deploy/rs-batch73.zip.b64.part* | base64 -d > deploy/rs-batch73.zip
+          unzip -o deploy/rs-batch73.zip
+          test -f assets/rs-app-73.min.js
+          test -f blog/gilded-comb-salon-barber-demo-website/index.html
+          rm -rf deploy .github/workflows/unpack-batch73.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Batch 73: personal audit fixes — locale, chat counts, article stubs (assets v73)" || exit 0
+          git push
