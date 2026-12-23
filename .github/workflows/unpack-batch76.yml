@@ -1,0 +1,26 @@
+name: unpack-batch76
+on:
+  push:
+    paths: ['deploy/rs-batch76.zip.b64.part8']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat deploy/rs-batch76.zip.b64.part* | base64 -d > deploy/rs-batch76.zip
+          unzip -o deploy/rs-batch76.zip
+          test -f assets/rs-app-76.min.js
+          test -f assets/rs-site-76.min.css
+          grep -q 'Case Studies (34)' index.html
+          grep -q 'Portfolio (32 Entries)' index.html
+          grep -q 'b76-price-strip' index.html
+          ! grep -q 'iyanu-david /' index.html
+          rm -rf deploy .github/workflows/unpack-batch76.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Batch 76: conversion priorities - labels 32/34/34, footer 20, pricing strip, chips cap, calculator currency (assets v76)" || exit 0
+          git push
