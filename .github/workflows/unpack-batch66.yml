@@ -1,0 +1,55 @@
+name: unpack-batch66
+on:
+  push:
+    paths: ['deploy/rs-batch66.zip.b64.part8']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack Batch 65 audit (assets v66) and verify
+        run: |
+          cat deploy/rs-batch66.zip.b64.part* | base64 -d > /tmp/rs-batch66.zip
+          unzip -o /tmp/rs-batch66.zip -d .
+          rm -f deploy/rs-batch66.zip.b64.part* .github/workflows/unpack-batch66.yml assets/rs-app-65.min.js assets/rs-site-65.min.css assets/magnetic-review-65.js assets/remi-guide-65.js assets/rs-insights-65.js assets/rs-insights-65.src.js assets/rs-demos-65.js assets/rs-demos-65.src.js
+          test -s assets/rs-app-66.min.js
+          test -s assets/rs-site-66.min.css
+          test -s services/index.html
+          test -s portfolio/index.html
+          test -s pricing/index.html
+          test -s clinics/index.html
+          test -s fitness-coaches/index.html
+          test -s local-services/index.html
+          test -s salons-barbers/index.html
+          test -s trades/index.html
+          test -s professional-services/index.html
+          grep -q "rs-app-66.min.js" index.html
+          grep -q "rs-site-66.min.css" index.html
+          ! grep -q "rs-app-65.min.js" index.html
+          grep -Fq 'og:locale" content="en_US"' index.html
+          grep -Fq "Zion Ralph" index.html
+          grep -Fq "data-open-chat" index.html
+          grep -Fq "Batch 65 audit: dynamic industry" assets/rs-app-66.min.js
+          grep -Fq "Batch 65 audit: dynamic industry" assets/rs-app-25.js
+          grep -Fq "322 indexed items" assets/rs-app-66.min.js
+          grep -Fq "fitness-coaches/" sitemap.xml
+          grep -Fq "professional-services/" sitemap.xml
+          grep -Fq 'canonical" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/portfolio/"' portfolio/index.html
+          grep -Fq 'canonical" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/clinics/"' clinics/index.html
+          ! grep -Fq 'http-equiv="refresh"' services/index.html portfolio/index.html pricing/index.html clinics/index.html fitness-coaches/index.html local-services/index.html salons-barbers/index.html trades/index.html professional-services/index.html
+          grep -Fq "magnetic-review-66.js" assets/rs-app-66.min.js
+          grep -Fq "remi-guide-66.js" assets/rs-app-66.min.js
+          grep -Fq "rs-insights-66.js" assets/rs-app-66.min.js
+          grep -Fq "rs-demos-66.js" assets/rs-app-66.min.js
+          ! grep -qi "starrise" index.html assets/rs-app-66.min.js
+          test ! -e assets/rs-app-65.min.js
+          test ! -e assets/rs-demos-65.js
+      - name: Commit Batch 65 audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Batch 65 audit: prerendered landing pages, testimonial wall, dynamic audit challenges, en_US locale (assets v66)"
+          git push
