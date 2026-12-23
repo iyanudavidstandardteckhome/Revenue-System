@@ -1,0 +1,42 @@
+name: unpack-batch67
+on:
+  push:
+    paths: ['deploy/rs-batch67.zip.b64.part8']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack Batch 67 Platform 1 audit fixes (assets v67) and verify
+        run: |
+          cat deploy/rs-batch67.zip.b64.part* | base64 -d > /tmp/rs-batch67.zip
+          unzip -o /tmp/rs-batch67.zip -d .
+          rm -f deploy/rs-batch67.zip.b64.part* .github/workflows/unpack-batch67.yml assets/rs-app-66.min.js assets/rs-site-66.min.css assets/magnetic-review-66.js assets/remi-guide-66.js assets/rs-insights-66.js assets/rs-insights-66.src.js assets/rs-demos-66.js assets/rs-demos-66.src.js
+          test -s assets/rs-app-67.min.js
+          test -s assets/rs-site-67.min.css
+          grep -q "rs-app-67.min.js" index.html
+          grep -q "rs-site-67.min.css" index.html
+          ! grep -q "rs-app-66.min.js" index.html
+          grep -Fq "Batch 67 Platform 1" assets/rs-app-67.min.js
+          grep -Fq "Batch 67 Platform 1" assets/rs-app-25.js
+          grep -Fq "322 indexed items" assets/rs-app-67.min.js
+          grep -Fq "b67-pricing-founder" index.html
+          grep -Fq "supplied figure" index.html
+          grep -Fq "b67-demo-details" index.html
+          grep -Fq "magnetic-review-67.js" assets/rs-app-67.min.js
+          grep -Fq "remi-guide-67.js" assets/rs-app-67.min.js
+          grep -Fq "rs-insights-67.js" assets/rs-app-67.min.js
+          grep -Fq "rs-demos-67.js" assets/rs-app-67.min.js
+          ! grep -Fq "hear back within one business day" assets/rs-app-67.min.js
+          ! grep -qi "starrise" index.html assets/rs-app-67.min.js
+          test ! -e assets/rs-app-66.min.js
+          test ! -e assets/rs-demos-66.js
+      - name: Commit Batch 67 Platform 1
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Batch 67 Platform 1 audit: core nav, header declutter, guide containment, engagement-gated exit, pricing photo crop, supplied-figure labels, conservative response time, spelling, demo scannability (assets v67)"
+          git push
