@@ -1,6 +1,6 @@
 /* Batch 65: DEMO detail data — lazy-loaded by rs-app on Demo Library /
    demo-detail intent only. Edit THIS file, then re-minify to
-   rs-demos-69.js (same array, compact). Light index (title/price/
+   rs-demos-71.js (same array, compact). Light index (title/price/
    problem/match...) stays in rs-app DEMOS; fields here merge into
    those objects by slug. New demo = index entry in rs-app +
    detail entry here. */
@@ -3625,5 +3625,29 @@ window.__RS_DEMO_DETAIL = [
    "rate": 10,
    "unit": "extra booked assessments a year"
   }
+ },
+ {
+  "slug": "gilded-comb-salon-barber-website",
+  "solution": "A brand-new premium-minimal salon and barber website, shown live in The Gilded Comb DEMO (invented atelier, DEMO-labelled, not a client): loading reveal, elegant serif, two-path entry, searchable services with demo prices, demo team roles, multi-step booking enquiry, retail bag, reminders, rebooking and consented win-back.",
+  "includes": ["Premium-minimal design with loading reveal and scroll reveals","10 services with demo prices, search and category filter","Demo team roles — no invented credentials or reviews","Multi-step booking enquiry with reference and handoff","Retail shelf with demo bag and totals","Reminders, rebooking prompts and consented win-back"],
+  "impact": {"back":"Win-back prompts return drifted regulars to the chair.","repeat":"Rebooking before clients leave keeps the cycle full.","time":"Structured booking enquiries end phone tag.","grow":"Premium first impression and clear prices convert profile visits into bookings."},
+  "mockTitle": "The Gilded Comb — DEMO",
+  "mockSub": "Open the live demo and book a chair enquiry.",
+  "checks": ["Try the two-path entry","Search and filter services","Book a chair enquiry","Ask the labelled chat"],
+  "mockDone": "That is the system — open the live DEMO below.",
+  "sample": {"label":"Sample reminder (demo copy)","lines":["Hi [Name], your chair is held for [Day] at [Time].","Reply to move it — no fuss.","— The Gilded Comb (DEMO)"]},
+  "calc": {"customers": 800, "value": 45, "rate": 12, "unit": "extra booked chairs a year"}
+ },
+ {
+  "slug": "alder-ash-physiotherapy-website",
+  "solution": "A brand-new premium-minimal physiotherapy website, shown live in the Alder & Ash DEMO (invented clinic, DEMO-labelled, not a client): loading reveal, elegant serif, two-path entry, searchable services with demo prices, demo team roles, multi-step booking enquiry, care plans, reminders, follow-up and consented reactivation.",
+  "includes": ["Premium-minimal design with loading reveal and scroll reveals","8 services with demo prices, search and category filter","Demo team roles — no invented credentials or insurers","Multi-step booking enquiry with reference and handoff","Care plans with demo bag and totals","Reminders, review prompts and consented reactivation"],
+  "impact": {"back":"Reactivation brings suitable past patients back instead of losing them.","repeat":"Reminders and clear next steps support completed care plans.","time":"Structured booking enquiries reduce phone tag.","grow":"Calm premium design and clear prices help local patients book assessments."},
+  "mockTitle": "Alder & Ash — DEMO",
+  "mockSub": "Open the live demo and book an assessment enquiry.",
+  "checks": ["Try the two-path entry","Search and filter services","Book an assessment enquiry","Ask the labelled chat"],
+  "mockDone": "That is the system — open the live DEMO below.",
+  "sample": {"label":"Sample reminder (demo copy)","lines":["Hi [Name], your assessment enquiry is received.","We will confirm the next step shortly.","— Alder & Ash (DEMO)"]},
+  "calc": {"customers": 600, "value": 65, "rate": 10, "unit": "extra booked assessments a year"}
  }
 ];
