@@ -1,0 +1,18 @@
+name: unpack-batch88
+on:
+  push:
+    paths: ['deploy/rs-batch88.zip.b64.part8']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat deploy/rs-batch88.zip.b64.part* | base64 -d > deploy/rs-batch88.zip
+          unzip -o deploy/rs-batch88.zip
+          grep -q 'rs-app-88.min.js' index.html && grep -q 'site.webmanifest' index.html && grep -q 'modal focus trap' assets/rs-app-88.min.js
+          rm -rf deploy .github/workflows/unpack-batch88.yml
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git commit -m "Batch 88: modal focus trap, manifest, search input" || true
+          git push
