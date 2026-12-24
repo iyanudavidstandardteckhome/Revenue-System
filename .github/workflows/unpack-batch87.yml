@@ -1,0 +1,18 @@
+name: unpack-batch87
+on:
+  push:
+    paths: ['deploy/rs-batch87.zip.b64.part8']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat deploy/rs-batch87.zip.b64.part* | base64 -d > deploy/rs-batch87.zip
+          unzip -o deploy/rs-batch87.zip
+          grep -q 'strict-origin-when-cross-origin' index.html && grep -q 'og:image' alder-ash-physiotherapy-demo/index.html && grep -q 'og:image' gilded-comb-salon-barber-demo/index.html
+          rm -rf deploy .github/workflows/unpack-batch87.yml
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git commit -m "Batch 87: audit gaps meta and og fixes" || true
+          git push
