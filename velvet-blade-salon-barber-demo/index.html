@@ -156,7 +156,7 @@ footer h3{color:#fff;margin-top:0}
     </div>
     <div class="hero-media">
       <figure>
-        <img src="assets/hero.webp" alt="Demo imagery of a bright modern hair salon interior" width="800" height="600" fetchpriority="high">
+        <img src="assets/hero.webp" alt="Demo imagery of a bright modern hair salon interior" width="800" height="600" fetchpriority="high" decoding="async">
         <figcaption>Demo imagery — illustrative salon photo, not a real Velvet &amp; Blade premises.</figcaption>
       </figure>
       <div class="hero-card"><b>Next demo chairs</b><span>Pick a service, stylist and time below — the full booking flow works in your browser. No payment is taken.</span></div>
@@ -181,9 +181,9 @@ footer h3{color:#fff;margin-top:0}
     <div class="grid grid-3" id="service-grid"></div>
 
     <div class="gallery" aria-label="Demo imagery gallery">
-      <figure><img src="../assets/thumbs/barber.webp" alt="Demo imagery of a barber at work in a barbershop" loading="lazy" width="800" height="600"><figcaption>Demo imagery — barbering, illustrative only.</figcaption></figure>
-      <figure><img src="../assets/thumbs/product.webp" alt="Demo imagery of hair and grooming products on a shelf" loading="lazy" width="800" height="600"><figcaption>Demo imagery — retail products, illustrative only.</figcaption></figure>
-      <figure><img src="../assets/thumbs/perfume.webp" alt="Demo imagery of a fragrance bottle used as a finishing-touch visual" loading="lazy" width="800" height="600"><figcaption>Demo imagery — finishing touches, illustrative only.</figcaption></figure>
+      <figure><img src="../assets/thumbs/barber.webp" alt="Demo imagery of a barber at work in a barbershop" loading="lazy" width="800" height="600" decoding="async"><figcaption>Demo imagery — barbering, illustrative only.</figcaption></figure>
+      <figure><img src="../assets/thumbs/product.webp" alt="Demo imagery of hair and grooming products on a shelf" loading="lazy" width="800" height="600" decoding="async"><figcaption>Demo imagery — retail products, illustrative only.</figcaption></figure>
+      <figure><img src="../assets/thumbs/perfume.webp" alt="Demo imagery of a fragrance bottle used as a finishing-touch visual" loading="lazy" width="800" height="600" decoding="async"><figcaption>Demo imagery — finishing touches, illustrative only.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -701,7 +701,7 @@ $("bringback-form").addEventListener("submit",function(e){
 /* Shop + bag */
 var bag={};
 $("shop-grid").innerHTML=PRODUCTS.map(function(p){
-  return '<article class="card product"><img src="'+p.img+'" alt="'+esc(p.alt)+' — demo imagery" loading="lazy" width="800" height="600"><span class="tag">DEMO product</span><h3>'+esc(p.name)+'</h3><p class="sub">'+esc(p.desc)+'</p>'+
+  return '<article class="card product"><img src="'+p.img+'" alt="'+esc(p.alt)+' — demo imagery" loading="lazy" width="800" height="600" decoding="async"><span class="tag">DEMO product</span><h3>'+esc(p.name)+'</h3><p class="sub">'+esc(p.desc)+'</p>'+
   '<div class="price-row"><span class="price">'+money(p.price)+'</span></div>'+
   '<button type="button" class="btn btn-navy btn-small" data-add="'+p.id+'" style="margin-top:.8rem">Add to bag</button></article>';
 }).join("");

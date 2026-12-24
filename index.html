@@ -116,7 +116,7 @@
 <div class="field"><label for="gBiz">Business name *</label><input id="gBiz" autocomplete="organization" placeholder="Your business" required aria-required="true"></div>
 <div class="field-row">
 <div class="field"><label for="gSite">Website link (if you have one)</label><input id="gSite" autocomplete="url" placeholder="www…"></div>
-<div class="field"><label for="gIndustry">Industry *</label><input id="gIndustry" placeholder="e.g. Physiotherapy clinic" required aria-required="true"></div>
+<div class="field"><label for="gIndustry">Industry *</label><input id="gIndustry" placeholder="e.g. Physiotherapy clinic" required aria-required="true" autocomplete="off"></div>
 </div>
 <p class="form-error" id="gError1" role="alert"></p>
 <button class="gate-btn" id="gateContinue" type="button">Continue →</button>
@@ -521,13 +521,13 @@
 <div class="calc">
 <div class="calc-card">
 <label for="calcPast">Past customers (people who bought before)</label>
-<input id="calcPast" type="number" min="0" value="500" inputmode="numeric">
+<input id="calcPast" type="number" min="0" value="500" inputmode="numeric" autocomplete="off">
 <label for="calcCurrency">Currency</label><select id="calcCurrency" aria-label="Calculator currency"><option value="USD" selected>USD ($)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option><option value="NGN">NGN (₦)</option></select><label for="calcAov">Average order value</label>
-<input id="calcAov" type="number" min="0" value="120" inputmode="decimal">
+<input id="calcAov" type="number" min="0" value="120" inputmode="decimal" autocomplete="off">
 <label for="calcRate">Recovery rate: <span id="calcRateLabel">5%</span> come back</label>
-<input id="calcRate" type="range" min="1" max="25" value="5" step="1">
+<input id="calcRate" type="range" min="1" max="25" value="5" step="1" autocomplete="off">
 <label for="calcFreq">Purchases per returning customer / year</label>
-<input id="calcFreq" type="number" min="1" max="52" value="1" inputmode="numeric">
+<input id="calcFreq" type="number" min="1" max="52" value="1" inputmode="numeric" autocomplete="off">
 <p id="calcError" role="alert" style="color:#B91C1C;font-size:14px;font-weight:650;margin:10px 0 0" hidden></p><p style="color:var(--hero-muted);font-size:14px;margin:14px 0 0">Estimate only — not a guarantee. Your free audit replaces these assumptions with your real numbers.</p>
 </div>
 <div class="calc-out" aria-live="polite">
@@ -3605,7 +3605,7 @@ Your browser does not support embedded video. <a  data-dup-href="agenticflow-3d-
 <ul><li>Past customers reactivated, even after years</li><li>Instant follow-ups, reminders &amp; chatbot answers 24/7</li><li>Fast website + AI video + SEO/GEO visibility</li><li>Every campaign tracked to revenue</li></ul></div></div>
 </div>
 <div class="ba-labels"><span>← Before</span><span>After →</span></div>
-<input class="ba-range" id="baRange" type="range" min="5" max="95" value="55" aria-label="Reveal after panel">
+<input class="ba-range" id="baRange" type="range" min="5" max="95" value="55" aria-label="Reveal after panel" autocomplete="off">
 <div style="margin-top:20px"><a class="btn btn-primary" href="#welcome" data-nav="welcome">Show me my before/after →</a></div>
 
 <h2 style="font-size:clamp(26px,3.6vw,38px);margin-top:64px">Testimonials</h2>
@@ -3921,7 +3921,7 @@ Your browser does not support embedded video. <a data-dup-href="demo-ai-warehous
 <div class="field"><label for="engEmail">Email *</label><input id="engEmail" type="email" autocomplete="email" placeholder="you@business.com"></div>
 <div class="field"><label for="engPhone">Phone / WhatsApp *</label><input id="engPhone" type="tel" autocomplete="tel" placeholder="+1 …"></div>
 </div>
-<div class="field"><label for="engNeed">What do you need built — or what do you build? *</label><input id="engNeed" placeholder="e.g. Booking platform for my clinic / React + Node, 5 yrs"></div>
+<div class="field"><label for="engNeed">What do you need built — or what do you build? *</label><input id="engNeed" placeholder="e.g. Booking platform for my clinic / React + Node, 5 yrs" autocomplete="off"></div>
 <p class="form-error" id="engError" role="alert"></p>
 <div class="builder-actions"><button class="btn btn-primary" type="submit" data-analytics="form_engineers_waitlist">Join the waitlist →</button>
 <a class="btn btn-ghost" href="https://wa.me/2347040542213?text=Hi%20Iyanu%2C%20I%20found%20you%20through%20the%20Revenue%20System%20website.%20Please%20add%20me%20to%20the%20Hire%20Engineers%20waitlist." target="_blank" rel="noopener">Ask on WhatsApp instead →</a></div>
@@ -4144,7 +4144,7 @@ Your browser does not support embedded video. <a data-dup-href="demo-ai-warehous
 <div class="field"><label for="ptEmail">Your email *</label><input id="ptEmail" type="email" autocomplete="email" placeholder="you@business.com"></div>
 <div class="field"><label for="ptPhone">Your phone / WhatsApp *</label><input id="ptPhone" type="tel" autocomplete="tel" placeholder="+1 …"></div>
 </div>
-<div class="field"><label for="ptReferred">Business you're referring *</label><input id="ptReferred" placeholder="Business name (and website if you know it)"></div>
+<div class="field"><label for="ptReferred">Business you're referring *</label><input id="ptReferred" placeholder="Business name (and website if you know it)" autocomplete="off"></div>
 <div class="field"><label for="ptRelation">How do you know them? *</label>
 <select id="ptRelation"><option value="">Choose one…</option><option>They are my client</option><option>We work together / supplier</option><option>Agency / freelancer partner</option><option>Consultant / coach network</option><option>Friend / community</option><option>Other</option></select></div>
 <p class="form-error" id="ptError" role="alert"></p>
@@ -4408,8 +4408,8 @@ Your browser does not support embedded video. <a data-dup-href="demo-ai-warehous
 <p class="lead" style="margin-top:12px">Put in a real project price. See what membership saves you — and whether the plan pays for itself.</p>
 <div class="member-calc">
 <div class="builder" style="margin:0">
-<div class="field"><label for="mcPrice">Project price before member discount ($)</label><input id="mcPrice" type="number" min="250" max="5000" value="1000" inputmode="decimal"></div>
-<div class="field"><label for="mcCount">Projects like this per year</label><input id="mcCount" type="number" min="1" max="52" value="1" inputmode="numeric"></div>
+<div class="field"><label for="mcPrice">Project price before member discount ($)</label><input id="mcPrice" type="number" min="250" max="5000" value="1000" inputmode="decimal" autocomplete="off"></div>
+<div class="field"><label for="mcCount">Projects like this per year</label><input id="mcCount" type="number" min="1" max="52" value="1" inputmode="numeric" autocomplete="off"></div>
 <div class="field"><label for="mcPlan">Membership plan</label>
 <select id="mcPlan">
 <option value="1000" data-label="Yearly — $1,000 (best value, save $800)" selected>Yearly — $1,000/year (best value)</option>
@@ -5587,7 +5587,7 @@ Your browser does not support embedded video. <a href="media/founder-iyanu-messa
 <div class="field"><label for="fPhone">Phone / WhatsApp *</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+1 …"></div>
 </div>
 <div class="field"><label for="fSite">Website (if you have one)</label><input id="fSite" autocomplete="url" inputmode="url" placeholder="www… or “none yet”"></div>
-<div class="field-row"><div class="field"><label for="fService">Service you need *</label><select id="fService" required aria-required="true" aria-describedby="fServiceHelp"><option value="">Choose one…</option><option value="Website Design &amp; Development">Website Development &amp; Optimization</option><option value="Email Marketing">Email Marketing</option><option value="Business Automation">Business Automation</option><option value="Lead Generation &amp; Conversion">Digital Lead &amp; Revenue Systems</option><option value="Website Maintenance &amp; Support">Website Maintenance &amp; Support</option><option value="SEO &amp; Online Visibility">SEO &amp; Online Visibility</option><option value="Free Revenue Audit">Not sure — advise me</option></select><p class="hint" id="fServiceHelp">Choose the closest fit; Iyanu will confirm the right scope personally.</p></div><div class="field"><label for="fProject">Project description *</label><textarea id="fProject" required aria-required="true" rows="4" maxlength="900" aria-describedby="fProjectHelp" placeholder="What are you trying to improve? For example: our website gets visits but few quote requests, and follow-up is manual."></textarea><p class="hint" id="fProjectHelp">A few honest sentences are enough. Do not include passwords, payment details or sensitive customer data.</p></div></div><div class="field"><label for="fIndustry">Industry *</label><input id="fIndustry" placeholder="e.g. Trailer dealer, clinic, salon"></div><div class="field-row"><div class="field"><label for="fBudget">Budget range *</label><select id="fBudget"><option value="">Choose one…</option><option>Under $250</option><option>$250 – $1,500</option><option>$1,500 – $3,000</option><option>$3,000 – $5,000</option><option>Over $5,000</option><option>Not sure yet</option></select></div><div class="field"><label for="fTimeline">When do you want this working? *</label><select id="fTimeline"><option value="">Choose one…</option><option>As soon as possible</option><option>This month</option><option>Next 1–3 months</option><option>Just researching</option></select></div></div><div class="field-row"><div class="field"><label for="fGoal">Main goal *</label><select id="fGoal"><option value="">Choose one…</option><option>Bring back past customers</option><option>More enquiries / bookings</option><option>More online sales</option><option>A new or redesigned website</option><option>Better Google / AI visibility</option><option>Email marketing that sells</option><option>Automate follow-ups &amp; reminders</option><option>AI videos / chatbot / social growth</option><option>Not sure — advise me</option></select></div>
+<div class="field-row"><div class="field"><label for="fService">Service you need *</label><select id="fService" required aria-required="true" aria-describedby="fServiceHelp"><option value="">Choose one…</option><option value="Website Design &amp; Development">Website Development &amp; Optimization</option><option value="Email Marketing">Email Marketing</option><option value="Business Automation">Business Automation</option><option value="Lead Generation &amp; Conversion">Digital Lead &amp; Revenue Systems</option><option value="Website Maintenance &amp; Support">Website Maintenance &amp; Support</option><option value="SEO &amp; Online Visibility">SEO &amp; Online Visibility</option><option value="Free Revenue Audit">Not sure — advise me</option></select><p class="hint" id="fServiceHelp">Choose the closest fit; Iyanu will confirm the right scope personally.</p></div><div class="field"><label for="fProject">Project description *</label><textarea id="fProject" required aria-required="true" rows="4" maxlength="900" aria-describedby="fProjectHelp" placeholder="What are you trying to improve? For example: our website gets visits but few quote requests, and follow-up is manual."></textarea><p class="hint" id="fProjectHelp">A few honest sentences are enough. Do not include passwords, payment details or sensitive customer data.</p></div></div><div class="field"><label for="fIndustry">Industry *</label><input id="fIndustry" placeholder="e.g. Trailer dealer, clinic, salon" autocomplete="off"></div><div class="field-row"><div class="field"><label for="fBudget">Budget range *</label><select id="fBudget"><option value="">Choose one…</option><option>Under $250</option><option>$250 – $1,500</option><option>$1,500 – $3,000</option><option>$3,000 – $5,000</option><option>Over $5,000</option><option>Not sure yet</option></select></div><div class="field"><label for="fTimeline">When do you want this working? *</label><select id="fTimeline"><option value="">Choose one…</option><option>As soon as possible</option><option>This month</option><option>Next 1–3 months</option><option>Just researching</option></select></div></div><div class="field-row"><div class="field"><label for="fGoal">Main goal *</label><select id="fGoal"><option value="">Choose one…</option><option>Bring back past customers</option><option>More enquiries / bookings</option><option>More online sales</option><option>A new or redesigned website</option><option>Better Google / AI visibility</option><option>Email marketing that sells</option><option>Automate follow-ups &amp; reminders</option><option>AI videos / chatbot / social growth</option><option>Not sure — advise me</option></select></div>
 <div class="field"><label for="fPain">Biggest challenge *</label><select id="fPain"><option value="">Choose one…</option><option>Customers buy once and never return</option><option>Not enough leads / enquiries</option><option>Website doesn't convert visitors</option><option>Missed follow-ups and enquiries</option><option>Slow or outdated website</option><option>No email marketing / retention system</option><option>Need content, videos or social media</option><option>Other</option></select></div>
 </div>
 <div class="field"><label for="fMsg">Anything else? (optional)</label><textarea id="fMsg" placeholder="e.g. We have years of past patients we never contact…"></textarea></div>
@@ -5666,8 +5666,8 @@ Your browser does not support embedded video. <a href="media/founder-iyanu-messa
 <div class="field"><label for="bPhone">Phone / WhatsApp *</label><input id="bPhone" aria-required="true" type="tel" autocomplete="tel" placeholder="+1 …"></div>
 </div>
 <div class="field-row">
-<div class="field"><label for="bDate">Preferred date *</label><input id="bDate" aria-required="true" type="date"></div>
-<div class="field"><label for="bTime">Preferred time *</label><input id="bTime" aria-required="true" type="time"></div>
+<div class="field"><label for="bDate">Preferred date *</label><input id="bDate" aria-required="true" type="date" autocomplete="off"></div>
+<div class="field"><label for="bTime">Preferred time *</label><input id="bTime" aria-required="true" type="time" autocomplete="off"></div>
 </div>
 <div class="field-row">
 <div class="field"><label for="bTz">Your timezone *</label><select id="bTz" aria-required="true">
@@ -5953,7 +5953,7 @@ Your browser does not support embedded video. <a href="media/founder-iyanu-messa
 </div>
 <div class="wdba-controls">
 <label for="wdBaRange">Reveal the sample redesign</label>
-<input type="range" id="wdBaRange" min="0" max="100" value="50" aria-describedby="baNote">
+<input type="range" id="wdBaRange" min="0" max="100" value="50" aria-describedby="baNote" autocomplete="off">
 </div>
 <p class="wdba-note" id="baNote">Sample redesign for illustration — the “after” uses this site's own navy/emerald identity. Your redesign is designed around your brand, your offer and your customers.</p>
 </div>
@@ -7319,13 +7319,13 @@ Iyanu David Digital Revenue System, No. 59, Elesare, Akure South Local Governmen
 <div class="calc">
 <div class="calc-card">
 <label for="lbOrders">Orders per week</label>
-<input id="lbOrders" type="number" min="0" max="100000" value="60" inputmode="numeric">
+<input id="lbOrders" type="number" min="0" max="100000" value="60" inputmode="numeric" autocomplete="off">
 <label for="lbAov">Average order value ($)</label>
-<input id="lbAov" type="number" min="0" max="100000" value="28" inputmode="decimal">
+<input id="lbAov" type="number" min="0" max="100000" value="28" inputmode="decimal" autocomplete="off">
 <label for="lbRate">Marketplace commission you would avoid: <span id="lbRateLabel">20%</span></label>
-<input id="lbRate" type="range" min="0" max="40" value="20" step="1">
+<input id="lbRate" type="range" min="0" max="40" value="20" step="1" autocomplete="off">
 <label for="lbFees">Your own fees per direct order ($) — payment, delivery tools etc.</label>
-<input id="lbFees" type="number" min="0" max="1000" step="0.1" value="1.2" inputmode="decimal">
+<input id="lbFees" type="number" min="0" max="1000" step="0.1" value="1.2" inputmode="decimal" autocomplete="off">
 <p style="color:var(--hero-muted);font-size:14px;margin:14px 0 0">Example only — not a forecast, not a guarantee, and not a promise that order volume stays the same. Your free audit replaces these assumptions with your real numbers.</p>
 </div>
 <div class="calc-out" aria-live="polite">
@@ -8788,7 +8788,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <label class="help-pill"><input type="checkbox" name="pcWant" value="app"><span>Mobile app / SaaS</span></label>
 </div></fieldset>
 <div class="pc-grid">
-<div class="field"><label for="pcABizType">Your business type / industry *</label><input id="pcABizType" placeholder="e.g. Physiotherapy clinic, salon, online store"></div>
+<div class="field"><label for="pcABizType">Your business type / industry *</label><input id="pcABizType" placeholder="e.g. Physiotherapy clinic, salon, online store" autocomplete="off"></div>
 <div class="field"><label for="pcAGoal">Your main goal *</label>
 <select id="pcAGoal"><option value="">Choose one…</option><option>Get more customers</option><option>Bring customers back</option><option>Save time</option><option>Increase order value</option></select></div>
 <div class="field"><label for="pcABudget">Budget range</label>
@@ -8836,9 +8836,9 @@ Thank you for choosing us before. We'd love to look after you again.
 <form id="pcExploreForm" novalidate>
 <div class="pc-grid">
 <div class="field"><label for="pcBSite">Website link (if you have one)</label><input id="pcBSite" autocomplete="url" placeholder="www… (leave blank if none)"></div>
-<div class="field"><label for="pcBBizType">Your business type / industry *</label><input id="pcBBizType" placeholder="e.g. Dental clinic, restaurant, coach"></div>
-<div class="field"><label for="pcBPast">Past customers (estimate) *</label><input id="pcBPast" type="number" min="0" inputmode="numeric" placeholder="e.g. 800"></div>
-<div class="field"><label for="pcBAov">Average order / visit value ($) *</label><input id="pcBAov" type="number" min="0" inputmode="decimal" placeholder="e.g. 90"></div>
+<div class="field"><label for="pcBBizType">Your business type / industry *</label><input id="pcBBizType" placeholder="e.g. Dental clinic, restaurant, coach" autocomplete="off"></div>
+<div class="field"><label for="pcBPast">Past customers (estimate) *</label><input id="pcBPast" type="number" min="0" inputmode="numeric" placeholder="e.g. 800" autocomplete="off"></div>
+<div class="field"><label for="pcBAov">Average order / visit value ($) *</label><input id="pcBAov" type="number" min="0" inputmode="decimal" placeholder="e.g. 90" autocomplete="off"></div>
 <div class="field"><label for="pcBFollow">How do you follow up with customers now? *</label>
 <select id="pcBFollow"><option value="">Choose one…</option><option value="never">We don't follow up</option><option value="manual">Manually, when we remember</option><option value="email">Email only</option><option value="whatsapp">WhatsApp only</option><option value="both">Email + WhatsApp</option><option value="crm">CRM / automated system</option></select></div>
 <div class="field"><label for="pcBTools">Tools you use now</label>
@@ -8853,10 +8853,10 @@ Thank you for choosing us before. We'd love to look after you again.
 <p class="sub" style="margin-bottom:6px">Past customers × average order value × a realistic recovery rate. Estimate only — not a guarantee. Your audit replaces assumptions with your real numbers.</p>
 <div class="pc-calc">
 <div>
-<div class="field"><label for="pcCalcPast">Past customers</label><input id="pcCalcPast" type="number" min="0" value="500" inputmode="numeric"></div>
-<div class="field"><label for="pcCalcAov">Average order value ($)</label><input id="pcCalcAov" type="number" min="0" value="120" inputmode="decimal"></div>
-<div class="field"><label for="pcCalcRate">Recovery rate: <span id="pcCalcRateLabel">5%</span> come back</label><input id="pcCalcRate" type="range" min="1" max="25" value="5" step="1"></div>
-<div class="field"><label for="pcCalcFreq">Purchases per returning customer / year</label><input id="pcCalcFreq" type="number" min="1" max="52" value="1" inputmode="numeric"></div>
+<div class="field"><label for="pcCalcPast">Past customers</label><input id="pcCalcPast" type="number" min="0" value="500" inputmode="numeric" autocomplete="off"></div>
+<div class="field"><label for="pcCalcAov">Average order value ($)</label><input id="pcCalcAov" type="number" min="0" value="120" inputmode="decimal" autocomplete="off"></div>
+<div class="field"><label for="pcCalcRate">Recovery rate: <span id="pcCalcRateLabel">5%</span> come back</label><input id="pcCalcRate" type="range" min="1" max="25" value="5" step="1" autocomplete="off"></div>
+<div class="field"><label for="pcCalcFreq">Purchases per returning customer / year</label><input id="pcCalcFreq" type="number" min="1" max="52" value="1" inputmode="numeric" autocomplete="off"></div>
 </div>
 <div class="pc-calc-out" aria-live="polite">
 <span class="mono" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Money you could recover / year</span>
@@ -8988,7 +8988,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <div class="field"><label for="ufBiz">Business name</label><input id="ufBiz" autocomplete="organization" placeholder="Your business"></div>
 <div class="field"><label for="ufEmail">Email *</label><input id="ufEmail" type="email" autocomplete="email" placeholder="you@business.com"></div>
 <div class="field"><label for="ufPhone">Phone / WhatsApp *</label><input id="ufPhone" type="tel" autocomplete="tel" placeholder="+1 …"></div>
-<div class="field"><label for="ufIndustry">Business type / industry</label><input id="ufIndustry" placeholder="e.g. Physiotherapy clinic, salon, online store"></div>
+<div class="field"><label for="ufIndustry">Business type / industry</label><input id="ufIndustry" placeholder="e.g. Physiotherapy clinic, salon, online store" autocomplete="off"></div>
 <div class="field"><label for="ufSite">Website link (if you have one)</label><input id="ufSite" autocomplete="url" placeholder="www… (leave blank if none)"></div>
 </div>
 <p class="form-error" id="ufSaveError" role="alert"></p>
@@ -9080,7 +9080,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <div class="field"><label for="riName">Full name *</label><input id="riName" autocomplete="name" placeholder="Your full name"></div>
 <div class="field"><label for="riEmail">Email *</label><input id="riEmail" type="email" autocomplete="email" placeholder="you@business.com"></div>
 <div class="field"><label for="riBiz">Business name</label><input id="riBiz" autocomplete="organization" placeholder="Your business"></div>
-<div class="field"><label for="riIndustryInput">Business type / industry</label><input id="riIndustryInput" placeholder="e.g. Physiotherapy clinic, salon, online store"></div>
+<div class="field"><label for="riIndustryInput">Business type / industry</label><input id="riIndustryInput" placeholder="e.g. Physiotherapy clinic, salon, online store" autocomplete="off"></div>
 <div class="field"><label for="riSizeInput">Business size</label><select id="riSizeInput"><option>Starter</option><option selected>Growth</option><option>Enterprise</option></select></div>
 <div class="field"><label for="riTopicInput">Topic you care about most</label><select id="riTopicInput"></select></div>
 </div>
