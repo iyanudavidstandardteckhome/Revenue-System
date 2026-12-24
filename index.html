@@ -4324,8 +4324,8 @@ Your browser does not support embedded video. <a data-dup-href="demo-ai-warehous
 <h2 id="welcome-circle-h" style="font-size:clamp(28px,4vw,42px)">Join the Welcome Circle. Free, calm, no spam.</h2>
 <p class="lead" style="margin-top:12px">Tell Iyanu where to send the Saturday calm growth letter and which industry pod sounds like home. Your details go privately to Iyanu, tagged “Welcome Circle”, he reviews them personally, and you can leave whenever — opt-outs honoured immediately.</p>
 <form class="nw-form" id="welcomeCircleForm" novalidate>
-<label>Your name * <input id="wcName" type="text" autocomplete="name" required placeholder="e.g. Sarah"></label>
-<label>Email * <input id="wcEmail" type="email" autocomplete="email" required placeholder="you@business.com"></label>
+<label>Your name * <input id="wcName" type="text" autocomplete="name" required aria-required="true" placeholder="e.g. Sarah"></label>
+<label>Email * <input id="wcEmail" type="email" autocomplete="email" required aria-required="true" placeholder="you@business.com"></label>
 <label>Business name * <span class="hint">(optional)</span><input id="wcBiz" type="text" autocomplete="organization" placeholder="e.g. Sarah's Physio Clinic"></label>
 <label>Your industry pod
 <select id="wcPod">
@@ -5587,7 +5587,7 @@ Your browser does not support embedded video. <a href="media/founder-iyanu-messa
 <div class="field"><label for="fPhone">Phone / WhatsApp *</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+1 …"></div>
 </div>
 <div class="field"><label for="fSite">Website (if you have one)</label><input id="fSite" autocomplete="url" inputmode="url" placeholder="www… or “none yet”"></div>
-<div class="field-row"><div class="field"><label for="fService">Service you need *</label><select id="fService" required aria-describedby="fServiceHelp"><option value="">Choose one…</option><option value="Website Design &amp; Development">Website Development &amp; Optimization</option><option value="Email Marketing">Email Marketing</option><option value="Business Automation">Business Automation</option><option value="Lead Generation &amp; Conversion">Digital Lead &amp; Revenue Systems</option><option value="Website Maintenance &amp; Support">Website Maintenance &amp; Support</option><option value="SEO &amp; Online Visibility">SEO &amp; Online Visibility</option><option value="Free Revenue Audit">Not sure — advise me</option></select><p class="hint" id="fServiceHelp">Choose the closest fit; Iyanu will confirm the right scope personally.</p></div><div class="field"><label for="fProject">Project description *</label><textarea id="fProject" required rows="4" maxlength="900" aria-describedby="fProjectHelp" placeholder="What are you trying to improve? For example: our website gets visits but few quote requests, and follow-up is manual."></textarea><p class="hint" id="fProjectHelp">A few honest sentences are enough. Do not include passwords, payment details or sensitive customer data.</p></div></div><div class="field"><label for="fIndustry">Industry *</label><input id="fIndustry" placeholder="e.g. Trailer dealer, clinic, salon"></div><div class="field-row"><div class="field"><label for="fBudget">Budget range *</label><select id="fBudget"><option value="">Choose one…</option><option>Under $250</option><option>$250 – $1,500</option><option>$1,500 – $3,000</option><option>$3,000 – $5,000</option><option>Over $5,000</option><option>Not sure yet</option></select></div><div class="field"><label for="fTimeline">When do you want this working? *</label><select id="fTimeline"><option value="">Choose one…</option><option>As soon as possible</option><option>This month</option><option>Next 1–3 months</option><option>Just researching</option></select></div></div><div class="field-row"><div class="field"><label for="fGoal">Main goal *</label><select id="fGoal"><option value="">Choose one…</option><option>Bring back past customers</option><option>More enquiries / bookings</option><option>More online sales</option><option>A new or redesigned website</option><option>Better Google / AI visibility</option><option>Email marketing that sells</option><option>Automate follow-ups &amp; reminders</option><option>AI videos / chatbot / social growth</option><option>Not sure — advise me</option></select></div>
+<div class="field-row"><div class="field"><label for="fService">Service you need *</label><select id="fService" required aria-required="true" aria-describedby="fServiceHelp"><option value="">Choose one…</option><option value="Website Design &amp; Development">Website Development &amp; Optimization</option><option value="Email Marketing">Email Marketing</option><option value="Business Automation">Business Automation</option><option value="Lead Generation &amp; Conversion">Digital Lead &amp; Revenue Systems</option><option value="Website Maintenance &amp; Support">Website Maintenance &amp; Support</option><option value="SEO &amp; Online Visibility">SEO &amp; Online Visibility</option><option value="Free Revenue Audit">Not sure — advise me</option></select><p class="hint" id="fServiceHelp">Choose the closest fit; Iyanu will confirm the right scope personally.</p></div><div class="field"><label for="fProject">Project description *</label><textarea id="fProject" required aria-required="true" rows="4" maxlength="900" aria-describedby="fProjectHelp" placeholder="What are you trying to improve? For example: our website gets visits but few quote requests, and follow-up is manual."></textarea><p class="hint" id="fProjectHelp">A few honest sentences are enough. Do not include passwords, payment details or sensitive customer data.</p></div></div><div class="field"><label for="fIndustry">Industry *</label><input id="fIndustry" placeholder="e.g. Trailer dealer, clinic, salon"></div><div class="field-row"><div class="field"><label for="fBudget">Budget range *</label><select id="fBudget"><option value="">Choose one…</option><option>Under $250</option><option>$250 – $1,500</option><option>$1,500 – $3,000</option><option>$3,000 – $5,000</option><option>Over $5,000</option><option>Not sure yet</option></select></div><div class="field"><label for="fTimeline">When do you want this working? *</label><select id="fTimeline"><option value="">Choose one…</option><option>As soon as possible</option><option>This month</option><option>Next 1–3 months</option><option>Just researching</option></select></div></div><div class="field-row"><div class="field"><label for="fGoal">Main goal *</label><select id="fGoal"><option value="">Choose one…</option><option>Bring back past customers</option><option>More enquiries / bookings</option><option>More online sales</option><option>A new or redesigned website</option><option>Better Google / AI visibility</option><option>Email marketing that sells</option><option>Automate follow-ups &amp; reminders</option><option>AI videos / chatbot / social growth</option><option>Not sure — advise me</option></select></div>
 <div class="field"><label for="fPain">Biggest challenge *</label><select id="fPain"><option value="">Choose one…</option><option>Customers buy once and never return</option><option>Not enough leads / enquiries</option><option>Website doesn't convert visitors</option><option>Missed follow-ups and enquiries</option><option>Slow or outdated website</option><option>No email marketing / retention system</option><option>Need content, videos or social media</option><option>Other</option></select></div>
 </div>
 <div class="field"><label for="fMsg">Anything else? (optional)</label><textarea id="fMsg" placeholder="e.g. We have years of past patients we never contact…"></textarea></div>
@@ -6208,9 +6208,9 @@ Your browser does not support embedded video. <a href="media/founder-iyanu-messa
 <button class="funnel-stage" type="button" data-funnel="repeat" aria-pressed="false"><span class="n">05</span><b>Repeat</b><small>Retention, reviews, referrals</small></button>
 </div>
 <div class="funnel-detail" aria-live="polite">
-<h3 id="funnelTitle"></h3>
-<p id="funnelText"></p>
-<p class="money"><span id="funnelMoneyLabel"></span><span id="funnelMoney" style="display:block;font-family:inherit;font-size:inherit;letter-spacing:0;text-transform:none;color:inherit;margin:0"></span></p>
+<h3 id="funnelTitle">01 · Traffic — earn qualified attention</h3>
+<p id="funnelText">Search, local visibility, social, faceless video and referrals bring people with a real problem. The goal is not vanity reach; it is the right visitor arriving with intent and a clear next step waiting.</p>
+<p class="money"><span id="funnelMoneyLabel">Income mechanism</span><span id="funnelMoney" style="display:block;font-family:inherit;font-size:inherit;letter-spacing:0;text-transform:none;color:inherit;margin:0">More qualified visitors entering a path that can actually convert them.</span></p>
 </div>
 
 <div id="conversion-checklist" style="scroll-margin-top:80px;margin-top:72px">
@@ -8168,7 +8168,7 @@ Tagline: Bring customers back. Earn more.</textarea>
 <p class="lead" style="margin-top:12px">Tell Iyanu which product you want. Your details go privately to Iyanu, tagged with the product, he reviews them personally, and you hear first when it opens. No spam, no obligation, leave whenever.</p>
 <form class="nw-form" id="nwInterestForm" novalidate>
 <label>I'm interested in
-<select id="nwProduct" required>
+<select id="nwProduct" required aria-required="true">
 <option>Reactivation Toolkit — $47 founding</option>
 <option>Industry Kit — Clinics ($67–$97 founding)</option>
 <option>Industry Kit — Salons ($67–$97 founding)</option>
@@ -8178,8 +8178,8 @@ Tagline: Bring customers back. Earn more.</textarea>
 <option>Bring Customers Back Cohort — $197 founding</option>
 <option>Welcome Circle (free community)</option>
 </select></label>
-<label>Your name <input id="nwName" type="text" autocomplete="name" required placeholder="e.g. Sarah"></label>
-<label>Email <input id="nwEmail" type="email" autocomplete="email" required placeholder="you@business.com"></label>
+<label>Your name <input id="nwName" type="text" autocomplete="name" required aria-required="true" placeholder="e.g. Sarah"></label>
+<label>Email <input id="nwEmail" type="email" autocomplete="email" required aria-required="true" placeholder="you@business.com"></label>
 <label>Business name <span class="hint">(optional)</span><input id="nwBiz" type="text" autocomplete="organization" placeholder="e.g. Sarah's Physio Clinic"></label>
 <label>WhatsApp number <span class="hint">(optional — fastest way to reach you)</span><input id="nwPhone" type="tel" autocomplete="tel" placeholder="+1 …"></label>
 <button class="btn btn-primary" type="submit" style="justify-self:start">Join the founding list →</button>
@@ -8480,12 +8480,12 @@ Thank you for choosing us before. We'd love to look after you again.
 <div class="nw-note" role="note"><p><b>Source-tagged for follow-up:</b> tell us where you found the cohort so Iyanu can thank the right person and understand which door helped you. Your details go privately to Iyanu; they are never sold. See the <a href="#trust-center" data-nav="trust-center" style="font-weight:800">Trust Center</a> and <a href="#privacy" data-nav="privacy" style="font-weight:800">Privacy Policy</a>.</p></div>
 <form class="nw-form" id="cohortApplicationForm" novalidate style="max-width:820px">
 <div class="form-grid">
-<label>Your name <input id="caName" type="text" autocomplete="name" required placeholder="e.g. Sarah Mitchell"></label>
-<label>Email <input id="caEmail" type="email" autocomplete="email" required placeholder="you@business.com"></label>
+<label>Your name <input id="caName" type="text" autocomplete="name" required aria-required="true" placeholder="e.g. Sarah Mitchell"></label>
+<label>Email <input id="caEmail" type="email" autocomplete="email" required aria-required="true" placeholder="you@business.com"></label>
 <label>WhatsApp number <span class="hint">(fastest for confirmation)</span><input id="caPhone" type="tel" autocomplete="tel" placeholder="+1 …"></label>
-<label>Business name <input id="caBiz" type="text" autocomplete="organization" required placeholder="e.g. Bright Physiotherapy"></label>
+<label>Business name <input id="caBiz" type="text" autocomplete="organization" required aria-required="true" placeholder="e.g. Bright Physiotherapy"></label>
 <label>Industry * 
-<select id="caIndustry" required>
+<select id="caIndustry" required aria-required="true">
 <option value="">Choose your industry…</option>
 <option>Clinic / physio / rehab / dental</option>
 <option>Salon / barber / beauty</option>
@@ -8497,7 +8497,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <option>Other</option>
 </select></label>
 <label>How did you find the cohort? <span class="hint">(source tag)</span>
-<select id="caSource" required>
+<select id="caSource" required aria-required="true">
 <option value="">Choose one…</option>
 <option>Revenue System website</option>
 <option>Free Scorecard</option>
@@ -8513,7 +8513,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <option>Other</option>
 </select></label>
 <label>Past customers you may contact * 
-<select id="caListSize" required>
+<select id="caListSize" required aria-required="true">
 <option value="">Choose a range…</option>
 <option>Under 50</option>
 <option>50–200</option>
@@ -8523,7 +8523,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <option>Not sure yet — I need help counting</option>
 </select></label>
 <label>Permission to contact them? * 
-<select id="caPermission" required>
+<select id="caPermission" required aria-required="true">
 <option value="">Choose one…</option>
 <option>Yes — they bought, booked or opted in</option>
 <option>Mostly yes — list needs cleaning</option>
@@ -8531,7 +8531,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <option>No usable list yet</option>
 </select></label>
 <label>Your main goal * 
-<select id="caGoal" required>
+<select id="caGoal" required aria-required="true">
 <option value="">Choose one…</option>
 <option value="Customers buy once and never return">Bring back past customers</option>
 <option value="Missed follow-ups and enquiries">Fix missed follow-ups</option>
@@ -8540,7 +8540,7 @@ Thank you for choosing us before. We'd love to look after you again.
 <option value="Other">Other — I'll explain below</option>
 </select></label>
 <label>Time you can protect weekly * 
-<select id="caTime" required>
+<select id="caTime" required aria-required="true">
 <option value="">Choose one…</option>
 <option>About 2 hours a week for 6 weeks</option>
 <option>More than 2 hours a week</option>
