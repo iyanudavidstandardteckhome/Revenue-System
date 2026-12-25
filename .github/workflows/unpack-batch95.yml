@@ -1,0 +1,32 @@
+name: unpack-batch95
+on:
+  push:
+    paths: ['deploy/rs-batch95.zip.b64.part4']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack Batch 95 Apex video and verify
+        run: |
+          cat deploy/rs-batch95.zip.b64.part1 deploy/rs-batch95.zip.b64.part2 deploy/rs-batch95.zip.b64.part3 deploy/rs-batch95.zip.b64.part4 | base64 -d > /tmp/rs-batch95.zip
+          unzip -o /tmp/rs-batch95.zip -d .
+          rm -f deploy/rs-batch95.zip.b64.part* .github/workflows/unpack-batch95.yml
+          test -s media/demo-ai-apex-plumbing-hvac.mp4
+          test -s media/demo-ai-apex-plumbing-hvac-poster.webp
+          test -s media/demo-ai-apex-plumbing-hvac.vtt
+          test -s blog/apex-plumbing-hvac-after-hours-ai-appointment-setter/index.html
+          grep -q "rs-app-95.min.js" index.html
+          grep -q "11 DEMO videos" index.html
+          grep -Fq "videos:11" assets/rs-app-95.min.js
+          grep -Fq "apex-plumbing-hvac" assets/rs-app-95.min.js
+          ! grep -q "10 DEMO" index.html assets/rs-app-95.min.js
+      - name: Commit Batch 95
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Batch 95: Apex Plumbing HVAC after-hours AI appointment setter DEMO video, 11 DEMO videos"
+          git push
