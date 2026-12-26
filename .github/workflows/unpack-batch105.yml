@@ -1,0 +1,26 @@
+name: unpack-batch105
+on:
+  push:
+    paths: ['deploy/rs-batch105.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch105.zip.b64.part1 > /tmp/b105.zip
+          unzip -o /tmp/b105.zip
+          test -f assets/rs-app-105.min.js
+          test -f assets/rs-site-105.min.css
+          grep -q 'assets/rs-app-105.min.js' index.html
+          grep -q 'assets/rs-site-105.min.css' index.html
+          grep -q '<div class="page active" data-page="home">' index.html
+          grep -q 'We Build Digital Systems' index.html
+          grep -q 'b105-nav' index.html
+          grep -q 'Ministries &amp; Churches' index.html
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html assets/rs-app-105.min.js assets/rs-site-105.min.css
+          git commit -m "Batch 105 NEON redesign navy gold simple nav" || exit 0
+          git push
