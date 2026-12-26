@@ -1,0 +1,24 @@
+name: unpack-batch99
+on:
+  push:
+    paths: ['deploy/rs-batch99.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch99.zip.b64.part1 > /tmp/b99.zip
+          unzip -o /tmp/b99.zip
+          test -f assets/rs-app-99.min.js
+          grep -q "Browse all 80 labelled demos" index.html
+          grep -q "35 proof entries" index.html
+          grep -q "Classification:" index.html
+          ! grep -q "79 labelled demo" index.html
+          ! grep -q "34 proof entries" index.html
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html 404.html demos/index.html blog/index.html portfolio/index.html assets/rs-app-99.min.js
+          git commit -m "Batch 99 count sweep classification legend" || exit 0
+          git push
