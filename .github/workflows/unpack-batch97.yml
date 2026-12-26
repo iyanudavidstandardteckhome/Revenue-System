@@ -1,0 +1,20 @@
+name: unpack-batch97
+on:
+  push:
+    paths: ['deploy/rs-batch97.zip.b64.part2']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat deploy/rs-batch97.zip.b64.part1 deploy/rs-batch97.zip.b64.part2 | base64 -d > /tmp/b97.zip
+          unzip -o /tmp/b97.zip
+          test -f neon-earth-dashboard-demo/index.html
+          test -f neon-earth-dashboard-demo/reference.mp4
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add neon-earth-dashboard-demo
+          git commit -m "Batch 97 NEON Earth dashboard DEMO" || exit 0
+          git push
