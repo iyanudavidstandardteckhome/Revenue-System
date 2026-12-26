@@ -1,0 +1,29 @@
+name: unpack-batch108
+on:
+  push:
+    paths: ['deploy/rs-batch108.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch108.zip.b64.part1 > /tmp/b108.zip
+          unzip -o /tmp/b108.zip
+          test -f assets/rs-app-108.min.js
+          test -f assets/rs-site-108.min.css
+          test -f assets/rs-insights-72.js
+          grep -q 'assets/rs-app-108.min.js' index.html
+          grep -q '<div class="page active" data-page="home">' index.html
+          grep -q 'What your written quote includes' index.html
+          ! grep -qi 'compare starter' index.html
+          ! grep -q 'packageCards' index.html assets/rs-app-108.min.js
+          ! grep -qi 'member discount' index.html assets/rs-app-108.min.js
+          ! grep -qi 'members save' index.html assets/rs-app-108.min.js
+          ! grep -q 'size:"Starter"' assets/rs-app-108.min.js assets/rs-insights-72.js
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A -- index.html assets/rs-app-108.min.js assets/rs-site-108.min.css assets/rs-insights-72.js
+          git commit -m "Batch 108 remove old pricing tiers membership copy" || exit 0
+          git push
