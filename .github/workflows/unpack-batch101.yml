@@ -1,0 +1,25 @@
+name: unpack-batch101
+on:
+  push:
+    paths: ['deploy/rs-batch101.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch101.zip.b64.part1 > /tmp/b101.zip
+          unzip -o /tmp/b101.zip
+          test -f assets/rs-app-99.min.js
+          test -f assets/rs-site-100.min.css
+          grep -q 'assets/rs-app-99.min.js' index.html
+          grep -q 'b100-home' index.html
+          grep -q 'Discuss Your Project' index.html
+          grep -q 'Results &amp; Proof (35)' index.html
+          ! grep -q '<div class="page" data-page="home" hidden' index.html
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html assets/rs-app-99.min.js assets/rs-site-100.min.css 404.html demos/index.html blog/index.html portfolio/index.html
+          git commit -m "Batch 101 fix blank homepage missing app99 JS" || exit 0
+          git push
