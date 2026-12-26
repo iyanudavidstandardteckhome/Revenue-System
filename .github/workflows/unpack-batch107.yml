@@ -1,0 +1,25 @@
+name: unpack-batch107
+on:
+  push:
+    paths: ['deploy/rs-batch107.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch107.zip.b64.part1 > /tmp/b107.zip
+          unzip -o /tmp/b107.zip
+          test -f assets/rs-app-107.min.js
+          test -f assets/rs-site-107.min.css
+          grep -q 'assets/rs-app-107.min.js' index.html
+          grep -q '<div class="page active" data-page="home">' index.html
+          ! grep -qi 'members save' index.html assets/rs-app-107.min.js
+          ! grep -q 'Yearly is $1,000' index.html
+          ! grep -q 'Growth from $1,500' index.html assets/rs-app-107.min.js
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A -- index.html assets/rs-app-107.min.js assets/rs-site-107.min.css
+          git commit -m "Batch 107 visual fixes no old pricing membership" || exit 0
+          git push
