@@ -1,0 +1,22 @@
+name: unpack-batch98
+on:
+  push:
+    paths: ['deploy/rs-batch98.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch98.zip.b64.part1 > /tmp/b98.zip
+          unzip -o /tmp/b98.zip
+          test -f neon-earth-dashboard-demo/index.html
+          test -f assets/rs-app-98.min.js
+          test -f assets/thumbs/neon-earth.webp
+          grep -q "NEON Earth" index.html
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html assets/rs-app-98.min.js assets/thumbs/neon-earth.webp blog/neon-earth-dashboard-demo-website sitemap.xml 404.html portfolio/index.html services/index.html vault/index.html work/index.html
+          git commit -m "Batch 98 NEON demo integration counts 80" || exit 0
+          git push
