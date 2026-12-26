@@ -465,7 +465,7 @@ input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{b
 <div>
 <p class="kicker">Want this for your HVAC business?</p>
 <h2>Websites like this start at $1,500.</h2>
-<p class="lede2">Emergency booking, instant estimates, maintenance-plan sales, follow-up and recruitment — built around your real services, prices and proof. <strong style="color:#fff">Revenue System members save 30%</strong> on every project, so members start from $1,050.</p>
+<p class="lede2">Emergency booking, instant estimates, maintenance-plan sales, follow-up and recruitment — built around your real services, prices and proof. <strong style="color:#fff">Revenue System quoted by scope</strong> on every project, so members quoted by scope.</p>
 <p class="hint" style="color:#9fc0d8">Starting-from pricing; final price by scope after agreement. The Free Revenue Audit is free — insight only, no free websites.</p>
 </div>
 <div class="card">
@@ -762,8 +762,8 @@ $("crewForm").addEventListener("submit",function(e){
 });
 
 /* ---------- CTA handoffs ---------- */
-$("ctaWhats").href=waLink("I saw the CoolComfort HVAC demo and would like a website like this (from $1,500, members save 30%) / a Free Revenue Audit.");
-$("ctaEmail").href=mailLink("HVAC website like the CoolComfort demo","I saw the CoolComfort HVAC demo and would like a website like this (from $1,500, members save 30%) / a Free Revenue Audit.");
+$("ctaWhats").href=waLink("I saw the CoolComfort HVAC demo and would like a website like this (from $1,500,");
+$("ctaEmail").href=mailLink("HVAC website like the CoolComfort demo","I saw the CoolComfort HVAC demo and would like a website like this (from $1,500,");
 
 /* ---------- Automated chat (labelled demo) ---------- */
 var chatOpened=false;
@@ -789,7 +789,7 @@ function botReply(q){
     reply="I am an automated demo assistant, not a human. To talk to Iyanu about a website like this, use WhatsApp — the message is pre-filled for you.";
     link=waLink("I used the CoolComfort HVAC demo chat and would like to talk about a website like this.");linkText="WhatsApp Iyanu →";
   }else if(/website|build|demo|real/.test(t)){
-    reply="CoolComfort is fictional and labelled DEMO. Websites like this start at $1,500 and Revenue System members save 30%. Start with the Free Revenue Audit.";
+    reply="CoolComfort is fictional and labelled DEMO. Websites like this start at $1,500 and Revenue System Start with the Free Revenue Audit.";
     link="../audit/";linkText="Free Revenue Audit →";
   }else{
     reply="I can help with emergency booking, instant estimates, maintenance plans and crew roles in this demo. For anything else, Iyanu on WhatsApp is the human handoff.";

@@ -161,9 +161,9 @@ footer{text-align:center;color:var(--mut);padding:50px 5vw 130px;font-size:14px}
 <section id="faq" class="faq"><h2>Questions</h2><p class="sub">Answered plainly, including what this DEMO is not.</p><details><summary>Is this a real salon?</summary><p>No. The Gilded Comb is an invented DEMO by Revenue System showing a working booking and retention system. Prices and team are demo content.</p></details>
 <details><summary>Do I pay to book?</summary><p>No payment is taken in this DEMO. A live salon may show a deposit clearly before confirming.</p></details>
 <details><summary>How do reminders work?</summary><p>Confirmation on booking, a reminder before your visit, and a rebooking prompt after — only with your consent, with opt-out.</p></details>
-<details><summary>What would this cost my salon?</summary><p>A system like this starts from $1,500 to build, scoped in writing. Revenue System members save 30%.</p></details></section>
+<details><summary>What would this cost my salon?</summary><p>A system like this quoted by scope to build, scoped in writing. Revenue System</p></details></section>
 <section class="reveal" style="text-align:center"><h2>Your chairs, kept full — calmly.</h2>
-<p class="sub">A system like this — website, booking, reminders, reactivation — starts from $1,500 to build. Revenue System members save 30%.</p>
+<p class="sub">A system like this — website, booking, reminders, reactivation — quoted by scope to build. Revenue System</p>
 <a class="btn" href="../#contact">Get my free Revenue Audit</a></section>
 </main>
 <footer>The Gilded Comb — invented DEMO by <a href="../">Revenue System</a>. Not a real business, no client results claimed.<br>
@@ -245,7 +245,7 @@ function say(who,text){$('#chatLog').innerHTML+=`<p><b>${who}:</b> ${text}</p>`;
 say('Assistant','Hello — I am a labelled demo assistant, not a person. Ask about services, prices, booking or reminders.');
 $('#chatForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#chatInput').value.trim();if(!q)return;
 say('You',q);$('#chatInput').value='';const s=q.toLowerCase();let a;
-if(/price|cost|much/.test(s))a='Demo prices are on every service card above. A system like this starts from $1,500 to build; Revenue System members save 30%.';
+if(/price|cost|much/.test(s))a='Demo prices are on every service card above. A system like this quoted by scope to build; Revenue System';
 else if(/book|appoint/.test(s))a='Use the booking section: choose a service, a day and time, then your details. You get a demo reference — no payment.';
 else if(/remind|rebook|return|back/.test(s))a='The retention flow: confirmation, reminder before the visit, rebooking prompt after, and a consented win-back message for lapsed customers.';
 else if(/human|person|real/.test(s))a='I am an automated demo assistant. For a person, use the WhatsApp or email handoff after booking.';
