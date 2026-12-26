@@ -1,0 +1,26 @@
+name: unpack-batch104
+on:
+  push:
+    paths: ['deploy/rs-batch104.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch104.zip.b64.part1 > /tmp/b104.zip
+          unzip -o /tmp/b104.zip
+          test -f assets/rs-app-104.min.js
+          test -f assets/rs-site-104.min.css
+          grep -q 'assets/rs-app-104.min.js' index.html
+          grep -q 'assets/rs-site-104.min.css' index.html
+          grep -q '<div class="page active" data-page="home">' index.html
+          grep -q 'b100-final details' assets/rs-site-104.min.css
+          grep -q 'hero-kicker{white-space:normal' assets/rs-site-104.min.css
+          python3 -c "import re; s=open('index.html').read(); assert not re.search(r'b100-final\"><details',s); faq=re.search(r'<div class=\"b100-faq\">(.*?)</div>\\s*<div class=\"b100-final\">',s,re.S).group(1); assert faq.count('<details>')==11, faq.count('<details>')"
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html assets/rs-app-104.min.js assets/rs-site-104.min.css
+          git commit -m "Batch 104 FAQ panel styling and eyebrow wrap" || exit 0
+          git push
