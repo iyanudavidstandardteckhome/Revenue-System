@@ -1,0 +1,24 @@
+name: unpack-batch103
+on:
+  push:
+    paths: ['deploy/rs-batch103.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch103.zip.b64.part1 > /tmp/b103.zip
+          unzip -o /tmp/b103.zip
+          test -f assets/rs-app-103.min.js
+          test -f assets/rs-site-103.min.css
+          grep -q 'assets/rs-app-103.min.js' index.html
+          grep -q '<div class="page active" data-page="home">' index.html
+          grep -q 'Discovery before quoting' index.html
+          grep -q 'COLLABORATIVE PROJECT' index.html
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html assets/rs-app-103.min.js assets/rs-site-103.min.css
+          git commit -m "Batch 103 master prompt standardization" || exit 0
+          git push
