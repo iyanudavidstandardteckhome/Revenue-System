@@ -1,0 +1,31 @@
+name: unpack-batch116
+on:
+  push:
+    paths: ['deploy/rs-batch116.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch116.zip.b64.part1 > /tmp/b116.zip
+          unzip -o /tmp/b116.zip
+          test -f assets/rs-app-116.min.js
+          test -f assets/rs-site-116.min.css
+          test -f media/neon-earth-hero-112.webp
+          grep -q 'Batch116 nav-after-fresh-hash' assets/rs-app-116.min.js
+          grep -q 'rs116-nav' index.html
+          grep -q 'rs116-current' assets/rs-site-116.min.css
+          grep -q 'Batch115 early html-class' assets/rs-site-116.min.css
+          grep -q 'neon-earth-hero-112.webp' index.html
+          grep -q 'assets/rs-app-116.min.js' index.html
+          grep -q 'rs115-early' index.html
+          grep -q '<div class="page active" data-page="home">' index.html
+          ! grep -qi 'members save' index.html assets/rs-app-116.min.js
+          ! grep -qi 'twitter' index.html assets/rs-app-116.min.js
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html assets/rs-app-116.min.js assets/rs-site-116.min.css assets/rs-insights-72.js media/neon-earth-hero-112.webp
+          git commit -m "Batch 116 nav after fresh hash, active highlight, About separators" || exit 0
+          git push
