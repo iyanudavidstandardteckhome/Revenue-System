@@ -1,0 +1,30 @@
+name: unpack-batch125
+on:
+  push:
+    paths: ['deploy/rs-batch125.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch125.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-125.min.js
+          test -f assets/rs-site-125.min.css
+          test -f assets/remi-guide-125.js
+          test -f assets/remi-guide.webp
+          test -f saas/index.html
+          grep -q rs125-remi index.html
+          grep -q rs124-fallback index.html
+          grep -q 'assets/rs-app-125.min.js' index.html
+          grep -q 'assets/rs-site-125.min.css' index.html
+          grep -q 'How are you doing?' assets/remi-guide-125.js
+          grep -q 'remi-guide-125.js' assets/rs-app-125.min.js
+          ! grep -qi 'twitter' index.html assets/rs-app-125.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-125.min.js assets/rs-site-125.min.css assets/remi-guide-125.js assets/remi-guide.webp assets/rs-insights-72.js advisory/index.html demo-library/index.html saas/index.html sitemap.xml
+          git commit -m "Batch 125 restore friendly Remi mood guide" || exit 0
+          git push
