@@ -1,0 +1,33 @@
+name: unpack-batch110
+on:
+  push:
+    paths: ['deploy/rs-batch110.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch110.zip.b64.part1 > /tmp/b110.zip
+          unzip -o /tmp/b110.zip
+          test -f assets/rs-app-110.min.js
+          test -f assets/rs-site-110.min.css
+          test -f assets/rs-insights-72.js
+          grep -q 'assets/rs-app-110.min.js' index.html
+          grep -q 'assets/rs-site-110.min.css' index.html
+          grep -q '<div class="page active" data-page="home">' index.html
+          grep -q 'Batch109 systemic contrast' assets/rs-site-110.min.css
+          grep -q 'Batch110 combined' assets/rs-app-110.min.js
+          grep -q 'Batch110 combined' assets/rs-site-110.min.css
+          grep -q 'id="vvTotal">1,083' index.html
+          grep -q 'Ten are DEMO ads' index.html
+          ! grep -q 'we help solve we solve' index.html
+          ! grep -q 'Pricing &amp; packages' index.html
+          ! grep -q 'Nine are DEMO' index.html
+          ! grep -qi 'members save' index.html assets/rs-app-110.min.js
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A -- index.html assets/rs-app-110.min.js assets/rs-site-110.min.css assets/rs-insights-72.js
+          git commit -m "Batch 110 combined hero search routing counts contrast" || exit 0
+          git push
