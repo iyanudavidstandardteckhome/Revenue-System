@@ -1,0 +1,28 @@
+name: unpack-batch112
+on:
+  push:
+    paths: ['deploy/rs-batch112.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch112.zip.b64.part1 > /tmp/b112.zip
+          unzip -o /tmp/b112.zip
+          test -f assets/rs-app-112.min.js
+          test -f assets/rs-site-112.min.css
+          test -f media/neon-earth-hero-112.webp
+          grep -q 'Batch112 About/Contact' assets/rs-app-112.min.js
+          grep -q 'Batch112 nav landing' assets/rs-site-112.min.css
+          grep -q 'neon-earth-hero-112.webp' index.html
+          grep -q 'assets/rs-app-112.min.js' index.html
+          grep -q '<div class="page active" data-page="home">' index.html
+          ! grep -qi 'members save' index.html assets/rs-app-112.min.js
+          ! grep -qi 'twitter' index.html assets/rs-app-112.min.js
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html assets/rs-app-112.min.js assets/rs-site-112.min.css assets/rs-insights-72.js media/neon-earth-hero-112.webp
+          git commit -m "Batch 112 About Contact heading landing, sharper Earth" || exit 0
+          git push
