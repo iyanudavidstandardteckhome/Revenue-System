@@ -1,0 +1,28 @@
+name: unpack-batch123
+on:
+  push:
+    paths: ['deploy/rs-batch123.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch123.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-123.min.js
+          test -f assets/rs-site-123.min.css
+          grep -q rs123-anchor index.html
+          grep -q rs123-early index.html
+          grep -q 'assets/rs-app-123.min.js' index.html
+          grep -q 'assets/rs-site-123.min.css' index.html
+          grep -q 'Data Privacy' index.html
+          grep -q 'data-page="results"' index.html
+          ! grep -q rs122-advisory index.html
+          ! grep -qi 'members save' index.html
+          ! grep -qi 'twitter' index.html assets/rs-app-123.min.js
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-123.min.js assets/rs-site-123.min.css assets/rs-insights-72.js advisory/index.html demo-library/index.html
+          git commit -m "Batch 123 Advisory Results heading-top anchor landing" || exit 0
+          git push
