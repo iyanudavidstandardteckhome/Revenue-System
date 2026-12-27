@@ -1,0 +1,27 @@
+name: unpack-batch126
+on:
+  push:
+    paths: ['deploy/rs-batch126.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch126.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-126.min.js
+          test -f assets/rs-site-126.min.css
+          grep -q 'assets/rs-app-126.min.js' index.html
+          grep -q 'assets/rs-site-126.min.css' index.html
+          grep -q 'search-title' assets/rs-app-126.min.js
+          grep -q 'search-desc' assets/rs-app-126.min.js
+          grep -q 'Batch126' assets/rs-site-126.min.css
+          grep -q 'rs124-hit' index.html
+          ! grep -qi 'twitter' index.html assets/rs-app-126.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-126.min.js assets/rs-site-126.min.css
+          git commit -m "Batch 126 search result title description spacing" || exit 0
+          git push
