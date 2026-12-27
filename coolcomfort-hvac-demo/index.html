@@ -16,10 +16,10 @@
 <meta property="og:url" content="https://iyanudavidstandardteckhome.github.io/Revenue-System/coolcomfort-hvac-demo/">
 <meta property="og:image" content="https://iyanudavidstandardteckhome.github.io/Revenue-System/coolcomfort-hvac-demo/assets/hero.webp">
 <meta property="og:image:alt" content="Demo illustration of a home with an outdoor air-conditioning unit, cool airflow and a 21-degree thermostat">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CoolComfort HVAC (DEMO)">
-<meta name="twitter:description" content="Emergency booking, instant estimates and maintenance plans — a labelled fictional demo by The Revenue System.">
-<meta name="twitter:image" content="https://iyanudavidstandardteckhome.github.io/Revenue-System/coolcomfort-hvac-demo/assets/hero.webp">
+
+
+
+
 <meta name="robots" content="noindex,follow">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -488,7 +488,7 @@ input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{b
 <details id="privacy"><summary>Privacy policy (placeholder)</summary><p>Placeholder for the business to complete with its real privacy policy before launch: what enquiry data is collected, why, how long it is kept, and how to opt out. This demo stores and sends nothing from its forms.</p></details>
 <details id="terms"><summary>Terms (placeholder)</summary><p>Placeholder for the business to complete: quote validity, payment, cancellation and guarantee terms — only terms it truly offers.</p></details>
 </div>
-<p>Built by <a href="../">Iyanu David Digital Revenue System</a> · Bring customers back. Earn more. · <a href="../demos/">More demos</a> · <a href="../audit/">Free Revenue Audit</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></p>
+<p>Built by <a href="../">Iyanu David Digital Revenue System</a> · Bring customers back. Earn more. · <a href="../demos/">More demos</a><a href="../audit/">Free Revenue Audit</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></p>
 </div></footer>
 
 <div class="sticky-cta" role="region" aria-label="Quick actions">
@@ -556,7 +556,7 @@ function renderServices(){
   $("svcGrid").innerHTML=list.map(function(s){
     return '<article class="card svc"><span class="cat">'+s.cat+' · demo</span><h3>'+s.name+'</h3><p>'+s.desc+'</p>'+
     '<div class="meta"><span>⏱ ~'+(s.mins>=120?(s.mins/60)+" hrs":s.mins+" mins")+'</span><span>'+(s.speed==="same"?"Same-day slot (demo)":"Next-day")+'</span></div>'+
-    '<details><summary>What is included &amp; signs you need it</summary><p><strong>Included:</strong> '+INCLUDED[s.cat]+'</p><p><strong>Signs:</strong> '+SIGNS[s.cat]+'</p><p class="hint">Serving [Your Town] &amp; nearby demo areas. Related: <a href="#estimate">indicative estimate</a> · <a href="#plans">maintenance plans</a></p></details>'+
+    '<details><summary>What is included &amp; signs you need it</summary><p><strong>Included:</strong> '+INCLUDED[s.cat]+'</p><p><strong>Signs:</strong> '+SIGNS[s.cat]+'</p><p class="hint">Serving [Your Town] &amp; nearby demo areas. Related: <a href="#estimate">indicative estimate</a><a href="#plans">maintenance plans</a></p></details>'+
     '<p class="price">from '+money(s.price)+' <small>demo starting price</small></p>'+
     '<button type="button" class="btn btn-navy book-svc" data-event="quote_click" data-service="'+s.name+'">Book this service</button></article>';
   }).join("");
