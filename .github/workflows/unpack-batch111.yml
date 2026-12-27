@@ -1,0 +1,41 @@
+name: unpack-batch111
+on:
+  push:
+    paths: ['deploy/rs-batch111.zip.b64.part1']
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch111.zip.b64.part1 > /tmp/b111.zip
+          unzip -o /tmp/b111.zip
+          test -f assets/rs-app-111.min.js
+          test -f assets/rs-site-111.min.css
+          test -f assets/rs-insights-72.js
+          test -f media/neon-earth-hero.webp
+          grep -q 'b111-front' index.html
+          grep -q 'B111 TRUE NEON' assets/rs-site-111.min.css
+          grep -q 'neon-earth-hero.webp' index.html
+          grep -q 'assets/rs-app-111.min.js' index.html
+          grep -q 'assets/rs-site-111.min.css' index.html
+          grep -q '<div class="page active" data-page="home">' index.html
+          grep -q 'Batch109 systemic contrast' assets/rs-site-111.min.css
+          grep -q 'Batch110 combined' assets/rs-app-111.min.js
+          grep -q 'Batch110 combined' assets/rs-site-111.min.css
+          grep -q 'id="vvTotal">1,083' index.html
+          grep -q 'Ten are DEMO ads' index.html
+          ! grep -q 'we help solve we solve' index.html
+          ! grep -q 'Pricing &amp; packages' index.html
+          ! grep -q 'Nine are DEMO' index.html
+          ! grep -qi 'members save' index.html assets/rs-app-111.min.js
+          ! grep -rqi 'twitter' --include='*.html' --exclude='index-videoswap.html' .
+          ! grep -qi 'twitter' assets/rs-app-111.min.js
+          ! grep -rqE '(//|\.)x\.com/' --include='*.html' --exclude='index-videoswap.html' .
+          ! grep -qE '//x\.com/' assets/rs-app-111.min.js
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A -- '*.html' ':(exclude)index-videoswap.html' assets/rs-app-111.min.js assets/rs-site-111.min.css assets/rs-insights-72.js media/neon-earth-hero.webp
+          git commit -m "Batch 111 true NEON rebuild, remove X accounts" || exit 0
+          git push
