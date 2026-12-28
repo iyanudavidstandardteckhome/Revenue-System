@@ -1,0 +1,27 @@
+name: unpack-batch131
+on:
+  push:
+    paths: ['deploy/rs-batch131.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch131.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-131.min.js
+          test -f assets/rs-site-131.min.css
+          test -f assets/remi-guide-131.js
+          grep -q 'assets/rs-app-131.min.js' index.html
+          grep -q 'rs131-remi' index.html
+          grep -q 'remi-guide-131.js' index.html
+          grep -q 'Batch131' assets/rs-site-131.min.css
+          grep -q 'rs127-risk' index.html
+          ! grep -qi 'twitter' index.html assets/rs-app-131.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-131.min.js assets/rs-site-131.min.css assets/remi-guide-131.js
+          git commit -m "Batch 131 Remi desktop search spacing" || exit 0
+          git push
