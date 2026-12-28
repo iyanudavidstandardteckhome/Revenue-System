@@ -1,0 +1,28 @@
+name: unpack-batch141
+on:
+  push:
+    paths: ['deploy/rs-batch141.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch141.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-141.min.js
+          test -f assets/rs-site-141.min.css
+          grep -q 'rs141-mobile' index.html
+          grep -q 'rs141-critical' index.html
+          grep -q 'Batch141' assets/rs-site-141.min.css
+          grep -q 'rs-site-141.min.css?v=141' index.html
+          grep -q 'rs140-compact' index.html
+          grep -q 'b138-proof' index.html
+          grep -q 'rs135-earth' index.html
+          ! grep -qi 'twitter' index.html assets/rs-app-141.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-141.min.js assets/rs-site-141.min.css
+          git commit -m "Batch 141 full mobile audit compact cards no squeeze" || exit 0
+          git push
