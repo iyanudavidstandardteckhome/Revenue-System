@@ -1,0 +1,29 @@
+name: unpack-batch130
+on:
+  push:
+    paths: ['deploy/rs-batch130.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch130.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-130.min.js
+          test -f assets/rs-site-130.min.css
+          grep -q 'assets/rs-app-130.min.js' index.html
+          grep -q 'assets/rs-site-130.min.css' index.html
+          grep -q 'rs130-search' index.html
+          grep -q 'rs129-eyebrow' index.html
+          grep -q 'Batch130' assets/rs-site-130.min.css
+          grep -q 'search-desc' assets/rs-site-130.min.css
+          grep -q 'rs127-risk' index.html
+          grep -q 'value="Advisory Services"' index.html
+          ! grep -qi 'twitter' index.html assets/rs-app-130.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-130.min.js assets/rs-site-130.min.css
+          git commit -m "Batch 130 search close esc backdrop spacing eyebrow" || exit 0
+          git push
