@@ -1,0 +1,27 @@
+name: unpack-batch132
+on:
+  push:
+    paths: ['deploy/rs-batch132.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch132.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-132.min.js
+          test -f assets/rs-site-132.min.css
+          test -f assets/remi-guide-132.js
+          grep -q 'assets/rs-app-132.min.js' index.html
+          grep -q 'rs132-remi' index.html
+          grep -q 'remi-guide-132.js' index.html
+          grep -q 'Batch132' assets/rs-site-132.min.css
+          grep -q 'rs127-risk' index.html
+          ! grep -qi 'twitter' index.html assets/rs-app-132.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-132.min.js assets/rs-site-132.min.css assets/remi-guide-132.js
+          git commit -m "Batch 132 Remi panel width labels" || exit 0
+          git push
