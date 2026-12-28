@@ -1,0 +1,29 @@
+name: unpack-batch133
+on:
+  push:
+    paths: ['deploy/rs-batch133.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch133.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-133.min.js
+          test -f assets/rs-site-133.min.css
+          test -f assets/remi-guide-133.js
+          grep -q 'assets/rs-app-133.min.js' index.html
+          grep -q 'rs133-remi' index.html
+          grep -q 'remi-guide-133.js' index.html
+          grep -q 'Batch133' assets/rs-site-133.min.css
+          grep -q '780px' assets/rs-site-133.min.css
+          grep -q 'scrollbar-gutter:stable' assets/remi-guide-133.js
+          grep -q 'rs127-risk' index.html
+          ! grep -qi 'twitter' index.html assets/rs-app-133.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-133.min.js assets/rs-site-133.min.css assets/remi-guide-133.js
+          git commit -m "Batch 133 Remi truly wide no word break scrollbar" || exit 0
+          git push
