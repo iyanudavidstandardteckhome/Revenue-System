@@ -1,0 +1,33 @@
+name: unpack-batch143
+on:
+  push:
+    paths: ['deploy/rs-batch143.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch143.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-143.min.js
+          test -f assets/rs-site-143.min.css
+          test -f assets/remi-guide-143.js
+          test -f assets/magnetic-review-143.js
+          grep -q 'rs143-remi-review' index.html
+          grep -q 'rs143-critical' index.html
+          grep -q 'Batch143' assets/rs-site-143.min.css
+          grep -q 'rs-site-143.min.css?v=143' index.html
+          grep -q 'delay=45000' index.html
+          grep -q 'min(420px' assets/remi-guide-143.js
+          grep -q 'rs142-search' index.html
+          grep -q 'rs141-mobile' index.html
+          grep -q 'b138-proof' index.html
+          grep -q 'rs135-earth' index.html
+          ! grep -qi 'twitter' index.html assets/rs-app-143.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-143.min.js assets/rs-site-143.min.css assets/remi-guide-143.js assets/magnetic-review-143.js
+          git commit -m "Batch 143 small Remi 45s auto-disappear review 60s" || exit 0
+          git push
