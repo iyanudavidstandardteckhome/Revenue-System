@@ -1,0 +1,41 @@
+name: unpack-batch147
+on:
+  push:
+    paths: ['deploy/rs-batch147.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch147.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-147.min.js
+          test -f assets/rs-site-147.min.css
+          test -f assets/magnetic-review-147.js
+          grep -q 'rs147-search' index.html
+          grep -q 'rs147-critical' index.html
+          grep -q '__rs147Search' index.html
+          grep -q 'SEARCH_INDEX' index.html
+          grep -q 'rs147-search' assets/rs-app-147.min.js
+          grep -q 'magnetic-review-147.js' index.html
+          grep -q 'magnetic-review-147.js' assets/rs-app-147.min.js
+          grep -q 'Batch147' assets/rs-site-147.min.css
+          grep -q 'rs-site-147.min.css?v=147' index.html
+          grep -q 'rs-app-147.min.js?v=147' index.html
+          grep -q 'rs146-raymond' index.html
+          grep -q 'rs145-rating' index.html
+          grep -q 'rs144-emails' index.html
+          grep -q 'rs142-search' index.html
+          grep -q 'rs141-mobile' index.html
+          grep -q 'b138-proof' index.html
+          grep -q 'rs135-earth' index.html
+          ! grep -q '@revenuesystemsss' index.html assets/rs-app-147.min.js
+          ! grep -q 'tiktok.com' index.html assets/rs-app-147.min.js
+          ! grep -qi 'twitter' index.html assets/rs-app-147.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-147.min.js assets/rs-site-147.min.css assets/magnetic-review-147.js
+          git commit -m "Batch 147 search no-matches root fix Raymond index" || exit 0
+          git push
