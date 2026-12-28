@@ -1,0 +1,39 @@
+name: unpack-batch145
+on:
+  push:
+    paths: ['deploy/rs-batch145.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch145.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-145.min.js
+          test -f assets/rs-site-145.min.css
+          test -f assets/magnetic-review-145.js
+          grep -q 'rs145-rating' index.html
+          grep -q 'rs145-critical' index.html
+          grep -q 'rs145-rate-pill' index.html
+          grep -q 'magnetic-review-145.js' index.html
+          grep -q 'magnetic-review-145.js' assets/rs-app-145.min.js
+          grep -q 'Batch145' assets/rs-site-145.min.css
+          grep -q 'rs-site-145.min.css?v=145' index.html
+          grep -q 'rs-app-145.min.js?v=145' index.html
+          grep -q 'quicksend' assets/magnetic-review-145.js
+          grep -q 'rs_review_submitted_v145' assets/magnetic-review-145.js
+          grep -q 'rs144-emails' index.html
+          grep -q 'rs142-search' index.html
+          grep -q 'rs141-mobile' index.html
+          grep -q 'b138-proof' index.html
+          grep -q 'rs135-earth' index.html
+          ! grep -q '@revenuesystemsss' index.html assets/rs-app-145.min.js
+          ! grep -q 'tiktok.com' index.html assets/rs-app-145.min.js
+          ! grep -qi 'twitter' index.html assets/rs-app-145.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-145.min.js assets/rs-site-145.min.css assets/magnetic-review-145.js
+          git commit -m "Batch 145 rating active stars review submit" || exit 0
+          git push
