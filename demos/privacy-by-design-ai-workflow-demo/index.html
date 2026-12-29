@@ -402,6 +402,12 @@ button.copy-btn,.copy-btn{min-height:44px}
 html{scroll-padding-bottom:176px}
 .sticky-cta.hidden,.sticky-bar.hidden{visibility:hidden}
 </style>
+<style id="contrast-aa-fix">
+/* Contrast AA residual (2026-12-29): the founding-pilots label sits on the
+   navy .cta, so use bright gold like .hero .sim-label; dark --gold stays
+   for sim-labels on light sections, where it passes. */
+.cta .sim-label{color:var(--gold-bright)}
+</style>
 </head>
 <body>
 
