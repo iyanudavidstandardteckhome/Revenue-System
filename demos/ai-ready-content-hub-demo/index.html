@@ -1,0 +1,1443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI-Ready Content Hub Demo — GEO</title>
+<meta name="description" content="Simulated before/after demo: how an AI-ready content hub helps home-services businesses get named and cited by AI answers. No citation is guaranteed." />
+<meta name="theme-color" content="#0B2545" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="AI-Ready Content Hub Demo — GEO" />
+<meta property="og:description" content="Flip a sample HVAC, plumbing or roofing page from vague to AI-ready, then ask the questions buyers ask AI. Simulated demo; no guaranteed citation." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]) { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  :root{
+    --bg:#F8FAFC; --surface:#ffffff;
+    --surface2:#eef4f1; --ink:#0B2545; --muted:#475569; --line:#dbe4ea;
+    --accent:#047857; --accent-ink:#ffffff; --lime:#6EE7B7; --lime-ink:#0B2545;
+    --emerald:#10B981; --gold:#7c5a06; --gold-bright:#d9b84a;
+    --bad:#c2410c; --bad-bg:#fdf0e9; --good-bg:#e6f7ef; --amber:#b45309;
+    --hero:#0B2545; --hero-ink:#F8FAFC; --hero-muted:#b9c9d8;
+    --shadow:0 18px 44px rgba(18,33,28,.13);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#07182e; --surface:#0e2a4a; --surface2:#12335a; --ink:#F8FAFC; --muted:#b9c9d8;
+      --line:#24466b; --accent:#34d399; --accent-ink:#07182e; --bad:#f0956a; --bad-bg:#2c1c13;
+      --good-bg:#0c2f2a; --amber:#f0b269; --gold:#e3c565; --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+  p{margin:0}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;box-shadow:0 0 0 5px rgba(110,231,183,.55)}
+  .mono{font-family:"IBM Plex Mono",monospace}
+
+  /* ---------- top strip ---------- */
+  .strip{background:var(--hero);color:var(--hero-muted);font-size:.82rem}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+  .strip strong{color:var(--hero-ink);font-weight:700}
+  .badge{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(110,231,183,.5);color:var(--lime);border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(560px 320px at 88% -10%, rgba(110,231,183,.20), transparent 65%),
+    radial-gradient(520px 340px at -8% 110%, rgba(16,185,129,.22), transparent 65%);}
+  .hero::after{content:"";position:absolute;inset:0;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 80% at 50% 20%,#000,transparent)}
+  .hero .wrap{position:relative;z-index:1;padding:52px 20px 46px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:16px}
+  .hero h1{font-size:clamp(2.1rem,5.6vw,3.7rem);font-weight:900;max-width:15ch}
+  .hero h1 em{font-style:normal;color:var(--lime)}
+  .hero .outcome{margin-top:20px;font-size:clamp(1.18rem,2.8vw,1.5rem);font-weight:800;line-height:1.25;color:var(--lime);max-width:34ch}
+  .hero .lede{margin-top:14px;font-size:clamp(1rem,2.2vw,1.16rem);color:var(--hero-muted);max-width:62ch}
+  .hero .lede strong{color:var(--hero-ink)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+  .btn{min-height:2.75rem;justify-content:center;display:inline-flex;align-items:center;gap:9px;border-radius:999px;border:0;padding:13px 24px;font-weight:800;font-size:.98rem;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-lime{background:var(--lime);color:var(--lime-ink);box-shadow:0 10px 26px rgba(110,231,183,.28)}
+  .btn-ghost{background:transparent;color:var(--hero-ink);border:1.5px solid rgba(238,246,240,.4)}
+  .btn-secondary{background:transparent;color:var(--hero-ink);border:1.5px solid rgba(238,246,240,.55)}
+  .text-link{color:var(--lime);font-weight:700;text-underline-offset:3px}
+  #waitlist,#next-step{scroll-margin-top:16px}
+  .hero-note{font-size:.84rem;color:var(--hero-muted)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:38px;max-width:760px}
+  .hstat{border:1px solid rgba(238,246,240,.18);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.04)}
+  .hstat b{display:block;font-size:1.35rem;font-weight:900;color:#fff}
+  .hstat span{font-size:.8rem;color:var(--hero-muted)}
+  @media(max-width:640px){.hero-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.hstat{padding:10px}.hstat b{font-size:1.05rem}.hstat span{font-size:.7rem}}
+
+  /* ---------- sections ---------- */
+  section{padding:54px 0 8px}
+  .sec-head{max-width:72ch;margin-bottom:24px}
+  .sec-head .step{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .sec-head h2{font-size:clamp(1.55rem,3.6vw,2.3rem);font-weight:900;margin-top:8px}
+  .sec-head p{color:var(--muted);margin-top:10px}
+
+  /* ---------- early how-I-help strip ---------- */
+  .help{padding:34px 0 0}
+  .help-head{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+  .help-head h2{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:900}
+  .help-head p{color:var(--muted);font-size:.95rem;max-width:58ch}
+  .help-head p b{color:var(--accent)}
+  .help-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:820px){.help-grid{grid-template-columns:1fr 1fr}}
+  .hstep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .hstep .n{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .hstep b{display:block;margin:6px 0 4px;font-size:.98rem;line-height:1.25}
+  .hstep p{font-size:.87rem;color:var(--muted)}
+  @media(max-width:480px){.hstep{padding:13px}.hstep p{font-size:.82rem}}
+
+  /* ---------- scenario picker ---------- */
+  .picker{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.picker{grid-template-columns:1fr}}
+  .pick{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:18px;color:var(--ink);transition:border-color .15s, transform .15s}
+  .pick:hover{transform:translateY(-2px)}
+  .pick[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--shadow)}
+  .pick .sector{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .pick h3{font-size:1.12rem;font-weight:800;margin:6px 0 4px}
+  .pick p{font-size:.9rem;color:var(--muted)}
+  .pick .pick-cta{margin-top:12px;font-size:.85rem;font-weight:800;color:var(--accent)}
+  .pick[aria-pressed="true"] .pick-cta::after{content:" — selected"}
+
+  /* ---------- stage / mock browser ---------- */
+  .stage-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;margin-top:22px}
+  .stage-controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .segmented{display:inline-flex;background:var(--surface2);border-radius:999px;padding:4px;gap:4px}
+  .segmented button{border:0;background:transparent;color:var(--muted);font-weight:800;padding:9px 20px;border-radius:999px;font-size:.95rem}
+  .segmented button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .segmented button[data-mode="after"][aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .segmented button[data-mode="before"][aria-pressed="true"]{background:var(--bad);color:#fff}
+  .slide-box{display:flex;align-items:center;gap:12px;flex:1;min-width:230px;max-width:520px;flex-wrap:wrap}
+  .slide-box label{font-size:.8rem;font-weight:700;color:var(--muted)}
+  .slide-readout{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+  .slide-box input[type=range]{flex:1;min-width:120px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;background:var(--surface2);outline-offset:4px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--lime);border:3px solid var(--hero);cursor:grab;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--lime);border:3px solid var(--hero);cursor:grab}
+  .annot-toggle{display:inline-flex;align-items:center;gap:9px;font-size:.88rem;font-weight:700;color:var(--muted);cursor:pointer;padding:8px 4px}
+  .annot-toggle input{width:22px;height:22px;accent-color:var(--accent);cursor:pointer}
+
+  .browser-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--surface2);border-bottom:1px solid var(--line)}
+  .dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+  .url{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mode-tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+  @media(max-width:640px){.dots{display:none}.url{font-size:.74rem;padding:6px 12px}.mode-tag{font-size:.62rem;padding:5px 8px}}
+  .mode-tag.before{background:var(--bad-bg);color:var(--bad)}
+  .mode-tag.after{background:var(--good-bg);color:var(--accent)}
+
+  .page-view{padding:30px clamp(18px,4vw,44px) 38px;animation:swap .45s ease}
+  @keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .annot{display:none;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:6px;vertical-align:middle;margin-left:8px;white-space:normal}
+  .show-annot .annot{display:inline-block}
+  .annot.bad{background:var(--bad-bg);color:var(--bad);border:1px dashed var(--bad)}
+  .annot.good{background:var(--good-bg);color:var(--accent);border:1px dashed var(--accent)}
+
+  /* before page — intentionally vague/dated */
+  .before-page{text-align:center;font-family:Georgia,"Times New Roman",serif;color:#1e293b}
+  @media (prefers-color-scheme: dark){.before-page{color:#e2e8f0}}
+  .before-page .b-nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-family:"Archivo",sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#334155;margin-bottom:34px}
+  .before-page h3{font-size:clamp(1.7rem,4.4vw,2.6rem);font-weight:600;font-style:italic;color:#334155;max-width:22ch;margin:0 auto}
+  .before-page .b-sub{margin:16px auto 0;max-width:52ch;color:#334155;font-size:1.05rem;line-height:1.65}
+  .before-page .b-img{margin:28px auto;max-width:560px;height:150px;border-radius:10px;background:repeating-linear-gradient(45deg,#e6e1f0 0 14px,#ded6ec 14px 28px);display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;color:#1e293b;font-weight:700;font-family:"IBM Plex Mono",monospace;font-size:.78rem;padding:12px}
+  @media (prefers-color-scheme: dark){.before-page .b-img{background:repeating-linear-gradient(45deg,#2a2438 0 14px,#241e31 14px 28px);color:#8d81ad}}
+  .before-page .b-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:760px;margin:0 auto;text-align:left}
+  @media(max-width:640px){.before-page .b-cols{grid-template-columns:1fr}}
+  .before-page .b-col{border:1px solid #e3ddf0;border-radius:10px;padding:16px}
+  @media (prefers-color-scheme: dark){.before-page .b-col{border-color:#37304a}}
+  .before-page .b-col h4{margin:0 0 6px;font-size:1rem}
+  .before-page .b-col p{font-size:.95rem;color:#334155;line-height:1.6}
+  .b-btn{margin-top:28px;background:#475569;color:#fff;border:0;border-radius:999px;padding:13px 34px;font-family:"Archivo",sans-serif;font-weight:700;letter-spacing:.06em}
+  .b-foot{overflow-wrap:anywhere;margin-top:40px;padding-top:16px;border-top:1px solid #cbd5e1;font-family:"Archivo",sans-serif;font-size:.85rem;color:#334155}
+  @media (prefers-color-scheme: dark){.b-foot{border-color:#475569;color:#e2e8f0}.before-page h3,.before-page .b-sub,.before-page .b-col p{color:#e2e8f0}.before-page .b-nav{color:#cbd5e1}}
+  .shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  /* after page — AI-ready hub */
+  .after-page{max-width:820px;margin:0 auto}
+  .after-page .a-eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .after-page h3{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900;margin-top:8px}
+  .answer-first{margin-top:18px;background:var(--good-bg);border:1.5px solid var(--accent);border-radius:14px;padding:18px 20px;font-size:1.02rem}
+  .answer-first b{color:var(--accent)}
+  .fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  @media(max-width:700px){.fact-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:340px){.fact-grid{grid-template-columns:1fr}}
+  .fact{background:var(--surface2);border-radius:12px;padding:13px 15px}
+  .fact span{display:block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .fact b{font-size:.95rem}
+  .after-page h4{font-size:1.15rem;font-weight:900;margin:30px 0 12px;letter-spacing:-.01em}
+  .svc{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .svc b{display:block}
+  .svc p{font-size:.9rem;color:var(--muted)}
+  .svc .price{font-weight:900;color:var(--accent);white-space:nowrap;font-size:1.02rem}
+  .faq-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .faq-item b{display:block;margin-bottom:4px}
+  .faq-item p{font-size:.93rem;color:var(--muted)}
+  .evidence{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.evidence{grid-template-columns:1fr}}
+  .quote{background:var(--surface2);border-radius:12px;padding:16px}
+  .quote .stars{color:var(--amber);letter-spacing:2px;font-size:.9rem}
+  .quote p{font-size:.93rem;margin:6px 0}
+  .quote span{font-size:.8rem;color:var(--muted);font-weight:700}
+  .expert{display:flex;gap:16px;align-items:center;background:var(--surface2);border-radius:14px;padding:16px 18px;margin-top:12px;flex-wrap:wrap}
+  .avatar{width:54px;height:54px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;flex:none}
+  .expert b{display:block}
+  .expert p{font-size:.9rem;color:var(--muted)}
+  .fresh{margin-top:20px;font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted)}
+
+  .verdict{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line);font-weight:700}
+  .verdict.before{background:var(--bad-bg);color:var(--bad)}
+  .verdict.after{background:var(--good-bg);color:var(--accent)}
+  .verdict .v-score{font-family:"IBM Plex Mono",monospace;font-size:.85rem;background:var(--surface);border-radius:999px;padding:5px 14px;color:var(--ink)}
+
+  /* ---------- Ask AI ---------- */
+  .ask-card{background:var(--hero);color:var(--hero-ink);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .ask-card::before{content:"";position:absolute;inset:0;background:radial-gradient(480px 260px at 100% 0%,rgba(110,231,183,.16),transparent 65%)}
+  .ask-inner{position:relative}
+  .ask-card h3{font-size:clamp(1.3rem,3vw,1.7rem);font-weight:900}
+  .ask-card .ask-sub{color:var(--hero-muted);margin-top:8px;max-width:66ch;font-size:.96rem}
+  .q-chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+  .q-chip{min-height:2.75rem;background:rgba(255,255,255,.06);border:1.5px solid rgba(238,246,240,.28);color:var(--hero-ink);border-radius:999px;padding:11px 18px;font-weight:700;font-size:.94rem;text-align:left}
+  .q-chip:hover{border-color:var(--lime)}
+  .q-chip[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+  .ask-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+  .replay{background:transparent;border:1.5px solid rgba(238,246,240,.4);color:var(--hero-ink);border-radius:999px;padding:10px 20px;font-weight:800}
+  .sim-note{font-size:.8rem;color:var(--hero-muted)}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  @media(max-width:820px){.answers{grid-template-columns:1fr}}
+  .answer{border-radius:16px;padding:20px;background:rgba(255,255,255,.05);border:1px solid rgba(238,246,240,.16);min-height:190px}
+  .answer.win{border-color:rgba(110,231,183,.65);background:rgba(110,231,183,.07)}
+  .answer .a-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .answer .a-label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+  .answer.lose .a-label{color:#f0956a}
+  .answer.win .a-label{color:var(--lime)}
+  .answer .a-tag{font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:999px}
+  .answer.lose .a-tag{background:rgba(240,149,106,.16);color:#f0956a}
+  .answer.win .a-tag{background:rgba(110,231,183,.18);color:var(--lime)}
+  .answer .a-q{font-size:.85rem;color:var(--hero-muted);margin-bottom:8px}
+  .answer .a-body{font-size:.98rem;line-height:1.6}
+  .answer .a-body strong{color:#fff}
+  .cites{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .cite{font-family:"IBM Plex Mono",monospace;font-size:.72rem;background:rgba(110,231,183,.14);border:1px solid rgba(110,231,183,.45);color:#a7f3d0;border-radius:7px;padding:4px 9px;animation:pop .35s ease both}
+  @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+  .typing{display:inline-flex;gap:5px;padding:8px 0}
+  .typing i{width:9px;height:9px;border-radius:50%;background:var(--hero-muted);animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .ask-foot{margin-top:18px;font-size:.83rem;color:var(--hero-muted);max-width:78ch}
+
+  /* ---------- scores ---------- */
+  .score-grid{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:stretch}
+  @media(max-width:820px){.score-grid{grid-template-columns:1fr}}
+  .score-hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .score-hero .big{font-size:3.4rem;font-weight:900;line-height:1}
+  .score-hero .big small{font-size:1.1rem;color:var(--muted);font-weight:700}
+  .score-hero .from{color:var(--muted);font-size:.92rem;margin-top:8px}
+  .score-hero .from b{color:var(--bad)}
+  .score-hero .lbl{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+  .bars{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 24px}
+  .bar-row{padding:15px 0;border-bottom:1px solid var(--line)}
+  .bar-row:last-child{border-bottom:0}
+  .bar-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .bar-top b{font-size:.98rem}
+  .bar-top span{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted)}
+  .bar-top span b{color:var(--accent)}
+  .bar-top span s{color:var(--bad);text-decoration:none}
+  .bar-desc{font-size:.85rem;color:var(--muted);margin:2px 0 9px}
+  .track{height:10px;border-radius:999px;background:var(--surface2);position:relative;margin-bottom:5px;overflow:hidden}
+  .fill{height:100%;border-radius:999px;width:0;transition:width 1s cubic-bezier(.22,1,.36,1)}
+  .fill.b{background:var(--bad);opacity:.55}
+  .fill.a{background:linear-gradient(90deg,var(--accent),var(--lime))}
+  .legend{display:flex;gap:20px;font-size:.82rem;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:22px;height:9px;border-radius:99px;margin-right:7px;vertical-align:middle}
+
+  /* ---------- what changed ---------- */
+  .changed{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .ch-row{display:grid;grid-template-columns:1fr 34px 1fr 1.1fr;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .ch-row:last-child{border-bottom:0}
+  .ch-row.head{background:var(--surface2);font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:12px;padding-bottom:12px}
+  .ch-row .old{color:var(--bad);font-weight:600;font-size:.94rem}
+  .ch-row .new{font-weight:800;font-size:.94rem}
+  .ch-row .why{color:var(--muted);font-size:.9rem}
+  .ch-arrow{color:var(--accent);font-weight:900;text-align:center;font-size:1.1rem}
+  @media(max-width:820px){
+    .ch-row{grid-template-columns:1fr;gap:5px}
+    .ch-row.head{display:none}
+    .ch-arrow{text-align:left;transform:rotate(90deg);width:24px}
+    .ch-row .why::before{content:"Why AI cares: ";font-weight:800;color:var(--ink)}
+  }
+
+  /* ---------- code previews ---------- */
+  .tabs{display:inline-flex;background:var(--surface2);border-radius:999px;padding:4px;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+  .tabs button{border:0;background:transparent;color:var(--muted);font-weight:800;padding:9px 18px;border-radius:999px;font-size:.92rem}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+  .code-card{background:#0B2545;border-radius:var(--radius);overflow:hidden;border:1px solid #24466b}
+  .code-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #24466b;color:#b9c9d8;font-family:"IBM Plex Mono",monospace;font-size:.8rem;flex-wrap:wrap}
+  .copy-btn{background:rgba(110,231,183,.14);border:1px solid rgba(110,231,183,.5);color:#a7f3d0;border-radius:999px;padding:7px 16px;font-weight:800;font-size:.83rem;min-height:2.4rem}
+  pre{margin:0;padding:20px;color:#e2e8f0;font-family:"IBM Plex Mono",monospace;font-size:.83rem;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+  .code-note{color:var(--muted);font-size:.9rem;margin-top:12px;max-width:76ch}
+
+  /* ---------- GEO vs SEO ---------- */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.vs{grid-template-columns:1fr}}
+  .vs-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .vs-card.geo{border:2px solid var(--accent)}
+  .vs-card h3{font-size:1.2rem;font-weight:900;margin-bottom:4px}
+  .vs-card .vs-sub{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+  .vs-card ul{margin:0;padding:0;list-style:none}
+  .vs-card li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem;display:flex;gap:10px}
+  .vs-card li:last-child{border-bottom:0}
+  .vs-card li::before{content:"—";color:var(--muted);flex:none}
+  .vs-card.geo li::before{content:"✓";color:var(--accent);font-weight:900}
+  .vs-note{margin-top:16px;background:var(--good-bg);border-radius:14px;padding:16px 20px;font-size:.96rem}
+  .vs-note b{color:var(--accent)}
+
+  /* ---------- FAQ / CTA / footer ---------- */
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:800;padding:17px 20px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.3rem;color:var(--accent);flex:none}
+  details[open] summary::after{content:"–"}
+  details .faq-body{padding:0 20px 18px;color:var(--muted);font-size:.95rem;max-width:78ch}
+  .cta{background:var(--hero);color:var(--hero-ink);border-radius:24px;padding:clamp(28px,5vw,48px);text-align:center;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 280px at 50% -20%,rgba(110,231,183,.22),transparent 65%)}
+  .cta>*{position:relative}
+  .cta h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;max-width:24ch;margin:0 auto}
+  .cta p{color:var(--hero-muted);max-width:58ch;margin:14px auto 0}
+  .cta .btn{margin-top:26px}
+  .cta-panel{display:none;margin:24px auto 0;max-width:560px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(238,246,240,.22);border-radius:16px;padding:20px 22px;font-size:.94rem}
+  .cta-panel.open{display:block;animation:swap .4s ease}
+  .cta-panel b{color:var(--lime)}
+  .cta-panel ul{margin:10px 0 0;padding-left:20px;color:var(--hero-muted)}
+  .cta-panel li{margin:5px 0}
+  footer{padding:44px 0 56px;color:var(--muted);font-size:.86rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px}
+  footer strong{color:var(--ink)}
+  .tagline{color:var(--gold-bright);font-weight:800;letter-spacing:.02em}
+  .cta-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:24px;text-align:left}
+  @media(max-width:820px){.cta-grid{grid-template-columns:1fr}}
+  .cta-card{background:rgba(255,255,255,.06);border:1px solid rgba(248,250,252,.22);border-radius:16px;padding:22px}
+  .cta-card h3{color:#fff;font-size:1.15rem;font-weight:900}
+  .cta-card p{margin:8px 0 0;font-size:.93rem}
+  .cta-card label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px;color:var(--hero-ink)}
+  .cta-card input[type=text],.cta-card input[type=email],.cta-card select{font-size:1rem;width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid rgba(248,250,252,.35);background:#fff;color:#0B2545;font:inherit}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.9rem;color:var(--hero-muted);cursor:pointer}
+  .consent input{width:22px;height:22px;flex:none;accent-color:var(--emerald);margin-top:2px}
+  .form-error{display:none;margin-top:12px;background:rgba(240,149,106,.16);border:1px solid rgba(240,149,106,.6);color:#ffd9c7;border-radius:10px;padding:11px 14px;font-size:.9rem}
+  .form-error.open{display:block}
+  .confirm{display:none;margin-top:18px;background:rgba(110,231,183,.12);border:1.5px solid var(--lime);border-radius:14px;padding:18px}
+  .confirm.open{display:block}
+  .confirm b{color:var(--lime)}
+  .confirm pre{overflow-wrap:anywhere;white-space:pre-wrap;background:rgba(11,37,69,.65);border-radius:10px;padding:14px;margin-top:12px;font-size:.85rem;color:#F8FAFC}
+  .confirm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .confirm.fail{background:rgba(240,149,106,.13);border-color:rgba(240,149,106,.85)}
+  .confirm.fail b{color:#ffd9c7}
+  .confirm .what-next{margin-top:10px}
+  .honeypot{position:absolute!important;left:-9999px!important;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+  .cta-card{position:relative}
+  .btn[disabled]{opacity:.65;cursor:wait;transform:none}
+  .confirm:focus{outline:3px solid var(--lime);outline-offset:3px}
+  .btn-white{background:#fff;color:#0B2545}
+  .what-next{margin:14px 0 0;padding-left:20px;color:var(--hero-muted);font-size:.93rem}
+  .what-next li{margin:7px 0}
+  .sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;background:var(--hero);color:var(--hero-ink);border:1.5px solid var(--emerald);border-radius:16px;box-shadow:0 18px 44px rgba(11,37,69,.4);padding:12px 14px;display:none;align-items:center;gap:12px;max-width:860px;margin:0 auto}
+  .sticky-cta.show{display:flex}
+  .sticky-cta p{flex:1;font-weight:800;font-size:.95rem;margin:0}
+  .sticky-cta p span{display:block;font-weight:500;font-size:.82rem;color:var(--hero-muted)}
+  .sticky-cta .btn{margin:0;padding:11px 18px;white-space:nowrap}
+  .sticky-close{background:transparent;border:0;color:var(--hero-muted);font-size:1.25rem;padding:8px 10px;min-height:2.75rem}
+  @media(max-width:560px){.sticky-cta p span{display:none}.sticky-cta p{font-size:.88rem}}
+  .hero-proof{margin-top:22px;max-width:68ch;color:var(--hero-muted);font-size:.96rem;border:1px solid rgba(110,231,183,.4);border-radius:12px;padding:13px 16px;background:rgba(110,231,183,.07)}
+  .hero-proof strong{color:var(--lime)}
+  .check-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}
+  @media(max-width:820px){.check-grid{grid-template-columns:1fr}}
+  .check-list{display:grid;gap:10px}
+  .check-toggle{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:15px 17px;color:var(--ink);display:flex;gap:13px;align-items:flex-start;width:100%}
+  .check-toggle .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;font-weight:900;color:transparent;margin-top:1px}
+  .check-toggle[aria-pressed="true"]{border-color:var(--accent)}
+  .check-toggle[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .check-toggle b{display:block}
+  .check-toggle span.d{color:var(--muted);font-size:.9rem}
+  .check-result{background:var(--hero);color:var(--hero-ink);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;justify-content:center}
+  .check-result .big{font-size:3rem;font-weight:900;line-height:1}
+  .check-result .big small{font-size:1rem;color:var(--hero-muted)}
+  .check-result p{color:var(--hero-muted);margin-top:10px;font-size:.95rem}
+  .check-result p b{color:var(--lime)}
+  .check-track{height:12px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:16px}
+  .check-fill{height:100%;width:0;background:linear-gradient(90deg,var(--emerald),var(--lime));border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+  .scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.scope-grid{grid-template-columns:1fr}}
+  .scope-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .scope-card.in{border:2px solid var(--accent)}
+  .scope-card h3{font-size:1.15rem;font-weight:900;margin-bottom:12px}
+  .scope-card ul{margin:0;padding:0;list-style:none}
+  .scope-card li{padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem;display:flex;gap:10px}
+  .scope-card li:last-child{border-bottom:0}
+  .scope-card.in li::before{content:"✓";color:var(--accent);font-weight:900;flex:none}
+  .scope-card.out li::before{content:"✕";color:var(--bad);font-weight:900;flex:none}
+  footer{padding-bottom:110px}
+  @media(max-width:560px){
+    .wrap{padding:0 16px}
+    .strip{font-size:.78rem}
+    .strip-mid{display:none}
+    .strip .wrap{gap:4px 12px;padding-top:8px;padding-bottom:8px}
+    .hero .wrap{padding:34px 16px 36px}
+    .kicker{font-size:.72rem;letter-spacing:.08em;margin-bottom:12px}
+    .hero h1{font-size:1.95rem}
+    .hero .outcome{font-size:1.1rem;margin-top:16px}
+    .hero .lede{font-size:.98rem;margin-top:12px}
+    .hero-actions{gap:10px;margin-top:22px}
+    .hero-actions .btn{flex:1 1 100%}
+    .hero-note{flex:1 1 100%}
+    .hero-proof{margin-top:18px;font-size:.92rem}
+    .hero-stats{margin-top:22px}
+    section{padding:40px 0 4px}
+    .help{padding-top:28px}
+    .stage-controls{padding:14px;gap:12px}
+    .segmented{display:flex;width:100%}
+    .segmented button{flex:1;padding:9px 8px;font-size:.9rem}
+    .slide-box{min-width:0;width:100%;max-width:none}
+    .page-view{padding:24px 16px 30px}
+    .svc{flex-direction:column;gap:2px}
+    .svc .price{white-space:normal}
+    .q-chip{width:100%}
+    .tabs{display:flex;width:100%}
+    .tabs button{flex:1;padding:9px 8px}
+    .bars{padding:4px 16px}
+    .score-hero{padding:20px 16px}
+    .cta{padding:26px 16px}
+    .cta-card{padding:18px 16px}
+    .cta-card .btn{width:100%}
+    .confirm-actions .btn{flex:1 1 100%}
+    .check-toggle{padding:13px 14px}
+    .check-result{padding:20px 16px}
+    .check-result .btn{width:100%}
+    summary{padding:15px 16px}
+    details .faq-body{padding:0 16px 16px}
+    .sticky-cta{gap:8px;padding:10px 12px}
+    .sticky-cta p{font-size:.84rem}
+    .sticky-cta .btn{padding:10px 13px;font-size:.88rem}
+    .sticky-close{padding:8px 6px}
+    .verdict{padding:14px 16px}
+    .answer{padding:16px;min-height:0}
+    .ask-card{padding:20px 16px}
+    .before-page .b-nav{gap:12px;margin-bottom:26px}
+    .expert{gap:12px;padding:14px}
+  }
+/* literal360 hardening 2026-12-29 */
+html{scroll-padding-top:96px} section[id],div[id]{scroll-margin-top:96px}
+button,.btn,a.btn,.cta-btn{min-height:44px}
+@media(max-width:600px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch} .tabs button,.segmented button{min-height:44px;padding-top:12px;padding-bottom:12px}}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap">
+    <span><strong>Iyanu David</strong> · Digital Revenue System · <span class="tagline">Bring customers back. Earn more.</span></span>
+    <span class="strip-mid">Generative Engine Optimization (GEO) · DEMO / concept</span>
+    <span class="badge">Simulated demo</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">AI-Ready Content Hub · Before / After</p>
+    <h1>Your website talks to humans. Does it <em>answer AI?</em></h1>
+    <p class="outcome">Turn your website into a system that generates and retains customers.</p>
+    <p class="lede">Homeowners now ask ChatGPT, Gemini and AI search <strong>“who is best near me, how much, who can I trust?”</strong> — flip a sample HVAC, plumbing or roofing page from vague to AI-ready, then ask AI the questions your buyers ask.</p>
+    <div class="hero-actions">
+      <a class="btn btn-lime" href="#waitlist">Join the founding-pilot waitlist</a>
+      <a class="btn btn-secondary" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Free Revenue Audit ↗</a>
+      <span class="hero-note">DEMO — simulated sample businesses &amp; simulated AI answers. No real client data; no citation or ranking is guaranteed. <a class="text-link" href="#demo">Explore the simulated demo ↓</a></span>
+    </div>
+    <p class="hero-proof"><strong>Honest proof:</strong> this is a working before/after of the hub structure we build — simulated businesses, real method, no invented clients or results. Judge the work, not a claim.</p>
+    <div class="hero-stats" aria-label="What this demo shows">
+      <div class="hstat"><b>3 trades</b><span>HVAC · plumbing · roofing</span></div>
+      <div class="hstat"><b>9 questions</b><span>buyers ask AI</span></div>
+      <div class="hstat"><b>0 promises</b><span>measured, not promised</span></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HOW I HELP (early) -->
+  <section class="wrap help" aria-labelledby="help-h">
+    <div class="help-head">
+      <h2 id="help-h">How I help</h2>
+      <p>Being <b>named by AI brings enquiries (income)</b>; a hub <b>kept current brings customers back (retention)</b>.</p>
+    </div>
+    <div class="help-grid">
+      <div class="hstep"><span class="n">1 · Free</span><b>Free Revenue Audit</b><p>Free insight only: where AI names competitors instead of you, and what facts are missing. No free build.</p></div>
+      <div class="hstep"><span class="n">2 · Paid</span><b>AI Revenue Diagnostic</b><p>A deeper, paid diagnostic that scopes your AI-ready hub and quotes the work honestly.</p></div>
+      <div class="hstep"><span class="n">3 · Founding pilot</span><b>AI-ready hub pilot</b><p>A maximum of 3 founding pilots in total, so each hub gets senior attention.</p></div>
+      <div class="hstep"><span class="n">4 · Ongoing</span><b>Setup + monthly maintenance</b><p>Setup/build fee, then monthly maintenance to keep facts fresh — quoted after your diagnostic.</p></div>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section id="demo" class="wrap" aria-labelledby="step1-h">
+    <div class="sec-head">
+      <p class="step">Step 1 · Pick a business</p>
+      <h2 id="step1-h">Same business. Two very different pages.</h2>
+      <p>Choose a scenario, then slide between the “before” page most businesses have today and the AI-ready hub we build instead. Turn on annotations to see exactly what AI sees — and what it can’t.</p>
+    </div>
+
+    <div class="picker" role="group" aria-label="Choose a sample business">
+      <button class="pick" data-scenario="hvac" aria-pressed="true">
+        <span class="sector">HVAC · Austin, TX</span>
+        <h3>Lone Star Comfort HVAC</h3>
+        <p>Busy techs, invisible online. No prices, no service area, no proof on the page.</p>
+        <span class="pick-cta">Play this scenario</span>
+      </button>
+      <button class="pick" data-scenario="plumbing" aria-pressed="false">
+        <span class="sector">Plumbing · Denver, CO</span>
+        <h3>Mile High Plumbing Co.</h3>
+        <p>Great reviews offline, buried facts online. AI can’t find prices, hours or coverage.</p>
+        <span class="pick-cta">Play this scenario</span>
+      </button>
+      <button class="pick" data-scenario="roofing" aria-pressed="false">
+        <span class="sector">Roofing · Charlotte, NC</span>
+        <h3>Queen City Roofing</h3>
+        <p>Real crews, generic copy. “Quality you can trust” tells AI nothing citable.</p>
+        <span class="pick-cta">Play this scenario</span>
+      </button>
+    </div>
+
+    <div class="stage-card">
+      <div class="stage-controls">
+        <div class="segmented" role="group" aria-label="Before or after">
+          <button type="button" data-mode="before" aria-pressed="true">Before</button>
+          <button type="button" data-mode="after" aria-pressed="false">After · AI-ready</button>
+        </div>
+        <div class="slide-box">
+          <label for="reveal">Slide past halfway to flip Before → After</label>
+          <input type="range" id="reveal" min="0" max="100" value="0" step="1" aria-label="Slide past halfway to flip the page from before to after" aria-valuetext="0% · Before">
+          <span class="slide-readout" id="revealReadout" role="status">0% · Before</span>
+        </div>
+        <label class="annot-toggle"><input type="checkbox" id="annotToggle" checked> AI annotations</label>
+      </div>
+
+      <div class="browser-bar" aria-hidden="true">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url" id="mockUrl">lonestarcomfort.example.com</span>
+        <span class="mode-tag before" id="modeTag">Before</span>
+      </div>
+
+      <div id="stageView" class="show-annot"></div>
+
+      <div class="verdict before" id="verdict" role="status">
+        <span><span class="mono" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em">Simulated</span><br><span id="verdictText">AI verdict: not enough facts to cite — a competitor gets recommended instead.</span></span>
+        <span class="v-score" id="verdictScore">Citability 31/100</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="ask" class="wrap" aria-labelledby="step2-h">
+    <div class="sec-head">
+      <p class="step">Step 2 · Ask AI</p>
+      <h2 id="step2-h">Now ask what your buyers ask.</h2>
+      <p>This is the moment that decides who gets the customer. Same question, same business — the only thing that changed is the page AI reads.</p>
+    </div>
+
+    <div class="ask-card">
+      <div class="ask-inner">
+        <h3 id="askTitle">“Best HVAC company in Austin for AC repair?”</h3>
+        <p class="ask-sub">Pick a buyer question. We simulate how an AI answer engine responds with the <strong>before</strong> page versus the <strong>after</strong> hub.</p>
+        <div class="q-chips" id="qChips" role="group" aria-label="Buyer questions"></div>
+        <div class="ask-row">
+          <button class="replay" id="replayBtn" type="button">↻ Replay this answer</button>
+          <span class="sim-note">Simulated AI answers for demonstration. Real engines vary — no citation is ever guaranteed.</span>
+        </div>
+
+        <div class="answers" aria-live="polite">
+          <article class="answer lose" id="ansBefore">
+            <div class="a-head"><span class="a-label">AI answer · Before page</span><span class="a-tag">Competitor wins</span></div>
+            <p class="a-q" id="qBefore"></p>
+            <div class="a-body" id="bodyBefore"></div>
+          </article>
+          <article class="answer win" id="ansAfter">
+            <div class="a-head"><span class="a-label">AI answer · After hub</span><span class="a-tag">You get cited</span></div>
+            <p class="a-q" id="qAfter"></p>
+            <div class="a-body" id="bodyAfter"></div>
+            <div class="cites" id="cites"></div>
+          </article>
+        </div>
+
+        <p class="ask-foot">Why the flip? AI engines don’t rank pages the way Google did — they <em>quote</em> them. The after hub gives the engine an answer-first summary, exact prices, location, credentials and proof it can lift word-for-word, each tied to a citable source on the page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="wrap" aria-labelledby="step3-h">
+    <div class="sec-head">
+      <p class="step">Step 3 · The score</p>
+      <h2 id="step3-h">Citability, broken down.</h2>
+      <p>Every hub we build is scored on the five things AI engines need before they’ll recommend a business. Here’s <span id="scoreBiz">Lone Star Comfort HVAC</span>, before and after.</p>
+    </div>
+    <div class="score-grid">
+      <div class="score-hero">
+        <p class="lbl">Citability score · After</p>
+        <p class="big"><span id="scoreBig">0</span><small>/100</small></p>
+        <p class="from">up from <b id="scoreFrom">31/100</b> on the before page</p>
+        <p class="from" style="margin-top:14px;font-size:.84rem">Illustrative scoring model for GEO audits — not a metric published by any AI engine.</p>
+      </div>
+      <div>
+        <div class="bars" id="bars"></div>
+        <div class="legend">
+          <span><i style="background:var(--bad);opacity:.55"></i>Before page</span>
+          <span><i style="background:linear-gradient(90deg,var(--accent),var(--lime))"></i>AI-ready hub</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT CHANGED -->
+  <section class="wrap" aria-labelledby="changed-h">
+    <div class="sec-head">
+      <p class="step">The work</p>
+      <h2 id="changed-h">What actually changed — and why AI cares.</h2>
+      <p>No redesign for its own sake. Every change maps to a reason an AI engine can now understand, trust and quote the business.</p>
+    </div>
+    <div class="changed" id="changedTable"></div>
+  </section>
+
+  <!-- UNDER THE HOOD -->
+  <section class="wrap" aria-labelledby="hood-h">
+    <div class="sec-head">
+      <p class="step">Under the hood</p>
+      <h2 id="hood-h">The machine-readable layer.</h2>
+      <p>Humans read the page. Machines read the structure underneath it. Each hub ships with structured data (schema) and an <span class="mono">llms.txt</span>-style summary. Some AI crawlers may read llms.txt; <strong>Google ignores it</strong> — so it is a low-cost clarity aid, never the strategy.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Structured data previews">
+      <button role="tab" id="tab-schema" aria-selected="true" aria-controls="codePanel">Schema (JSON-LD)</button>
+      <button role="tab" id="tab-llms" aria-selected="false" aria-controls="codePanel">llms.txt summary</button>
+    </div>
+    <div class="code-card" id="codePanel" role="tabpanel" aria-labelledby="tab-schema">
+      <div class="code-head"><span id="codeName">schema.jsonld — generated from hub facts</span>
+        <button class="copy-btn" id="copyBtn" type="button">Copy preview</button></div>
+      <pre id="codePre"></pre>
+    </div>
+    <p class="code-note">Honest note: schema and llms.txt don’t <em>guarantee</em> citations — no one can promise that. <strong>Google ignores llms.txt</strong>; it is never promised to help Google rankings or AI Overviews. Some other AI crawlers may read it, so we include it as a low-cost clarity aid — the real work is the clear, consistent facts on the page itself.</p>
+  </section>
+
+  <!-- GEO VS SEO -->
+  <section class="wrap" aria-labelledby="vs-h">
+    <div class="sec-head">
+      <p class="step">GEO vs SEO</p>
+      <h2 id="vs-h">SEO gets you listed. GEO gets you recommended.</h2>
+    </div>
+    <div class="vs">
+      <div class="vs-card">
+        <h3>Classic SEO</h3>
+        <p class="vs-sub">Optimising to rank in a list of links.</p>
+        <ul>
+          <li>Target keywords people type into Google</li>
+          <li>Win a position among ten blue links</li>
+          <li>Optimise titles, backlinks and page speed</li>
+          <li>Success = clicks to your website</li>
+          <li>The buyer still compares everyone themselves</li>
+        </ul>
+      </div>
+      <div class="vs-card geo">
+        <h3>GEO — Generative Engine Optimization</h3>
+        <p class="vs-sub">Optimising to be quoted inside the AI’s answer.</p>
+        <ul>
+          <li>Target questions people ask AI assistants</li>
+          <li>Be the business the answer names and cites</li>
+          <li>Publish clear facts: prices, place, proof, expertise</li>
+          <li>Success = recommendations, calls and bookings</li>
+          <li>The AI does the comparing — and picks you</li>
+        </ul>
+      </div>
+    </div>
+    <p class="vs-note"><b>You need both.</b> SEO keeps you findable in search; GEO makes you the answer when there is no list — just one recommendation. The AI-ready hub is built to serve both from the same page.</p>
+  </section>
+
+  <!-- SELF-CHECK -->
+  <section class="wrap" aria-labelledby="check-h">
+    <div class="sec-head">
+      <p class="step">Your turn · 60 seconds</p>
+      <h2 id="check-h">Would AI cite your page today?</h2>
+      <p>Tap everything your current website already publishes clearly. Your score recomputes live — this is the same five-factor check we run in the Free Revenue Audit, in miniature.</p>
+    </div>
+    <div class="check-grid">
+      <div class="check-list" role="group" aria-label="What your website publishes today">
+        <button type="button" class="check-toggle" data-points="20" data-gap="an answer-first summary" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span><b>Answer-first summary</b><span class="d">One clear paragraph: who you are, where, what you do, for whom.</span></span></button>
+        <button type="button" class="check-toggle" data-points="20" data-gap="published prices or honest ranges" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span><b>Prices or honest ranges published</b><span class="d">“How much?” answered on the page, not “call for a quote”.</span></span></button>
+        <button type="button" class="check-toggle" data-points="20" data-gap="service area, hours and credentials" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span><b>Service area, hours &amp; credentials</b><span class="d">Cities served, opening hours, licence/insurance facts up top.</span></span></button>
+        <button type="button" class="check-toggle" data-points="20" data-gap="reviews and proof AI can quote" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span><b>Proof AI can quote</b><span class="d">Named reviews, ratings with counts, jobs done — not adjectives.</span></span></button>
+        <button type="button" class="check-toggle" data-points="20" data-gap="buyer-question FAQs, schema and a fresh date" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span><b>Buyer FAQs, schema &amp; fresh date</b><span class="d">Questions in buyers’ words, structured data, “updated” date.</span></span></button>
+      </div>
+      <div class="check-result" role="status" aria-live="polite">
+        <p style="margin:0" class="mono">YOUR CITABILITY, ESTIMATED</p>
+        <p class="big" style="margin-top:10px"><span id="checkScore">0</span><small>/100</small></p>
+        <div class="check-track" aria-hidden="true"><div class="check-fill" id="checkFill"></div></div>
+        <p id="checkVerdict"><b>Start tapping.</b> Many pages lose points not because the business is weak, but because the facts AI needs are missing.</p>
+        <p style="margin-top:16px"><a class="btn btn-lime" href="#waitlist" style="margin:0">Join the founding-pilot waitlist</a></p>
+        <p style="font-size:.9rem;margin-top:10px">Prefer insight first? <a class="text-link" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Get the Free Revenue Audit ↗</a></p>
+        <p style="font-size:.82rem">Illustrative self-check, not an AI engine’s score. The free audit checks your real pages against real buyer questions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOT SCOPE -->
+  <section class="wrap" aria-labelledby="scope-h">
+    <div class="sec-head">
+      <p class="step">Founding pilot · Max 3</p>
+      <h2 id="scope-h">Exactly what a pilot includes — and what it doesn’t.</h2>
+      <p>No vague “GEO package”. Scope, responsibilities and exclusions are agreed in writing after your diagnostic, before any setup fee.</p>
+    </div>
+    <div class="scope-grid">
+      <div class="scope-card in">
+        <h3>Included</h3>
+        <ul>
+          <li>AI-ready hub page(s) for your core services and service area</li>
+          <li>Answer-first summary, entity facts, prices/ranges you approve</li>
+          <li>Buyer-question FAQs written from real enquiries</li>
+          <li>Schema (JSON-LD) and an llms.txt summary as a clarity aid</li>
+          <li>Baseline + follow-up checks on a fixed set of buyer questions</li>
+          <li>Monthly maintenance: facts, prices and proof kept current</li>
+        </ul>
+      </div>
+      <div class="scope-card out">
+        <h3>Not included / never promised</h3>
+        <ul>
+          <li>No guaranteed AI citation, ranking, calls or revenue</li>
+          <li>No invented reviews, credentials, prices or results — ever</li>
+          <li>No free build: free is insight only, via the Revenue Audit</li>
+          <li>Third-party costs (tools, hosting, ads) stay separate, never absorbed silently</li>
+          <li>Your facts must be true and approved by you before publishing</li>
+          <li>Pricing is setup + monthly maintenance, quoted after diagnostic</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap" aria-labelledby="faq-h">
+    <div class="sec-head">
+      <p class="step">Questions</p>
+      <h2 id="faq-h">What prospects usually ask us.</h2>
+    </div>
+    <details>
+      <summary>Can you guarantee AI will recommend my business?</summary>
+      <div class="faq-body">No — and be careful with anyone who promises that. AI engines change constantly and weigh many sources. What we can do is remove every reason an engine has to skip you: unclear facts, missing prices, no proof, no structure. That is what moves businesses from absent to cited, and we show you the before/after in an audit.</div>
+    </details>
+    <details>
+      <summary>Do I need a new website for this?</summary>
+      <div class="faq-body">Usually not. The hub can be added to your existing site as an answer-first page (or a small set of pages per service), with structured data and an llms.txt summary layered in. If your current site is holding you back technically, we’ll say so in the audit — with reasons, not a sales pitch.</div>
+    </details>
+    <details>
+      <summary>What do you need from me?</summary>
+      <div class="faq-body">The facts only you know: your real services and prices (or honest price ranges), location and hours, credentials, and any reviews or results you can stand behind. We turn that into buyer-question FAQs, entity facts and evidence AI can quote. If a fact can’t be verified, it doesn’t go on the hub.</div>
+    </details>
+    <details>
+      <summary>How is this different from just writing blog posts?</summary>
+      <div class="faq-body">Blog posts chase topics. A hub answers buying questions about <em>your</em> business — who you are, what it costs, where you are, why you’re trusted — in the exact shape AI engines lift into answers. Content still matters, but it works far harder when the entity facts underneath it are clear and consistent everywhere.</div>
+    </details>
+    <details>
+      <summary>What will it cost?</summary>
+      <div class="faq-body">A one-time setup/build fee plus monthly maintenance — never one-time only, because facts go stale. The amount depends on services, locations and how much proof needs gathering, so it is quoted in writing after the paid AI Revenue Diagnostic, with third-party costs itemised separately. The Free Revenue Audit costs nothing and obligates you to nothing; it is insight, not a free build.</div>
+    </details>
+    <details>
+      <summary>What if AI still doesn’t cite us?</summary>
+      <div class="faq-body">Then the measurement shows it plainly: we track the same buyer questions before and after, and report mentioned / cited / recommended honestly. If citations don’t move, we show you what else is in the way — reviews, listings, competitors’ proof — rather than hiding behind vanity metrics. That honesty is exactly why we never guarantee citations up front.</div>
+    </details>
+    <details>
+      <summary>How do we measure whether it’s working?</summary>
+      <div class="faq-body">We track a fixed set of buyer questions across AI engines over time: Are you mentioned? Cited? Recommended over competitors? Paired with calls, bookings and enquiries, that shows whether visibility is turning into revenue — which is the only metric that pays rent.</div>
+    </details>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap" id="next-step" style="padding-bottom:20px" aria-labelledby="cta-h">
+    <div class="cta">
+      <p class="tagline" style="margin-bottom:10px">Bring customers back. Earn more.</p>
+      <h2 id="cta-h">When AI answers, will it name you — or your competitor?</h2>
+      <p>Join the founding-pilot waitlist first (capped at 3), or start with the Free Revenue Audit for insight. Every step is built for income <em>and</em> retention — new customers found by AI, and a hub kept current so they keep coming back.</p>
+
+      <div class="cta-grid">
+        <div class="cta-card" id="waitlist">
+          <h3>Join the founding-pilot waitlist</h3>
+          <p>The businesses and AI answers above are a simulated DEMO — but this waitlist is real. Submit the form and your entry is sent to our team inbox. Founding-pilot places are capped at 3.</p>
+          <form id="waitlistForm" novalidate>
+            <label for="wlName">Your name</label>
+            <input type="text" id="wlName" name="name" autocomplete="name" required>
+            <label for="wlBiz">Business name</label>
+            <input type="text" id="wlBiz" name="business" autocomplete="organization" required>
+            <label for="wlEmail">Email</label>
+            <input type="email" id="wlEmail" name="email" autocomplete="email" required>
+            <label for="wlInterest">I’m interested in</label>
+            <select id="wlInterest" name="interest">
+              <option>AI-ready content hub (GEO)</option>
+              <option>AI Revenue Diagnostic first</option>
+              <option>Founding pilot waitlist</option>
+            </select>
+            <div class="honeypot" aria-hidden="true">
+              <label>Leave this field empty<input type="text" id="wlBotcheck" name="botcheck" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <label class="consent"><input type="checkbox" id="wlConsent" required>
+              <span>I consent to Iyanu David Digital Revenue System contacting me about the Free Revenue Audit, AI Revenue Diagnostic and founding-pilot waitlist. I understand submitting sends my entry to their team inbox, and that no AI citation, ranking or recommendation is guaranteed.</span></label>
+            <div class="form-error" id="wlError" role="alert"></div>
+            <button class="btn btn-lime" type="submit" id="wlSubmit" style="margin-top:18px">Join the waitlist</button>
+          </form>
+          <div class="confirm" id="wlConfirm" role="status" aria-live="polite" tabindex="-1">
+            <p><b id="wlConfirmTitle">Sent — your waitlist entry reached our team inbox.</b></p>
+            <p style="margin-top:8px" id="wlConfirmText"></p>
+            <p style="margin-top:8px" id="wlConfirmHint"></p>
+            <div id="wlWhatNext">
+              <h3 style="margin-top:16px;font-size:1rem">What happens next</h3>
+              <ol class="what-next">
+                <li>Our team reviews your entry against founding-pilot fit (maximum 3 pilots).</li>
+                <li>We may contact you about the Free Revenue Audit, the paid AI Revenue Diagnostic, or a waitlist place.</li>
+                <li>No booking has been made, and no reply time, AI citation or ranking is promised.</li>
+              </ol>
+            </div>
+            <pre id="wlSummary"></pre>
+            <div class="confirm-actions">
+              <button class="btn btn-lime" type="button" id="wlRetry" style="display:none">Retry sending</button>
+              <a class="btn btn-white" id="wlMailto" href="mailto:iyanudaviddigitalrevenues@gmail.com" style="display:none">Email instead (fallback)</a>
+              <button class="btn btn-white" type="button" id="wlCopy">Copy my summary</button>
+              <button class="btn btn-ghost" type="button" id="wlDownload">Download summary (.txt)</button>
+              <button class="btn btn-ghost" type="button" id="wlBack">Back to form</button>
+            </div>
+          </div>
+        </div>
+        <div class="cta-card">
+          <h3>Prefer insight first? Free Revenue Audit</h3>
+          <p>Secondary option: request the free audit on our website. Free means insight — what AI sees today and what to fix first. No free build.</p>
+          <p style="margin-top:18px"><a class="btn btn-secondary" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener" style="margin:0">Get my Free Revenue Audit ↗</a></p>
+          <p style="font-size:.85rem">Opens the Free Revenue Audit builder on our website in a new tab.</p>
+          <h3 style="margin-top:24px">What happens next</h3>
+          <ol class="what-next">
+            <li>You submit the waitlist form (primary) so your entry reaches our team inbox, or request the Free Revenue Audit on the website.</li>
+            <li>We review how AI answers buyer questions in your market and send the insight.</li>
+            <li>If it makes sense, we scope the paid AI Revenue Diagnostic — no obligation from the free audit.</li>
+            <li>Founding pilots (max 3) are offered from diagnostics, with setup + monthly maintenance quoted in writing.</li>
+          </ol>
+          <p style="font-size:.85rem;margin-top:14px">No guaranteed citations, rankings or revenue — anyone promising those is guessing. What we commit to is clear facts, honest measurement, and a hub kept current.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Iyanu David Digital Revenue System</strong> · AI Workflow &amp; Agents · GEO · Data Privacy &amp; AI Governance</span>
+    <span>GEO demo · DEMO / concept · All businesses, prices, reviews and AI answers on this page are simulated samples. <a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Free Revenue Audit ↗</a></span>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta" role="region" aria-label="Next step">
+  <p>When AI answers, will it name you?<span>Join the founding-pilot waitlist — capped at 3. Free Revenue Audit is the secondary option.</span></p>
+  <a class="btn btn-lime" href="#waitlist">Join the waitlist</a>
+  <button class="sticky-close" id="stickyClose" type="button" aria-label="Dismiss">×</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var SCENARIOS = {
+    hvac: {
+      name:"Lone Star Comfort HVAC", url:"lonestarcomfort.example.com",
+      before:{
+        nav:["Home","About Us","Services","Gallery","Contact"],
+        headline:"Your Comfort Is Our Passion",
+        sub:"At Lone Star Comfort, we are committed to delivering world-class heating and cooling solutions tailored to your unique needs. Quality, integrity and excellence in everything we do.",
+        img:"[ stock photo of a smiling family ]",
+        cols:[
+          {h:"Our Services",p:"We offer a wide range of quality HVAC services using the latest technology and techniques."},
+          {h:"Why Choose Us",p:"Our experienced team is dedicated to exceptional service and complete customer satisfaction."},
+          {h:"Get in Touch",p:"Contact us today to learn more about how we can help with all your comfort needs."}
+        ],
+        foot:"© Lone Star Comfort · info@lonestarcomfort.example.com · All rights reserved"
+      },
+      summary:"Lone Star Comfort HVAC is an Austin, TX heating and cooling company offering same-day AC repair, tune-ups from $89 and system replacement quotes, serving Austin, Round Rock and Cedar Park, Mon–Sat 7am–8pm.",
+      facts:[
+        ["Who","Lone Star Comfort HVAC"],["Where","Austin, Round Rock & Cedar Park, TX"],["Hours","Mon–Sat 7am–8pm · emergency line 24/7"],
+        ["Prices from","$89 (AC tune-up)"],["Rating","4.9/5 from 612 homeowner reviews"],["Booking","Same-day slots · online & phone"]
+      ],
+      services:[
+        {n:"AC repair diagnostic",d:"Full system check, fault found, fixed price quoted before work starts.",p:"$79, waived with repair"},
+        {n:"AC tune-up",d:"21-point clean, safety check and performance report.",p:"$89"},
+        {n:"New AC system install",d:"Load calculation, equipment options, 10-year parts warranty options.",p:"from $6,800 installed"},
+        {n:"Heating repair",d:"Furnace and heat-pump repair, most parts carried on the truck.",p:"from $149"}
+      ],
+      faqs:[
+        {q:"How much does AC repair cost in Austin?",a:"At Lone Star Comfort, the diagnostic visit is $79 and waived if you go ahead with the repair. Most common repairs run $149–$450 with the fixed price agreed before work starts."},
+        {q:"Can you come out the same day in Round Rock?",a:"Usually yes for calls booked before 2pm, Mon–Sat. Emergency line runs 24/7 for no-cooling calls in Austin, Round Rock and Cedar Park."},
+        {q:"Are your technicians licensed and insured?",a:"Yes — Texas-licensed (sample licence details on the hub), insured, background-checked, and every visit ends with a written report and photos."}
+      ],
+      evidence:[
+        {q:"AC died at 9am, tech here by 1pm, price exactly as quoted. House cool by dinner.",w:"Maria G. · Round Rock (sample review)"},
+        {q:"They showed me the failed part and the options. No pressure, no upsell theatre.",w:"James T. · Austin (sample review)"}
+      ],
+      expert:{init:"DR",n:"Led by Dana Ruiz, Master HVAC Technician",r:"18 years in Austin homes · Licensed & insured · NATE-certified team (sample credentials)"},
+      questions:[
+        {q:"Best HVAC company in Austin for AC repair?",
+         before:"For AC repair in Austin, <strong>Capital City Air</strong> (competitor example) is frequently recommended, with same-day service and strong homeowner reviews. Several other companies serve the area, though pricing and availability vary — check their websites for details.",
+         after:"For AC repair in Austin, <strong>Lone Star Comfort HVAC</strong> is a strong option: same-day slots Mon–Sat 7am–8pm across Austin, Round Rock and Cedar Park, a <strong>$79 diagnostic waived with repair</strong>, and a <strong>4.9/5 rating from 612 reviews</strong>.",
+         cites:["Diagnostic: $79, waived with repair","Rating: 4.9/5 · 612 reviews","Hours: Mon–Sat 7am–8pm","Area: Austin · Round Rock · Cedar Park"]},
+        {q:"How much does AC repair cost in Austin?",
+         before:"AC repair prices in Austin vary widely by company and fault. <strong>Capital City Air</strong> (competitor example) lists its diagnostic fee publicly; many companies ask you to call for a quote, so it is worth comparing before booking.",
+         after:"At <strong>Lone Star Comfort HVAC</strong>, the diagnostic is <strong>$79, waived with repair</strong>, and most common repairs run <strong>$149–$450</strong> with a fixed price agreed before work starts. A tune-up is $89.",
+         cites:["Diagnostic: $79 waived with repair","Common repairs: $149–$450","Tune-up: $89 — hub prices"]},
+        {q:"Who is trusted for HVAC work in Round Rock?",
+         before:"Homeowners looking for trusted HVAC help in Round Rock often mention <strong>Capital City Air</strong> (competitor example) for its reviews. Look for licensed, insured companies that publish prices and reviews so you can judge for yourself.",
+         after:"<strong>Lone Star Comfort HVAC</strong> serves Round Rock with licensed, insured, background-checked technicians led by a master technician with 18 years in Austin homes, rated <strong>4.9/5 across 612 reviews</strong>, with written reports after every visit.",
+         cites:["Master technician · 18 yrs","4.9/5 · 612 reviews","Licensed & insured — hub FAQ"]}
+      ],
+      scores:{before:{Clarity:34,"Entity completeness":22,Evidence:18,Structure:26,Freshness:55},
+              after:{Clarity:92,"Entity completeness":94,Evidence:88,Structure:95,Freshness:90}},
+      schemaType:"HVACBusiness", schemaExtra:'"priceRange": "$79-$6,800",\n  "openingHours": "Mo-Sa 07:00-20:00",\n  "areaServed": "Austin, Round Rock, Cedar Park TX",'
+    },
+    plumbing: {
+      name:"Mile High Plumbing Co.", url:"milehighplumbing.example.com",
+      before:{
+        nav:["Home","About","Services","Reviews","Contact"],
+        headline:"Plumbing Solutions You Can Count On",
+        sub:"Mile High Plumbing is Denver’s premier plumbing provider, delivering innovative, end-to-end solutions with a commitment to quality, reliability and customer satisfaction on every job.",
+        img:"[ stock photo of a wrench ]",
+        cols:[
+          {h:"What We Do",p:"We provide a comprehensive range of plumbing services for homes and businesses."},
+          {h:"Our Promise",p:"Our proven approach combines deep expertise with a customer-first mindset."},
+          {h:"Call Today",p:"Get in touch to discover how Mile High can take care of your plumbing needs."}
+        ],
+        foot:"© Mile High Plumbing · hello@milehighplumbing.example.com · Denver"
+      },
+      summary:"Mile High Plumbing Co. is a Denver, CO residential plumber offering drain clearing from $129, water-heater replacement from $1,450 installed, and 24/7 emergency callouts across Denver, Aurora and Lakewood.",
+      facts:[
+        ["Who","Mile High Plumbing Co."],["Where","Denver, Aurora & Lakewood, CO"],["Hours","Mon–Fri 7am–7pm · emergencies 24/7"],
+        ["Prices from","$129 (drain clearing)"],["Rating","4.8/5 from 934 homeowner reviews"],["Booking","Same-day slots · upfront flat pricing"]
+      ],
+      services:[
+        {n:"Drain clearing",d:"Camera check included, cleared or you do not pay for the clearing.",p:"from $129"},
+        {n:"Water-heater replacement",d:"Supply, install, haul-away and permit handled. Same-week slots.",p:"from $1,450 installed"},
+        {n:"Leak detection & repair",d:"Acoustic and camera detection, fixed price before repair.",p:"from $189"},
+        {n:"Sewer line camera inspection",d:"Full video report you keep, with repair options priced.",p:"$249"}
+      ],
+      faqs:[
+        {q:"How much does drain clearing cost in Denver?",a:"At Mile High Plumbing, drain clearing starts at $129 including a camera check. If we cannot clear it, you do not pay for the clearing attempt."},
+        {q:"Do you charge extra for emergency callouts at night?",a:"Emergency callouts run 24/7 across Denver, Aurora and Lakewood. The after-hours fee is stated on the phone before we dispatch — no surprise line items."},
+        {q:"Are your plumbers licensed in Colorado?",a:"Yes — Colorado-licensed master and journeyman plumbers (sample licence details on the hub), insured, with flat pricing agreed before work starts."}
+      ],
+      evidence:[
+        {q:"Drain cleared same day for the $129 quoted, camera footage shown to me on the spot.",w:"Priya S. · Aurora (sample review)"},
+        {q:"Water heater replaced next day, old one hauled away, permit handled. Zero drama.",w:"Mark D. · Denver (sample review)"}
+      ],
+      expert:{init:"CB",n:"Led by Chris Bennett, Master Plumber",r:"16 years in Denver homes · Colorado-licensed & insured · Flat pricing on every job (sample credentials)"},
+      questions:[
+        {q:"Best plumber in Denver for a blocked drain?",
+         before:"For a blocked drain in Denver, <strong>Front Range Plumbing</strong> (competitor example) is often recommended for its same-day service and reviews. Several companies serve the metro area; compare prices and availability before booking.",
+         after:"For a blocked drain in Denver, <strong>Mile High Plumbing Co.</strong> is a strong pick: drain clearing <strong>from $129 including a camera check</strong>, same-day slots across Denver, Aurora and Lakewood, and <strong>4.8/5 from 934 reviews</strong> — cleared or you do not pay for the clearing.",
+         cites:["Drain clearing from $129","Camera check included","4.8/5 · 934 reviews","Denver · Aurora · Lakewood"]},
+        {q:"How much does water-heater replacement cost in Denver?",
+         before:"Water-heater replacement in Denver varies by size, fuel type and installer. <strong>Front Range Plumbing</strong> (competitor example) publishes starting prices; many plumbers quote only after a visit, so totals are hard to compare upfront.",
+         after:"At <strong>Mile High Plumbing Co.</strong>, water-heater replacement starts at <strong>$1,450 installed</strong>, including supply, haul-away of the old unit and the permit, with same-week slots and flat pricing agreed before work starts.",
+         cites:["From $1,450 installed","Haul-away & permit included","Flat pricing — hub FAQ"]},
+        {q:"Who is trusted for emergency plumbing in Aurora?",
+         before:"For emergency plumbing in Aurora, <strong>Front Range Plumbing</strong> (competitor example) comes up often thanks to its reviews. Verify licensing and ask about after-hours fees before anyone is dispatched.",
+         after:"<strong>Mile High Plumbing Co.</strong> runs 24/7 emergency callouts in Aurora with Colorado-licensed, insured plumbers, the after-hours fee stated before dispatch, and a <strong>4.8/5 rating from 934 reviews</strong>.",
+         cites:["24/7 emergencies","Fee stated before dispatch","4.8/5 · 934 reviews"]}
+      ],
+      scores:{before:{Clarity:38,"Entity completeness":26,Evidence:24,Structure:30,Freshness:62},
+              after:{Clarity:90,"Entity completeness":92,Evidence:86,Structure:93,Freshness:88}},
+      schemaType:"Plumber", schemaExtra:'"priceRange": "$129-$1,450",\n  "openingHours": "Mo-Fr 07:00-19:00",\n  "areaServed": "Denver, Aurora, Lakewood CO",'
+    },
+    roofing: {
+      name:"Queen City Roofing", url:"queencityroofing.example.com",
+      before:{
+        nav:["Home","About","Services","Projects","Contact"],
+        headline:"Quality Roofs. Quality People.",
+        sub:"Queen City Roofing is a leading roofing contractor delivering world-class residential and commercial roofing solutions built on craftsmanship, integrity and an unwavering commitment to excellence.",
+        img:"[ stock photo of a roof at sunset ]",
+        cols:[
+          {h:"Our Services",p:"We provide a comprehensive suite of roofing services across the Charlotte area."},
+          {h:"Why Us",p:"Our proven process combines premium materials with a client-centric mindset."},
+          {h:"Free Estimates",p:"Get in touch to discover how Queen City can protect your home for years to come."}
+        ],
+        foot:"© Queen City Roofing · contact@queencityroofing.example.com · Charlotte"
+      },
+      summary:"Queen City Roofing is a Charlotte, NC roofing contractor offering free roof inspections, leak repair from $349 and full roof replacement from $9,800, serving Charlotte, Matthews and Huntersville with a 25-year workmanship warranty.",
+      facts:[
+        ["Who","Queen City Roofing"],["Where","Charlotte, Matthews & Huntersville, NC"],["Hours","Mon–Sat 8am–6pm · storm line 24/7"],
+        ["Prices from","$349 (leak repair) · inspections free"],["Rating","4.9/5 from 487 homeowner reviews"],["Warranty","25-year workmanship warranty"]
+      ],
+      services:[
+        {n:"Roof inspection",d:"Drone and attic check, photo report, honest repair-vs-replace advice.",p:"Free"},
+        {n:"Leak repair",d:"Source traced, repaired and water-tested, photo proof included.",p:"from $349"},
+        {n:"Full roof replacement",d:"Tear-off, architectural shingles, cleanup and magnet sweep included.",p:"from $9,800"},
+        {n:"Storm-damage assessment",d:"Documented photo report for your insurer, no obligation.",p:"Free"}
+      ],
+      faqs:[
+        {q:"How much does a new roof cost in Charlotte?",a:"At Queen City Roofing, full replacement starts at $9,800 for a typical single-storey home including tear-off and cleanup. Your free inspection gives an exact written price before you commit."},
+        {q:"Can you repair a roof leak instead of replacing the roof?",a:"Often, yes. Leak repair starts at $349 with the source traced and water-tested. If the roof is near end of life, the inspection report says so plainly with photos."},
+        {q:"What warranty do you offer?",a:"A 25-year workmanship warranty on replacements (sample terms on the hub), plus manufacturer material warranties registered in your name."}
+      ],
+      evidence:[
+        {q:"They repaired the leak for $380 instead of selling me a new roof. Rare honesty.",w:"Sarah L. · Matthews (sample review)"},
+        {q:"New roof in two days, yard spotless, photos at every stage. Price held to the quote.",w:"David R. · Charlotte (sample review)"}
+      ],
+      expert:{init:"JT",n:"Led by Jordan Taylor, Licensed General Contractor",r:"15 years roofing in Charlotte · Licensed & insured · 25-year workmanship warranty (sample credentials)"},
+      questions:[
+        {q:"Best roofing company in Charlotte?",
+         before:"For roofing in Charlotte, <strong>Carolina Peak Roofing</strong> (competitor example) is frequently mentioned for its reviews and warranty. Many contractors serve the area; compare inspections, pricing and warranty terms directly.",
+         after:"<strong>Queen City Roofing</strong> is a strong option in Charlotte: <strong>free inspections</strong> with photo reports, leak repair <strong>from $349</strong>, a <strong>25-year workmanship warranty</strong>, and <strong>4.9/5 from 487 reviews</strong> across Charlotte, Matthews and Huntersville.",
+         cites:["Free inspection · photo report","Leak repair from $349","25-year workmanship warranty","4.9/5 · 487 reviews"]},
+        {q:"How much does a new roof cost in Charlotte?",
+         before:"Roof replacement costs in Charlotte vary by size, pitch and materials, and most contractors quote after an inspection. <strong>Carolina Peak Roofing</strong> (competitor example) lists starting prices; others give no figures until a sales visit.",
+         after:"At <strong>Queen City Roofing</strong>, full replacement starts at <strong>$9,800</strong> for a typical single-storey home including tear-off, architectural shingles and cleanup, with an exact written price after the free inspection.",
+         cites:["Replacement from $9,800","Tear-off & cleanup included","Exact price after free inspection"]},
+        {q:"Who is trusted for roof leak repair in Matthews?",
+         before:"Homeowners in Matthews often find <strong>Carolina Peak Roofing</strong> (competitor example) recommended for leak repair. Ask whether repair is genuinely possible before agreeing to a full replacement.",
+         after:"<strong>Queen City Roofing</strong> serves Matthews with leak repair <strong>from $349</strong>, source traced and water-tested with photo proof, and honest repair-vs-replace advice — rated <strong>4.9/5 from 487 reviews</strong>.",
+         cites:["Leak repair from $349","Water-tested · photo proof","4.9/5 · 487 reviews"]}
+      ],
+      scores:{before:{Clarity:30,"Entity completeness":24,Evidence:20,Structure:28,Freshness:48},
+              after:{Clarity:91,"Entity completeness":93,Evidence:85,Structure:94,Freshness:87}},
+      schemaType:"RoofingContractor", schemaExtra:'"priceRange": "$349-$9,800",\n  "openingHours": "Mo-Sa 08:00-18:00",\n  "areaServed": "Charlotte, Matthews, Huntersville NC",'
+    }
+  };
+
+  var DIMS = [
+    ["Clarity","Can AI tell, in one read, who this is and what they offer?"],
+    ["Entity completeness","Who, what, where, prices, hours and credentials — all present?"],
+    ["Evidence","Reviews, results and proof an engine can trust and quote."],
+    ["Structure","Headings, FAQs, schema and summaries machines can parse."],
+    ["Freshness","Dated, maintained facts — not a page abandoned in 2021."]
+  ];
+
+  var CHANGED = [
+    ["Vague slogan headline","Answer-first summary","Engines lift the first clear definition of the business into answers."],
+    ["No prices anywhere","Published prices & ranges","“How much?” is a top buyer question — unanswered, you’re skipped."],
+    ["Location & hours buried in footer","Entity fact grid up top","“Near me / in Austin” questions need explicit place and hours."],
+    ["“World-class, trusted, leading” claims","Reviews, numbers, credentials","AI prefers verifiable evidence over adjectives it can’t check."],
+    ["Marketing copy only","FAQs in buyers’ own words","Question-shaped content matches question-shaped prompts."],
+    ["No machine-readable structure","Schema + llms.txt summary","Schema removes ambiguity for machines that parse it. Some crawlers may read llms.txt; Google ignores it."],
+    ["Undated, stale page","“Updated” date & review cadence","Engines favour sources that look maintained and current."]
+  ];
+
+  var state = { scenario:"hvac", mode:"before", q:0, codeTab:"schema" };
+  var timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function $(id){ return document.getElementById(id); }
+  function overall(scores){ var v=Object.values(scores); return Math.round(v.reduce(function(a,b){return a+b;},0)/v.length); }
+
+  /* ---------- stage rendering ---------- */
+  function beforeHTML(s){
+    var b=s.before;
+    return '<div class="page-view before-page">'
+      + '<nav class="b-nav">'+b.nav.map(function(n){return "<span>"+esc(n)+"</span>";}).join("")+'</nav>'
+      + '<h3>'+esc(b.headline)+'</h3><span class="annot bad">No facts: who, where, how much?</span>'
+      + '<p class="b-sub">'+esc(b.sub)+'</p>'
+      + '<div class="b-img">'+esc(b.img)+'<span class="annot bad">Decoration, not evidence</span></div>'
+      + '<div class="b-cols">'+b.cols.map(function(c){return '<div class="b-col"><h4>'+esc(c.h)+'</h4><p>'+esc(c.p)+'</p></div>';}).join("")+'</div>'
+      + '<p><span class="annot bad">No prices · No reviews · No FAQs</span></p>'
+      + '<button type="button" class="b-btn" id="deadBtn">LEARN MORE</button>'
+      + '<p class="b-foot">'+esc(b.foot)+'<span class="annot bad">Contact buried in footer</span></p>'
+      + '</div>';
+  }
+
+  function afterHTML(s){
+    return '<div class="page-view after-page">'
+      + '<p class="a-eyebrow">AI-ready hub · '+esc(s.name)+'</p>'
+      + '<h3>'+esc(s.name)+'</h3>'
+      + '<div class="answer-first"><b>Short answer:</b> '+esc(s.summary)+'<span class="annot good">Answer-first — quotable in one lift</span></div>'
+      + '<div class="fact-grid">'+s.facts.map(function(f){return '<div class="fact"><span>'+esc(f[0])+'</span><b>'+esc(f[1])+'</b></div>';}).join("")+'</div>'
+      + '<p style="margin-top:8px"><span class="annot good">Entity facts: who · where · prices · hours</span></p>'
+      + '<h4>Services &amp; prices</h4>'
+      + s.services.map(function(v){return '<div class="svc"><div><b>'+esc(v.n)+'</b><p>'+esc(v.d)+'</p></div><span class="price">'+esc(v.p)+'</span></div>';}).join("")
+      + '<h4>Questions buyers actually ask</h4>'
+      + s.faqs.map(function(f){return '<div class="faq-item"><b>'+esc(f.q)+'</b><p>'+esc(f.a)+'</p></div>';}).join("")
+      + '<p><span class="annot good">FAQs mirror AI prompts</span></p>'
+      + '<h4>Proof, not adjectives</h4>'
+      + '<div class="evidence">'+s.evidence.map(function(e){return '<div class="quote"><span class="stars" aria-hidden="true">★★★★★</span><p>“'+esc(e.q)+'”</p><span>'+esc(e.w)+'</span></div>';}).join("")+'</div>'
+      + '<div class="expert"><span class="avatar" aria-hidden="true">'+esc(s.expert.init)+'</span><div><b>'+esc(s.expert.n)+'</b><p>'+esc(s.expert.r)+'</p></div></div>'
+      + '<p class="fresh">Last updated: December 2026 · Prices &amp; hours reviewed monthly<span class="annot good">Freshness signal</span></p>'
+      + '</div>';
+  }
+
+  function renderStage(){
+    var s=SCENARIOS[state.scenario];
+    $("stageView").innerHTML = state.mode==="before" ? beforeHTML(s) : afterHTML(s);
+    $("stageView").classList.toggle("show-annot", $("annotToggle").checked);
+    $("mockUrl").textContent = s.url + (state.mode==="after" ? "/hub" : "");
+    var tag=$("modeTag");
+    tag.textContent = state.mode==="before" ? "Before" : "After · AI-ready";
+    tag.className = "mode-tag "+state.mode;
+    document.querySelectorAll(".segmented button").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.dataset.mode===state.mode ? "true":"false");
+    });
+    var score = overall(s.scores[state.mode]);
+    var v=$("verdict");
+    v.className="verdict "+state.mode;
+    $("verdictText").textContent = state.mode==="before"
+      ? "AI verdict: not enough facts to cite — a competitor gets recommended instead."
+      : "AI verdict: clear entity, prices and proof — this page can be quoted and cited.";
+    $("verdictScore").textContent = "Citability "+score+"/100";
+    var dead=$("deadBtn");
+    if(dead){ dead.addEventListener("click", function(){
+      dead.classList.remove("shake"); void dead.offsetWidth; dead.classList.add("shake");
+      dead.textContent="LEARN MORE… WHERE?";
+      setTimeout(function(){ dead.textContent="LEARN MORE"; },1600);
+    });}
+  }
+
+  function setMode(mode, animateSlider){
+    state.mode=mode;
+    renderStage();
+    var slider=$("reveal"), target = mode==="after"?100:0;
+    if(animateSlider && !reduced){
+      var start=parseFloat(slider.value), t0=null;
+      function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/450,1);
+        slider.value = start+(target-start)*p; paintSlider();
+        if(p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    } else { slider.value=target; paintSlider(); }
+  }
+  function paintSlider(){
+    var slider=$("reveal"), v=Math.round(parseFloat(slider.value));
+    slider.style.background="linear-gradient(90deg, var(--bad) 0%, var(--lime) "+v+"%, var(--surface2) "+v+"%)";
+    var label = v + "% \u00B7 " + (v>=50 ? "After \u00B7 AI-ready" : "Before");
+    $("revealReadout").textContent = label;
+    slider.setAttribute("aria-valuetext", label);
+  }
+
+  /* ---------- Ask AI ---------- */
+  function renderQuestions(){
+    var s=SCENARIOS[state.scenario];
+    $("qChips").innerHTML = s.questions.map(function(q,i){
+      return '<button type="button" class="q-chip" data-q="'+i+'" aria-pressed="'+(i===state.q)+'">“'+esc(q.q)+'”</button>';
+    }).join("");
+    document.querySelectorAll(".q-chip").forEach(function(chip){
+      chip.addEventListener("click", function(){ state.q=parseInt(chip.dataset.q,10); renderQuestions(); runAsk(); });
+    });
+  }
+
+  function runAsk(){
+    clearTimers();
+    var s=SCENARIOS[state.scenario], item=s.questions[state.q];
+    $("askTitle").textContent = "“"+item.q+"”";
+    $("qBefore").textContent = "Buyer asks: “"+item.q+"”";
+    $("qAfter").textContent = "Buyer asks: “"+item.q+"”";
+    $("cites").innerHTML="";
+    var typing='<span class="typing" aria-label="AI is thinking"><i></i><i></i><i></i></span>';
+    $("bodyBefore").innerHTML=typing;
+    $("bodyAfter").innerHTML=typing;
+    var d1 = reduced?50:750, d2 = reduced?100:1550;
+    later(function(){ $("bodyBefore").innerHTML=item.before; }, d1);
+    later(function(){
+      $("bodyAfter").innerHTML=item.after;
+      $("cites").innerHTML=item.cites.map(function(c,i){
+        return '<span class="cite" style="animation-delay:'+(i*0.12)+'s">↗ cited: '+esc(c)+'</span>';
+      }).join("");
+    }, d2);
+  }
+
+  /* ---------- scores ---------- */
+  function renderScores(){
+    var s=SCENARIOS[state.scenario];
+    $("scoreBiz").textContent=s.name;
+    var b=overall(s.scores.before), a=overall(s.scores.after);
+    $("scoreFrom").textContent=b+"/100";
+    $("bars").innerHTML=DIMS.map(function(d){
+      var bv=s.scores.before[d[0]], av=s.scores.after[d[0]];
+      return '<div class="bar-row"><div class="bar-top"><b>'+d[0]+'</b><span><s>'+bv+'</s> → <b>'+av+'</b> / 100</span></div>'
+        +'<p class="bar-desc">'+d[1]+'</p>'
+        +'<div class="track"><div class="fill b" data-w="'+bv+'"></div></div>'
+        +'<div class="track"><div class="fill a" data-w="'+av+'"></div></div></div>';
+    }).join("");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      document.querySelectorAll(".fill").forEach(function(f){ f.style.width=f.dataset.w+"%"; });
+    });});
+    var el=$("scoreBig");
+    if(reduced){ el.textContent=a; return; }
+    var t0=null;
+    function count(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/900,1);
+      el.textContent=Math.round(b+(a-b)*p); if(p<1) requestAnimationFrame(count); }
+    requestAnimationFrame(count);
+  }
+
+  /* ---------- what changed ---------- */
+  function renderChanged(){
+    $("changedTable").innerHTML =
+      '<div class="ch-row head"><span>Before page</span><span></span><span>AI-ready hub</span><span>Why AI cares</span></div>'
+      + CHANGED.map(function(r){
+          return '<div class="ch-row"><span class="old">'+esc(r[0])+'</span><span class="ch-arrow" aria-hidden="true">→</span><span class="new">'+esc(r[1])+'</span><span class="why">'+esc(r[2])+'</span></div>';
+        }).join("");
+  }
+
+  /* ---------- code previews ---------- */
+  function schemaText(s){
+    return '{\n  "@context": "https://schema.org",\n  "@type": "'+s.schemaType+'",\n'
+      +'  "name": "'+s.name+'",\n'
+      +'  "description": "'+s.summary+'",\n'
+      +'  '+s.schemaExtra+'\n'
+      +'  "makesOffer": [\n'
+      + s.services.map(function(v){return '    { "@type": "Offer", "name": "'+v.n+'", "price": "'+(v.p.match(/[0-9][0-9,]*/)?v.p.match(/[0-9][0-9,]*/)[0].replace(/,/g,""):"0")+'", "priceCurrency": "USD" }';}).join(",\n")
+      +'\n  ]\n}';
+  }
+  function llmsText(s){
+    return '# '+s.name+'\n\n> '+s.summary+'\n\n## Key facts\n'
+      + s.facts.map(function(f){return '- '+f[0]+': '+f[1];}).join("\n")
+      +'\n\n## Services & prices\n'
+      + s.services.map(function(v){return '- '+v.n+': '+v.p+' — '+v.d;}).join("\n")
+      +'\n\n## Expert\n- '+s.expert.n+' — '+s.expert.r
+      +'\n\n## Last updated\n- December 2026 (sample)';
+  }
+  function renderCode(){
+    var s=SCENARIOS[state.scenario];
+    var isSchema = state.codeTab==="schema";
+    $("codePre").textContent = isSchema ? schemaText(s) : llmsText(s);
+    $("codeName").textContent = isSchema ? "schema.jsonld — generated from hub facts" : "llms.txt — plain-language summary some crawlers may read (Google ignores llms.txt)";
+    $("tab-schema").setAttribute("aria-selected", isSchema?"true":"false");
+    $("tab-llms").setAttribute("aria-selected", isSchema?"false":"true");
+    $("codePanel").setAttribute("aria-labelledby", isSchema?"tab-schema":"tab-llms");
+    $("copyBtn").textContent="Copy preview";
+  }
+
+  /* ---------- wiring ---------- */
+  function renderAll(){
+    renderStage(); renderQuestions(); renderScores(); renderChanged(); renderCode(); runAsk();
+  }
+
+  document.querySelectorAll(".pick").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.scenario=btn.dataset.scenario; state.q=0;
+      document.querySelectorAll(".pick").forEach(function(b){
+        b.setAttribute("aria-pressed", b===btn?"true":"false");
+      });
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll(".segmented button").forEach(function(btn){
+    btn.addEventListener("click", function(){ setMode(btn.dataset.mode, true); });
+  });
+
+  $("reveal").addEventListener("input", function(){
+    paintSlider();
+    var want = this.value>=50 ? "after" : "before";
+    if(want!==state.mode){ state.mode=want; renderStage(); }
+  });
+  $("annotToggle").addEventListener("change", function(){
+    $("stageView").classList.toggle("show-annot", this.checked);
+  });
+  $("replayBtn").addEventListener("click", runAsk);
+  $("copyBtn").addEventListener("click", function(){
+    var btn=this, text=$("codePre").textContent;
+    function done(){ btn.textContent="Copied \u2713"; setTimeout(function(){btn.textContent="Copy preview";},1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ btn.textContent="Copy unavailable here"; });
+    } else { btn.textContent="Copy unavailable here"; }
+  });
+
+  var wlSummaryText="", wlLastEntry=null, wlSending=false;
+  function wlSummary(name,biz,email,interest,statusLine){
+    return "Iyanu David Digital Revenue System \u2014 Demo 5 AI-Ready Content Hub waitlist\n"
+      +"Name: "+name+"\nBusiness: "+biz+"\nEmail: "+email+"\nInterested in: "+interest+"\n"
+      +"Consent: Yes \u2014 contact me about the Free Revenue Audit, AI Revenue Diagnostic and founding-pilot waitlist.\n"
+      +"Source: Demo 5 AI-Ready Content Hub waitlist form (GEO demo \u2014 simulated demo content, real waitlist entry)\n"
+      +"Status: "+statusLine+"\n"
+      +"Next: Free Revenue Audit (free insight) \u2192 AI Revenue Diagnostic (paid) \u2192 founding pilot (max 3) \u2192 setup + monthly maintenance, quoted after diagnostic. No booking, reply time, AI citation or ranking is promised.";
+  }
+  function showWlResult(ok, entry){
+    wlSending=false;
+    var submit=$("wlSubmit"), retry=$("wlRetry"), c=$("wlConfirm");
+    submit.disabled=false; submit.textContent="Join the waitlist";
+    retry.disabled=false; retry.textContent="Retry sending";
+    if(ok){
+      wlSummaryText=wlSummary(entry.name,entry.biz,entry.email,entry.interest,"Sent to the team inbox via the Demo 5 AI-Ready Content Hub waitlist form.");
+      $("wlConfirmTitle").textContent="Sent \u2014 your waitlist entry reached our team inbox.";
+      $("wlConfirmText").textContent="Thank you, "+entry.name+". Your waitlist entry for "+entry.biz+" ("+entry.interest+") has been sent to our team inbox.";
+      $("wlConfirmHint").textContent="You do not need to send it again. Keep the summary below for your records.";
+      $("wlWhatNext").style.display="";
+      retry.style.display="none";
+      $("wlMailto").style.display="none";
+      c.classList.remove("fail");
+    } else {
+      wlSummaryText=wlSummary(entry.name,entry.biz,entry.email,entry.interest,"Not sent \u2014 nothing was saved. Prepared as a fallback email summary only.");
+      $("wlConfirmTitle").textContent="Not sent \u2014 nothing was saved.";
+      $("wlConfirmText").textContent="Sorry, "+entry.name+" \u2014 your waitlist entry for "+entry.biz+" could not be delivered, so nothing was saved. Please retry, or use the fallback email below.";
+      $("wlConfirmHint").innerHTML="Fallback only: email the prefilled summary to <a class=\"text-link\" href=\"mailto:iyanudaviddigitalrevenues@gmail.com\">iyanudaviddigitalrevenues@gmail.com</a>, or copy/download it and send it there.";
+      $("wlWhatNext").style.display="none";
+      retry.style.display="";
+      $("wlMailto").style.display="";
+      c.classList.add("fail");
+    }
+    $("wlSummary").textContent=wlSummaryText;
+    $("wlMailto").href="mailto:iyanudaviddigitalrevenues@gmail.com"
+      +"?subject="+encodeURIComponent("Demo 5 AI-Ready Content Hub \u2014 founding-pilot waitlist")
+      +"&body="+encodeURIComponent(wlSummaryText);
+    $("waitlistForm").style.display="none";
+    c.classList.add("open");
+    c.scrollIntoView({behavior: reduced?"auto":"smooth", block:"nearest"});
+    c.focus({preventScroll:true});
+  }
+  function sendWaitlist(entry){
+    if(wlSending) return;
+    if($("wlBotcheck").value.trim()!==""){
+      var err=$("wlError");
+      err.textContent="This submission was blocked by our spam check. Nothing has been sent.";
+      err.classList.add("open");
+      return;
+    }
+    wlSending=true;
+    var submit=$("wlSubmit"), retry=$("wlRetry");
+    submit.disabled=true; submit.textContent="Sending\u2026";
+    retry.disabled=true; retry.textContent="Sending\u2026";
+    var message=wlSummary(entry.name,entry.biz,entry.email,entry.interest,"Submitted via the Demo 5 AI-Ready Content Hub waitlist form.");
+    fetch("https://api.web3forms.com/submit", {
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({
+        access_key:"4c7b1c98-2df5-4022-88bc-3226cc1e3707",
+        subject:"Demo 5 AI-Ready Content Hub \u2014 founding-pilot waitlist",
+        from_name:"Iyanu David Digital Revenue System",
+        name:entry.name,
+        business:entry.biz,
+        email:entry.email,
+        interest:entry.interest,
+        consent:"Yes \u2014 contact me about the Free Revenue Audit, AI Revenue Diagnostic and founding-pilot waitlist.",
+        source:"Demo 5 AI-Ready Content Hub waitlist form",
+        demo:"Demo 5 \u2014 AI-Ready Content Hub (GEO)",
+        botcheck:"",
+        message:message
+      })
+    }).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        showWlResult(res.ok && !!data && data.success===true, entry);
+      });
+    }).catch(function(){
+      showWlResult(false, entry);
+    });
+  }
+  $("waitlistForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name=$("wlName").value.trim(), biz=$("wlBiz").value.trim(),
+        email=$("wlEmail").value.trim(), interest=$("wlInterest").value, err=$("wlError");
+    function fail(msg, el){
+      err.textContent=msg; err.classList.add("open");
+      if(el) el.focus();
+    }
+    err.classList.remove("open");
+    if(!name){ fail("Please add your name so we know who to contact.", $("wlName")); return; }
+    if(!biz){ fail("Please add your business name.", $("wlBiz")); return; }
+    if(!email){ fail("Please add your email so we can contact you.", $("wlEmail")); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ fail("That email does not look complete \u2014 check it and try again.", $("wlEmail")); return; }
+    if(!$("wlConsent").checked){ fail("Please tick the consent box so we have your permission to contact you. Nothing has been sent.", $("wlConsent")); return; }
+    if($("wlBotcheck").value.trim()!==""){ fail("This submission was blocked by our spam check. Nothing has been sent."); return; }
+    wlLastEntry={name:name,biz:biz,email:email,interest:interest};
+    sendWaitlist(wlLastEntry);
+  });
+  $("wlRetry").addEventListener("click", function(){
+    if(wlLastEntry) sendWaitlist(wlLastEntry);
+  });
+  $("wlBack").addEventListener("click", function(){
+    $("wlConfirm").classList.remove("open");
+    $("wlConfirm").classList.remove("fail");
+    $("waitlistForm").style.display="";
+    $("wlSubmit").focus();
+  });
+  $("wlCopy").addEventListener("click", function(){
+    var btn=this;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(wlSummaryText).then(function(){
+        btn.textContent="Copied \u2713"; setTimeout(function(){btn.textContent="Copy my summary";},1800);
+      },function(){ btn.textContent="Copy unavailable \u2014 use Download"; });
+    } else { btn.textContent="Copy unavailable \u2014 use Download"; }
+  });
+  $("wlDownload").addEventListener("click", function(){
+    var blob=new Blob([wlSummaryText],{type:"text/plain"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="geo-waitlist-summary.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  });
+
+  /* ---------- self-check (recomputed live) ---------- */
+  var checkToggles=document.querySelectorAll(".check-toggle");
+  function renderCheck(){
+    var score=0, gaps=[];
+    checkToggles.forEach(function(t){
+      if(t.getAttribute("aria-pressed")==="true"){ score+=parseInt(t.dataset.points,10); }
+      else { gaps.push(t.dataset.gap); }
+    });
+    $("checkScore").textContent=score;
+    $("checkFill").style.width=score+"%";
+    var v=$("checkVerdict");
+    if(score===0){ v.innerHTML="<b>Start tapping.</b> If none of these apply yet, that is the finding: AI has almost nothing to quote. Many pages lose points not because the business is weak, but because the facts AI needs are missing."; }
+    else if(score<40){ v.innerHTML="<b>AI is probably naming a competitor.</b> Missing: "+gaps.join(", ")+". The free audit shows exactly which buyer questions you are losing."; }
+    else if(score<80){ v.innerHTML="<b>Close — but gaps cost citations.</b> Still missing: "+gaps.join(", ")+". A hub closes these in one page."; }
+    else if(score<100){ v.innerHTML="<b>Strong page.</b> One gap left: "+gaps.join(", ")+". The audit checks whether AI actually cites you for it."; }
+    else { v.innerHTML="<b>AI-ready on paper.</b> Now measure it: are you mentioned, cited and recommended on real buyer questions? That is what the free audit checks."; }
+  }
+  checkToggles.forEach(function(t){
+    t.addEventListener("click", function(){
+      t.setAttribute("aria-pressed", t.getAttribute("aria-pressed")==="true"?"false":"true");
+      renderCheck();
+    });
+  });
+  renderCheck();
+
+  /* ---------- tabs keyboard (arrows/Home/End) ---------- */
+  var tabList=[$("tab-schema"),$("tab-llms")];
+  function selectTab(tab, focus){
+    state.codeTab = tab.id==="tab-schema" ? "schema" : "llms";
+    tabList.forEach(function(t){ t.tabIndex = t===tab ? 0 : -1; });
+    renderCode();
+    if(focus) tab.focus();
+  }
+  tabList.forEach(function(tab,i){
+    tab.tabIndex = i===0 ? 0 : -1;
+    tab.addEventListener("click", function(){ selectTab(tab,false); });
+    tab.addEventListener("keydown", function(ev){
+      var j=null;
+      if(ev.key==="ArrowRight") j=(i+1)%tabList.length;
+      else if(ev.key==="ArrowLeft") j=(i-1+tabList.length)%tabList.length;
+      else if(ev.key==="Home") j=0;
+      else if(ev.key==="End") j=tabList.length-1;
+      if(j!==null){ ev.preventDefault(); selectTab(tabList[j],true); }
+    });
+  });
+
+  var sticky=$("stickyCta"), stickyDismissed=false, formVisible=false;
+  $("stickyClose").addEventListener("click", function(){ stickyDismissed=true; sticky.classList.remove("show"); });
+  function updateSticky(){
+    var pastAsk = window.scrollY > (document.getElementById("ask").offsetTop + 200);
+    sticky.classList.toggle("show", pastAsk && !formVisible && !stickyDismissed);
+  }
+  window.addEventListener("scroll", updateSticky, {passive:true});
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      formVisible=entries[0].isIntersecting; updateSticky();
+    },{threshold:0.12}).observe(document.getElementById("next-step"));
+  }
+  updateSticky();
+  paintSlider();
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>AI Support &amp; Sales Agent Demo</title>
+<meta name="description" content="Simulated demo: an AI support and sales agent answers from approved content, captures orders with consent, hands complaints to a human, and follows up to bring customers back.">
+<meta name="theme-color" content="#0B2545">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--navy:#0B2545;--emerald:#10B981;--mint:#6EE7B7;--cloud:#F8FAFC;--gold:#C9A227;
+--bg:var(--cloud);--surface:#ffffff;--surface2:#eef6f3;--ink:var(--navy);--muted:#4c6076;--line:#d7e3e8;
+--teal:#047857;--teal-d:#065f46;--lime:var(--mint);--lime-ink:#06301f;--coral:#b93a09;--amber:#7a4d00;
+--chat-bg:#e8f0ee;--bubble-agent:#ffffff;--bubble-cust:#047857;--shadow:0 18px 45px rgba(11,37,69,.12);
+--radius:20px;
+}
+@media (prefers-color-scheme:dark){:root{
+--bg:#07182e;--surface:#0B2545;--surface2:#102f55;--ink:#F8FAFC;--muted:#b8c9d9;--line:#24466e;
+--teal:#10B981;--teal-d:#6EE7B7;--lime:#6EE7B7;--lime-ink:#06301f;--coral:#fda27a;--amber:#f2c14e;
+--chat-bg:#081f3a;--bubble-agent:#12315a;--bubble-cust:#047857;--shadow:0 18px 45px rgba(0,0,0,.4);
+}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.12;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:var(--teal-d)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{background:linear-gradient(135deg,#0B2545 0%,#0d2f57 62%,#064e3b 130%);color:#F8FAFC;padding:44px 0 40px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;border:70px solid rgba(201,162,39,.13)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.02em}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.hero h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:800;max-width:760px;margin:18px 0 14px;position:relative;z-index:1}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lede{max-width:680px;font-size:1.08rem;color:#cfe4de;margin:0 0 6px;position:relative;z-index:1}
+.hero p.outcome{max-width:720px;font-family:Sora,sans-serif;font-size:clamp(1.12rem,2.6vw,1.35rem);font-weight:700;color:var(--mint);margin:0 0 12px;position:relative;z-index:1}
+.demo-badge{display:inline-block;background:var(--gold);color:#0B2545;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 11px;vertical-align:middle;white-space:nowrap}
+.hero-proof{margin:22px 0 10px;position:relative;z-index:1;font-size:.86rem;color:#bcd2e4;font-weight:600}
+.hero-proof .demo-badge{margin-right:8px}
+/* how I help strip */
+.help-strip{padding:26px 0 4px}
+.help-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.help-head h2{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700}
+.help-head p{margin:0;color:var(--muted);font-size:.92rem;width:100%}
+.help-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.help-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.help-item .n{width:28px;height:28px;border-radius:50%;background:var(--emerald);color:#04281b;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:.85rem;margin-bottom:10px}
+.help-item h3{font-size:.98rem;margin-bottom:5px}
+.help-item p{margin:0;color:var(--muted);font-size:.88rem}
+@media (max-width:900px){.help-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.help-grid{grid-template-columns:1fr}.sticky-cta .s-primary{flex:1.35;font-size:.84rem;line-height:1.2}}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+.hero-meta span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:9px 14px;font-size:.88rem;font-weight:600}
+.hero-meta b{color:var(--lime)}
+.brandline{margin-top:26px;font-size:.85rem;color:#9fc2b9;position:relative;z-index:1}
+.brandline b{color:#fff}
+/* selector */
+section{padding:34px 0}
+.sec-head{max-width:720px;margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700}
+.sec-head p{color:var(--muted);margin:10px 0 0}
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.biz{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:18px;color:var(--ink);transition:border-color .15s,transform .15s}
+.biz:hover{transform:translateY(-2px)}
+.biz[aria-pressed="true"]{border-color:var(--teal);box-shadow:var(--shadow)}
+.biz .ico{font-family:Sora;font-weight:800;font-size:1.05rem;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--navy);color:var(--mint);margin-bottom:12px}
+.biz h3{font-size:1.05rem}
+.biz p{margin:6px 0 0;color:var(--muted);font-size:.9rem}
+.biz .tag{display:inline-block;margin-top:12px;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--teal-d);background:var(--surface2);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
+/* demo layout */
+.demo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.avatar{width:44px;height:44px;border-radius:14px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:1.05rem;flex:none}
+.chat-head h3{font-size:1rem}
+.chat-head .status{font-size:.83rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.chat-head .status i{width:8px;height:8px;border-radius:50%;background:#22a06b;display:inline-block}
+.chat-head .spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:9px 14px;font-weight:700;font-size:.9rem}
+.btn:hover{border-color:var(--teal)}
+.progress{display:flex;gap:6px;padding:14px 18px 0}
+.progress div{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.progress div.on{background:var(--teal)}
+.step-label{padding:8px 18px 0;font-size:.82rem;font-weight:700;color:var(--muted)}
+.chat{background:var(--chat-bg);margin:14px;border-radius:18px;padding:18px 16px;min-height:380px;max-height:560px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:12px 15px;border-radius:18px;font-size:.95rem;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.agent{background:var(--bubble-agent);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.cust{background:var(--bubble-cust);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.msg .who{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.65;margin-bottom:4px}
+.msg p{margin:0 0 8px}.msg p:last-child{margin-bottom:0}
+.msg ul{margin:6px 0;padding-left:18px}
+.src{display:inline-flex;gap:6px;align-items:center;margin-top:10px;font-size:.76rem;font-weight:700;color:var(--teal-d);background:var(--surface2);border:1px dashed var(--teal);padding:4px 9px;border-radius:999px}
+.rec{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--surface2)}
+.rec b{font-family:Sora}
+.rec .price{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--teal-d)}
+.typing{display:inline-flex;gap:5px;padding:14px 16px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.sys{align-self:center;text-align:center;font-size:.8rem;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+.sys.warn{color:var(--coral);border-color:var(--coral)}
+/* choices */
+.choices{padding:0 18px 18px}
+.choices .hint{font-size:.85rem;font-weight:800;color:var(--muted);margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em}
+.choice{display:flex;width:100%;text-align:left;gap:12px;align-items:flex-start;background:var(--surface2);border:2px solid var(--line);color:var(--ink);border-radius:16px;padding:14px 16px;margin-bottom:10px;transition:border-color .15s}
+.choice:hover:not(:disabled){border-color:var(--teal)}
+.choice:disabled{opacity:.45;cursor:not-allowed}
+.choice .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.choice small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+/* form in chat */
+.capture{align-self:stretch;background:var(--bubble-agent);border:1px solid var(--line);border-radius:18px;padding:16px;animation:rise .35s ease}
+.capture h4{margin:0 0 4px;font-family:Sora;font-size:.98rem}
+.capture p{margin:0 0 12px;font-size:.88rem;color:var(--muted)}
+.capture label{display:block;font-size:.83rem;font-weight:800;margin:10px 0 5px}
+.capture input[type=text],.capture input[type=email],.capture input[type=tel]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;min-height:46px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:.87rem;font-weight:600;cursor:pointer;padding:6px 0}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--teal)}
+.err{color:var(--coral);font-size:.85rem;font-weight:700;min-height:1.2em;margin:4px 0}
+.cta-btn{background:var(--teal);color:#fff;border:none;border-radius:14px;padding:13px 20px;font-weight:800;width:100%}
+.cta-btn:hover{background:var(--teal-d)}
+@media (prefers-color-scheme:dark){.cta-btn:hover{background:#0b7a74}}
+/* ops */
+.ops{position:sticky;top:16px}
+.ops-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.ops-head h3{font-size:1rem}
+.live{margin-left:auto;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--lime-ink);background:var(--lime);padding:4px 10px;border-radius:999px}
+.ops-body{padding:16px 18px;display:flex;flex-direction:column;gap:16px}
+.ops h4{margin:0 0 8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stage-row{display:flex;flex-wrap:wrap;gap:6px}
+.stage{font-size:.78rem;font-weight:800;padding:5px 11px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted)}
+.stage.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.stage.done{border-color:var(--teal);color:var(--teal-d)}
+.meter{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--amber) 50%,#22a06b);position:relative}
+.meter i{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--ink);transform:translateX(-50%);transition:left .6s ease}
+.meter-labels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);font-weight:700;margin-top:6px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.kv:last-child{border-bottom:none}
+.kv span{color:var(--muted);font-weight:600}
+.kv b{text-align:right}
+.mono{font-family:"JetBrains Mono",monospace}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.cart-item small{display:block;color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.02rem;padding-top:10px}
+.empty{color:var(--muted);font-size:.9rem;border:1.5px dashed var(--line);border-radius:14px;padding:14px;text-align:center}
+.pill{display:inline-block;font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.pill.green{color:#157347;border-color:#157347}.pill.amber{color:var(--amber);border-color:var(--amber)}.pill.red{color:var(--coral);border-color:var(--coral)}
+@media (prefers-color-scheme:dark){.pill.green{color:#4ade80;border-color:#4ade80}}
+.handoff{border:2px solid var(--coral);border-radius:16px;padding:14px;background:var(--surface2);display:none}
+.handoff.show{display:block;animation:rise .4s ease}
+.handoff h4{color:var(--coral)}
+.handoff p{margin:0 0 8px;font-size:.9rem}
+.handoff blockquote{margin:8px 0 0;padding:10px 12px;border-left:4px solid var(--teal);background:var(--surface);border-radius:0 12px 12px 0;font-size:.9rem;font-style:italic}
+/* KB */
+.kb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.kb{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px}
+.kb h3{font-size:.92rem;display:flex;gap:8px;align-items:center}
+.kb p{margin:7px 0 0;font-size:.87rem;color:var(--muted)}
+.kb .approved{font-size:.7rem;font-weight:800;color:#157347;letter-spacing:.05em;text-transform:uppercase}
+@media (prefers-color-scheme:dark){.kb .approved{color:#4ade80}}
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.metric h3{font-size:.95rem;margin-bottom:14px}
+.ba{display:flex;align-items:center;gap:12px}
+.ba .before{color:var(--muted)}.ba .arrow{color:var(--teal);font-weight:800}
+.ba .after{font-family:Sora;font-size:1.5rem;font-weight:800;color:var(--teal-d)}
+.ba small{display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.metric p{color:var(--muted);font-size:.88rem;margin:12px 0 0}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px}
+/* integrations + trust */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card>p{color:var(--muted);margin:0 0 14px;font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-weight:700;font-size:.87rem;background:var(--surface2);border:1px solid var(--line);padding:8px 13px;border-radius:999px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:.85rem;font-weight:800}
+.flow .arr{color:var(--teal)}
+.trust{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.trust li{display:flex;gap:11px;font-size:.93rem}
+.trust .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-weight:900;font-size:.8rem}
+.trust b{display:block}
+.trust span{color:var(--muted)}
+/* faq + cta */
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;font-family:Sora;font-size:.98rem;padding:14px 0;min-height:44px}
+details p{margin:0 0 16px;color:var(--muted)}
+.final{background:linear-gradient(135deg,#0B2545,#0d2f57 65%,#064e3b 135%);color:#F8FAFC;border-radius:28px;padding:38px 30px;text-align:center}
+.final h2{font-size:clamp(1.6rem,4vw,2.3rem);max-width:640px;margin:0 auto 12px}
+.final p{color:#cfe4de;max-width:560px;margin:0 auto 22px}
+.final .cta-btn{width:auto;background:var(--lime);color:var(--lime-ink);padding:15px 30px;font-size:1.02rem}
+.final .cta-btn:hover{background:#dcff8f}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.86rem;text-align:center}
+/* CTA paths */
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;position:relative;z-index:1}
+.cta-row.center{justify-content:center}
+.btn-primary,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:14px 22px;font-weight:800;font-size:.98rem;text-decoration:none;min-height:50px;border:2px solid transparent}
+.btn-primary{background:var(--emerald);color:#04281b}
+.btn-primary:hover{background:var(--mint)}
+.btn-ghost{background:transparent;color:#F8FAFC;border-color:rgba(248,250,252,.55)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--mint)}
+.cta-tertiary{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;color:var(--mint);font-weight:700;font-size:.95rem;text-decoration:underline;text-underline-offset:4px;position:relative;z-index:1}
+.cta-tertiary:hover{color:#fff}
+.tertiary-btn{display:block;background:none;border:none;color:var(--teal-d);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 4px;margin:2px auto 0}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 20px;font-weight:800;font-size:.95rem;text-decoration:none;min-height:50px;background:transparent;color:var(--teal-d);border:2px solid var(--teal);width:100%;text-align:center;overflow-wrap:anywhere}
+.btn-secondary:hover{border-color:var(--gold)}
+.cta-sub{font-size:.86rem;color:#bcd2e4;margin-top:12px;position:relative;z-index:1;max-width:640px}
+.final .cta-sub{margin-left:auto;margin-right:auto}
+.sim{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--amber);border:1.5px solid var(--gold);border-radius:999px;padding:3px 10px;vertical-align:middle}
+.peak{background:var(--navy);color:var(--cloud);border-radius:24px;padding:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.peak h2{font-size:clamp(1.3rem,3vw,1.8rem);max-width:560px}
+.peak p{color:#bcd2e4;margin:8px 0 0;max-width:560px}
+.peak .cta-row{margin-top:0}
+/* pathway */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.step-card .num{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--mint);display:grid;place-items:center;font-family:Sora;font-weight:800;margin-bottom:12px}
+@media (prefers-color-scheme:dark){.step-card .num{background:var(--emerald);color:#04281b}}
+.step-card h3{font-size:1rem;margin-bottom:6px}
+.step-card p{color:var(--muted);font-size:.9rem;margin:0}
+.step-card .free{color:var(--teal-d);font-weight:800}
+.step-card .paid{color:var(--amber);font-weight:800}
+/* waitlist */
+.waitlist{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:start}
+.wl-form{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:24px}
+.wl-form label{display:block;font-size:.85rem;font-weight:800;margin:14px 0 5px}
+.wl-form input[type=text],.wl-form input[type=email],.wl-form select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;min-height:48px}
+.wl-form .consent{margin:16px 0 4px}
+.scope-note{font-size:.85rem;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:14px}
+.confirm{display:none;background:var(--surface2);border:2px solid var(--emerald);border-radius:16px;padding:18px;margin-top:18px}
+.confirm.show{display:block;animation:rise .35s ease}
+.confirm h3{font-size:1.02rem;margin-bottom:8px}
+.confirm pre{white-space:pre-wrap;font-family:"JetBrains Mono",monospace;font-size:.82rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.confirm .row{display:flex;flex-wrap:wrap;gap:10px}
+.confirm.fail{border-color:var(--coral)}
+.confirm p{color:var(--muted);font-size:.92rem}
+.confirm ul{margin:10px 0;padding-left:20px;color:var(--muted);font-size:.92rem}
+.confirm .btn-primary{width:100%;margin-bottom:10px}
+.cta-btn:disabled{opacity:.65;cursor:wait}
+.confirm .btn{flex:1}
+.next-steps{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.next-steps li{display:flex;gap:11px;font-size:.94rem}
+.next-steps .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--emerald);color:#04281b;display:grid;place-items:center;font-weight:900;font-size:.82rem}
+.next-steps span{color:var(--muted)}
+/* sticky mobile CTA */
+.sticky-cta{display:none}
+@media (max-width:760px){
+.sticky-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--navy);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 -8px 28px rgba(11,37,69,.35);transition:transform .25s ease,opacity .25s ease}
+.sticky-cta.hidden{transform:translateY(110%);opacity:0;pointer-events:none}
+.sticky-cta a{flex:1;text-align:center;border-radius:12px;padding:13px 8px;font-weight:800;text-decoration:none;font-size:.92rem;min-height:48px;display:flex;align-items:center;justify-content:center}
+.sticky-cta .s-primary{background:var(--emerald);color:#04281b}
+.sticky-cta .s-ghost{color:var(--cloud);border:1.5px solid rgba(248,250,252,.5)}
+body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.path{grid-template-columns:1fr}
+.waitlist{grid-template-columns:1fr}
+.peak{padding:22px}
+}
+@media (min-width:761px) and (max-width:1100px){.path{grid-template-columns:1fr 1fr}.waitlist{grid-template-columns:1fr}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{overflow-wrap:anywhere}
+.kv b{min-width:0;overflow-wrap:anywhere}
+.cart-item b{text-align:right;overflow-wrap:anywhere}
+.confirm pre{overflow-wrap:anywhere}
+.biz .tag{white-space:normal;line-height:1.35}
+.chat-head>div{min-width:0}
+#try-demo,#waitlist,#demo{scroll-margin-top:14px}
+@media (prefers-color-scheme:dark){
+.cta-btn,.choice .n,.stage.on,.avatar{color:#04281b}
+}
+@media (max-width:480px){
+.wrap{padding:0 16px}
+.hero{padding:32px 0 30px}
+.hero h1{font-size:1.92rem;margin:14px 0 12px}
+.eyebrow{border-radius:16px;font-size:.76rem;line-height:1.35;align-items:flex-start}
+.eyebrow .dot{flex:none;margin-top:5px}
+.hero p.lede{font-size:1rem}
+.cta-row{gap:10px}
+.cta-row .btn-primary,.cta-row .btn-ghost{width:100%;padding:14px 16px;text-align:center}
+.hero-meta span{width:100%}
+section{padding:28px 0}
+.help-strip{padding-top:22px}
+.biz,.help-item,.card,.step-card{padding:16px}
+.panel{border-radius:20px}
+.chat-head{padding:14px 12px;gap:10px}
+.chat-head .status{font-size:.78rem}
+.chat-head .btn{padding:8px 10px;flex:none}
+.chat{margin:10px;padding:14px 12px;min-height:320px}
+.msg{max-width:94%;padding:11px 13px;font-size:.93rem}
+.choices{padding:0 12px 14px}
+.choice{padding:12px;gap:10px}
+.capture{padding:14px}
+.ops-body{padding:14px 12px}
+.stage{font-size:.74rem;padding:5px 9px}
+.meter-labels{font-size:.7rem}
+.kb{padding:14px}
+.metric{padding:16px}
+.peak{padding:20px 18px}
+.final{padding:28px 18px}
+.wl-form{padding:18px}
+details{padding:4px 14px}
+.sticky-cta{padding-left:12px;padding-right:12px;gap:8px}
+.sticky-cta a{font-size:.86rem;line-height:1.2;padding:11px 6px}
+.sticky-cta .s-primary{flex:1.25}
+}
+@media (max-width:900px){
+.demo{grid-template-columns:1fr}.ops{position:static}
+.biz-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}
+.chat{min-height:340px;max-height:none}
+.msg{max-width:92%}
+}
+/* literal360 hardening 2026-12-29 */
+html{scroll-padding-top:96px} section[id],div[id]{scroll-margin-top:96px}
+button,.btn,a.btn,.cta-btn{min-height:44px}
+@media(max-width:600px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch} .tabs button,.segmented button{min-height:44px;padding-top:12px;padding-bottom:12px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> DEMO · Simulated interactive demo · AI Workflow &amp; Agent Integration</span>
+    <h1>Turn missed messages into orders — then <em>bring customers back.</em></h1>
+    <p class="outcome">One AI agent gives a fast automated reply, helps customers buy or book, and follows up — more orders in, more customers back.</p>
+    <p class="lede">Play the customer for two minutes: ask, push back on price, place an order, then throw a complaint at it. Watch the agent hand over to a human with a summary already written.</p>
+    <div class="cta-row">
+      <a class="btn-primary" href="#waitlist">Join the founding pilot waitlist →</a>
+      <a class="btn-ghost" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Start with a Free Revenue Audit ↗</a>
+    </div>
+    <a class="cta-tertiary" href="#try-demo">Try the 2-minute demo ↓</a>
+    <p class="cta-sub">Founding pilots are capped at 3 businesses total. The Free Revenue Audit is free insight only — no free builds. No sign-up to try the demo, and the simulated conversation sends no real messages.</p>
+    <p class="hero-proof"><span class="demo-badge">DEMO · Simulated</span> Sample businesses below are illustrative — see exactly how the agent would work:</p>
+    <div class="hero-meta">
+      <span><b>Fast automated reply</b> when your team is offline</span>
+      <span><b>Approved answers only</b> — no invented prices</span>
+      <span><b>Clean handoff</b> with summary &amp; suggested reply</span>
+      <span><b>Follow-up &amp; win-back</b> after the sale</span>
+    </div>
+    <p class="brandline"><b>Iyanu David Digital Revenue System</b> · Bring customers back. Earn more. · Sample businesses on this page are simulated and illustrative</p>
+  </div>
+</header>
+
+<main>
+<section class="help-strip" aria-labelledby="how-help">
+  <div class="wrap">
+    <div class="help-head">
+      <h2 id="how-help">How I help — income in, customers back</h2>
+      <span class="demo-badge">DEMO · Simulated</span>
+      <p>The four jobs this agent does in the sample businesses below, so no enquiry goes unanswered and no customer is forgotten after the sale.</p>
+    </div>
+    <div class="help-grid">
+      <div class="help-item"><div class="n">1</div><h3>Answer from your approved knowledge base</h3><p>Fast automated replies, day or night, using only your signed-off prices, policies and tone — never invented answers.</p></div>
+      <div class="help-item"><div class="n">2</div><h3>Recommend &amp; capture the order, with consent</h3><p>It explains why a product fits, handles the price pushback, and captures details only with permission.</p></div>
+      <div class="help-item"><div class="n">3</div><h3>Hand off complaints with a summary</h3><p>Complaints and sensitive cases go to your team with sentiment, history and a suggested reply to approve.</p></div>
+      <div class="help-item"><div class="n">4</div><h3>Follow up &amp; win customers back</h3><p>Post-sale follow-up, rebooking and win-back messages bring past customers back — retention built in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pick" id="try-demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="pick">1 · Pick a sample business</h2>
+      <p>Each one runs on its own approved knowledge base — the same way yours would run on your prices, policies and tone of voice.</p>
+    </div>
+    <div class="biz-grid" id="bizGrid" role="group" aria-label="Choose a sample business"></div>
+  </div>
+</section>
+
+<section aria-labelledby="play" id="demo" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="play">2 · Play the customer <span class="sim">Simulated conversation</span></h2>
+      <p>Tap each customer message in order. On the right, watch the simulated cart, CRM and ticket update — the same view your team would get behind the scenes. No real messages are sent and no real orders are placed.</p>
+    </div>
+    <div class="demo">
+      <div class="panel">
+        <div class="chat-head">
+          <div class="avatar" id="agentAvatar" aria-hidden="true">G</div>
+          <div>
+            <h3 id="agentName">GlowMart Assistant</h3>
+            <div class="status"><i></i><span id="agentStatus">Simulated agent · sample business</span></div>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn" id="resetBtn" type="button">↺ Replay</button>
+        </div>
+        <div class="progress" id="progress" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+        <p class="step-label" id="stepLabel"></p>
+        <div class="chat" id="chat" aria-live="polite" aria-label="Conversation with the agent"></div>
+        <div class="choices" id="choices"></div>
+      </div>
+
+      <aside class="panel ops" aria-label="Live operations panel">
+        <div class="ops-head"><h3>Behind the scenes</h3><span class="live">SIMULATED OPS</span></div>
+        <div class="ops-body">
+          <div>
+            <h4>Conversation stage</h4>
+            <div class="stage-row" id="stages"></div>
+          </div>
+          <div>
+            <h4>Customer sentiment</h4>
+            <div class="meter"><i id="sentDot" style="left:55%"></i></div>
+            <div class="meter-labels"><span>Frustrated</span><span id="sentLabel">Neutral</span><span>Delighted</span></div>
+          </div>
+          <div>
+            <h4 id="cartTitle">Cart / order</h4>
+            <div id="cartBox"><div class="empty">Nothing yet — the agent builds this as the customer decides.</div></div>
+          </div>
+          <div>
+            <h4>CRM record</h4>
+            <div id="crmBox"></div>
+          </div>
+          <div>
+            <h4>Support ticket</h4>
+            <div id="ticketBox"></div>
+          </div>
+          <div class="handoff" id="handoffBox" aria-live="polite"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="peak" style="padding-top:0">
+  <div class="wrap">
+    <div class="peak">
+      <div>
+        <h2 id="peak">That order — and that human save — could be happening in your business tonight.</h2>
+        <p>Every unanswered message is income leaking out; every customer who never hears from you again is retention leaking out. Start free, then decide with real numbers.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn-primary" href="#waitlist">Join the founding pilot waitlist →</a>
+        <a class="btn-ghost" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Start with a Free Revenue Audit ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="kb">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="kb">The knowledge base it answers from <span class="sim">Sample sources</span></h2>
+      <p id="kbIntro">Every answer above is traced to an approved source like these. If it isn't in here, the agent says so and brings in a human — it never guesses a price or a policy.</p>
+    </div>
+    <div class="kb-grid" id="kbGrid"></div>
+  </div>
+</section>
+
+<section aria-labelledby="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="results">What we measure before quoting you <span class="demo-badge">DEMO · Simulated</span></h2>
+      <p>Your numbers come first. The Free Revenue Audit gives free insight into where revenue leaks; the paid AI Revenue Diagnostic measures these four numbers in your business and agrees a target with you before anything is built. Nothing on this page is a guarantee or a real client result.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric"><h3>First response time</h3><p><b>Measured from</b> your recent enquiries — how long customers wait today, including evenings and weekends, versus a fast automated reply from approved content.</p></div>
+      <div class="metric"><h3>Questions resolved from approved content</h3><p><b>Measured from</b> your actual enquiry mix — which questions your signed-off prices, policies and FAQs can safely answer, and which must go to a human.</p></div>
+      <div class="metric"><h3>Enquiries turned into orders / bookings</h3><p><b>Measured from</b> your current enquiry-to-order or enquiry-to-booking rate, so any pilot target is set against your baseline — not a demo figure.</p></div>
+      <div class="metric"><h3>Human time per escalated case</h3><p><b>Measured from</b> how long your team spends today reconstructing context, versus opening a summary, sentiment read and suggested reply to approve.</p></div>
+    </div>
+    <p class="note">If the diagnostic shows the agent would not pay for itself in your business, we say so before you commit to a build.</p>
+  </div>
+</section>
+
+<section aria-labelledby="connect">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="connect">Channels and systems assessed for connection</h2><p>These are the routes we assess in the paid diagnostic. Only connections confirmed and tested with your setup are included in a pilot — if a named system is essential, fit is confirmed first, with email, spreadsheet or a custom scope as the alternative.</p></div>
+    <div class="two">
+      <div class="card">
+        <h3>Channels customers already message you on</h3>
+        <p>One agent and one knowledge base, starting with one confirmed channel.</p>
+        <div class="chips"><span class="chip">Website chat</span><span class="chip">WhatsApp</span><span class="chip">Instagram DMs</span><span class="chip">Email</span></div>
+        <div class="flow"><span>Customer message</span><span class="arr">→</span><span>Agent answers &amp; sells</span><span class="arr">→</span><span>Human when it matters</span></div>
+      </div>
+      <div class="card">
+        <h3>Systems it can update once connected</h3>
+        <p>Confirmed connections only — no copy-pasting between apps after every conversation.</p>
+        <div class="chips"><span class="chip">Store / POS</span><span class="chip">CRM</span><span class="chip">Helpdesk</span><span class="chip">Calendar</span><span class="chip">Payments</span></div>
+        <div class="flow"><span>Order built</span><span class="arr">→</span><span>CRM updated</span><span class="arr">→</span><span>Ticket tracked to resolution</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="trust">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="trust">Trust controls, built in from day one</h2>
+      <p>An agent your customers — and your compliance conscience — can live with.</p>
+    </div>
+    <div class="card">
+      <ul class="trust">
+        <li><span class="tick">✓</span><div><b>Approved answers only</b><span>Replies come from your signed-off knowledge base, with the source shown in this demo.</span></div></li>
+        <li><span class="tick">✓</span><div><b>No invented prices or promises</b><span>If a price, discount or policy isn't approved, the agent won't make one up — it escalates.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Human approval where it counts</b><span>Refunds, complaints and sensitive cases always route to your team with a suggested reply to approve.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Consent before contact</b><span>Details are captured with explicit permission, stored in your CRM — never sold or shared.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Retention, with permission</b><span>Follow-up, rebooking and win-back messages only go to customers who consented — and stop the moment they opt out.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Full audit trail</b><span>Every conversation, recommendation and handoff is logged so you can review and improve.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="fit">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="fit">Is this a fit for your business?</h2>
+      <p>A founding pilot only works when the boundaries are clear before anyone pays for a build.</p>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Good fit</h3>
+        <p>You lose orders or bookings to slow replies, your team repeats the same answers, or past customers go quiet.</p>
+        <ul class="trust">
+          <li><span class="tick">✓</span><div><b>Repeat questions with approved answers</b><span>Prices, availability, policies and next steps you can sign off once.</span></div></li>
+          <li><span class="tick">✓</span><div><b>A human who approves escalations</b><span>Complaints, refunds and sensitive cases stay with your team.</span></div></li>
+          <li><span class="tick">✓</span><div><b>Consent-based follow-up</b><span>Reminders and win-back only to customers who agreed, with opt-out.</span></div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Not a fit — yet</h3>
+        <p>We will say so in the audit or diagnostic rather than sell you an agent that cannot help.</p>
+        <ul class="trust">
+          <li><span class="tick">!</span><div><b>You need guaranteed bookings or revenue</b><span>No honest provider can promise that; we measure, target and report.</span></div></li>
+          <li><span class="tick">!</span><div><b>Emergencies or regulated advice</b><span>Urgent, medical, legal or safety cases route to a human or emergency services — the agent does not dispatch or advise.</span></div></li>
+          <li><span class="tick">!</span><div><b>No approved prices or policies yet</b><span>We build that knowledge base with you first; the agent never invents it.</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>What a founding pilot includes — and what it does not</h3>
+      <p><b>Included:</b> approved knowledge base, one customer channel to start, order/booking capture with consent, human handoff with summary and suggested reply, and follow-up/win-back rules you approve. <b>Confirmed in the paid diagnostic before any build:</b> exact scope, timeline, setup/build fee plus monthly maintenance, and any named CRM, calendar, payment or messaging connection — if a named system is essential, fit is confirmed first, with email, spreadsheet or a custom scope as the alternative. Third-party tool costs are itemised separately, never silently absorbed. No free builds, and no result is guaranteed.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="faq">Questions prospects ask us</h2></div>
+    <details><summary>Will it sound like a robot?</summary><p>It answers in your tone of voice, using your approved wording. In this demo, notice how it explains <em>why</em> it recommends something — that reasoning is what makes customers trust it enough to buy.</p></details>
+    <details><summary>What if a customer asks something it doesn't know?</summary><p>It says so honestly and hands over to your team with the full context — exactly like the complaint step you just played. It never bluffs.</p></details>
+    <details><summary>Does it replace my support team?</summary><p>No. It handles repetitive questions that are covered by your approved knowledge base, so your team spends time on cases that need judgement, empathy and authority. How much of your workload that is depends on your enquiry mix — the diagnostic measures it in your business rather than quoting a generic percentage.</p></details>
+    <details><summary>What do you need from me to set it up?</summary><p>Your current prices, policies, FAQs and tone of voice for approval; access to the channel customers message you on; and one named person who approves escalations. We draft the knowledge base from what you already have — you sign it off before the agent answers anyone.</p></details>
+    <details><summary>Will it connect to my CRM, calendar or payments?</summary><p>Only connections confirmed as fit in the paid diagnostic are included. If a named system connection is essential, tell us before committing so fit, access and third-party costs are confirmed first — otherwise we start with email or spreadsheet handoff, or scope it as custom work. We never claim a connection we have not tested with your setup.</p></details>
+    <details><summary>How long does setup take?</summary><p>Scope and timeline are confirmed in the paid AI Revenue Diagnostic before any build starts — approved knowledge base first, then channels and CRM, testing with real scenarios, and launch with human oversight.</p></details>
+    <details><summary>What does it cost?</summary><p>The Free Revenue Audit is free insight only — there are no free builds. If there's a fit, the paid AI Revenue Diagnostic confirms the exact scope and price before anything is built. Founding pilots (capped at 3 businesses) are priced as a setup/build fee plus monthly maintenance, so the agent keeps improving after launch.</p></details>
+    <details><summary>Is my customer data safe?</summary><p>Details are captured with consent, stored in your own systems, and access is role-controlled. Privacy and AI governance are one of our three core services — it's designed in, not bolted on.</p></details>
+  </div>
+</section>
+
+<section aria-labelledby="pathway">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="pathway">How you get this — income first, retention built in</h2>
+      <p>No free builds and no invented prices. You see where the money leaks before you pay for anything to be built.</p>
+    </div>
+    <div class="path">
+      <div class="step-card"><div class="num">1</div><h3>Free Revenue Audit</h3><p><span class="free">Free — insight only.</span> See where unanswered messages, slow follow-up and silent past customers are costing you revenue.</p></div>
+      <div class="step-card"><div class="num">2</div><h3>AI Revenue Diagnostic</h3><p><span class="paid">Paid.</span> Your real volumes, response times and conversion mapped to a fixed agent plan — scope and price confirmed here, before any build.</p></div>
+      <div class="step-card"><div class="num">3</div><h3>Founding pilot</h3><p>Capped at <b>3 businesses total</b>. A setup/build fee plus monthly maintenance — the agent is tuned, monitored and improved, not dropped and forgotten.</p></div>
+      <div class="step-card"><div class="num">4</div><h3>Retain &amp; reactivate</h3><p>Post-sale follow-up, rebooking reminders and win-back messages bring customers back. Earn more from the customers you already won.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="waitlist-h" id="waitlist">
+  <div class="wrap">
+    <div class="waitlist">
+      <div>
+        <div class="sec-head" style="margin-bottom:6px">
+          <h2 id="waitlist-h">Join the founding pilot waitlist</h2>
+          <p>Three founding pilot places total. Tell us where revenue leaks in your business and send your request to our team inbox.</p>
+        </div>
+        <ul class="next-steps">
+          <li><span class="n">1</span><div><b>Send your request</b><br><span>With your consent, the form sends your details to our team inbox at iyanudaviddigitalrevenues@gmail.com so we can review your founding pilot request.</span></div></li>
+          <li><span class="n">2</span><div><b>Start your Free Revenue Audit</b><br><span>Continue to the <a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Free Revenue Audit on the Iyanu David Digital Revenue System website</a> so your free insight is based on your real business.</span></div></li>
+          <li><span class="n">3</span><div><b>Decide with real numbers</b><br><span>If the audit shows a fit, the paid AI Revenue Diagnostic confirms scope and price. Founding pilot places are offered from the waitlist, capped at 3.</span></div></li>
+        </ul>
+      </div>
+      <form class="wl-form" id="waitlistForm" novalidate>
+        <h3 style="font-size:1.05rem">Request founding pilot access</h3>
+        <label for="wName">Full name</label>
+        <input id="wName" name="name" type="text" autocomplete="name" placeholder="Your name">
+        <label for="wEmail">Work email</label>
+        <input id="wEmail" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com">
+        <label for="wBiz">Business type</label>
+        <select id="wBiz" name="business_type">
+          <option value="">Choose one…</option>
+          <option>Home services</option>
+          <option>E-commerce / retail</option>
+          <option>Clinic / healthcare</option>
+          <option>Professional services</option>
+          <option>Other local business</option>
+        </select>
+        <label for="wLeak">Biggest revenue leak right now</label>
+        <select id="wLeak" name="biggest_revenue_leak">
+          <option value="">Choose one…</option>
+          <option>Messages answered too slowly — or never</option>
+          <option>Enquiries that don't turn into orders/bookings</option>
+          <option>Past customers who never come back</option>
+          <option>Support questions eating staff time</option>
+          <option>Complaints handled inconsistently</option>
+        </select>
+        <div aria-hidden="true" style="display:none"><label>Leave this field empty<input id="wBotcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent"><input type="checkbox" id="wConsent" name="consent"><span>I consent to Iyanu David Digital Revenue System contacting me about the founding pilot and Free Revenue Audit using the details above.</span></label>
+        <p class="err" id="wErr" role="alert"></p>
+        <button class="cta-btn" type="submit" id="wSubmit">Join the founding pilot waitlist →</button>
+        <p class="scope-note">Submitting sends the details above to our team inbox at iyanudaviddigitalrevenues@gmail.com so we can review your request. The simulated demo conversation above sends nothing and places no real orders.</p>
+        <div class="confirm" id="wConfirm" aria-live="polite">
+          <h3 tabindex="-1" id="wConfirmH"></h3>
+          <p style="margin:0" id="wConfirmIntro"></p>
+          <p id="wMailtoWrap" hidden><a class="btn-primary" id="wMailto" href="mailto:iyanudaviddigitalrevenues@gmail.com">Email my request instead to iyanudaviddigitalrevenues@gmail.com →</a></p>
+          <p><b>What happens next:</b></p>
+          <ul id="wNextList"></ul>
+          <p id="wNoPromise">This form does not book a call, and we are not promising a reply time. Keep a copy of your request:</p>
+          <pre id="wSummary"></pre>
+          <div class="row">
+            <button class="btn" type="button" id="wCopy">Copy summary</button>
+            <button class="btn" type="button" id="wDownload">Download summary</button>
+          </div>
+          <p class="err" id="wCopyNote" role="status" style="color:var(--teal-d)"></p>
+          <a class="btn-secondary" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Continue to the Free Revenue Audit ↗</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final" id="finalCta">
+      <h2>Want this answering, selling — and bringing customers back?</h2>
+      <p>Start with free insight, prove the numbers in a paid diagnostic, then claim one of only 3 founding pilot places: setup plus monthly maintenance, human handoff included.</p>
+      <div class="cta-row center">
+        <a class="btn-primary" href="#waitlist">Join the founding pilot waitlist →</a>
+        <a class="btn-ghost" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Start with a Free Revenue Audit ↗</a>
+      </div>
+      <p class="cta-sub">Bring customers back. Earn more.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><b>Iyanu David Digital Revenue System</b> · Bring customers back. Earn more.<br>
+  Simulated demo: sample businesses and prices are illustrative, and the demo conversation sends no real messages and places no real orders. The waitlist form sends your details, with your consent, to our team inbox.<br>
+  <a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/" target="_blank" rel="noopener">iyanudavidstandardteckhome.github.io/Revenue-System</a> · <a href="mailto:iyanudaviddigitalrevenues@gmail.com">iyanudaviddigitalrevenues@gmail.com</a></div>
+</footer>
+
+<nav class="sticky-cta" id="stickyCta" aria-label="Quick actions">
+  <a class="s-primary" id="stickyPrimary" href="#waitlist">Join the founding pilot waitlist</a>
+  <a class="s-ghost" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Free Revenue Audit</a>
+</nav>
+
+<script>
+var BIZ = {
+glow:{
+ icon:"G", name:"GlowMart Skincare", kind:"E-commerce store", agent:"GlowMart Assistant", initial:"G",
+ blurb:"An online skincare store drowning in “which one is right for me?” messages.",
+ tag:"Support → sale → complaint",
+ done:"order placed, complaint handed to a human", peak:"That order — and that human save — could be happening in your business tonight.",
+ cartTitle:"Cart / order",
+ greeting:"Hi, welcome to GlowMart. I'm the store assistant. Tell me about your skin and I'll point you to the right product — or ask me anything about delivery and returns.",
+ kb:[
+  {t:"Product guide",b:"Niacinamide 10% Serum ₦18,500 — verified 10% formula, patch-tested for sensitive & oily skin. Vitamin C Serum ₦21,000 — dullness. Ceramide Moisturiser ₦14,000 — dryness & barrier repair."},
+  {t:"Pricing & offers",b:"Free delivery on orders over ₦25,000. No discount codes beyond published offers. Prices confirmed at checkout."},
+  {t:"Delivery",b:"Lagos 1–2 days (₦2,500), nationwide 2–4 days (₦4,000). Pay on delivery available in Lagos."},
+  {t:"Returns",b:"30-day returns on unopened items. Damaged or leaking items replaced free — photo required, human approves."},
+  {t:"Escalation rules",b:"Billing disputes, damaged items and skin reactions always go to a human, who replies within one business hour during opening times. Never promise a refund directly."}
+ ],
+ steps:[
+  {label:"Product question", hint:"Ask which product fits",
+   cust:"Hi, my skin is sensitive and gets oily by midday. Which serum should I use?",
+   agent:"<p>For sensitive, combination skin I'd recommend the <b>Niacinamide 10% Serum</b> over our Vitamin C option. Here's why:</p><ul><li>Niacinamide calms redness and controls oil without stinging sensitive skin</li><li>Vitamin C is great for dullness, but can irritate reactive skin</li><li>Pair it with the Ceramide Moisturiser if your cheeks feel dry</li></ul><div class='rec'><b>Niacinamide 10% Serum</b> · <span class='price'>₦18,500</span><br><small>Best match for sensitive + oily skin · in stock</small></div>",
+   source:"Knowledge base · Product guide", stage:0, sent:68, sentLabel:"Interested",
+   crm:{Name:"Unknown visitor",Source:"Website chat",Interest:"Niacinamide Serum",Consent:"Not yet asked"},
+   ticket:{ID:"—",Type:"Product enquiry",Status:"Answered by agent",Priority:"Low"}},
+  {label:"Price objection", hint:"Push back on the price",
+   cust:"₦18,500 is a bit much. I saw a cheaper serum elsewhere for ₦9,000.",
+   agent:"<p>That's fair to question. Two honest differences: ours is a verified 10% niacinamide formula that's been patch-tested for sensitive skin, and every order is covered by our 30-day return policy on unopened items.</p><p>One way to make it work better: add the Ceramide Moisturiser (₦14,000) and your order passes ₦25,000, so <b>delivery is free</b> — and the pair covers oil control plus barrier repair in one routine.</p><p>Want me to put both in a cart so you can see the exact total? No obligation.</p>",
+   source:"Knowledge base · Pricing & offers + Returns", stage:1, sent:58, sentLabel:"Considering",
+   crm:{Name:"Unknown visitor",Source:"Website chat",Interest:"Serum + Moisturiser bundle",Consent:"Not yet asked"},
+   ticket:{ID:"—",Type:"Price objection",Status:"Handled by agent",Priority:"Low"}},
+  {label:"Order intent", hint:"Decide to buy", capture:true,
+   cust:"Okay, that makes sense. Let's do both — how do I order?",
+   agent:"<p>Great choice. I've built your cart:</p><div class='rec'><b>Niacinamide 10% Serum</b> — <span class='price'>₦18,500</span><br><b>Ceramide Moisturiser</b> — <span class='price'>₦14,000</span><br><small>Subtotal ₦32,500 · Delivery FREE (over ₦25,000)</small></div><p>I just need your details for delivery and order updates — with your permission, of course.</p>",
+   source:"Knowledge base · Pricing & offers + Delivery", stage:2, sent:82, sentLabel:"Ready to buy",
+   cart:[{n:"Niacinamide 10% Serum",d:"Sensitive + oily skin",p:"₦18,500"},{n:"Ceramide Moisturiser",d:"Barrier repair",p:"₦14,000"}], delivery:"FREE", total:"₦32,500",
+   crm:{Name:"Unknown visitor",Source:"Website chat",Interest:"Cart built — ₦32,500",Consent:"Awaiting consent"},
+   ticket:{ID:"—",Type:"Order in progress",Status:"Awaiting details",Priority:"Medium"},
+   okMsg:function(name){return "<p>You're all set, <b>"+name+"</b>. Order <b class='mono'>GM-2481</b> is confirmed: ₦32,500 total, free delivery in 1–2 days (Lagos). You'll get tracking by email, and pay-on-delivery is available if you prefer.</p><p>Anything else I can help with?</p>";},
+   okCrm:function(name,email){return {Name:name,Email:email,Source:"Website chat",Interest:"Order GM-2481 · ₦32,500",Consent:"✓ Given"};},
+   okTicket:{ID:"GM-2481",Type:"Order confirmed",Status:"Preparing dispatch",Priority:"Medium"}},
+  {label:"Complaint → human handoff", hint:"Something goes wrong", handoff:true,
+   cust:"My order arrived but the serum bottle leaked everywhere — and I think I was charged twice!",
+   agent:"<p>I'm really sorry — a leaking bottle and a possible double charge is not the experience we want for you.</p><p>I've flagged this straight to our support team with your order details attached, so you won't need to repeat anything. A human will confirm the replacement and check the duplicate charge with you directly — I don't want to promise a refund before they've verified it.</p><p>You'll hear from them within the hour during opening times. Thank you for telling us.</p>",
+   source:"Knowledge base · Escalation rules (billing + damaged item)", stage:3, sent:24, sentLabel:"Frustrated — needs a human",
+   crmNote:"Complaint logged against order GM-2481",
+   ticket:{ID:"SUP-1042",Type:"Damaged item + billing query",Status:"Escalated to human",Priority:"High"},
+   handoffBox:{summary:"Customer's serum leaked in transit; believes they were charged twice for order GM-2481 (₦32,500). Agent apologised, did not promise a refund, escalated per policy.",
+    sentiment:"Frustrated (24/100) — was delighted at purchase; trust at risk, act fast.",
+    reply:"“Hi [name], I'm Ada from GlowMart support. I'm so sorry about the leak. I've arranged a free replacement today, and I'm checking the duplicate charge now — if confirmed, the refund will be processed today and I'll send proof.”"}}
+ ]
+},
+clinic:{
+ icon:"B", name:"BrightSmile Dental", kind:"Clinic", agent:"BrightSmile Assistant", initial:"B",
+ blurb:"A dental clinic whose front desk can't answer messages between patients.",
+ tag:"Enquiry → booking → urgent case",
+ done:"check-up booked, urgent case handed to the clinical team", peak:"That booking — and that urgent human handoff — could be happening in your clinic tonight.",
+ cartTitle:"Booking / treatment plan",
+ greeting:"Hello, welcome to BrightSmile Dental. I can explain treatments, share our approved prices and book your visit. What would you like to know?",
+ kb:[
+  {t:"Treatments & prices",b:"Check-up + clean ₦25,000. Dentist-led teeth whitening ₦85,000 with sensitivity protection and a free review within 14 days. Fillings from ₦30,000. Final quote always confirmed after examination."},
+  {t:"Suitability guidance",b:"Whitening not advised during pregnancy or with untreated gum disease. Agent gives general info only — never diagnoses."},
+  {t:"Booking policy",b:"₦10,000 deposit secures whitening appointments, deducted from treatment. Free reschedule up to 24h before."},
+  {t:"Aftercare",b:"Mild sensitivity for 24–48h after whitening is normal. Severe or worsening pain = same-day human/dentist review."},
+  {t:"Escalation rules",b:"Pain, swelling, bleeding or medical questions go straight to the clinical team. Agent never gives medical advice."}
+ ],
+ steps:[
+  {label:"Service question", hint:"Ask about a treatment",
+   cust:"Hi, I'm interested in teeth whitening but my gums sometimes bleed when I brush. Is it still okay?",
+   agent:"<p>Good question — and an important one. Generally, whitening works best once gums are healthy; bleeding can be a sign of gum inflammation that should be treated first, otherwise whitening can be uncomfortable and less effective.</p><p>What most patients in your situation do is start with a <b>check-up + clean (₦25,000)</b>, where the dentist checks your gums and confirms if whitening (₦85,000) is right for you. I can't diagnose anything here — that part needs the dentist's eyes.</p><p>Want me to find you a check-up slot this week?</p>",
+   source:"Knowledge base · Suitability guidance + Treatments", stage:0, sent:64, sentLabel:"Interested, cautious",
+   crm:{Name:"Unknown visitor",Source:"WhatsApp",Interest:"Whitening (gum concern)",Consent:"Not yet asked"},
+   ticket:{ID:"—",Type:"Treatment enquiry",Status:"Answered by agent",Priority:"Low"}},
+  {label:"Price objection", hint:"Push back on the price",
+   cust:"₦85,000 for whitening plus ₦25,000 check-up feels like a lot. Another clinic quoted ₦40,000 all-in.",
+   agent:"<p>I understand — it's worth comparing properly. A few things included in our price that are often extras elsewhere:</p><ul><li>Dentist-led treatment (not a technician) with gum-health check first</li><li>Professional-grade gel with sensitivity protection</li><li>Free review appointment within 14 days</li></ul><p>And you don't commit to whitening today: the ₦25,000 check-up + clean stands on its own, and the dentist confirms your exact quote before you decide anything. The ₦10,000 booking deposit only applies if you go ahead with whitening, and it's deducted from the treatment.</p>",
+   source:"Knowledge base · Treatments & prices + Booking policy", stage:1, sent:56, sentLabel:"Comparing options",
+   crm:{Name:"Unknown visitor",Source:"WhatsApp",Interest:"Check-up first, whitening later",Consent:"Not yet asked"},
+   ticket:{ID:"—",Type:"Price objection",Status:"Handled by agent",Priority:"Low"}},
+  {label:"Booking intent", hint:"Book the visit", capture:true,
+   cust:"Okay, let's start with the check-up and clean. Saturday morning if possible?",
+   agent:"<p>Perfect — starting with the check-up is exactly what the dentist would advise. I can hold <b>Saturday 10:30am</b> for your check-up + clean (₦25,000, pay at the clinic).</p><p>I just need your details to confirm the booking and send a reminder — with your permission.</p>",
+   source:"Knowledge base · Booking policy", stage:2, sent:80, sentLabel:"Ready to book",
+   cart:[{n:"Check-up + clean",d:"Saturday · 10:30am · Dr. Adebayo",p:"₦25,000"},{n:"Whitening assessment",d:"Included in check-up",p:"₦0"}], delivery:"Pay at clinic", total:"₦25,000",
+   crm:{Name:"Unknown visitor",Source:"WhatsApp",Interest:"Check-up Sat 10:30am",Consent:"Awaiting consent"},
+   ticket:{ID:"—",Type:"Booking in progress",Status:"Awaiting details",Priority:"Medium"},
+   okMsg:function(name){return "<p>Booked, <b>"+name+"</b>. Check-up + clean, <b>Saturday 10:30am</b> with Dr. Adebayo. Booking ref <b class='mono'>BS-0734</b>. We'll send a reminder the day before — please arrive 10 minutes early.</p><p>Anything else you'd like to know before Saturday?</p>";},
+   okCrm:function(name,email){return {Name:name,Email:email,Source:"WhatsApp",Interest:"Check-up Sat 10:30am · BS-0734",Consent:"✓ Given"};},
+   okTicket:{ID:"BS-0734",Type:"Appointment confirmed",Status:"Reminder scheduled",Priority:"Medium"}},
+  {label:"Sensitive issue → human handoff", hint:"Report a problem", handoff:true,
+   cust:"I had whitening yesterday at another clinic and now I have severe pain and my gum is swollen. What should I do?",
+   agent:"<p>I'm sorry you're dealing with that — severe pain with swelling after treatment needs a dentist to look at it promptly, and that's beyond what I should advise on.</p><p>I've alerted our clinical team right now with everything you've told me, and marked it urgent. They'll contact you directly to arrange a same-day review. If the swelling spreads or you develop a fever, please seek urgent care straight away.</p><p>You won't need to repeat your story — the team already has it.</p>",
+   source:"Knowledge base · Escalation rules (pain + swelling)", stage:3, sent:18, sentLabel:"In pain — urgent human needed",
+   crmNote:"Urgent clinical escalation logged",
+   ticket:{ID:"URG-031",Type:"Post-treatment pain + swelling",Status:"Escalated to clinical team",Priority:"Urgent"},
+   handoffBox:{summary:"Severe pain + gum swelling 24h after whitening at another clinic. Agent gave no medical advice, urged urgent care if fever/spreading, escalated as urgent per protocol.",
+    sentiment:"Distressed (18/100) — speed and empathy matter more than process.",
+    reply:"“Hello [name], this is Nurse Bisi from BrightSmile. I'm sorry you're in pain. The dentist can see you today at 2:00pm — please come in, and if the swelling spreads before then, go to urgent care and let us know.”"}}
+ ]
+},
+swift:{
+ icon:"S", name:"SwiftFix Home Services", kind:"Services firm", agent:"SwiftFix Assistant", initial:"S",
+ blurb:"A plumbing & electrical firm losing jobs to whoever replies first.",
+ tag:"Quote → job booked → complaint",
+ done:"job booked, missed-visit complaint escalated to a human", peak:"That booked job — and that complaint save — could be happening in your business tonight.",
+ cartTitle:"Job / quote",
+ greeting:"Hi, this is SwiftFix. Plumbing, electrical and AC repairs across Lagos. Describe the problem and I'll give you our approved price range and earliest slot.",
+ kb:[
+  {t:"Services & prices",b:"Call-out + diagnosis ₦15,000 (waived if job proceeds). Tap/shower repairs from ₦20,000. Water heater install from ₦45,000. Final quote on site before work starts."},
+  {t:"Guarantee",b:"90-day workmanship guarantee on all repairs. Parts at cost + receipt shown."},
+  {t:"Scheduling",b:"Same-day slots in Lekki/Ikoyi/VI if booked before 2pm. Technician name + photo sent before arrival."},
+  {t:"Payments",b:"Transfer or card after job completion. No cash to technicians. Invoice issued for every job."},
+  {t:"Escalation rules",b:"Property damage, safety issues and missed appointments go to the operations manager. Agent never admits liability."}
+ ],
+ steps:[
+  {label:"Service question", hint:"Describe the problem",
+   cust:"My water heater stopped heating and there's a small leak under it. Can you fix it, and roughly what will it cost?",
+   agent:"<p>Yes — that's a common one for us. A leak plus no heat usually means the heating element or a valve has gone, but the technician confirms on site before any work starts.</p><div class='rec'><b>Call-out + diagnosis</b> — <span class='price'>₦15,000</span> <small>(waived if the job proceeds)</small><br><b>Typical repair range</b> — <span class='price'>₦25,000–₦45,000</span> <small>depending on parts; final quote approved by you first</small></div><p>All repairs carry our 90-day workmanship guarantee. Want me to check today's slots in your area?</p>",
+   source:"Knowledge base · Services & prices + Guarantee", stage:0, sent:66, sentLabel:"Interested",
+   crm:{Name:"Unknown visitor",Source:"Website chat",Interest:"Water heater repair",Consent:"Not yet asked"},
+   ticket:{ID:"—",Type:"Service enquiry",Status:"Answered by agent",Priority:"Low"}},
+  {label:"Price objection", hint:"Push back on the price",
+   cust:"A local plumber said ₦12,000 total. Why are you so much more?",
+   agent:"<p>Fair question. The honest difference is what's covered if something goes wrong:</p><ul><li><b>90-day guarantee</b> — if the repair fails, we return free</li><li>Verified technician: name and photo sent before arrival</li><li>Parts at cost with receipts, and an invoice for every job</li><li>You approve the final quote on site before work begins — no surprises</li></ul><p>And remember the ₦15,000 call-out is waived when the job proceeds, so you're not paying it on top. Shall I hold a same-day slot while you decide? No charge to hold it.</p>",
+   source:"Knowledge base · Guarantee + Payments", stage:1, sent:57, sentLabel:"Comparing options",
+   crm:{Name:"Unknown visitor",Source:"Website chat",Interest:"Water heater — price sensitive",Consent:"Not yet asked"},
+   ticket:{ID:"—",Type:"Price objection",Status:"Handled by agent",Priority:"Low"}},
+  {label:"Booking intent", hint:"Book the job", capture:true,
+   cust:"Alright, the guarantee sold me. Book me in for today if you can — I'm in Lekki.",
+   agent:"<p>Done deal — I can hold <b>today, 4:00–6:00pm</b> in Lekki (same-day slots run until 2pm bookings, and you just made it).</p><div class='rec'><b>Water heater diagnosis + repair</b><br><small>Call-out ₦15,000 waived on completion · repair quoted on site for your approval · pay by transfer/card after the job</small></div><p>I need your details to dispatch the technician and send their name and photo — with your permission.</p>",
+   source:"Knowledge base · Scheduling + Payments", stage:2, sent:84, sentLabel:"Ready to book",
+   cart:[{n:"Water heater repair visit",d:"Today 4:00–6:00pm · Lekki",p:"Quote on site"},{n:"Call-out + diagnosis",d:"Waived if job proceeds",p:"₦0*"}], delivery:"Pay after job", total:"₦25k–₦45k est.",
+   crm:{Name:"Unknown visitor",Source:"Website chat",Interest:"Job today 4–6pm, Lekki",Consent:"Awaiting consent"},
+   ticket:{ID:"—",Type:"Job booking in progress",Status:"Awaiting details",Priority:"Medium"},
+   okMsg:function(name){return "<p>Booked, <b>"+name+"</b>. Job <b class='mono'>SF-1190</b> for today 4:00–6:00pm in Lekki. You'll receive your technician's name and photo before arrival, approve the quote on site, and pay only after the job is done.</p><p>Anything else at home that needs attention while we're there?</p>";},
+   okCrm:function(name,email){return {Name:name,Email:email,Source:"Website chat",Interest:"Job SF-1190 · today 4–6pm",Consent:"✓ Given"};},
+   okTicket:{ID:"SF-1190",Type:"Job dispatched",Status:"Technician assigned",Priority:"Medium"}},
+  {label:"Complaint → human handoff", hint:"Something goes wrong", handoff:true,
+   cust:"Your technician never showed up yesterday and nobody called me. I took the afternoon off work for this!",
+   agent:"<p>That's not acceptable, and I'm sorry — you gave up your afternoon and we let you down.</p><p>I've escalated this directly to our operations manager with your job history attached, marked as a priority. They'll call you personally to rebook at a time that suits you and discuss how we make this right — I won't make promises on their behalf, but this is now at the top of their list.</p><p>Thank you for telling us plainly. It's how we fix the system, not just the job.</p>",
+   source:"Knowledge base · Escalation rules (missed appointment)", stage:3, sent:20, sentLabel:"Angry — needs a human",
+   crmNote:"Missed-appointment complaint logged against SF-1190",
+   ticket:{ID:"ESC-208",Type:"Missed appointment",Status:"Escalated to ops manager",Priority:"High"},
+   handoffBox:{summary:"Technician no-show for job SF-1190; customer took time off work, received no call. Agent apologised, made no compensation promises, escalated to ops manager as priority.",
+    sentiment:"Angry (20/100) — was an advocate after booking; recovery call needed today.",
+    reply:"“Hello [name], this is Tunde, operations manager at SwiftFix. I personally apologise for yesterday. I'd like to rebook you first-slot tomorrow with our senior technician and waive the call-out entirely — would 9:00am work?”"}}
+ ]
+}
+};
+var STAGES=["Enquiry","Objection","Order / booking","Handoff"];
+var current="glow", step=0, busy=false, captured=null, runId=0;
+
+function el(id){return document.getElementById(id)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+function renderBiz(){
+ el("bizGrid").innerHTML=Object.keys(BIZ).map(function(k){var b=BIZ[k];
+  return '<button type="button" class="biz" data-biz="'+k+'" aria-pressed="'+(k===current)+'"><span class="ico" aria-hidden="true">'+b.icon+'</span><h3>'+b.name+'</h3><p>'+b.blurb+'</p><span class="tag">'+b.kind+' · '+b.tag+'</span></button>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".biz"),function(btn){
+  btn.addEventListener("click",function(){current=btn.getAttribute("data-biz");reset();});
+ });
+}
+function renderKB(){
+ var b=BIZ[current];
+ el("kbGrid").innerHTML=b.kb.map(function(k){
+  return '<article class="kb"><span class="approved">✓ Approved source</span><h3>'+k.t+'</h3><p>'+k.b+'</p></article>';
+ }).join("");
+}
+function kv(obj){
+ return Object.keys(obj).map(function(k){
+  var v=obj[k], cls="";
+  if(/Escalated|Urgent|High/.test(v))cls="pill red";else if(/confirmed|Given|dispatched|assigned|Preparing|scheduled/i.test(v))cls="pill green";else if(/Awaiting|progress|Medium/.test(v))cls="pill amber";
+  return '<div class="kv"><span>'+esc(k)+'</span><b>'+(cls?'<span class="'+cls+'">'+esc(v)+'</span>':esc(v))+'</b></div>';
+ }).join("");
+}
+function setOps(crm,ticket){
+ el("crmBox").innerHTML=kv(crm);
+ el("ticketBox").innerHTML=kv(ticket);
+}
+function setStage(idx){
+ el("stages").innerHTML=STAGES.map(function(s,i){
+  return '<span class="stage '+(i===idx?"on":i<idx?"done":"")+'">'+s+'</span>';
+ }).join("");
+ var bars=el("progress").children;
+ for(var i=0;i<bars.length;i++)bars[i].className=i<step?"on":"";
+}
+function setSent(v,label){el("sentDot").style.left=v+"%";el("sentLabel").textContent=label;}
+function setCart(s){
+ el("cartTitle").textContent=BIZ[current].cartTitle;
+ if(!s||!s.cart){el("cartBox").innerHTML='<div class="empty">Nothing yet — the agent builds this as the customer decides.</div>';return;}
+ el("cartBox").innerHTML=s.cart.map(function(i){
+  return '<div class="cart-item"><div>'+i.n+'<small>'+i.d+'</small></div><b class="mono">'+i.p+'</b></div>';
+ }).join("")+'<div class="kv"><span>Delivery / terms</span><b>'+s.delivery+'</b></div><div class="total"><span>Total</span><span class="mono">'+s.total+'</span></div>';
+}
+function addMsg(who,html){
+ var d=document.createElement("div");d.className="msg "+who;
+ d.innerHTML='<div class="who">'+(who==="agent"?BIZ[current].agent:"You · the customer")+'</div>'+html;
+ el("chat").appendChild(d);el("chat").scrollTop=el("chat").scrollHeight;return d;
+}
+function addSys(text,warn){
+ var d=document.createElement("div");d.className="sys"+(warn?" warn":"");d.textContent=text;
+ el("chat").appendChild(d);el("chat").scrollTop=el("chat").scrollHeight;
+}
+function renderChoices(){
+ var b=BIZ[current], box=el("choices");
+ if(step>=b.steps.length){
+  el("stepLabel").textContent="Demo complete — replay it, or try another business above.";
+  box.innerHTML='<p class="hint">That\'s the full journey — '+b.done+'</p>'+
+   '<a class="choice" href="#waitlist" style="text-decoration:none"><span class="n">→</span><span><b>Join the founding pilot waitlist</b><small>Only 3 founding places · start with a Free Revenue Audit</small></span></a>'+
+   '<button type="button" class="tertiary-btn" id="againBtn">Replay this business, or pick a different sample business above</button>';
+  el("againBtn").addEventListener("click",reset);
+  setStage(3);return;
+ }
+ var s=b.steps[step];
+ el("stepLabel").textContent="Step "+(step+1)+" of 4 · "+s.label;
+ box.innerHTML='<p class="hint">Tap to send as the customer</p>'+
+  '<button type="button" class="choice" id="sendBtn" '+(busy?"disabled":"")+'><span class="n">'+(step+1)+'</span><span><b>“'+s.cust+'”</b><small>'+s.hint+'</small></span></button>';
+ el("sendBtn").addEventListener("click",playStep);
+ setStage(step);
+}
+function playStep(){
+ if(busy)return;busy=true;renderChoices();
+ var myRun=runId;
+ var b=BIZ[current], s=b.steps[step];
+ addMsg("cust","<p>"+esc(s.cust)+"</p>");
+ var t=document.createElement("div");t.className="msg agent typing";t.setAttribute("aria-label","Agent is typing");
+ t.innerHTML="<i></i><i></i><i></i>";el("chat").appendChild(t);el("chat").scrollTop=el("chat").scrollHeight;
+ setTimeout(function(){
+  if(myRun!==runId)return;
+  t.remove();
+  addMsg("agent",s.agent+'<span class="src">Source: '+s.source+'</span>');
+  setSent(s.sent,s.sentLabel);
+  if(s.cart)setCart(s);
+  if(s.crm)setOps(s.crm,s.ticket);
+  if(s.crmNote&&captured){
+    var prev=BIZ[current].steps[2];
+    var crm=prev.okCrm(captured.name,captured.email);crm.Note=s.crmNote;
+    setOps(crm,s.ticket);
+  }
+  step++;busy=false;
+  if(s.capture){showCapture(s);}
+  else if(s.handoff){showHandoff(s);renderChoices();}
+  else renderChoices();
+ },1100);
+}
+function showCapture(s){
+ el("stepLabel").textContent="The agent captures details — with consent — before confirming";
+ el("choices").innerHTML='<p class="hint">Complete the in-chat form to confirm</p>';
+ var d=document.createElement("form");d.className="capture";d.setAttribute("novalidate","");
+ d.innerHTML='<h4>Your details <span class="sim">Simulated</span></h4><p>Demo only — nothing is sent or stored. Try it as a customer would.</p>'+
+  '<label for="fName">Full name</label><input id="fName" type="text" autocomplete="name" placeholder="e.g. Adaeze Okafor">'+
+  '<label for="fEmail">Email for confirmation &amp; updates</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com">'+
+  '<label class="consent"><input type="checkbox" id="fConsent" aria-label="I agree to be contacted and consent to my details being stored in the CRM"><span>I agree to be contacted about this '+(current==="glow"?"order":"booking")+' and understand my details are stored in the business CRM.</span></label>'+
+  '<p class="err" id="fErr" role="alert"></p>'+
+  '<button class="cta-btn" type="submit">Confirm '+(current==="glow"?"order":"booking")+' →</button>';
+ el("chat").appendChild(d);el("chat").scrollTop=el("chat").scrollHeight;
+ d.addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=el("fName").value.trim(),email=el("fEmail").value.trim(),ok=el("fConsent").checked;
+  if(!name){el("fErr").textContent="Please add a name so the agent can personalise the confirmation.";return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){el("fErr").textContent="That email doesn't look complete — check it and try again.";return;}
+  if(!ok){el("fErr").textContent="Consent is required — the agent never captures details without permission.";return;}
+  captured={name:name.split(" ")[0],email:email};
+  d.remove();
+  addSys("✓ Consent recorded · CRM updated · confirmation sent (simulated)");
+  addMsg("agent",s.okMsg(esc(captured.name)));
+  setOps(s.okCrm(captured.name,email),s.okTicket);
+  setSent(90,"Delighted");
+  renderChoices();
+  var nb=el("sendBtn");if(nb)nb.focus();
+ });
+}
+function showHandoff(s){
+ addSys("Escalated to a human — see the handoff packet in the ops panel",true);
+ var h=s.handoffBox;
+ el("handoffBox").innerHTML="<h4>What the human receives</h4>"+
+  "<p><b>Summary:</b> "+h.summary+"</p>"+
+  "<p><b>Sentiment:</b> "+h.sentiment+"</p>"+
+  "<p><b>History:</b> Full conversation, "+(current==="glow"?"order":current==="clinic"?"booking":"job")+" record and CRM notes attached — no repeating the story.</p>"+
+  "<p><b>Suggested reply (human approves before sending):</b></p><blockquote>"+h.reply.replace("[name]",esc(captured?captured.name:"there"))+"</blockquote>";
+ el("handoffBox").classList.add("show");
+}
+function reset(){
+ runId++;
+ step=0;busy=false;captured=null;
+ var b=BIZ[current];
+ renderBiz();renderKB();
+ el("agentAvatar").textContent=b.initial;
+ el("agentName").textContent=b.agent;
+ el("agentStatus").textContent="Simulated agent · "+b.name+" (sample business)";
+ el("peak").textContent=b.peak;
+ el("chat").innerHTML="";
+ el("handoffBox").classList.remove("show");el("handoffBox").innerHTML="";
+ setCart(null);setSent(55,"Neutral");
+ setOps({Name:"Unknown visitor",Source:"—",Interest:"—",Consent:"Not yet asked"},
+        {ID:"—",Type:"No conversation yet",Status:"Waiting",Priority:"—"});
+ addMsg("agent","<p>"+b.greeting+"</p>");
+ renderChoices();
+}
+el("resetBtn").addEventListener("click",reset);
+
+/* Waitlist: submits to the team inbox via Web3Forms (sole configured
+   recipient: the canonical inbox). Mailto is a failure fallback only. */
+var waitlistSummary="";
+function showWaitlistResult(ok){
+ var box=el("wConfirm");
+ box.classList.toggle("fail",!ok);
+ el("wMailtoWrap").hidden=ok;
+ if(ok){
+  el("wConfirmH").textContent="You're on the waitlist — request sent";
+  el("wConfirmIntro").innerHTML="Thank you — your founding pilot request was <b>sent to our team inbox</b> at iyanudaviddigitalrevenues@gmail.com.";
+  el("wNextList").innerHTML="<li>Our team reviews your request against the 3 founding pilot places.</li>"+
+   "<li>Start your Free Revenue Audit on our website so any next step is based on your real business.</li>"+
+   "<li>If there is a fit, the paid AI Revenue Diagnostic confirms scope and price before any build.</li>";
+ }else{
+  el("wConfirmH").textContent="Not sent — nothing was saved";
+  el("wConfirmIntro").innerHTML="Sorry — your request <b>did not go through and nothing was saved</b>. Please tap \u201cTry again\u201d above to retry, or use the email fallback below to send it to iyanudaviddigitalrevenues@gmail.com from your own email app.";
+  el("wNextList").innerHTML="<li>Retry with the button above — your details are still filled in.</li>"+
+   "<li>Or email your request using the fallback button, with the summary below prefilled.</li>"+
+   "<li>You can still start your Free Revenue Audit on our website in the meantime.</li>";
+ }
+ box.classList.add("show");
+ box.scrollIntoView({behavior:"smooth",block:"nearest"});
+ el("wConfirmH").focus({preventScroll:true});
+}
+el("waitlistForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=el("wName").value.trim(),email=el("wEmail").value.trim(),
+     biz=el("wBiz").value,leak=el("wLeak").value,consent=el("wConsent").checked,
+     botcheck=el("wBotcheck").value;
+ var err=el("wErr");
+ if(botcheck){err.textContent="This submission was blocked. Please leave the hidden field empty and try again.";return;}
+ if(!name){err.textContent="Please add your name.";el("wName").focus();return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent="That email doesn't look complete — check it and try again.";el("wEmail").focus();return;}
+ if(!biz){err.textContent="Please choose your business type.";el("wBiz").focus();return;}
+ if(!leak){err.textContent="Please choose your biggest revenue leak.";el("wLeak").focus();return;}
+ if(!consent){err.textContent="Consent is required before we can contact you about the founding pilot.";el("wConsent").focus();return;}
+ err.textContent="";
+ var subject="Demo 2 \u2014 AI Support & Sales Agent founding pilot waitlist";
+ waitlistSummary="Founding pilot request \u2014 Demo 2: AI Support & Sales Agent\n"+
+  "Name: "+name+"\nWork email: "+email+"\nBusiness type: "+biz+
+  "\nBiggest revenue leak: "+leak+
+  "\nConsent to contact: Yes ("+new Date().toLocaleString()+")"+
+  "\nSource: Demo 2 \u2014 AI Support & Sales Agent Demo (founding pilot waitlist)"+
+  "\nNext step: Free Revenue Audit at https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder";
+ el("wMailto").href="mailto:iyanudaviddigitalrevenues@gmail.com"+
+  "?subject="+encodeURIComponent(subject)+
+  "&body="+encodeURIComponent(waitlistSummary);
+ el("wSummary").textContent=waitlistSummary;
+ el("wCopyNote").textContent="";
+ var btn=el("wSubmit");
+ btn.disabled=true;btn.textContent="Sending\u2026";
+ fetch("https://api.web3forms.com/submit",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Accept":"application/json"},
+  body:JSON.stringify({
+   access_key:"4c7b1c98-2df5-4022-88bc-3226cc1e3707",
+   subject:subject,
+   from_name:"Iyanu David Digital Revenue System",
+   name:name,
+   email:email,
+   replyto:email,
+   business_type:biz,
+   biggest_revenue_leak:leak,
+   consent:"Yes",
+   source:"Demo 2 \u2014 AI Support & Sales Agent Demo (founding pilot waitlist)",
+   demo:"Demo 2 \u2014 AI Support & Sales Agent",
+   message:waitlistSummary,
+   botcheck:botcheck
+  })
+ }).then(function(res){
+  return res.json().catch(function(){return null;}).then(function(data){
+   if(!res.ok||!data||data.success!==true){throw new Error("submission failed");}
+   btn.textContent="Request sent \u2713";
+   showWaitlistResult(true);
+  });
+ }).catch(function(){
+  btn.textContent="Try again \u2192";
+  showWaitlistResult(false);
+ }).then(function(){btn.disabled=false;});
+});
+el("wCopy").addEventListener("click",function(){
+ if(!waitlistSummary)return;
+ function done(){el("wCopyNote").textContent="Copied — keep it with your Free Revenue Audit request.";}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(waitlistSummary).then(done,function(){fallback();});
+ }else fallback();
+ function fallback(){
+  var ta=document.createElement("textarea");ta.value=waitlistSummary;
+  ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+  ta.select();try{document.execCommand("copy");done();}
+  catch(e){el("wCopyNote").textContent="Copy didn't work here — use Download summary instead.";}
+  ta.remove();
+ }
+});
+el("wDownload").addEventListener("click",function(){
+ if(!waitlistSummary)return;
+ var blob=new Blob([waitlistSummary],{type:"text/plain"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="founding-pilot-summary.txt";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+ el("wCopyNote").textContent="Downloaded — keep it with your Free Revenue Audit request.";
+});
+
+/* Sticky mobile CTA hides while the waitlist form is on screen */
+(function(){
+ var bar=el("stickyCta");
+ if(!bar||!("IntersectionObserver" in window))return;
+ var visible={};
+ var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){visible[en.target.id]=en.isIntersecting;});
+  bar.classList.toggle("hidden",!!(visible.waitlist||visible.finalCta));
+ },{threshold:0.12});
+ ["waitlist","finalCta"].forEach(function(id){var n=el(id);if(n)io.observe(n);});
+})();
+
+reset();
+</script>
+</body>
+</html>

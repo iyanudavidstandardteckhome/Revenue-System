@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>GEO Citation Content Engine Demo — Iyanu David Digital Revenue System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8FAFC; --bg2:#E4F5EC; --surface:#ffffff; --surface2:#F0F7F3;
+  --ink:#0B2545; --muted:#4B6076; --line:#D3E0E8;
+  --teal:#047857; --teal-dark:#065F46; --lime:#6EE7B7; --lime-ink:#0B2545;
+  --amber:#7A5600; --coral:#A83A20; --highlight:#FEF0C0;
+  --shadow:0 18px 45px rgba(11,37,69,.14);
+  --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#07182E; --bg2:#0B2545; --surface:#0E2C4F; --surface2:#12345C;
+    --ink:#F8FAFC; --muted:#B9CBDD; --line:#274B6E;
+    --teal:#6EE7B7; --teal-dark:#6EE7B7; --lime:#6EE7B7; --lime-ink:#0B2545;
+    --amber:#E8B84B; --coral:#FF9A7A; --highlight:#4A3A10;
+    --shadow:0 18px 45px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:18px 0 6px}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:1.02rem}
+.brand span{color:var(--teal)}
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:700}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center;padding:34px 0 44px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(2.3rem,5.6vw,4.1rem);line-height:.98;letter-spacing:-.035em;margin:12px 0 16px;font-weight:900}
+h1 .hl{background:var(--lime);color:var(--lime-ink);padding:0 .14em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{font-size:1.13rem;color:var(--muted);max-width:34em;margin:0 0 22px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.btn{border-radius:999px;border:2px solid var(--ink);padding:12px 22px;font-weight:800;font-size:1rem;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-lime{background:var(--lime);color:var(--lime-ink);border-color:var(--lime-ink)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.hero-proof{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:.92rem;font-weight:600}
+.hero-proof b{color:var(--ink)}
+.outcome{font-size:1.22rem;font-weight:800;letter-spacing:-.015em;margin:0 0 12px;max-width:30em}
+.outcome .demo-tag{display:inline-block;vertical-align:2px;background:#0B2545;color:#6EE7B7;border:1px solid #10B981;border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:800;letter-spacing:.06em;margin-right:8px}
+.how-help{border:2px solid #10B981;background:var(--surface);border-radius:18px;padding:16px 18px;margin:20px 0 0}
+.how-help h2{font-size:1rem;margin:0 0 10px;letter-spacing:-.01em}
+.how-help ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.how-help li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.95rem}
+.how-help li b{color:var(--ink)}
+.how-help .hn{flex:none;width:24px;height:24px;border-radius:50%;background:#10B981;color:#0B2545;display:grid;place-items:center;font-weight:900;font-size:.82rem;margin-top:1px}
+.hero-explore{display:inline-block;margin:-8px 0 4px;min-height:44px;line-height:44px;font-weight:800;color:var(--teal);background:none;border:none;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
+.hero-session{display:block;color:var(--muted);font-size:.85rem;font-weight:600;margin:0 0 18px}
+/* AI answer mock */
+.answer-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px;position:relative;overflow:hidden}
+.answer-card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--teal),var(--lime),var(--amber))}
+.answer-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.answer-head .who{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pill{font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill-bad{background:#fde3dc;color:#8f2c14}
+.pill-good{background:var(--lime);color:var(--lime-ink)}
+@media (prefers-color-scheme:dark){.pill-bad{background:#4a2016;color:#ffb59f}}
+.buyer-q{font-size:1.12rem;font-weight:800;letter-spacing:-.01em;margin:0 0 12px}
+.answer-body{color:var(--muted);margin:0 0 16px}
+.answer-body b{color:var(--ink)}
+.citation{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:12px 14px}
+.citation .num{font-family:"IBM Plex Mono",monospace;font-weight:600;background:var(--teal);color:var(--bg);border-radius:8px;padding:3px 9px;font-size:.85rem;flex:none}
+.citation .src{font-weight:800}
+.citation .url{color:var(--muted);font-size:.85rem;word-break:break-all}
+.answer-note{margin:14px 0 0;font-size:.84rem;color:var(--muted)}
+.flip{animation:flipIn .55s ease}
+@keyframes flipIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* sections */
+section{padding:38px 0}
+.sec-head{max-width:44em;margin-bottom:24px}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.03em;line-height:1.05;margin:8px 0 10px;font-weight:900}
+.sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
+.engine{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:26px}
+.pick-label{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.scenarios{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.scenario{text-align:left;border:2px solid var(--line);background:var(--surface2);border-radius:16px;padding:14px 16px;color:var(--ink);transition:border-color .15s,background .15s}
+.scenario b{display:block;font-size:1.02rem;letter-spacing:-.01em}
+.scenario span{color:var(--muted);font-size:.88rem}
+.scenario[aria-pressed="true"]{border-color:var(--teal);background:var(--bg2)}
+.questions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.qchip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;text-align:left}
+.qchip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.run-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:8px}
+.run-status{color:var(--muted);font-weight:600}
+.progress{height:10px;background:var(--bg2);border-radius:999px;overflow:hidden;margin:14px 0 22px;border:1px solid var(--line)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--lime));border-radius:999px;transition:width .7s ease}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}
+.step{border:2px solid var(--line);background:var(--surface2);border-radius:14px;padding:12px 10px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.step .n{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;color:var(--muted)}
+.step b{font-size:.92rem;line-height:1.25}
+.step .state{font-size:.75rem;font-weight:800;color:var(--muted)}
+.step.active{border-color:var(--teal);background:var(--bg2)}
+.step.active .state{color:var(--teal)}
+.step.done .state{color:var(--teal)}
+.step.done{border-color:var(--teal)}
+.panel{border:1px solid var(--line);border-radius:18px;background:var(--surface2);padding:22px;animation:flipIn .45s ease}
+.panel h3{margin:0 0 6px;font-size:1.35rem;letter-spacing:-.02em}
+.panel .sub{color:var(--muted);margin:0 0 18px;max-width:46em}
+.sim-note{display:inline-block;font-size:.78rem;font-weight:800;background:var(--highlight);border-radius:8px;padding:3px 9px;margin-bottom:14px}
+/* prompt table */
+.ptable{width:100%;border-collapse:collapse;font-size:.95rem}
+.ptable th{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--line)}
+.ptable td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ptable tr.selected td{background:var(--bg2);font-weight:700}
+.pbar{height:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;min-width:84px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .8s ease}
+.intent{font-size:.78rem;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;background:var(--surface)}
+.owner-comp{color:var(--coral);font-weight:800}
+.owner-you{color:var(--teal);font-weight:800}
+/* brief */
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.brief-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.brief-box h4{margin:0 0 10px;font-size:.8rem;font-family:"IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.brief-box ul,.brief-box ol{margin:0;padding-left:20px}
+.brief-box li{margin:5px 0}
+.brief-title{font-size:1.2rem;font-weight:900;letter-spacing:-.02em;margin:0 0 4px}
+code.schema{background:#0B2545;color:#6EE7B7;border-radius:8px;padding:3px 9px;font-family:"IBM Plex Mono",monospace;font-size:.85rem}
+/* draft */
+.draft{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:760px}
+.draft .kicker{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.draft h4{font-size:1.55rem;letter-spacing:-.025em;line-height:1.12;margin:8px 0 8px}
+.draft .byline{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+.draft p{margin:0 0 14px}
+mark.citable{background:var(--highlight);color:inherit;border-radius:4px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.proofbox{border:2px solid var(--teal);border-radius:14px;padding:14px 16px;background:var(--surface2);margin:0 0 14px}
+.proofbox b{color:var(--teal)}
+.annotations{display:none;margin-top:16px;max-width:760px}
+.annotations.show{display:block;animation:flipIn .4s ease}
+.annotations li{margin:6px 0}
+.toggle-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+/* checklist */
+.check-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;margin:0;padding:0}
+.check-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.check-item .tick{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--surface2);font-size:1.1rem;font-weight:900;color:transparent;display:grid;place-items:center}
+.check-item.done .tick{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.check-item b{display:block}
+.check-item span{color:var(--muted);font-size:.9rem}
+.check-item.done b{text-decoration:line-through;text-decoration-thickness:2px}
+/* monitoring */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi .v{font-size:2.1rem;font-weight:900;letter-spacing:-.03em;line-height:1}
+.kpi .l{color:var(--muted);font-weight:700;font-size:.88rem;margin-top:6px}
+.kpi .d{color:var(--teal);font-weight:800;font-size:.85rem}
+.chart-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+.chart-box svg{width:100%;height:auto;display:block}
+.week-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.week-controls input[type=range]{flex:1 1 200px;accent-color:var(--teal);min-height:44px}
+.week-label{font-family:"IBM Plex Mono",monospace;font-weight:600}
+/* calendar */
+.cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.cal-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.cal-item .wk{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cal-item b{display:block;margin:6px 0 4px;letter-spacing:-.01em}
+.cal-item span{color:var(--muted);font-size:.9rem}
+.status{display:inline-block;margin-top:12px;font-size:.75rem;font-weight:800;border-radius:999px;padding:4px 11px;background:var(--bg2);border:1px solid var(--line)}
+.status.s-published{background:var(--lime);color:var(--lime-ink);border-color:var(--lime-ink)}
+.status.s-review{background:var(--highlight)}
+/* quality */
+.quality{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.qcard .icon{width:46px;height:46px;border-radius:13px;background:var(--bg2);display:grid;place-items:center;margin-bottom:14px}
+.qcard h3{margin:0 0 8px;font-size:1.05rem;letter-spacing:-.01em}
+.qcard p{margin:0;color:var(--muted);font-size:.94rem}
+/* deliverables */
+.deliver{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start;background:var(--ink);color:var(--bg);border-radius:26px;padding:32px}
+.deliver h2{color:var(--bg)}
+.deliver p{color:#C7D8E8}
+.deliver .eyebrow{color:var(--lime)}
+@media (prefers-color-scheme:dark){.deliver{background:var(--surface2);color:var(--ink)}.deliver h2{color:var(--ink)}.deliver p{color:var(--muted)}}
+.deliver ul{list-style:none;margin:0;padding:0}
+.deliver li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.deliver li:last-child{border-bottom:none}
+.deliver .tickmark{flex:none;width:26px;height:26px;border-radius:8px;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-weight:900;margin-top:2px}
+/* faq */
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 20px;margin-bottom:12px}
+.faq summary{font-weight:800;cursor:pointer;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;color:var(--teal);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin:0 0 18px;max-width:52em}
+/* final cta */
+.final{text-align:center;padding:52px 24px;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.final h2{max-width:18em;margin-left:auto;margin-right:auto}
+.final p{color:var(--muted);max-width:38em;margin:0 auto 24px}
+footer{padding:30px 0 44px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:22px}
+  .scenarios{grid-template-columns:1fr 1fr}
+  .quality{grid-template-columns:1fr 1fr}
+  .cal-grid{grid-template-columns:1fr 1fr}
+  .deliver{grid-template-columns:1fr}
+  .stepper{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .step b{font-size:.8rem}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .engine{padding:18px 14px}
+  .scenarios{grid-template-columns:1fr}
+  .brief-grid,.check-list{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .kpi{padding:12px}.kpi .v{font-size:1.5rem}
+  .quality,.cal-grid{grid-template-columns:1fr}
+  .panel{padding:16px 12px}
+  .ptable{font-size:.86rem;table-layout:fixed}
+  .ptable th,.ptable td{padding:9px 6px;overflow-wrap:break-word}
+  .research-table th:nth-child(2),.research-table td:nth-child(2),
+  .research-table th:nth-child(3),.research-table td:nth-child(3){display:none}
+  .research-table th:nth-child(1){width:58%}
+  .research-table th:nth-child(4){width:14%}
+  .monitor-table th:nth-child(1){width:52%}
+  .monitor-table th:nth-child(3){width:16%}
+  .stepper{gap:5px}
+  .step{padding:9px 6px}
+  .step .state{display:none}
+  .deliver{padding:24px 18px}
+  .draft{padding:18px 14px}
+}
+
+/* brand tagline, pathway, waitlist, sticky CTA */
+body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.brand .tagline{display:block;font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:2px}
+.brand .tagline b{color:var(--amber)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pathway{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.path-step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+.path-step .step-n{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.path-step h3{margin:8px 0 8px;font-size:1.08rem;letter-spacing:-.01em}
+.path-step p{margin:0;color:var(--muted);font-size:.94rem}
+.path-step .free-tag{display:inline-block;background:var(--lime);color:var(--lime-ink);font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;margin-top:12px}
+.path-step .paid-tag{display:inline-block;border:1px solid var(--line);font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;margin-top:12px;color:var(--muted)}
+.next-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;text-align:left}
+.next-grid h2{margin-left:0;margin-right:0}
+.next-grid .final-p{color:var(--muted);margin:0 0 20px}
+.what-next{list-style:none;margin:0 0 24px;padding:0;counter-reset:wn}
+.what-next li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.what-next li:last-child{border-bottom:none}
+.what-next .wn-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:.9rem;margin-top:1px}
+.what-next b{display:block}
+.what-next span{color:var(--muted);font-size:.94rem}
+.waitlist-form{background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:24px}
+.waitlist-form h3{margin:0 0 6px;font-size:1.3rem;letter-spacing:-.02em}
+.waitlist-form .form-sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--amber);outline-offset:1px;border-color:var(--teal)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:16px 0;font-size:.93rem;color:var(--muted)}
+.consent input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--teal)}
+.form-error{display:none;background:#FDE3DC;color:#8F2C14;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:14px}
+@media (prefers-color-scheme:dark){.form-error{background:#4A2016;color:#FFB59F}}
+.form-error.show{display:block}
+.form-note{font-size:.85rem;color:var(--muted);margin:14px 0 0}
+.confirm{display:none}
+.confirm.show{display:block;animation:flipIn .4s ease}
+.confirm .summary-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:.92rem;margin:14px 0;word-break:break-word}
+.confirm-actions{display:flex;flex-wrap:wrap;gap:10px}
+.peak-cta{margin-top:22px;background:var(--ink);color:var(--bg);border-radius:18px;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+@media (prefers-color-scheme:dark){.peak-cta{background:var(--bg2);color:var(--ink)}}
+.peak-cta h4{margin:0 0 4px;font-size:1.15rem;letter-spacing:-.01em}
+.peak-cta p{margin:0;opacity:.82;font-size:.94rem;max-width:34em}
+.peak-cta .peak-btns{display:flex;flex-wrap:wrap;gap:10px}
+.peak-cta .btn-ghost{color:var(--bg);border-color:var(--bg)}
+@media (prefers-color-scheme:dark){.peak-cta .btn-ghost{color:var(--ink);border-color:var(--ink)}}
+.sticky-cta{position:fixed;left:50%;transform:translate(-50%,0);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(720px,calc(100% - 24px));background:#0B2545;color:#F8FAFC;border:1px solid #274B6E;border-radius:20px;box-shadow:0 18px 45px rgba(7,24,46,.35);padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:40;transition:opacity .25s ease,transform .25s ease}
+.sticky-cta.hidden{display:none}
+.sticky-cta .sticky-text{font-weight:800;font-size:.95rem;line-height:1.3}
+.sticky-cta .sticky-text span{display:block;font-weight:600;font-size:.8rem;color:#B9CBDD}
+.sticky-cta .sticky-btns{display:flex;gap:8px;flex:none}
+.sticky-cta .btn{padding:10px 16px;font-size:.92rem;border-width:2px;text-align:center;line-height:1.25}
+.sticky-cta .btn-ghost{color:#F8FAFC;border-color:#B9CBDD}
+@media (max-width:900px){.pathway{grid-template-columns:1fr 1fr}.next-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .pathway{grid-template-columns:1fr}
+  .final{padding:36px 18px}
+  .waitlist-form{padding:20px 16px}
+  .sticky-cta{flex-direction:column;align-items:stretch;text-align:center}
+  .sticky-cta .sticky-btns{display:grid;grid-template-columns:1fr 1fr}
+  .peak-cta{flex-direction:column;align-items:stretch}
+  .peak-cta .peak-btns{display:grid;grid-template-columns:1fr}
+  body{padding-bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+
+/* literal-360 pass: CTA + how-I-help inside the first screens, no cramped controls */
+code.schema{overflow-wrap:anywhere;max-width:100%}
+@media (max-width:640px){
+  .topbar{padding:12px 0 2px}
+  .brand{font-size:.95rem}
+  .badge{font-size:.72rem;padding:5px 10px}
+  .hero{gap:24px;padding:18px 0 30px}
+  .eyebrow{font-size:.7rem}
+  h1{font-size:2.05rem;line-height:1.02;margin:8px 0 12px}
+  .outcome{font-size:1.05rem;margin-bottom:10px}
+  .lede{font-size:1rem;margin-bottom:16px}
+  .hero-ctas{gap:10px;margin-bottom:14px}
+  .hero-ctas .btn{width:100%}
+  .btn{padding:11px 18px}
+  .how-help{padding:14px;margin-top:16px}
+  .how-help li{font-size:.92rem}
+  .answer-card{padding:18px 16px}
+  section{padding:30px 0}
+  .qchip{width:100%}
+  .run-row .btn{flex:1 1 100%}
+  .stepper{grid-template-columns:1fr 1fr;gap:8px}
+  .step{padding:11px 12px}
+  .step b{font-size:.92rem}
+  .step .state{display:block}
+  .step:last-child{grid-column:span 2}
+  .kpi{padding:10px 8px}
+  .kpi .v{font-size:1.3rem}
+  .kpi .l{font-size:.78rem}
+  .kpi .d{font-size:.78rem}
+  .ptable th{font-size:.62rem}
+  .monitor-table td{font-size:.82rem}
+  .sticky-cta .sticky-text{font-size:.9rem}
+  .sticky-cta .btn{font-size:.88rem;padding:9px 10px}
+}
+/* literal360 hardening 2026-12-29 */
+html{scroll-padding-top:96px} section[id],div[id]{scroll-margin-top:96px}
+button,.btn,a.btn,.cta-btn{min-height:44px}
+@media(max-width:600px){table{max-width:100%} .tabs button,.segmented button{min-height:44px;padding-top:12px;padding-bottom:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">Iyanu David <span>Digital Revenue System</span><span class="tagline">Bring customers back. <b>Earn more.</b></span></div>
+    <div class="badge"><span class="dot" aria-hidden="true"></span> DEMO · SIMULATED — sample businesses, not real clients</div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Generative Engine Optimization</p>
+      <h1>Turn buyer questions into answers <span class="hl">AI can cite.</span></h1>
+      <p class="outcome"><span class="demo-tag">DEMO · SIMULATED</span>Build expert-reviewed answers AI can cite, so ready-to-buy customers can find and choose you — and keep coming back. <b>No citation guaranteed.</b></p>
+      <p class="lede">Your customers now ask ChatGPT, Gemini and AI Overviews who to buy from. This engine finds those questions, builds the authoritative answer, distributes it, and tracks prompt by prompt whether AI cites <b>you</b> or a competitor.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-lime" data-cta data-interest="Founding GEO pilot">Join the founding waitlist</button>
+        <a class="btn btn-ghost" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Free Revenue Audit ↗</a>
+      </div>
+      <a class="hero-explore" href="#engine">Or explore the simulated demo first ↓</a>
+      <span class="hero-session">Join the waitlist so we can review fit. No booking is created.</span>
+      <div class="hero-proof">
+        <span><b>5 stages</b> · question → citation</span>
+        <span><b>4 sample businesses</b> to try</span>
+        <span><b>Human-reviewed</b> · no AI slop</span>
+      </div>
+      <div class="how-help" aria-labelledby="how-help-h">
+        <h2 id="how-help-h">How I help — income in, customers back</h2>
+        <ol>
+          <li><span class="hn">1</span><span><b>Find the buyer questions</b> AI currently answers with competitors.</span></li>
+          <li><span class="hn">2</span><span><b>Build the expert-reviewed answer</b> AI can quote, with your real facts as proof.</span></li>
+          <li><span class="hn">3</span><span><b>Distribute and monitor monthly</b> so your chance of being cited — and of repeat customers — can compound.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="answer-card" aria-label="Example AI answer">
+      <div class="answer-head">
+        <span class="who">AI assistant answer · simulated example</span>
+        <span class="pill pill-bad" id="heroPill">Competitor cited</span>
+      </div>
+      <p class="buyer-q" id="heroQ">“Best emergency plumber in Austin open on Sunday?”</p>
+      <div id="heroAnswerWrap">
+        <p class="answer-body" id="heroAnswer"></p>
+        <div class="citation">
+          <span class="num">[1]</span>
+          <div>
+            <div class="src" id="heroSrc"></div>
+            <div class="url" id="heroUrl"></div>
+          </div>
+        </div>
+      </div>
+      <p class="answer-note" id="heroNote">In this simulation, AI answers this buyer question with a competitor. Run the engine below and watch whether the simulated citation flips — no citation guaranteed in real life.</p>
+    </div>
+  </div>
+
+  <section id="engine" aria-labelledby="engine-h">
+    <div class="sec-head">
+      <p class="eyebrow">The Citation Content Engine</p>
+      <h2 id="engine-h">Pick a business. Pick a question competitors currently win. Run it.</h2>
+      <p>Sample businesses and simulated data, clearly labelled — the workflow, briefs and quality gates are exactly what we run for clients.</p>
+    </div>
+
+    <div class="engine">
+      <p class="pick-label">1 · Choose a sample business</p>
+      <div class="scenarios" id="scenarioRow" role="group" aria-label="Sample business"></div>
+
+      <p class="pick-label">2 · Choose a buyer question AI currently answers with competitors</p>
+      <div class="questions" id="questionRow" role="group" aria-label="Buyer question"></div>
+
+      <div class="run-row">
+        <button class="btn btn-ghost" id="runBtn">▶ Run the Citation Engine</button>
+        <span class="run-status" id="runStatus" aria-live="polite">Ready when you are.</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Engine run progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap"><i id="progressBar"></i></div>
+
+      <div class="stepper" id="stepper" role="group" aria-label="Engine stages"></div>
+      <div id="panelHost"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cal-h">
+    <div class="sec-head">
+      <p class="eyebrow">Always-on, not one-off</p>
+      <h2 id="cal-h">The content queue keeps shipping</h2>
+      <p>One page on its own rarely earns citations. The engine runs a rolling queue — each piece briefed, expert-reviewed, published and monitored. Advance the queue to see it move.</p>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="run-row">
+      <button class="btn btn-ghost" id="advanceCal">Advance the queue one week →</button>
+      <span class="run-status" id="calStatus" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section aria-labelledby="quality-h">
+    <div class="sec-head">
+      <p class="eyebrow">Quality controls</p>
+      <h2 id="quality-h">Built to be trusted — by AI and by humans</h2>
+      <p>AI engines cite sources that look expert, specific and current. Every piece passes four gates before it ships.</p>
+    </div>
+    <div class="quality">
+      <div class="qcard">
+        <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
+        <h3>Human expert review</h3>
+        <p>A named practitioner from your business reviews and signs off every answer. Their name, credentials and photo go on the page — that's an entity signal AI trusts.</p>
+      </div>
+      <div class="qcard">
+        <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+        <h3>Fact-check &amp; evidence</h3>
+        <p>Every claim needs a source: your real prices, credentials, case results, or cited research. Unsupported claims get cut, not softened.</p>
+      </div>
+      <div class="qcard">
+        <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></div>
+        <h3>No AI slop</h3>
+        <p>AI assists research and structure; humans write the substance. Generic filler is exactly what AI engines learn to ignore — we don't ship it.</p>
+      </div>
+      <div class="qcard">
+        <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg></div>
+        <h3>Freshness updates</h3>
+        <p>Prices, offers and facts change. Pages carry review dates and get refreshed on schedule, so citations don't rot.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="deliver-h">
+    <div class="deliver">
+      <div>
+        <p class="eyebrow">What you get</p>
+        <h2 id="deliver-h">A citation engine, run for you monthly</h2>
+        <p>We handle research, briefs, drafting support, distribution and monitoring. You bring 30 minutes of expert review per piece. Reporting shows exactly which buyer prompts moved. Engagements are a setup/build fee plus monthly maintenance — the engine keeps shipping, monitoring and refreshing, so citation chances can compound instead of decaying.</p>
+        <button class="btn btn-lime" data-cta data-interest="Founding GEO pilot">Join the founding waitlist</button>
+      </div>
+      <ul>
+        <li><span class="tickmark">✓</span><span><b>Prompt research</b> — the buyer questions in your category, prioritised by intent.</span></li>
+        <li><span class="tickmark">✓</span><span><b>Answer-first content</b> — briefed, expert-reviewed pages built to be quoted.</span></li>
+        <li><span class="tickmark">✓</span><span><b>Distribution</b> — hub pages, profiles, directories, reviews and digital PR.</span></li>
+        <li><span class="tickmark">✓</span><span><b>Monitoring</b> — which tracked prompts cite you, which still cite competitors, week by week.</span></li>
+        <li><span class="tickmark">✓</span><span><b>Honest reporting</b> — movement shown prompt by prompt, including prompts that don't flip. No citation guaranteed, ever.</span></li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section aria-labelledby="path-h">
+    <div class="sec-head">
+      <p class="eyebrow">How working together starts</p>
+      <h2 id="path-h">Free insight first. Paid depth only if it earns it.</h2>
+      <p>No free builds, no invented prices on a demo page. You start with insight, then decide — every step is built to bring customers in and bring them back.</p>
+    </div>
+    <div class="pathway">
+      <div class="path-step"><span class="step-n">Step 1</span><h3>Free Revenue Audit</h3><p>On our website: where your revenue leaks today — including what AI answers say about you versus competitors.</p><span class="free-tag">Free · insight only</span></div>
+      <div class="path-step"><span class="step-n">Step 2</span><h3>AI Revenue Diagnostic</h3><p>The paid deep-dive: your buyer prompts checked across AI engines, who gets cited instead of you, and the prioritised citation plan.</p><span class="paid-tag">Paid diagnostic</span></div>
+      <div class="path-step"><span class="step-n">Step 3</span><h3>Founding pilot</h3><p>A capped founding cohort — maximum 3 pilots total — runs the engine on real prompts with close, hands-on support.</p><span class="paid-tag">Max 3 founding pilots</span></div>
+      <div class="path-step"><span class="step-n">Step 4</span><h3>Setup + monthly maintenance</h3><p>A setup/build fee to install the engine, then monthly maintenance: content queue, distribution, monitoring and freshness updates.</p><span class="paid-tag">Setup + monthly</span></div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="sec-head">
+      <p class="eyebrow">Questions prospects ask</p>
+      <h2 id="faq-h">Straight answers</h2>
+    </div>
+    <details>
+      <summary>Is this just SEO with a new name?</summary>
+      <p>They overlap, but the target is different. SEO wins a ranked link; GEO wins being the source an AI answer quotes and recommends. That means answer-first structure, clear entity facts, expert attribution, schema, and presence on the third-party sources AI engines pull from — not just keywords and backlinks.</p>
+    </details>
+    <details>
+      <summary>Can you guarantee AI will cite us?</summary>
+      <p>No — and be wary of anyone who promises that. AI answers vary by engine, prompt and day. What we commit to is the work: researched prompts, expert-reviewed citable content, distribution, and transparent monitoring so you can see movement prompt by prompt. The dashboard in this demo is simulated and labelled as such.</p>
+    </details>
+    <details>
+      <summary>How long before we see movement?</summary>
+      <p>Typically weeks, not days. Pages need to be indexed, picked up by retrieval systems, and corroborated by profiles and reviews. That's why the engine runs as a monthly queue with freshness updates rather than a one-off page.</p>
+    </details>
+    <details>
+      <summary>What do you need from us?</summary>
+      <p>Access to your real facts — services, prices or price factors, credentials, locations — and a named expert who can review content for accuracy. Thirty focused minutes per piece is usually enough. We handle everything else.</p>
+    </details>
+    <details>
+      <summary>What does it cost?</summary>
+      <p>The Free Revenue Audit is free and gives insight only. After that, the AI Revenue Diagnostic is a paid deep-dive, founding pilots are capped at a maximum of 3, and ongoing work is a setup/build fee plus monthly maintenance. Exact figures depend on your category and prompt set, so they're quoted after the audit — not invented on a demo page.</p>
+    </details>
+    <details>
+      <summary>What happens after I save my interest?</summary>
+      <p>When you submit with consent ticked, your details are sent to our team inbox. We then review fit for the diagnostic and the founding cohort, in order, and tell you plainly if GEO isn't your highest-leverage move. Joining does not create a booking, and we don't promise a reply time or a citation outcome. You can also start the Free Revenue Audit on our website straight away.</p>
+    </details>
+    <details>
+      <summary>What if tracked prompts don't flip?</summary>
+      <p>Then the report says so, prompt by prompt — as this demo's monitoring does. We diagnose why: thin evidence, missing profiles or reviews, a stronger competitor source, or the wrong prompt priority. The next queue refreshes the page, strengthens corroboration, or reprioritises to a winnable question. You never get a blended average hiding prompts that stayed competitor-held.</p>
+    </details>
+    <details>
+      <summary>Why not just ask ChatGPT to write the pages?</summary>
+      <p>Because generic AI-written pages are exactly what AI engines learn to ignore, and they carry your name. The engine uses AI for research and structure, then a named expert from your business reviews real facts, prices or price factors, and evidence before anything ships. That attribution and specificity is the citable part.</p>
+    </details>
+    <details>
+      <summary>Does this replace our website or SEO?</summary>
+      <p>No, it strengthens both. The answer hub lives on your site, internal links support your service pages, and the same expert content performs in classic search too. GEO is an additional channel where your buyers increasingly start.</p>
+    </details>
+  </section>
+
+  <section id="next-step" aria-labelledby="next-h">
+    <div class="final">
+      <div class="next-grid">
+        <div>
+          <p class="eyebrow">Next step</p>
+          <h2 id="next-h">Find out what AI says about your business today</h2>
+          <p class="final-p">Join the founding waitlist first, or start with the Free Revenue Audit. Bring customers back. Earn more.</p>
+          <ol class="what-next">
+            <li><span class="wn-n">1</span><div><b>Join the founding waitlist</b><span>Tell us your business and category — submit the form and your details are sent to our team inbox for a fit review. Founding pilots are capped at a maximum of 3 total.</span></div></li>
+            <li><span class="wn-n">2</span><div><b>Run the Free Revenue Audit</b><span>Free insight on our website — where revenue leaks and what AI says about you today.</span></div></li>
+            <li><span class="wn-n">3</span><div><b>AI Revenue Diagnostic, if it fits</b><span>The paid deep-dive maps your buyer prompts and the citation plan before any build.</span></div></li>
+            <li><span class="wn-n">4</span><div><b>Setup + monthly maintenance</b><span>We install the engine, then run the queue, distribution and monitoring monthly.</span></div></li>
+          </ol>
+          <div class="hero-ctas" style="margin-bottom:0">
+            <button class="btn btn-lime" data-cta data-interest="Founding GEO pilot">Join the founding waitlist</button>
+            <a class="btn btn-ghost" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Free Revenue Audit ↗</a>
+          </div>
+        </div>
+        <div class="waitlist-form">
+          <form id="waitlistForm" novalidate>
+            <h3>Founding pilot waitlist</h3>
+            <p class="form-sub">Two minutes. Submit with consent ticked and your details are sent to our team inbox so we can review fit for the founding cohort. No booking is created by this form, and no reply time or citation outcome is promised.</p>
+            <div class="form-error" id="formError" role="alert" tabindex="-1"></div>
+            <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input id="wlBotcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" value=""></label></div>
+            <div class="field"><label for="wlName">Your name</label><input id="wlName" name="name" type="text" autocomplete="name" maxlength="80" required></div>
+            <div class="field"><label for="wlBusiness">Business name</label><input id="wlBusiness" name="business" type="text" autocomplete="organization" maxlength="120" required></div>
+            <div class="field"><label for="wlEmail">Email</label><input id="wlEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required></div>
+            <div class="field"><label for="wlInterest">I'm interested in</label>
+              <select id="wlInterest" name="interest">
+                <option>Founding GEO pilot</option>
+                <option>AI Revenue Diagnostic</option>
+                <option>Free Revenue Audit first</option>
+              </select></div>
+            <div class="field"><label for="wlMessage">What do buyers ask AI in your category? <span style="color:var(--muted);font-weight:600">(optional — e.g. “Best emergency plumber near me open on Sunday?”)</span></label><textarea id="wlMessage" name="message" maxlength="600"></textarea></div>
+            <label class="consent"><input type="checkbox" id="wlConsent" required><span>I consent to Iyanu David Digital Revenue System contacting me about the Free Revenue Audit, AI Revenue Diagnostic and founding pilot waitlist. I can withdraw at any time.</span></label>
+            <button type="submit" class="btn btn-lime" id="wlSubmit" style="width:100%">Join the founding waitlist</button>
+            <p class="form-note">With consent ticked, submitting sends your details to our team inbox. We use them to contact you about the audit, diagnostic and waitlist — you can withdraw at any time. If sending fails, we will say so plainly and offer an email fallback instead.</p>
+          </form>
+          <div class="confirm" id="waitlistConfirm" aria-live="polite">
+            <h3 id="confirmTitle">Sending…</h3>
+            <p class="form-sub" id="confirmText"></p>
+            <div class="summary-box" id="summaryBox"></div>
+            <p style="margin:0 0 14px" id="mailtoWrap" hidden><a class="btn btn-lime" id="sendWaitlistEmail" href="mailto:iyanudaviddigitalrevenues@gmail.com?subject=Citation%20Content%20Engine%20waitlist" style="width:100%">Email iyanudaviddigitalrevenues@gmail.com instead</a></p>
+            <div class="confirm-actions">
+              <button class="btn btn-ghost" id="copySummary" type="button">Copy summary</button>
+              <button class="btn btn-ghost" id="downloadSummary" type="button">Download summary</button>
+              <button class="btn btn-ghost" id="editSummary" type="button">Edit / retry</button>
+            </div>
+            <p class="form-note" id="copyStatus" aria-live="polite"></p>
+            <p style="margin:18px 0 0"><a class="btn btn-ghost" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Free Revenue Audit ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span><b>Iyanu David Digital Revenue System</b> · Generative Engine Optimization · Bring customers back. Earn more. · <a href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700">Free Revenue Audit ↗</a></span>
+    <span>DEMO · SIMULATED — sample businesses, not real clients. All figures simulated/illustrative — no citation guaranteed, no guaranteed results.</span>
+  </footer>
+</div>
+
+
+
+<div class="sticky-cta hidden" id="stickyCta" aria-label="Next steps">
+  <div class="sticky-text">Join the founding GEO pilot waitlist<span>Maximum 3 pilots · DEMO simulated · no citation guaranteed</span></div>
+  <div class="sticky-btns">
+    <button class="btn btn-lime" data-cta data-interest="Founding GEO pilot">Join the founding waitlist</button>
+    <a class="btn btn-ghost" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Free Revenue Audit ↗</a>
+  </div>
+</div>
+
+<script>
+"use strict";
+var SCENARIOS = {
+  homeservices: {
+    label: "Plumbing & HVAC", business: "RapidFlow Plumbing & HVAC", place: "Austin, Texas",
+    competitor: "CityPipe Pros", compUrl: "citypipepros.example/emergency-plumber-austin",
+    youUrl: "rapidflow.example/answers",
+    expert: "Licensed master plumber reviewer (sample named reviewer)",
+    schema: "LocalBusiness + FAQPage + Service",
+    facts: ["Sample business: RapidFlow Plumbing & HVAC, Austin, Texas", "Services: emergency plumbing, water heaters, drains, HVAC maintenance", "Licence, insurance, service area and Sunday hours verified before publishing — never invented", "Price factors stated openly; maintenance plan explained for repeat business"],
+    links: ["Emergency plumbing service page", "Water heater service", "Maintenance plan", "Reviews and booking"],
+    prompts: [
+      {q:"Best emergency plumber in Austin open on Sunday?", intent:"Local", priority:95, title:"Emergency plumber in Austin on Sunday: hours, area and what to do first",
+       answer:"For a Sunday plumbing emergency in Austin, call to confirm same-day dispatch, describe the leak or blockage, and ask how the visit fee works before anyone travels. If water is spreading, shut off the main valve first and keep people clear of any electrics near the water.",
+       detail:"The page states verified Sunday hours, the neighbourhoods actually served, what counts as an emergency, and honest guidance on when a Monday visit saves money without risking damage.",
+       evidence:"Verified Sunday hours and service area; dispatch process; licence and insurance documents checked before publishing."},
+      {q:"How much does water heater replacement cost in Austin?", intent:"Transactional", priority:92, title:"Water heater replacement cost in Austin: what drives the quote",
+       answer:"Replacement cost depends on tank size, gas or electric, venting, code upgrades, permits and disposal of the old unit. A reputable installer confirms the exact quote after seeing the space and connections — be cautious of a fixed price quoted sight-unseen.",
+       detail:"Breaks the quote into unit, labour, venting, permit and disposal, explains when repair still makes sense, and covers maintenance that extends the new unit's life.",
+       evidence:"Real quote factors and inclusions; permit requirements; anonymised recent installs with consent."},
+      {q:"Why is my AC blowing warm air?", intent:"Informational", priority:84, title:"AC blowing warm air: safe checks before you call",
+       answer:"Warm air usually traces to a clogged filter, a thermostat setting, a tripped breaker, a dirty outdoor coil or low refrigerant. Homeowners can safely check the filter, thermostat and breaker; refrigerant and electrical work belong to a licensed technician.",
+       detail:"A safe-check sequence in order, what each result means, and the warning signs — ice on lines, burning smells, repeated breaker trips — that mean switch it off and call.",
+       evidence:"Manufacturer guidance; technician diagnostic protocol; maintenance-plan inspection checklist."},
+      {q:"Tankless vs tank water heater: which is worth it?", intent:"Comparison", priority:78, title:"Tankless vs tank water heaters: honest trade-offs for Austin homes",
+       answer:"Tankless units heat on demand and can suit high, spread-out hot-water use, but cost more upfront and may need gas-line or venting upgrades. A tank is simpler and cheaper to install, and wins when upfront cost matters most.",
+       detail:"Side-by-side table on upfront cost factors, running cost, lifespan, maintenance and the household patterns each option actually suits.",
+       evidence:"Manufacturer specs; install requirements; annual descaling guidance for local water conditions."},
+      {q:"How often should HVAC be serviced in Texas heat?", intent:"Informational", priority:74, title:"HVAC servicing in Texas heat: how often, and what a visit covers",
+       answer:"In heavy Texas cooling seasons, most systems benefit from a professional service before summer and a heating check before winter, with filters changed far more often. A maintenance plan turns that into scheduled visits instead of emergency calls.",
+       detail:"What each visit inspects, filter cadence by home type, and how planned maintenance keeps warranty terms and repeat business in one place.",
+       evidence:"Manufacturer service intervals; maintenance-plan terms; technician checklist."},
+      {q:"What should I do if a pipe bursts at night?", intent:"Emergency", priority:90, title:"Burst pipe at night: the first 15 minutes",
+       answer:"Shut off the main water valve, switch off power to any wet area if you can do so safely, open taps to drain the line, then call an emergency plumber and describe where the water is coming from. Photograph damage for insurance once the water is stopped.",
+       detail:"Step-by-step first response, where main valves usually sit in Austin homes, what not to do, and how the emergency visit and follow-up repair are priced.",
+       evidence:"Emergency protocol; shut-off guidance; insurance documentation checklist."}
+    ],
+    calendar: [
+      {wk:"Week 1", t:"Emergency plumber in Austin (Sunday hours)", type:"Local answer page"},
+      {wk:"Week 2", t:"Water heater replacement cost factors", type:"Answer page"},
+      {wk:"Week 3", t:"AC blowing warm air: safe checks", type:"Answer page"},
+      {wk:"Week 4", t:"Tankless vs tank water heater", type:"Comparison page"},
+      {wk:"Week 5", t:"Google profile + directory refresh", type:"Distribution"},
+      {wk:"Week 6", t:"Review drive + maintenance-plan page", type:"Trust signals"}
+    ]
+  },
+  clinic: {
+    label: "Dental clinic", business: "BrightSmile Dental Clinic", place: "Lekki, Lagos",
+    competitor: "CityDental Hub", compUrl: "citydentalhub.example/implant-costs",
+    youUrl: "brightsmile.example/answers",
+    expert: "Dr. A. Sample, BDS — Lead Dentist (sample named reviewer)",
+    schema: "MedicalWebPage + FAQPage + Dentist",
+    facts: ["Business: BrightSmile Dental Clinic, Lekki, Lagos", "Services: implants, whitening, emergency care, orthodontics", "Credentials, opening hours and booking route verified", "Price factors stated openly — no invented figures"],
+    links: ["Implants service page", "Meet the dentists", "Patient reviews", "Book a consultation"],
+    prompts: [
+      {q:"How much do dental implants cost in Lagos?", intent:"Transactional", priority:94, title:"Dental implant cost in Lagos: what drives the price",
+       answer:"Implant cost in Lagos depends mainly on the number of implants, whether bone grafting is needed, and the crown material. A reputable clinic confirms your exact quote only after an X-ray and examination — be cautious of any fixed price quoted sight-unseen.",
+       detail:"The full answer breaks the quote into its parts — implant fixture, abutment, crown, imaging and follow-up visits — and explains when grafting or a sinus lift changes the total, so patients can compare quotes like-for-like.",
+       evidence:"Clinic's real fee schedule and inclusions; anonymised before/after cases; dentist credentials."},
+      {q:"Is teeth whitening safe for sensitive teeth?", intent:"Informational", priority:82, title:"Teeth whitening with sensitive teeth: what's actually safe",
+       answer:"Professional whitening is generally safe for sensitive teeth when a dentist checks enamel and gum health first and adjusts gel strength and session length. Sensitivity is usually temporary and manageable with desensitising treatment.",
+       detail:"The page contrasts in-chair, take-home and over-the-counter options, explains who should delay whitening, and gives a realistic timeline for results.",
+       evidence:"Product safety data; dentist's protocol; patient sensitivity-management steps."},
+      {q:"Best emergency dentist near Lekki open on Sunday?", intent:"Local", priority:90, title:"Emergency dentist in Lekki: Sunday hours and what to do first",
+       answer:"For a dental emergency in Lekki on a Sunday, call ahead to confirm same-day slots, describe pain, swelling or trauma, and ask about the emergency fee before travelling. Knock-out teeth need care within the hour for the best chance of saving them.",
+       detail:"Includes first-aid steps for common emergencies, what the clinic can treat same-day, and honest guidance on when to go to a hospital instead.",
+       evidence:"Verified Sunday hours; emergency protocol; location and parking details."},
+      {q:"Implants vs bridges: which lasts longer?", intent:"Comparison", priority:76, title:"Dental implants vs bridges: lifespan, cost and trade-offs",
+       answer:"Implants typically outlast bridges because they don't rely on neighbouring teeth for support, but they cost more upfront and take longer. Bridges suit patients who want a faster, non-surgical fix.",
+       detail:"A side-by-side table covers lifespan, maintenance, effect on adjacent teeth, and total cost over ten years.",
+       evidence:"Longevity research citations; clinic's own case outcomes; warranty terms."},
+      {q:"How long does Invisalign take for adults?", intent:"Informational", priority:71, title:"Invisalign timelines for adults: realistic expectations",
+       answer:"Most adult Invisalign cases take 6–18 months depending on crowding and bite correction, with aligners worn 20–22 hours a day. A 3D scan gives a personalised estimate before treatment starts.",
+       detail:"Explains what speeds treatment up or slows it down, refinement rounds, and retainer requirements afterwards.",
+       evidence:"Aligner provider guidance; anonymised adult case timelines."},
+      {q:"Why do my gums bleed when I brush?", intent:"Informational", priority:68, title:"Bleeding gums when brushing: causes and when to see a dentist",
+       answer:"Bleeding gums most often signal gingivitis — early gum disease from plaque build-up — and usually improve with professional cleaning and better daily technique. Persistent bleeding, pain or loose teeth need a dental examination.",
+       detail:"Covers technique fixes, risk factors like smoking and diabetes, and red-flag symptoms that shouldn't wait.",
+       evidence:"Periodontal guidance citations; clinic cleaning protocol."}
+    ],
+    calendar: [
+      {wk:"Week 1", t:"Dental implant cost in Lagos", type:"Answer page"},
+      {wk:"Week 2", t:"Emergency dentist in Lekki (Sunday hours)", type:"Local answer page"},
+      {wk:"Week 3", t:"Whitening safety for sensitive teeth", type:"Answer page"},
+      {wk:"Week 4", t:"Implants vs bridges comparison", type:"Comparison page"},
+      {wk:"Week 5", t:"Google profile + directory refresh", type:"Distribution"},
+      {wk:"Week 6", t:"Review drive + freshness update", type:"Trust signals"}
+    ]
+  },
+  skincare: {
+    label: "Skincare brand", business: "GlowLab Skincare", place: "Online · Nigeria-wide delivery",
+    competitor: "SkinMart Blog", compUrl: "skinmart.example/hyperpigmentation-guide",
+    youUrl: "glowlab.example/answers",
+    expert: "Named, credentialed aesthetician reviewer (sample)",
+    schema: "Article + FAQPage + Product",
+    facts: ["Brand: GlowLab Skincare, Nigeria-wide delivery", "Formulations and ingredient percentages stated", "Skin-type suitability and patch-test guidance included", "No medical claims beyond cosmetic scope"],
+    links: ["Brightening serum product page", "Ingredient glossary", "Customer reviews", "Skin quiz"],
+    prompts: [
+      {q:"What actually fades hyperpigmentation on dark skin?", intent:"Informational", priority:93, title:"Fading hyperpigmentation on dark skin: ingredients that work",
+       answer:"For hyperpigmentation on melanin-rich skin, the evidence-backed routine pairs daily sunscreen with a tyrosinase inhibitor such as tranexamic acid, niacinamide or azelaic acid — used consistently for 8–12 weeks. Harsh scrubs and bleaching creams usually make marks worse.",
+       detail:"The guide sequences morning and evening routines, sets realistic timelines, and flags ingredients that risk irritation-driven darkening on deeper skin tones.",
+       evidence:"Ingredient research citations; formulation percentages; before/after photos with consent."},
+      {q:"Best sunscreen that doesn't leave a white cast?", intent:"Transactional", priority:89, title:"No-white-cast sunscreen for dark skin: how to choose",
+       answer:"Chemical and hybrid sunscreens with modern filters usually blend invisibly on dark skin, while un-tinted mineral formulas are the most likely to leave a cast. Look for SPF 50, broad-spectrum protection, and test a two-finger amount along the jawline.",
+       detail:"Compares filter types, finishes for oily vs dry skin, and reapplication over makeup, with honest wear-test notes.",
+       evidence:"SPF test documentation; wear-test photos across skin tones; ingredient list."},
+      {q:"How do I build a routine for acne-prone skin?", intent:"Informational", priority:84, title:"Acne-prone skin routine: a simple 4-step framework",
+       answer:"An acne-prone routine needs four jobs done well: a gentle cleanser, one targeted treatment such as salicylic acid or benzoyl peroxide, a non-comedogenic moisturiser, and daily sunscreen. Adding one active at a time shows what's actually working.",
+       detail:"Includes a starter schedule, purging vs breakout guidance, and when to see a dermatologist instead of buying more products.",
+       evidence:"Dermatology guidance citations; product usage data; reviewer credentials."},
+      {q:"Vitamin C vs niacinamide: which should I use?", intent:"Comparison", priority:74, title:"Vitamin C vs niacinamide: choosing for your skin goal",
+       answer:"Choose vitamin C for brightness and antioxidant protection, niacinamide for oil balance, barrier support and fading marks — and many routines use niacinamide daily with vitamin C on alternate mornings. Sensitive skin usually tolerates niacinamide first.",
+       detail:"A comparison table covers goals, irritation risk, layering rules and realistic timelines for each.",
+       evidence:"Ingredient research; formulation stability notes; patch-test guidance."},
+      {q:"How long before skincare results show?", intent:"Informational", priority:69, title:"How long skincare takes to work: honest timelines by concern",
+       answer:"Hydration improves in days, breakouts in 4–8 weeks, and pigmentation in 8–12 weeks of consistent use — skin cell turnover sets the pace. Products promising overnight transformation are marketing, not biology.",
+       detail:"Timeline table by concern, plus how to photograph progress consistently and when to stop a product.",
+       evidence:"Cell-turnover research; customer progress diaries with consent."},
+      {q:"Is double cleansing necessary?", intent:"Informational", priority:63, title:"Double cleansing: who needs it and who can skip it",
+       answer:"Double cleansing helps if you wear makeup or water-resistant sunscreen; a single gentle cleanser is enough for bare-skin days. Over-cleansing strips the barrier and can trigger the breakouts people blame on products.",
+       detail:"Explains oil vs balm first cleanses, water temperature, and signs your barrier is compromised.",
+       evidence:"Cleanser formulation notes; aesthetician protocol."}
+    ],
+    calendar: [
+      {wk:"Week 1", t:"Hyperpigmentation on dark skin guide", type:"Answer page"},
+      {wk:"Week 2", t:"No-white-cast sunscreen chooser", type:"Buying guide"},
+      {wk:"Week 3", t:"Acne-prone routine framework", type:"Answer page"},
+      {wk:"Week 4", t:"Vitamin C vs niacinamide", type:"Comparison page"},
+      {wk:"Week 5", t:"Creator reviews + UGC permissions", type:"Distribution"},
+      {wk:"Week 6", t:"Ingredient glossary expansion", type:"Trust signals"}
+    ]
+  },
+  consultancy: {
+    label: "Business consultancy", business: "NorthPeak Advisory", place: "SME advisory · Lagos & remote",
+    competitor: "BizGrowth Blog", compUrl: "bizgrowth.example/fractional-cfo-guide",
+    youUrl: "northpeak.example/answers",
+    expert: "Named, credentialed Managing Partner reviewer (sample)",
+    schema: "Article + FAQPage + ProfessionalService",
+    facts: ["Firm: NorthPeak Advisory, SME focus, Lagos & remote", "Engagement models and typical timelines stated", "Sector experience listed without naming clients", "No guaranteed-outcome claims"],
+    links: ["Fractional CFO service page", "Case results", "About the partners", "Book a discovery call"],
+    prompts: [
+      {q:"When should an SME hire a fractional CFO?", intent:"Transactional", priority:92, title:"When an SME should hire a fractional CFO: 7 trigger points",
+       answer:"An SME should consider a fractional CFO when cash-flow surprises repeat, pricing decisions lack margin data, or fundraising and bank conversations need credible forecasts — typically well before a full-time CFO salary makes sense.",
+       detail:"The page lists seven trigger points, what a fractional engagement covers week to week, and how it differs from a bookkeeper or external accountant.",
+       evidence:"Engagement model details; anonymised client outcomes; partner credentials."},
+      {q:"How do I fix cash-flow problems in a small business?", intent:"Informational", priority:88, title:"Fixing SME cash flow: a 30-60-90 day playbook",
+       answer:"Cash-flow fixes start with visibility: a rolling 13-week forecast, tighter invoice terms, and a weekly collections rhythm. Most SMEs find relief in receivables and payment timing before they need new revenue.",
+       detail:"A staged playbook covers forecasting, terms renegotiation, inventory and expense triage, with warning signs that need professional help.",
+       evidence:"Playbook from real engagements (anonymised); forecast template outline."},
+      {q:"How should I price my services profitably?", intent:"Informational", priority:81, title:"Pricing services profitably: cost, value and margin checks",
+       answer:"Profitable service pricing starts from fully-loaded delivery cost, checks the margin at realistic utilisation, then tests value-based anchors against alternatives. Discounting without scope changes is where margin quietly dies.",
+       detail:"Worked example with sample numbers, utilisation maths, and scripts for holding price in negotiation.",
+       evidence:"Worked example methodology; partner's pricing framework."},
+      {q:"Fractional CFO vs full-time CFO: cost comparison?", intent:"Comparison", priority:77, title:"Fractional vs full-time CFO: honest cost comparison for SMEs",
+       answer:"A fractional CFO typically costs a fraction of a full-time executive package because you buy senior judgement for set days per month, not a full salary, benefits and recruitment risk. Full-time wins when finance leadership is needed daily.",
+       detail:"Side-by-side cost and coverage table, with the revenue and complexity thresholds where the answer flips.",
+       evidence:"Market salary ranges cited; engagement fee structure ranges."},
+      {q:"What reports should a business owner review monthly?", intent:"Informational", priority:70, title:"The monthly owner pack: 6 reports every SME should review",
+       answer:"Owners should review profit and loss vs budget, cash position and forecast, receivables ageing, gross margin by offer, pipeline coverage, and one operational KPI — in a single pack, on the same day each month.",
+       detail:"Defines each report, what 'good' looks like, and the questions to ask when a number moves.",
+       evidence:"Sample pack structure (redacted); partner commentary."},
+      {q:"How do I prepare my business for a bank loan?", intent:"Transactional", priority:66, title:"Preparing an SME for a bank loan: documents and ratios",
+       answer:"Banks lend against documented cash flow: prepare 12 months of management accounts, a credible forecast with assumptions stated, tax compliance evidence, and a clear use-of-funds case tied to repayment capacity.",
+       detail:"Checklist of documents, the ratios lenders test, and common rejection reasons owners can fix in advance.",
+       evidence:"Lender requirement summaries; anonymised approval case."}
+    ],
+    calendar: [
+      {wk:"Week 1", t:"When to hire a fractional CFO", type:"Answer page"},
+      {wk:"Week 2", t:"SME cash-flow playbook", type:"Playbook page"},
+      {wk:"Week 3", t:"Profitable pricing framework", type:"Answer page"},
+      {wk:"Week 4", t:"Fractional vs full-time CFO costs", type:"Comparison page"},
+      {wk:"Week 5", t:"LinkedIn + partner directory profiles", type:"Distribution"},
+      {wk:"Week 6", t:"Client review drive + case update", type:"Trust signals"}
+    ]
+  }
+};
+
+var STAGES = [
+  {n:"Stage 1", t:"Prompt research", state:"Find the questions"},
+  {n:"Stage 2", t:"Content brief", state:"Plan the answer"},
+  {n:"Stage 3", t:"Draft preview", state:"Write to be cited"},
+  {n:"Stage 4", t:"Publish + distribute", state:"Get corroborated"},
+  {n:"Stage 5", t:"Monitoring", state:"Watch citations move"}
+];
+var CHECKS = [
+  {t:"Publish on the answer hub", s:"Live on your site with schema, author and review date."},
+  {t:"Update Google Business Profile", s:"Services, Q&A and photos aligned with the new answer."},
+  {t:"Refresh directories & profiles", s:"Consistent name, facts and links everywhere AI looks."},
+  {t:"Earn reviews mentioning the topic", s:"Recent, specific reviews corroborate the expertise claim."},
+  {t:"Digital PR & expert quotes", s:"Get quoted where AI engines already pull sources from."},
+  {t:"Internal links from service pages", s:"Your own site signals which page is the authority."}
+];
+/* Simulated flip weeks per tracked prompt. Two prompts do not flip within
+   8 weeks on purpose: monitoring must show what did not move, too.
+   Every KPI below is recomputed from the on-screen prompts and their
+   priority scores, so changing business or question changes the numbers. */
+var FLIP_WEEK = [4,6,5,9,7,10];
+function flipWeek(i){ return i===state.prompt ? 4 : FLIP_WEEK[i]; }
+function monitorMetrics(week){
+  var prompts=scen().prompts, total=0, cited=0, citedWeight=0;
+  prompts.forEach(function(p,i){
+    total+=p.priority;
+    if(week>=flipWeek(i)){ cited++; citedWeight+=p.priority; }
+  });
+  return { cited:cited, held:prompts.length-cited, total:prompts.length,
+           share: total ? Math.round(citedWeight/total*100) : 0 };
+}
+var CAL_STATES = ["Queued","Briefed","In draft","Expert review","Published"];
+
+var state = { scenario:"homeservices", prompt:0, stage:0, ran:false, running:false, week:0,
+              checks:[false,false,false,false,false,false], cal:[], showWhy:false, timer:null };
+
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function scen(){return SCENARIOS[state.scenario];}
+function curPrompt(){return scen().prompts[state.prompt];}
+function reduced(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
+function setProgress(pct){ $("progressBar").style.width=pct+"%"; $("progressWrap").setAttribute("aria-valuenow",pct); }
+
+function resetRun(){
+  if(typeof stopPlay==="function") stopPlay();
+  state.ran=false; state.running=false; state.stage=0; state.week=0;
+  state.checks=[false,false,false,false,false,false]; state.showWhy=false;
+  state.cal = scen().calendar.map(function(){return 0;});
+  if(state.timer){clearTimeout(state.timer); state.timer=null;}
+  setProgress(0);
+  $("runStatus").textContent="Ready when you are.";
+  $("runBtn").textContent="▶ Run the Citation Engine";
+  heroFlipped=false; renderHero(false); renderStepper(); renderPanel(); renderCalendar();
+}
+
+function renderScenarios(){
+  $("scenarioRow").innerHTML = Object.keys(SCENARIOS).map(function(k){
+    var s=SCENARIOS[k];
+    return '<button class="scenario" data-scen="'+k+'" aria-pressed="'+(state.scenario===k)+'"><b>'+esc(s.business)+'</b><span>'+esc(s.label)+' · '+esc(s.place)+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("scenarioRow").children,function(btn){
+    btn.addEventListener("click",function(){ state.scenario=btn.getAttribute("data-scen"); state.prompt=0; renderScenarios(); renderQuestions(); resetRun(); });
+  });
+}
+function renderQuestions(){
+  $("questionRow").innerHTML = scen().prompts.map(function(p,i){
+    return '<button class="qchip" data-q="'+i+'" aria-pressed="'+(state.prompt===i)+'">“'+esc(p.q)+'”</button>';
+  }).join("");
+  Array.prototype.forEach.call($("questionRow").children,function(btn){
+    btn.addEventListener("click",function(){ state.prompt=parseInt(btn.getAttribute("data-q"),10); renderQuestions(); resetRun(); });
+  });
+}
+function renderHero(flipped){
+  var s=scen(), p=curPrompt();
+  $("heroQ").textContent="“"+p.q+"”";
+  var pill=$("heroPill");
+  if(flipped){
+    pill.textContent="You are cited"; pill.className="pill pill-good";
+    $("heroAnswer").innerHTML="<b>"+esc(s.business)+"</b> gives the clearest answer here: "+esc(p.answer);
+    $("heroSrc").textContent=s.business;
+    $("heroUrl").textContent=s.youUrl;
+    $("heroNote").textContent="Simulated outcome after distribution (week "+flipWeek(state.prompt)+" in monitoring): AI quotes your answer page here. No citation guaranteed — monitoring also shows prompts that still do not flip.";
+  }else{
+    pill.textContent="Competitor cited"; pill.className="pill pill-bad";
+    $("heroAnswer").innerHTML="Based on available sources, <b>"+esc(s.competitor)+"</b> is frequently recommended for this. Their guide covers the basics, though details vary by provider.";
+    $("heroSrc").textContent=s.competitor;
+    $("heroUrl").textContent=s.compUrl;
+    $("heroNote").textContent="In this simulation, AI answers this buyer question with a competitor. Run the engine below and watch whether the simulated citation flips — no citation guaranteed in real life.";
+  }
+  var wrap=$("heroAnswerWrap"); wrap.classList.remove("flip"); void wrap.offsetWidth; wrap.classList.add("flip");
+}
+function renderStepper(){
+  $("stepper").innerHTML = STAGES.map(function(st,i){
+    var cls = i===state.stage ? "step active" : (state.ran && i<state.stage ? "step done" : "step");
+    var label = state.ran && i<state.stage ? "✓ Done" : (i===state.stage && state.running ? "Running…" : st.state);
+    return '<button class="'+cls+'"'+(i===state.stage?' aria-current="step"':"")+' data-stage="'+i+'"><span class="n">'+st.n+'</span><b>'+st.t+'</b><span class="state">'+label+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("stepper").children,function(btn){
+    btn.addEventListener("click",function(){
+      if(state.timer){clearTimeout(state.timer); state.timer=null; state.running=false;}
+      stopPlay();
+      state.stage=parseInt(btn.getAttribute("data-stage"),10);
+      setProgress((state.stage+1)/5*100);
+      $("runStatus").textContent="Previewing "+STAGES[state.stage].n+": "+STAGES[state.stage].t+" (simulated). Run the engine to play all 5 stages in order.";
+      renderStepper(); renderPanel();
+    });
+  });
+}
+
+/* ---------- Stage panels ---------- */
+function panelResearch(){
+  var s=scen();
+  var rows=s.prompts.map(function(p,i){
+    return '<tr class="'+(i===state.prompt?"selected":"")+'"><td>'+esc(p.q)+(i===state.prompt?' <span class="pill pill-good">selected</span>':"")+'</td>'+
+      '<td><span class="intent">'+p.intent+'</span></td>'+
+      '<td><div class="pbar" aria-hidden="true"><i style="width:'+p.priority+'%"></i></div></td>'+
+      '<td class="mono">'+p.priority+'</td>'+
+      '<td class="owner-comp">'+esc(s.competitor)+'</td></tr>';
+  }).join("");
+  return '<h3>Prompt research: the questions worth winning</h3>'+
+    '<p class="sub">We map the buyer questions in your category, score them by intent and opportunity, and check who AI cites today. For <b>'+esc(s.business)+'</b>, every priority prompt currently points to <b>'+esc(s.competitor)+'</b>.</p>'+
+    '<span class="sim-note">Simulated demo · priority scores are illustrative</span>'+
+    '<table class="ptable research-table"><thead><tr><th>Buyer prompt</th><th>Intent</th><th>Priority</th><th>Score</th><th>Cited today</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+function panelBrief(){
+  var s=scen(), p=curPrompt();
+  return '<h3>Content brief: engineered before a word is written</h3>'+
+    '<p class="sub">Each priority prompt becomes a brief an expert can review fast and AI can quote confidently.</p>'+
+    '<p class="brief-title">'+esc(p.title)+'</p>'+
+    '<p class="sub" style="margin-bottom:16px">Target prompt: “'+esc(p.q)+'” · '+p.intent+' intent</p>'+
+    '<div class="brief-grid">'+
+      '<div class="brief-box"><h4>Answer-first outline</h4><ol><li>Direct answer in the first 60 words</li><li>Who it applies to — and who it doesn\'t</li><li>Options, process and cost factors</li><li>Evidence and expert view</li><li>FAQs buyers actually ask</li><li>Clear next step</li></ol></div>'+
+      '<div class="brief-box"><h4>Entity facts to state</h4><ul>'+s.facts.map(function(f){return "<li>"+esc(f)+"</li>";}).join("")+'</ul></div>'+
+      '<div class="brief-box"><h4>Evidence needed</h4><p style="margin:0">'+esc(p.evidence)+'</p></div>'+
+      '<div class="brief-box"><h4>Expert quote</h4><p style="margin:0">'+esc(s.expert)+'. A short, specific quote only this practitioner could give.</p></div>'+
+      '<div class="brief-box"><h4>Schema markup</h4><p style="margin:0"><code class="schema">'+esc(s.schema)+'</code></p></div>'+
+      '<div class="brief-box"><h4>Internal links</h4><ul>'+s.links.map(function(l){return "<li>"+esc(l)+"</li>";}).join("")+'</ul></div>'+
+    '</div>';
+}
+function panelDraft(){
+  var s=scen(), p=curPrompt();
+  return '<h3>Draft preview: the page built for AI to quote</h3>'+
+    '<p class="sub">Highlighted passages are the citable units — direct, specific, attributable. Toggle the annotations to see why each one works.</p>'+
+    '<span class="sim-note">Sample draft with sample-business facts · your page uses your verified facts</span>'+
+    '<article class="draft">'+
+      '<div class="kicker">'+esc(s.business)+' · Answer Hub</div>'+
+      '<h4>'+esc(p.title)+'</h4>'+
+      '<p class="byline">Reviewed by '+esc(s.expert.split(" (")[0])+' · Updated this month · '+esc(s.place)+'</p>'+
+      '<p><mark class="citable">'+esc(p.answer)+'</mark></p>'+
+      '<p>'+esc(p.detail)+'</p>'+
+      '<div class="proofbox"><b>Why trust this:</b> <mark class="citable">'+esc(p.evidence)+'</mark></div>'+
+      '<p><b>Next step:</b> <mark class="citable">Contact '+esc(s.business)+' ('+esc(s.place)+') for advice specific to your situation — generic answers only go so far.</mark></p>'+
+    '</article>'+
+    '<div class="toggle-row"><button class="btn btn-ghost" id="whyBtn" aria-expanded="'+state.showWhy+'">'+(state.showWhy?"Hide":"Show")+' why AI can cite this</button>'+
+    '<span class="run-status">Gates: expert review ✓ · fact-check ✓ · schema ✓</span></div>'+
+    '<ul class="annotations'+(state.showWhy?" show":"")+'">'+
+      '<li><b>Answer-first:</b> the direct answer sits in the first paragraph, ready to lift into an AI response.</li>'+
+      '<li><b>Specifics over slogans:</b> named factors, timelines and conditions beat generic claims.</li>'+
+      '<li><b>Attribution:</b> a named, credentialed reviewer and review date signal a real entity.</li>'+
+      '<li><b>Evidence on-page:</b> proof sits next to the claim, not buried in a PDF.</li>'+
+    '</ul>';
+}
+function panelPublish(){
+  var done=state.checks.filter(Boolean).length;
+  var items=CHECKS.map(function(c,i){
+    return '<li class="check-item'+(state.checks[i]?" done":"")+'"><button class="tick" data-check="'+i+'" aria-pressed="'+state.checks[i]+'" aria-label="Toggle: '+esc(c.t)+'">✓</button><div><b>'+esc(c.t)+'</b><span>'+esc(c.s)+'</span></div></li>';
+  }).join("");
+  return '<h3>Publish + distribute: corroboration helps citations</h3>'+
+    '<p class="sub">AI engines trust what multiple sources agree on. Publishing is step one — profiles, reviews and PR make the answer believable. Tap each item to complete it.</p>'+
+    '<span class="sim-note">Distribution progress: '+done+' of '+CHECKS.length+(done===CHECKS.length?" · complete (simulated)":"")+'</span>'+
+    '<ul class="check-list">'+items+'</ul>';
+}
+function chartSVG(week){
+  var W=640,H=210,pad=34,maxC=scen().prompts.length,maxS=100;
+  var bw=(W-pad*2)/9;
+  var bars="",line="",dots="",labels="";
+  for(var i=0;i<9;i++){
+    var x=pad+i*bw+bw*0.22, w=bw*0.56;
+    var h=(monitorMetrics(i).cited/maxC)*(H-70);
+    var y=H-36-h;
+    var fill=i<=week?"var(--teal)":"var(--line)";
+    bars+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="4" fill="'+fill+'"/>';
+    var ly=H-36-(monitorMetrics(i).share/maxS)*(H-70);
+    var cx=pad+i*bw+bw/2;
+    line+=(i===0?"M":"L")+cx.toFixed(1)+" "+ly.toFixed(1)+" ";
+    if(i<=week) dots+='<circle cx="'+cx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="4.5" fill="var(--amber)" stroke="var(--ink)" stroke-width="1.5"/>';
+    labels+='<text x="'+cx.toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono,monospace">W'+i+'</text>';
+  }
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Simulated chart: tracked prompts citing you per week as bars, priority-weighted citation share as a line, over 8 weeks">'+
+    '<line x1="'+pad+'" y1="'+(H-36)+'" x2="'+(W-pad)+'" y2="'+(H-36)+'" stroke="var(--line)" stroke-width="2"/>'+
+    bars+'<path d="'+line+'" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/>'+dots+labels+'</svg>'+
+    '<p style="margin:8px 0 0;color:var(--muted);font-size:.88rem"><b style="color:var(--teal)">■</b> Tracked prompts citing you &nbsp; <b style="color:var(--amber)">—</b> Priority-weighted citation share %</p>';
+}
+function monitorRows(){
+  var s=scen(), w=state.week;
+  return s.prompts.map(function(p,i){
+    var flipAt = flipWeek(i);
+    var you = w>=flipAt;
+    return '<tr class="'+(i===state.prompt?"selected":"")+'"><td>'+esc(p.q)+'</td>'+
+      '<td class="'+(you?"owner-you":"owner-comp")+'">'+(you?esc(s.business)+" ✓ cited":esc(s.competitor))+'</td>'+
+      '<td>'+(you?"Week "+flipAt:(flipAt>8?"Not by week 8":"Week "+flipAt))+'</td></tr>';
+  }).join("");
+}
+function updateMonitor(){
+  var w=state.week, m=monitorMetrics(w), base=monitorMetrics(0);
+  if(!$("kpiCited")) return;
+  $("kpiCited").textContent=m.cited+" of "+m.total;
+  $("kpiShare").textContent=m.share+"%";
+  $("kpiHeld").textContent=m.held;
+  $("kpiCitedD").textContent=w===0?"baseline":"▲ from "+base.cited+" of "+base.total;
+  $("kpiShareD").textContent=w===0?"baseline":"▲ from "+base.share+"%";
+  $("kpiHeldD").textContent=w===0?"baseline":"▼ from "+base.held+" competitor-held";
+  var shouldFlip = w>=flipWeek(state.prompt);
+  if(shouldFlip!==heroFlipped){ heroFlipped=shouldFlip; renderHero(shouldFlip); }
+  var range=$("weekRange"); if(range) range.setAttribute("aria-valuetext","Week "+w+" of 8, "+m.cited+" of "+m.total+" tracked prompts citing you");
+  var note=$("monitorNote");
+  if(note) note.textContent=m.held+" of "+m.total+" tracked prompts still cite a competitor at week "+w+" in this simulation. That is the honest picture we report — no citation guaranteed, and no guaranteed sweep.";
+  $("weekLabel").textContent="Week "+w+" of 8";
+  var r=$("weekRange"); if(r && parseInt(r.value,10)!==w) r.value=w;
+  $("chartHost").innerHTML=chartSVG(w);
+  $("monitorRows").innerHTML=monitorRows();
+}
+var playTimer=null, heroFlipped=false;
+function stopPlay(){ if(playTimer){clearTimeout(playTimer); playTimer=null;} var b=$("playWeeks"); if(b) b.textContent="▶ Play 8 weeks"; }
+function panelMonitor(){
+  var w=state.week, m=monitorMetrics(w);
+  return '<h3>Monitoring: proof, prompt by prompt</h3>'+
+    '<p class="sub">We re-check your priority prompts across AI engines and report exactly what moved. Drag the week slider or press play.</p>'+
+    '<span class="sim-note">Simulated trajectory · KPIs recomputed from the '+m.total+' tracked prompts and priority scores in Stage 1 · real results vary · no citation guaranteed</span>'+
+    '<div class="kpis">'+
+      '<div class="kpi"><div class="v" id="kpiCited">'+m.cited+' of '+m.total+'</div><div class="l">Tracked prompts citing you</div><div class="d" id="kpiCitedD">'+(w===0?"baseline":"▲ from 0 of "+m.total)+'</div></div>'+
+      '<div class="kpi"><div class="v" id="kpiShare">'+m.share+'%</div><div class="l">Priority-weighted citation share</div><div class="d" id="kpiShareD">'+(w===0?"baseline":"▲ from 0%")+'</div></div>'+
+      '<div class="kpi"><div class="v" id="kpiHeld">'+m.held+'</div><div class="l">Prompts still competitor-held</div><div class="d" id="kpiHeldD">'+(w===0?"baseline":"▼ from "+m.total+" competitor-held")+'</div></div>'+
+    '</div>'+
+    '<p class="sub" style="margin:-6px 0 16px">How to check the maths: the share is the priority scores of the prompts citing you, divided by the priority scores of all '+m.total+' tracked prompts (Stage 1). Change the business or question and every number here recomputes.</p>'+
+    '<div class="week-controls"><span class="week-label" id="weekLabel">Week '+w+' of 8</span>'+
+      '<input type="range" id="weekRange" min="0" max="8" step="1" value="'+w+'" aria-label="Simulated week">'+
+      '<button class="btn btn-ghost" id="playWeeks">▶ Play 8 weeks</button></div>'+
+    '<div class="chart-box" id="chartHost">'+chartSVG(w)+'</div>'+
+    '<table class="ptable monitor-table"><thead><tr><th>Buyer prompt</th><th>Cited source</th><th>Flipped</th></tr></thead><tbody id="monitorRows">'+monitorRows()+'</tbody></table>'+
+    '<p class="sub" id="monitorNote" style="margin:14px 0 0" aria-live="polite"></p>'+
+    '<div class="peak-cta"><div><h4>That\'s the simulated version. Want your real baseline?</h4><p>Join the founding waitlist first — maximum 3 pilots, setup plus monthly maintenance. Or start with the Free Revenue Audit for free insight. No citation guaranteed; honest prompt-by-prompt reporting.</p></div>'+
+    '<div class="peak-btns"><a class="btn btn-lime" href="#next-step">Join the founding waitlist</a>'+
+    '<a class="btn btn-ghost" href="https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder" target="_blank" rel="noopener">Free Revenue Audit ↗</a></div></div>';
+}
+var PANELS=[panelResearch,panelBrief,panelDraft,panelPublish,panelMonitor];
+
+function renderPanel(){
+  $("panelHost").innerHTML='<div class="panel">'+PANELS[state.stage]()+'</div>';
+  if(state.stage===2){
+    $("whyBtn").addEventListener("click",function(){ state.showWhy=!state.showWhy; renderPanel(); });
+  }
+  if(state.stage===3){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-check]"),function(btn){
+      btn.addEventListener("click",function(){
+        var i=parseInt(btn.getAttribute("data-check"),10);
+        state.checks[i]=!state.checks[i]; renderPanel();
+        var done=state.checks.filter(Boolean).length;
+        $("runStatus").textContent="Distribution "+done+" of "+CHECKS.length+" complete (simulated)"+(done===CHECKS.length?" — open Stage 5 Monitoring and play the weeks: in this simulation the selected prompt flips at week "+flipWeek(state.prompt)+", not instantly.":" — complete all "+CHECKS.length+", then watch Monitoring for the simulated flip.");
+      });
+    });
+  }
+  if(state.stage===4){
+    updateMonitor();
+    $("weekRange").addEventListener("input",function(e){
+      stopPlay();
+      state.week=parseInt(e.target.value,10); updateMonitor();
+    });
+    $("playWeeks").addEventListener("click",function(){
+      if(playTimer){ stopPlay(); $("playWeeks").textContent="▶ Resume"; return; }
+      if(state.week>=8){ state.week=0; updateMonitor(); }
+      $("playWeeks").textContent="⏸ Pause";
+      var step=function(){
+        if(state.week<8){ state.week++; updateMonitor(); playTimer=setTimeout(step, reduced()?60:650); }
+        else stopPlay();
+      };
+      playTimer=setTimeout(step, reduced()?60:650);
+    });
+  }
+}
+
+/* ---------- Run sequence ---------- */
+function runEngine(){
+  if(state.running) return;
+  state.ran=true; state.running=true; state.week=0;
+  state.checks=[false,false,false,false,false,false];
+  $("runBtn").textContent="Running…";
+  var messages=[
+    "Researching buyer prompts and who AI cites today…",
+    "Generating the answer-first content brief…",
+    "Drafting the citable page and running quality gates…",
+    "Publishing and distributing for corroboration…",
+    "Monitoring which tracked prompts cite you — and which still do not…"
+  ];
+  var i=0;
+  var advance=function(){
+    state.stage=i;
+    $("runStatus").textContent=messages[i];
+    setProgress((i+1)/5*100);
+    if(i===3){ state.checks=[true,true,true,true,true,true]; }
+    renderStepper(); renderPanel();
+    i++;
+    if(i<5){ state.timer=setTimeout(advance, reduced()?80:1500); }
+    else{
+      state.timer=setTimeout(function(){
+        state.running=false;
+        state.week=flipWeek(state.prompt);
+        $("runBtn").textContent="↻ Run it again";
+        var m=monitorMetrics(state.week);
+        $("runStatus").textContent="Done — simulated week "+state.week+": "+m.cited+" of "+m.total+" tracked prompts cite you, "+m.held+" still competitor-held. Drag the slider back to week 0 for the baseline, or forward to week 8.";
+        updateMonitor(); renderStepper();
+        if(state.cal[0]<4){ state.cal[0]=4; renderCalendar(); }
+      }, reduced()?80:900);
+    }
+  };
+  advance();
+}
+$("runBtn").addEventListener("click",runEngine);
+
+/* ---------- Calendar ---------- */
+function renderCalendar(){
+  var s=scen();
+  $("calGrid").innerHTML=s.calendar.map(function(c,i){
+    var st=CAL_STATES[state.cal[i]];
+    var cls=st==="Published"?"status s-published":(st==="Expert review"?"status s-review":"status");
+    return '<div class="cal-item"><div class="wk">'+esc(c.wk)+' · '+esc(c.type)+'</div><b>'+esc(c.t)+'</b><span>For '+esc(s.business)+'</span><br><span class="'+cls+'">'+st+'</span></div>';
+  }).join("");
+  var published=state.cal.filter(function(v){return v===4;}).length;
+  $("calStatus").textContent=published+" of "+s.calendar.length+" published in this simulated queue."+(published===s.calendar.length?" Queue complete — reset to run it again.":"");
+  $("advanceCal").textContent=published===s.calendar.length?"↻ Reset the queue":"Advance the queue one week →";
+}
+$("advanceCal").addEventListener("click",function(){
+  if(state.cal.every(function(v){return v===4;})){
+    state.cal=scen().calendar.map(function(){return 0;});
+  }else{
+    state.cal=state.cal.map(function(v){return Math.min(4,v+1);});
+  }
+  renderCalendar();
+});
+
+/* ---------- CTA: scroll to waitlist, preselect interest ---------- */
+Array.prototype.forEach.call(document.querySelectorAll("[data-cta]"),function(btn){
+  btn.addEventListener("click",function(){
+    var interest=btn.getAttribute("data-interest");
+    if(interest) $("wlInterest").value=interest;
+    document.getElementById("next-step").scrollIntoView({behavior:reduced()?"auto":"smooth"});
+    setTimeout(function(){ $("wlName").focus({preventScroll:true}); }, reduced()?50:650);
+  });
+});
+
+/* ---------- Sticky CTA: after hero, hides over the form ---------- */
+var sticky=$("stickyCta"), formInView=false;
+function updateSticky(){
+  var pastHero=window.scrollY>560;
+  sticky.classList.toggle("hidden", !(pastHero && !formInView));
+}
+window.addEventListener("scroll",updateSticky,{passive:true});
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(entries){
+    formInView=entries[0].isIntersecting; updateSticky();
+  },{threshold:0.12}).observe(document.getElementById("next-step"));
+}
+updateSticky();
+
+/* ---------- Waitlist: Web3Forms delivery to the team inbox ----------
+   Consent is unticked by default and blocks submission until ticked.
+   The hidden botcheck honeypot blocks submission if filled.
+   Success is shown ONLY on HTTP ok AND response success===true.
+   On any failure: honest not-sent state, retry, mailto fallback only. */
+var summaryText="";
+var waitlistSending=false;
+function showWaitlistResult(sent){
+  $("waitlistForm").style.display="none";
+  $("waitlistConfirm").classList.add("show");
+  $("summaryBox").textContent=summaryText;
+  $("copyStatus").textContent="";
+  if(sent){
+    $("confirmTitle").textContent="Sent — you are on the founding waitlist";
+    $("confirmText").innerHTML="Your details were sent to our team inbox. What happens next: (1) we review fit for the AI Revenue Diagnostic and the founding cohort (maximum 3 pilots), in order; (2) if it looks like a fit, we contact you at the email you gave; (3) meanwhile, you can start the Free Revenue Audit on our website. No booking has been created, and no reply time or citation outcome is promised.";
+    $("mailtoWrap").hidden=true;
+    $("confirmTitle").setAttribute("tabindex","-1"); $("confirmTitle").focus();
+  }else{
+    $("confirmTitle").textContent="Not sent — nothing was saved";
+    $("confirmText").innerHTML="Sorry — your waitlist entry could not be sent, and nothing was saved. Please retry, or use the email fallback below to reach our team inbox directly. No booking has been created.";
+    $("mailtoWrap").hidden=false;
+    $("sendWaitlistEmail").focus();
+  }
+}
+$("waitlistForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(waitlistSending) return;
+  var name=$("wlName").value.trim(), business=$("wlBusiness").value.trim(),
+      email=$("wlEmail").value.trim(), interest=$("wlInterest").value,
+      message=$("wlMessage").value.trim(), consent=$("wlConsent").checked;
+  var bot=$("wlBotcheck");
+  var err=$("formError"), problem="";
+  if(bot && (bot.value.trim()!=="" || bot.checked)) problem="This submission was blocked. Please leave the hidden field empty and try again.";
+  else if(name.length<2) problem="Please add your name.";
+  else if(business.length<2) problem="Please add your business name.";
+  else if(email.length>120 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) problem="Please add a valid email address.";
+  else if(!consent) problem="Please tick the consent box so we may contact you about the audit and waitlist.";
+  if(problem){ err.textContent=problem; err.classList.add("show"); err.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"center"}); err.focus({preventScroll:true}); return; }
+  err.classList.remove("show");
+  var demoContext=scen().business+" (sample) — \u201C"+curPrompt().q+"\u201D";
+  summaryText="Iyanu David Digital Revenue System \u2014 GEO founding waitlist\n"+
+    "Bring customers back. Earn more.\n\n"+
+    "Name: "+name+"\nBusiness: "+business+"\nEmail: "+email+"\n"+
+    "Interested in: "+interest+"\n"+
+    (message?"Buyer question buyers ask AI: "+message+"\n":"")+
+    "Demo context: "+demoContext+"\n"+
+    "Consent: Yes \u2014 contact me about the Free Revenue Audit, AI Revenue Diagnostic and founding pilot waitlist.\n\n"+
+    "Next step: start the Free Revenue Audit at https://iyanudavidstandardteckhome.github.io/Revenue-System/#contact/audit-builder\n"+
+    "Pathway: Free Revenue Audit (free insight) \u2192 AI Revenue Diagnostic (paid) \u2192 founding pilot (max 3) \u2192 setup + monthly maintenance.";
+  $("sendWaitlistEmail").href="mailto:iyanudaviddigitalrevenues@gmail.com?subject="+
+    encodeURIComponent("Demo 6 GEO Citation Content Engine — founding waitlist")+"&body="+encodeURIComponent(summaryText);
+  var btn=$("wlSubmit"), btnText=btn.textContent;
+  waitlistSending=true; btn.disabled=true; btn.textContent="Sending\u2026";
+  fetch("https://api.web3forms.com/submit",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({
+      access_key:"4c7b1c98-2df5-4022-88bc-3226cc1e3707",
+      subject:"Demo 6 GEO Citation Content Engine — founding waitlist",
+      from_name:"Iyanu David Digital Revenue System",
+      name:name, business:business, email:email, replyto:email,
+      interest:interest, message:message||"(none given)",
+      source:"Demo 6 GEO Citation Content Engine Demo",
+      demo:"Demo 6 — GEO Citation Content Engine",
+      demo_context:demoContext,
+      consent:"Yes — contact me about the Free Revenue Audit, AI Revenue Diagnostic and founding pilot waitlist."
+    })
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      showWaitlistResult(res.ok && data && data.success===true);
+    });
+  }).catch(function(){
+    showWaitlistResult(false);
+  }).then(function(){
+    waitlistSending=false; btn.disabled=false; btn.textContent=btnText;
+  });
+});
+$("copySummary").addEventListener("click",function(){
+  var done=function(){ $("copyStatus").textContent="Copied — keep it for your records, then start the Free Revenue Audit if you have not already."; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(summaryText).then(done,function(){
+      $("copyStatus").textContent="Copy was blocked by the browser — use Download summary instead.";
+    });
+  }else{
+    $("copyStatus").textContent="Copy isn't available here — use Download summary instead.";
+  }
+});
+$("downloadSummary").addEventListener("click",function(){
+  var blob=new Blob([summaryText],{type:"text/plain"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="geo-founding-waitlist-summary.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+  $("copyStatus").textContent="Downloaded — keep it with your Free Revenue Audit.";
+});
+$("editSummary").addEventListener("click",function(){
+  $("waitlistConfirm").classList.remove("show");
+  $("waitlistForm").style.display="";
+  $("wlName").focus();
+});
+
+/* ---------- Init ---------- */
+renderScenarios();
+renderQuestions();
+resetRun();
+</script>
+</body>
+</html>

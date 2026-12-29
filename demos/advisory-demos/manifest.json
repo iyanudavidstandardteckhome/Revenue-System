@@ -1,0 +1,86 @@
+{
+  "status": "staging-not-pushed",
+  "demos": [
+    {
+      "number": 1,
+      "slug": "ai-workflow-agent-integration-demo",
+      "title": "Lead-to-Booking Agent",
+      "category": "Workflow front door",
+      "path": "demos/ai-workflow-agent-integration-demo/index.html",
+      "bytes": 109641,
+      "sha256": "adff151f22b3865357aee447a2849c9b59d4b53efe40f47375eeb662e2427c92"
+    },
+    {
+      "number": 2,
+      "slug": "ai-support-sales-agent-demo",
+      "title": "Support + Sales Agent",
+      "category": "Workflow front door",
+      "path": "demos/ai-support-sales-agent-demo/index.html",
+      "bytes": 84117,
+      "sha256": "5222a2561ffcf607279875973e9a0c56eb4a0e87b9ff79c77d32b4f9ed3346a7"
+    },
+    {
+      "number": 3,
+      "slug": "ai-back-office-ops-agent-demo",
+      "title": "Back-Office Ops Agent",
+      "category": "Workflow front door",
+      "path": "demos/ai-back-office-ops-agent-demo/index.html",
+      "bytes": 121263,
+      "sha256": "16f9a9adee702cb7786ecccdf7cb3d985fa31018e02dc2d071b85dc21bc0358e"
+    },
+    {
+      "number": 4,
+      "slug": "geo-visibility-audit-demo",
+      "title": "GEO Visibility Audit",
+      "category": "GEO attach",
+      "path": "demos/geo-visibility-audit-demo/index.html",
+      "bytes": 90752,
+      "sha256": "b5aac6174c3eec83153290a653be859d4bd92fa2287021a1336854849983e6b3"
+    },
+    {
+      "number": 5,
+      "slug": "ai-ready-content-hub-demo",
+      "title": "AI-Ready Content Hub",
+      "category": "GEO attach",
+      "path": "demos/ai-ready-content-hub-demo/index.html",
+      "bytes": 102695,
+      "sha256": "653057a49802e952e6bb50b598bb823e6e8800d422c6a03491a7749af08879be"
+    },
+    {
+      "number": 6,
+      "slug": "geo-citation-content-engine-demo",
+      "title": "Citation Content Engine",
+      "category": "GEO attach",
+      "path": "demos/geo-citation-content-engine-demo/index.html",
+      "bytes": 95562,
+      "sha256": "48a1f0378425abfe4a6861126e2af57aa657ba23ffac37fb0fed38ad3b2c951d"
+    },
+    {
+      "number": 7,
+      "slug": "ai-risk-privacy-readiness-assessment-demo",
+      "title": "AI Risk & Privacy Readiness",
+      "category": "Privacy trust",
+      "path": "demos/ai-risk-privacy-readiness-assessment-demo/index.html",
+      "bytes": 105562,
+      "sha256": "7e8a81160cb6042dfb09d38677f5418b9b61a382f84a525580c972721858bfe8"
+    },
+    {
+      "number": 8,
+      "slug": "ai-vendor-tool-register-demo",
+      "title": "AI Vendor & Tool Register",
+      "category": "Privacy trust",
+      "path": "demos/ai-vendor-tool-register-demo/index.html",
+      "bytes": 114198,
+      "sha256": "fc8e65107502620c0be7aa2432d97c6c08c9ada7e94273399a18beb58b4b4c43"
+    },
+    {
+      "number": 9,
+      "slug": "privacy-by-design-ai-workflow-demo",
+      "title": "Privacy-by-Design AI Workflow",
+      "category": "Privacy trust",
+      "path": "demos/privacy-by-design-ai-workflow-demo/index.html",
+      "bytes": 126989,
+      "sha256": "87127e714968b8292596c3a828b03d25dc8f430acebbafe8679d2cb2e8e98e91"
+    }
+  ]
+}
