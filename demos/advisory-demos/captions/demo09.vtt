@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.525
+Watch a customer request move through an AI workflow with privacy checks built in, step by step.
+
+2
+00:00:05.525 --> 00:00:11.639
+First, a customer message arrives asking for help, and it includes an email, phone number, and home address.
+
+3
+00:00:11.639 --> 00:00:18.311
+The workflow scans for personal data and pauses. Detectors can miss things, so flagged items go for a human check.
+
+4
+00:00:18.311 --> 00:00:24.459
+Flagged details are replaced with tokens, so the model works on the task with less private information in view.
+
+5
+00:00:24.459 --> 00:00:31.164
+Then consent and purpose are checked. If permission is missing, the workflow is designed to stop and route it for review.
+
+6
+00:00:31.164 --> 00:00:36.656
+Routing rules aim to send work to approved vendors, and blocked attempts are recorded for inspection.
+
+7
+00:00:36.656 --> 00:00:42.344
+A person reviews the draft and can approve, edit, or block it before anything is sent in this demo.
+
+8
+00:00:42.344 --> 00:00:48.459
+After approval, a simulated reply is prepared, with details restored where the workflow is set to need them.
+
+9
+00:00:48.459 --> 00:00:53.754
+Retention settings can delete stored copies on schedule, and the demo shows the panels it clears.
+
+10
+00:00:53.754 --> 00:00:58.918
+Key actions are written to an audit log, so your team can inspect what the system recorded.
+
+11
+00:00:58.918 --> 00:01:05.131
+Visible controls can build trust, support retention, and help protect revenue, without promising compliance.
+
+12
+00:01:05.131 --> 00:01:11.631
+Start with the Free Revenue Audit. This demonstration is guidance only, not legal advice or a compliance guarantee.
+

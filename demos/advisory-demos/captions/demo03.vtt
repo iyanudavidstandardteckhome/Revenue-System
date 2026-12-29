@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.216
+In this demo inbox, twelve invoices are waiting, three orders are blocked, and cash is stuck because paperwork moves slowly.
+
+00:00:07.216 --> 00:00:15.707
+The agent opens invoice INV-1047, reads the supplier and amount, and matches it to the approved order in this demo.
+
+00:00:15.707 --> 00:00:23.578
+Next, it validates the amount, supplier, date and reference against that order, and shows a simulated confidence score for transparency.
+
+00:00:23.578 --> 00:00:31.690
+But this invoice is ₦185,000, ₦35,000 above the approved quote, so posting pauses for human review.
+
+00:00:31.690 --> 00:00:38.526
+A human sees why it paused, with invoice, quote and order attached. Posting waits for a person to decide.
+
+00:00:38.526 --> 00:00:45.086
+The manager can edit the amount and re-validate it, approve it with a written reason, or reject it with a reason.
+
+00:00:45.086 --> 00:00:52.578
+Key steps enter the audit log shown here: who, when, why, and prior and updated values, ready to export.
+
+00:00:52.578 --> 00:00:58.345
+After approval in this demo, posting, filing, renewal tracking and dashboard updates are shown.
+
+00:00:58.345 --> 00:01:04.905
+Less chasing can support faster dispatch, informed customers, and return business. Income plus retention.
+
+00:01:04.905 --> 00:01:12.155
+Start with a Free Revenue Audit from Iyanu David Digital Revenue System, and see where your back office is losing time.

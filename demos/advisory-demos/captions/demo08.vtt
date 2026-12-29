@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.731
+Your team may use AI tools touching customer chats, CVs and notes. First, list reported tools and look for shadow AI signals. Detection can miss tools outside agreed signals, so staff reporting stays open.
+
+00:00:11.831 --> 00:00:18.062
+Vendors found go into one register, with a named owner, the data it uses, its department, and its review date.
+
+00:00:18.163 --> 00:00:25.519
+Then check the facts. Is there a signed D P A? How long is data kept? Does the vendor train on your data? Who are the sub-processors?
+
+00:00:25.619 --> 00:00:34.288
+TalentScreen is a sample vendor shown in red. Sensitive C V data, no D P A, and training on means hard block. The approve button stays disabled.
+
+00:00:34.388 --> 00:00:41.775
+Amber is different. A named human can approve an exception with a written reason, a named approver, an expiry date, and an extra safeguard.
+
+00:00:41.875 --> 00:00:49.137
+That approval leaves the facts as recorded. It says approved with exceptions, keeps the score penalty, and an expiry reminder is set.
+
+00:00:49.237 --> 00:00:56.094
+Green tools can move forward when D P A, retention and training checks pass. Decisions shown are saved in the audit log.
+
+00:00:56.194 --> 00:01:02.331
+The dashboard highlights register health, overdue reviews and shadow AI signals, so issues can be addressed sooner.
+
+00:01:02.431 --> 00:01:11.194
+Trusted systems can help you earn more and bring customers back. Start with the Free Revenue Audit. This is readiness guidance, not legal advice or a compliance guarantee.
