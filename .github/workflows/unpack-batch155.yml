@@ -1,0 +1,34 @@
+name: unpack-batch155
+on:
+  push:
+    paths: ['deploy/rs-batch155.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch155.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-155.min.js
+          test -f assets/rs-site-155.min.css
+          test -f assets/magnetic-review-155.js
+          grep -q 'rs155-xmobile' index.html
+          grep -q 'rs155-bottomnav' index.html
+          grep -q 'rs154-critical' index.html
+          grep -q 'rs153-counts' index.html
+          grep -q 'rs151-raymond' index.html
+          grep -q "Hi, I'm Raymond, the Revenue Assistant" index.html
+          ! grep -q "Hi, I'm Remi, the Revenue Assistant" index.html
+          grep -q 'rs148-search' index.html
+          grep -q 'magnetic-review-155.js' index.html
+          grep -q 'Batch155' assets/rs-site-155.min.css
+          grep -q 'rs-site-155.min.css?v=155' index.html
+          grep -q 'rs-app-155.min.js?v=155' index.html
+          ! grep -q 'tiktok.com' index.html assets/rs-app-155.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-155.min.js assets/rs-site-155.min.css assets/magnetic-review-155.js
+          git commit -m "Batch 155 mobile X-like app shell" || exit 0
+          git push
