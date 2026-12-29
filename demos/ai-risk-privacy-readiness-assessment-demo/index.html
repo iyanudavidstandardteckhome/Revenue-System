@@ -382,6 +382,28 @@ html{scroll-padding-top:96px} section[id],div[id]{scroll-margin-top:96px}
 button,.btn,a.btn,.cta-btn{min-height:44px}
 @media(max-width:600px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch} .tabs button,.segmented button{min-height:44px;padding-top:12px;padding-bottom:12px}}
 </style>
+<style id="literal360-44px-fix">
+/* Literal-360 + 44px target hardening (2026-12-29). Last in head so it wins cascade-order ties
+   (demo1 .pipe-cols 1fr at <=400px was overridden by later <=760px 2-col rule). */
+button,[role="button"],summary,select,textarea,input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){min-height:44px}
+button,[role="button"]{min-width:44px}
+a.btn,.btn,.cta-btn,nav a,header a,footer a,.topnav a,.sticky-cta a,.sticky-bar a,.cta-tertiary{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+label:has(>input[type="checkbox"]),label:has(>input[type="radio"]),.consent{min-height:44px}
+input[type="checkbox"],input[type="radio"]{width:24px;height:24px;flex:none}
+input[type="range"]{min-height:44px}
+:focus-visible{outline:3px solid #047857;outline-offset:2px}
+img,svg,video,canvas{max-width:100%}
+pre,code{overflow-x:auto;max-width:100%}
+@media(max-width:480px){
+ .pipe-cols,.ops-cards,.proof-grid,.ir-grid,.est-grid,.scenarios,.steps,.ba-grid,.ladder,.help-grid,.fact-grid,.hero-stats,.stepper,.scan-engines,.proof-nums,.notes,.path,.pathway,.quality,.cal-grid,.check-list,.brief-grid,.form-grid,.waitlist-grid,.cta-grid,.check-grid,.scope-grid,.split,.two,.two-col,.grid2,.route-grid,.deliver,.policy-grid,.forwho,.triage-grid,.exception-grid,.add-form,.hero-grid,.hero-in,.demo-grid,.demo,.console-grid,.assess-grid,.risk-grid,.roadmap,.law-grid,.trust-grid,.why-grid,.next-grid,.cat-bars,.score-grid,.answers,.evidence,.vs,.picker,.b-cols,.biz-grid,.kb-grid,.metrics,.help-strip,.get-grid,.explain,.custom-grid,.dash-grid,.early-grid,.fit,.offer,.plan,.projection,.samples,.check-grid,.scope,.ba,.how,.peak,.waitlist,.deliver-grid{grid-template-columns:minmax(0,1fr)!important}
+ .dash,.kpis,.heatmap{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .hero-ctas,.q-nav,.sticky-btns{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .pipe-col{min-height:0}
+ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ :where(div,section,article,li,td,th){min-width:0}
+ h1,h2,h3,p,li,td,th{overflow-wrap:break-word}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#assessment">Skip to the assessment</a>
