@@ -1,0 +1,36 @@
+name: unpack-batch156
+on:
+  push:
+    paths: ['deploy/rs-batch156.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch156.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-156.min.js
+          test -f assets/rs-site-156.min.css
+          test -f assets/magnetic-review-156.js
+          grep -q 'rs155-xmobile' index.html
+          grep -q 'rs155-bottomnav' index.html
+          grep -q 'rs156-menu' index.html
+          grep -q 'rs156-bottomnav-menu' index.html
+          grep -q 'rs154-critical' index.html
+          grep -q 'rs153-counts' index.html
+          grep -q 'rs151-raymond' index.html
+          grep -q "Hi, I'm Raymond, the Revenue Assistant" index.html
+          ! grep -q "Hi, I'm Remi, the Revenue Assistant" index.html
+          grep -q 'rs148-search' index.html
+          grep -q 'magnetic-review-156.js' index.html
+          grep -q 'Batch156' assets/rs-site-156.min.css
+          grep -q 'rs-site-156.min.css?v=156' index.html
+          grep -q 'rs-app-156.min.js?v=156' index.html
+          ! grep -q 'tiktok.com' index.html assets/rs-app-156.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-156.min.js assets/rs-site-156.min.css assets/magnetic-review-156.js
+          git commit -m "Batch 156 mobile menu drawer fix" || exit 0
+          git push
