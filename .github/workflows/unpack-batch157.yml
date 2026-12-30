@@ -1,0 +1,39 @@
+name: unpack-batch157
+on:
+  push:
+    paths: ['deploy/rs-batch157.zip.b64.part1']
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d deploy/rs-batch157.zip.b64.part1 > /tmp/b.zip
+          unzip -o /tmp/b.zip
+          test -f assets/rs-app-157.min.js
+          test -f assets/rs-site-157.min.css
+          test -f assets/magnetic-review-157.js
+          test -f assets/remi-guide-143.js
+          grep -q 'rs157-landing' index.html
+          grep -q 'rs157-pricing-rest' index.html
+          grep -q 'id="welcome-circle"' index.html
+          grep -q 'Grow calmly, together' index.html
+          grep -q 'data-page="community" hidden' index.html
+          grep -q 'demos/advisory-demos' index.html
+          grep -q 'rs156-menu' index.html
+          grep -q 'rs155-xmobile' index.html
+          grep -q "Hi, I'm Raymond, the Revenue Assistant" index.html
+          ! grep -q "Hi, I'm Remi, the Revenue Assistant" index.html
+          grep -q 'magnetic-review-157.js' index.html
+          grep -q 'Batch157' assets/rs-site-157.min.css
+          grep -q 'rs-site-157.min.css?v=157' index.html
+          grep -q 'rs-app-157.min.js?v=157' index.html
+          ! grep -q 'data-nav="pricing" data-scroll="welcome-circle"' index.html
+          ! grep -q 'href="demo-library/"' index.html
+          ! grep -q 'tiktok.com' index.html assets/rs-app-157.min.js
+          ! grep -qi 'members save' index.html
+          git config user.name github-actions; git config user.email actions@github.com
+          git add index.html assets/rs-app-157.min.js assets/rs-site-157.min.css assets/magnetic-review-157.js assets/remi-guide-143.js demo-library/index.html
+          git commit -m "Batch 157 header CTA landing fixes" || exit 0
+          git push
