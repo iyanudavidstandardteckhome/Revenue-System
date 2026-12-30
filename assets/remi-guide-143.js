@@ -7,16 +7,16 @@ if(window.__rsRemiGuide143Loaded)return;window.__rsRemiGuide143Loaded=true;
 var MOOD_ENDPOINT="https://script.google.com/macros/s/AKfycbxBfC-yNQNoUhXUqoc3XVAyb3ifB5j3fXBbVqccvTcunyPavgJcq7nvoaK-7w9ItBT58g/exec";
 var WA="2347040542213";
 var MOODS=[
- ["😍","Loving it","cheer","Love hearing that! Want me to show you how your business can earn more?","#contact","Get my Free Revenue Audit"],
- ["🤩","Impressed","cheer","That made my day! Want me to show you how your business can earn more?","#contact","Get my Free Revenue Audit"],
- ["😎","Cool","cheer","Cool is our middle name. Want me to show you how your business can earn more?","#contact","Get my Free Revenue Audit"],
- ["🙂","Good","cheer","Good is a great start. Want me to show you how your business can earn more?","#contact","Get my Free Revenue Audit"],
+ ["😍","Loving it","cheer","Love hearing that! Want me to show you how your business can earn more?","#contact/audit-builder","Get my Free Revenue Audit"],
+ ["🤩","Impressed","cheer","That made my day! Want me to show you how your business can earn more?","#contact/audit-builder","Get my Free Revenue Audit"],
+ ["😎","Cool","cheer","Cool is our middle name. Want me to show you how your business can earn more?","#contact/audit-builder","Get my Free Revenue Audit"],
+ ["🙂","Good","cheer","Good is a great start. Want me to show you how your business can earn more?","#contact/audit-builder","Get my Free Revenue Audit"],
  ["🤔","Curious","tilt","Curious is good! Want a quick tour?","#services","Tour the Services"],
  ["😕","Confused","tilt","Sorry about that! Tell me what's confusing and I'll point you to the right place.","",""],
- ["😴","Bored","yawn","Bored? I once fell asleep reading my own sitemap. Let me fix that — watch this instead.","demos/","See the Demo Library"],
+ ["😴","Bored","yawn","Bored? I once fell asleep reading my own sitemap. Let me fix that — watch this instead.","#demos","See the Demo Library"],
  ["😤","Frustrated","tilt","I'm really sorry. Tell me what went wrong, or message Iyanu personally — he reads these himself.","",""],
  ["🤯","Mind blown","celebrate","Mind blown is my favourite review. See what else could grow your revenue:","#services","Explore Services"],
- ["💰","Ready to make more money","money","Now we're talking! Let's turn that energy into a plan.","#contact","Get my Free Revenue Audit"]
+ ["💰","Ready to make more money","money","Now we're talking! Let's turn that energy into a plan.","#contact/audit-builder","Get my Free Revenue Audit"]
 ];
 var side="right",root=null,startedAt=Date.now(),activeSeconds=45,chosen=null,autoTimer=null,interacted=false;
 try{side=localStorage.getItem("rs_remi_side")==="left"?"right":"left";
@@ -101,7 +101,7 @@ function reply(m){
   ".</strong> "+esc(m[3])+"</p>";
  if(m[1]==="Curious")
   html+='<a class="remi-cta" href="#services">Tour the Services</a>'+
-        '<a class="remi-cta alt" href="demos/">Demo Library</a>';
+        '<a class="remi-cta alt" href="#demos">Demo Library</a>';
  else if(m[4])
   html+='<a class="remi-cta" href="'+m[4]+'">'+esc(m[5])+"</a>";
  if(needsText){
@@ -111,7 +111,7 @@ function reply(m){
    '?text='+encodeURIComponent("Hi Iyanu, I found you through the Revenue System website. Remi asked how I feel and I'm "+m[1].toLowerCase()+": ")+
    '">Message Iyanu on WhatsApp</a>'+
    '<a class="remi-cta alt" href="#services">Show me Services</a>'+
-   '<a class="remi-cta alt" href="demos/">Show me Demos</a>';
+   '<a class="remi-cta alt" href="#demos">Show me Demos</a>';
  }
  html+='<div><button type="button" class="remi-hide" id="remiBye">Thanks, bye Remi 👋</button></div>';
  body.innerHTML=html;
