@@ -983,3 +983,6 @@ body.rs142-search-open #sidebar,body.rs142-search-open .nav-backdrop,body.rs142-
 /* Batch156 rs156-menu drawer fix */
 
 /* Batch157 landing fixes: pricing orphan blocks inside page, community heading, nav highlight, Remi solid */
+
+/*v160 Contact/business-type select contrast: bare JS-injected select missed .field pair*/
+select[name="business_type"]{background:#050B18;color:#EEF4FF}
