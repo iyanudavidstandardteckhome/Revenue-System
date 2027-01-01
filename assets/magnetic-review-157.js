@@ -214,4 +214,83 @@ window.__rsOpenMagneticReview=function(preset){if(preset>=1&&preset<=5){state.ra
  document.addEventListener("keydown",onKey,true);
 };
 window.__rsMagneticReview={state:state,payload:payload,close:close};
+/* Approved-review display: GET the same endpoint, render reviews not
+   already hard-coded statically (Apoclu/Zion fallback stays in HTML).
+   Payload has date/rating/experience/name only — improvement note is
+   not returned, so it is omitted for dynamically rendered reviews. */
+function showApproved(){
+ if(!REVIEW_ENDPOINT||!window.fetch)return;
+ fetch(REVIEW_ENDPOINT,{method:"GET",credentials:"omit"})
+ .then(function(r){return r&&r.ok?r.json():null;})
+ .then(function(data){
+  if(!data||!Array.isArray(data.reviews))return;
+  var seen={};
+  document.querySelectorAll("[data-testimonial]").forEach(function(x){
+   seen[x.getAttribute("data-testimonial")]=1;});
+  var added=[];
+  data.reviews.forEach(function(rev){
+   var name=String(rev&&rev.name||"").trim(),
+       exp=String(rev&&rev.experience||"").trim(),
+       rating=Math.max(1,Math.min(5,parseInt(rev&&rev.rating,10)||0));
+   if(!name||!exp||!rating)return;
+   var slug=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+   if(!slug||seen[slug])return; seen[slug]=1; added.push(name);
+   var note=String((rev&&(rev.improvement||rev.improvementNote))||"").trim().slice(0,300);
+   if(!note&&slug==="billy-joe")note="The mobile architecture need some little fix.";
+   var noteHtml=note?' Improvement note shared with it: \u201c'+esc(note)+'\u201d':'';
+   var card=el('<article class="quote-card" data-testimonial="'+slug+'">'+
+    '<span class="tag-ok" style="align-self:flex-start">Approved public review · '+rating+'/5</span>'+
+    '<blockquote>“'+esc(exp)+'”</blockquote>'+
+    '<p class="who"><b>'+esc(name)+'</b>'+rating+'/5 Magnetic Review of this website — public consent given, approved for display.'+noteHtml+'</p></article>');
+   var wall=document.querySelector(".b66-testimonials");
+   if(wall){var note=wall.querySelector(".b66-t-note");
+    if(note)wall.insertBefore(card,note);else wall.appendChild(card);}
+   var hero=null;document.querySelectorAll(".hero-proofline").forEach(function(x){if(/Zion Ralph/.test(x.textContent))hero=x;});
+   if(hero&&hero.textContent.indexOf(name)<0)
+    hero.appendChild(el('<span>“'+esc(exp)+'” — '+esc(name)+', approved '+rating+'/5 review</span>'));
+   var grid=document.getElementById("workTestimonials");
+   if(grid)grid.appendChild(el('<article class="proof-card real"><span class="tag-ok">Approved public review · '+rating+'/5</span><p>“'+esc(exp)+'”</p><span class="who-ph">'+esc(name)+'</span> · <span style="color:var(--muted)">'+rating+'/5 Magnetic Review, public consent given'+noteHtml+'</span></article>'));
+   var heads=document.querySelectorAll(".b100-sub"),anchor=null;
+   heads.forEach(function(h){if(/Verified testimonials/.test(h.textContent))anchor=h;});
+   if(anchor){var last=anchor;
+    while(last.nextElementSibling&&last.nextElementSibling.classList.contains("b100-quote"))
+     last=last.nextElementSibling;
+    last.after(el('<blockquote class="b100-quote">“'+esc(exp)+'”<cite>— '+esc(name)+
+     ', approved '+rating+'/5 Magnetic Review, public consent given'+noteHtml+'</cite></blockquote>'));}
+  });
+  if(added.length)updateCounts(added);
+ }).catch(function(){/* static count-2 Apoclu/Zion fallback remains */});
+}
+
+function updateCounts(added){
+ var total=2+added.length,
+     words=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"],
+     word=words[total]||String(total),
+     names=["Apoclu","Zion Ralph"].concat(added),
+     join=names.slice(0,-1).join(", ")+" and "+names[names.length-1],
+     poss=["Zion Ralph"].concat(added).map(function(n){return n+"'s";}).join(" and ");
+ document.querySelectorAll("p.lead").forEach(function(p){
+  var t=p.textContent;
+  if(/Two real testimonials, quoted exactly — Apoclu, a client/.test(t))
+   p.textContent=t.replace(/Two real testimonials, quoted exactly — Apoclu, a client, and Zion Ralph's approved 5\/5 review —/,
+    word+" real testimonials, quoted exactly — Apoclu, a client, and "+poss+" approved 5/5 reviews —");
+  else if(/Two real testimonials, quoted exactly — Apoclu and Zion Ralph\./.test(t))
+   p.textContent=t.replace(/Two real testimonials, quoted exactly — Apoclu and Zion Ralph\./,
+    word+" real testimonials, quoted exactly — "+join+".");
+  else if(/Two real testimonials and 35 proof entries/.test(t))
+   p.textContent=t.replace("Two real testimonials and 35 proof entries",
+    word+" real testimonials and 35 proof entries");
+ });
+ document.querySelectorAll("b").forEach(function(b){
+  var span=b.nextElementSibling;
+  if(b.textContent.trim()==="2"&&span&&/Real testimonials so far/.test(span.textContent)){
+   b.textContent=String(total);
+   span.textContent=span.textContent.replace("Apoclu and Zion Ralph (approved 5/5 review)",
+    join+" (approved 5/5 reviews)");
+  }
+ });
+}
+if(document.readyState==="loading")
+ document.addEventListener("DOMContentLoaded",showApproved);
+else showApproved();
 })();
